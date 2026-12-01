@@ -7,31 +7,53 @@ Live: https://brutisthebrut-debug.github.io/couch-dimension/
 
 ## What is on the page
 
-- **Tonight hero.** A big poster, the title, the year, where to stream it, the
-  alternate pick, a swap button, and the check-in button. Nothing else.
-- **The 31 nights.** One card per night: poster, title, year, streaming,
-  check-in. Swap in the alternate any night you want. It still counts.
-- **January nights: Bleak and Weird.** The same 31-night run for January
-  2027, same poster, swap, and check-in flow. Streaming is not listed for
-  January nights on this page.
-- **The year ahead.** A poster-forward hub for the full year. Every month is
-  a daily run like December: however many days are in the month, that is how
-  many movies you watch that month. One a night, all year, 365 movies.
-  December and January are live now. Each month after that lands the month
-  before, with its streaming verified the month before.
-- **Leaderboard.** Nights completed, points, average stars, streak.
-  10 points per night checked in. That is the whole scoring system.
-- **Head to head.** Nights and points per player, plus the night-by-night
-  table with stars and notes.
-- **Diary, export and import.** Diary entries, stars, and notes sync live
-  through the cloud (Firebase Firestore, project couch-dimension), so both
-  players see each other's check-ins on any device, as they happen. No
-  account needed. Photo and video reactions sync live through the cloud
-  too (Firebase Storage), so both players see each other's reactions on
-  any device. Export still works as a backup and now exports every
-  player's diary this device knows about. Importing never overwrites your
-  own diary; a newer check-in for a night wins. Photos and videos
-  themselves are not in the export file.
+Screens, not one long scroll. Tabs across the top switch between them:
+
+- **Tonight.** Opens on tonight's film automatically: Dec 1 shows Dec 1,
+  January dates show the January film, other dates show the year hub. Swipe
+  left or right (touch, on-screen arrows, or keyboard arrows) to move night
+  to night. The poster is big, the ratings are on the card, and under each
+  player's name a checkmark shows whether they watched the main film or the
+  alternate. Tap the alternate to flip the poster over with a 3D flip: the
+  flip is the swap, and swapping still counts as the night.
+- **Months.** A month switcher: December 2026 and January 2027 live, each a
+  31-card grid with posters, ratings, checkmarks, and check-in. Below the
+  grids, the year hub: one poster-forward card per month, every month a
+  daily run like December (however many days are in the month, that is how
+  many movies you watch that month). February through November land the
+  month before, with streaming verified the month before.
+- **Diary.** Every check-in, stars, notes, and photo/video reactions, with
+  quick emoji reactions on each one.
+- **Scoreboard.** Leaderboard (nights, points, average stars, streak; 10
+  points per night) and the head to head night-by-night table.
+- **The Game.** A short, whimsical explainer of the whole thing: one movie
+  a night, all year, 365 movies, you and your couch partner, check in with
+  proof, 10 points a night. Also the share, export, and import controls
+  and the how-it-works notes.
+- **Comments.** A running thread under each movie on its night view. Short
+  comments (280 characters max) sync live so both players see each other's
+  as they post. A comment written offline is queued and sent on reconnect.
+- **Reactions.** On each check-in, tap a quick emoji reaction: heart, laugh,
+  wow, applause. One reaction per player per check-in; tapping a different
+  one replaces it, tapping the same one removes it. Reactions sync live
+  with the check-in.
+- **Save and Share.** Every photo and video reaction has a Save button (a
+  download link to the synced Storage file, or the local copy if it has not
+  synced yet) and a Share button (your phone's share sheet, with the media
+  file attached when the browser can share files, or the media link when it
+  cannot). No direct Instagram or Facebook web post: the share sheet is the
+  real route on phones.
+- **Sound.** Small synthesized sounds: a pop on swipe, a chime on
+  check-in, a sparkle on flip. No audio files, never autoplay, only on
+  your tap. The speaker button in the header mutes them, and the setting
+  sticks in this browser.
+
+## Ratings
+
+Every film carries the five-score block from Nov 30, 2026: IMDb, Rotten
+Tomatoes critics, Rotten Tomatoes audience, Letterboxd, and Metacritic.
+Where Metacritic has no score (A Christmas Carol 1951, Eraserhead,
+Stalker) the card says "No score". Nothing else is invented.
 
 ## Check-in
 
@@ -65,8 +87,13 @@ page loads the Firebase app, Firestore, and Storage compat libraries
 collection, id `{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month
 id), fields playerId, set, day, title, year, stars, note, swapped, ts,
 photoUrl, videoUrl. A `players` collection holds one document per player
-id with a name. Live listeners update the leaderboard, head to head, and
-diary views as the other player checks in. The page renders immediately
+id with a name. A `comments` collection holds one document per comment,
+fields playerId, set, day, text, ts; live listeners show both players'
+comments as they post. Quick reactions live on the check-in document as
+a `reactions` map from playerId to one emoji (heart, laugh, wow,
+applause) and travel with the existing check-in listener. Live listeners
+update the leaderboard, head to head, and diary views as the other player
+checks in. The page renders immediately
 from the local cache, then the snapshot replaces it with the merged cloud
 data. A check-in written while offline is queued in localStorage
 (`cd_pending_sync`) and retried on load and on the browser online event.
@@ -110,7 +137,8 @@ local media; the Storage files themselves are not deleted.
 - `cd_imported` (imported player snapshots)
 - `cd_pending_sync` (check-ins and media uploads written while offline,
   waiting to sync; diary items are op `set`/`delete`, media items are op
-  `media` with the kinds still to upload)
+  `media` with the kinds still to upload, comments are op `comment`)
+- `cd_muted` (sound effects on or off)
 - Media (photos, videos) lives in IndexedDB, database `couch-dimension`,
   store `media`, under the key `playerId:set-day:kind` (for example
   `daniel:dec-5:photo`); an older build used `playerId:day:kind` for
@@ -124,6 +152,9 @@ local media; the Storage files themselves are not deleted.
   film data verbatim from the previous version plus the poster map),
   `fetch-posters.py` (re-fetches and verifies every poster from Wikipedia),
   `posters.json` (the verified poster map), `validate-slim.js` (DOM-stubbed
-  smoke test).
+  smoke test), `build-redesign.py` (rebuilds the shell and navigation around
+  the working core: screens, Tonight swipe and flip, ratings, Save/Share,
+  comments, reactions, sounds), `validate-redesign.js` (DOM-stubbed smoke
+  test for the redesign).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
