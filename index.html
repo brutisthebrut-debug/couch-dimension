@@ -224,6 +224,7 @@ footer li{margin:4px 0}
     <li>Streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent.</li>
     <li>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</li>
     <li>Prediction Duel guesses, the Wheel, Season Finale Awards, and the Couch Passport all live on this device only, like the wacky challenges. Duel points are separate from leaderboard points, and a duel only settles when both players have predicted and rated the same film on this device.</li>
+    <li>The August guest curator pick and the Season Two vote live on this device only and are not in the diary export.</li>
     <li>Built by Finch for Daniel Marlin and Keller Davis, December 2026. The list is Daniel's curation, the alternates are the flex.</li>
   </ul>
 </footer>
@@ -661,7 +662,7 @@ var MONTHS = [
   { id:"jul", label:"July 2027", theme:"Summer action", kind:"monthly",
     main:{ title:"Jaws", year:1975, genre:"Thriller", reason:"July is Jaws month. It always has been." },
     alt:{ title:"Raiders of the Lost Ark", year:1981, genre:"Adventure", reason:"The other great summer adventure, with a hat instead of a shark." } },
-  { id:"aug", label:"August 2027", theme:"Endless summer", kind:"monthly",
+  { id:"aug", label:"August 2027", theme:"Endless summer", kind:"monthly", guest:true,
     main:{ title:"Stand by Me", year:1986, genre:"Coming of age", reason:"Four friends, one summer, and the walk to find a body. Perfect and heartbreaking." },
     alt:{ title:"The Sandlot", year:1993, genre:"Coming of age", reason:"Baseball, summer, and the best dog chase in movies." } },
   { id:"sep", label:"September 2027", theme:"Back to school", kind:"monthly",
@@ -709,6 +710,25 @@ function monthlyCrowns(){
   });
   return out;
 }
+/* ---------- Guest curator month ---------- */
+function guestPickFor(mid){ var all = loadMonthly(); var g = all["guest"]; if(!g) return null; return g[mid] || null; }
+function saveGuestPick(mid, pick){ var all = loadMonthly(); if(!all["guest"]) all["guest"] = {}; all["guest"][mid] = pick; saveMonthly(all); }
+function filmTitleYear(f){ return esc(f.title) + (f.year ? " (" + f.year + ")" : ""); }
+function effectivePicks(m){
+  if(m.guest){
+    var g = guestPickFor(m.id);
+    if(g){
+      return {
+        main:{ title:g.main.title, year:(g.main.year || ""), genre:"Guest curator pick", reason:"Picked by " + g.name + ", our guest curator for " + m.label + "." },
+        alt:{ title:g.alt.title, year:(g.alt.year || ""), genre:"Guest curator pick", reason:"The alternate, also picked by " + g.name + "." },
+        curator:g.name
+      };
+    }
+  }
+  return { main:m.main, alt:m.alt, curator:null };
+}
+function readGuestInput(id){ var el = $(id); return el ? el.value.trim() : ""; }
+var guestDraft = { month:null, name:"", mainTitle:"", mainYear:"", altTitle:"", altYear:"" };
 var monthlyDraft = { month:null, pick:"main", stars:0, note:"" };
 var monthlyPendingPhoto = null, monthlyPendingVideo = null;
 var mRecStream = null, mRec = null, mRecChunks = [], mRecTimer = null;
@@ -1186,7 +1206,7 @@ function renderMonthly(){
     html += (m.kind === "daily") ? monthlyOverviewCard(m) : monthlyCard(m, pid);
   });
   html += '</div>';
-  html += '<p class="muted small">Monthly check-ins, trailer reactions, crown nominations, Mystery Movie Night guesses, and Does It Hold Up ratings live on this device only, under the profile at the top, just like the wacky challenges. The diary export carries your December check-ins, not your monthly challenge state. The trailer reaction, the crown, and the rewatch are just for fun: no points, only glory. A Mystery Movie Night guess is +5 if you get it right on your first guess.</p>';
+  html += '<p class="muted small">Monthly check-ins, trailer reactions, crown nominations, Mystery Movie Night guesses, and Does It Hold Up ratings live on this device only, under the profile at the top, just like the wacky challenges. The diary export carries your December check-ins, not your monthly challenge state. The August guest curator pick and the Season Two vote also live on this device only, and are not in the diary export either. The trailer reaction, the crown, and the rewatch are just for fun: no points, only glory. A Mystery Movie Night guess is +5 if you get it right on your first guess.</p>';
   box.innerHTML = html;
   if(monthlyDraft.month && monthlyPendingPhoto){
     var pv = $("monthlyPhotoPreview");
@@ -1237,15 +1257,17 @@ function monthlyCard(m, pid){
   var tally = monthlyTally(m.id);
   var prevIdx = MONTHS.indexOf(m) - 1;
   var prevLabel = prevIdx >= 0 ? MONTHS[prevIdx].label : "";
+  var eff = effectivePicks(m);
   var html = '<div class="card wide"><div class="day">' + esc(m.label) + ' &middot; ' + esc(m.theme) + '</div>';
-  html += '<p class="small"><b>Main pick:</b> ' + esc(m.main.title) + ' (' + m.main.year + ') &middot; ' + esc(m.main.genre) + '<br><span class="muted">' + esc(m.main.reason) + '</span></p>';
-  html += '<p class="small"><b>Alternate:</b> ' + esc(m.alt.title) + ' (' + m.alt.year + ') &middot; ' + esc(m.alt.genre) + '<br><span class="muted">' + esc(m.alt.reason) + '</span></p>';
+  html += '<p class="small"><b>Main pick:</b> ' + filmTitleYear(eff.main) + ' &middot; ' + esc(eff.main.genre) + '<br><span class="muted">' + esc(eff.main.reason) + '</span></p>';
+  html += '<p class="small"><b>Alternate:</b> ' + filmTitleYear(eff.alt) + ' &middot; ' + esc(eff.alt.genre) + '<br><span class="muted">' + esc(eff.alt.reason) + '</span></p>';
   html += '<p class="stream"><b>Stream:</b> verified the month before. Check back in ' + esc(prevLabel) + '.</p>';
+  html += guestBlockHtml(m, pid);
   html += '<p class="small">Watched so far: main ' + tally.main + ' &middot; alternate ' + tally.alt + '.</p>';
   if(tally.upset){
     html += '<p><span class="badge swap">Alternate upset: the alternate won ' + esc(m.label) + '!</span></p><p class="small">More people watched the alternate than the main pick. The main pick lost the couch.</p>';
   }
-  var duelFilmInfo = (w && w.pick === "alt") ? m.alt : m.main;
+  var duelFilmInfo = (w && w.pick === "alt") ? eff.alt : eff.main;
   html += duelRowHtml(pid, duelKeyMonth(m.id, w && w.pick === "alt"), duelFilmInfo.title, duelFilmInfo.year);
   html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><div class="day">Trailer Reaction</div>' +
     '<p class="small">Record your reaction to the trailer before you watch, then compare it after. No points, just the receipts.</p>';
@@ -1262,11 +1284,11 @@ function monthlyCard(m, pid){
   html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">' + holdupBlockHtml(m.id) + '</div>';
   html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><div class="day">Check in</div>';
   if(monthlyDraft.month === m.id){
-    html += monthlyForm(m);
+    html += monthlyForm(m, eff);
   } else if(w){
-    var pickFilm = w.pick === "alt" ? m.alt : m.main;
+    var pickFilm = w.pick === "alt" ? eff.alt : eff.main;
     html += '<p><span class="badge">Checked in ' + esc(fmtDate(w.ts)) + ' ' + starsText(w.stars || 0) + '</span></p>' +
-      '<p class="small">You watched the <b>' + (w.pick === "alt" ? 'alternate' : 'main pick') + '</b>: ' + esc(pickFilm.title) + ' (' + pickFilm.year + ')</p>' +
+      '<p class="small">You watched the <b>' + (w.pick === "alt" ? 'alternate' : 'main pick') + '</b>: ' + filmTitleYear(pickFilm) + '</p>' +
       (w.note ? '<p class="small">&ldquo;' + esc(w.note) + '&rdquo;</p>' : '') +
       '<div data-mphoto-slot="' + m.id + '">' + (w.photo ? '<p class="muted small">Photo reaction saved on this device.</p>' : '') + '</div>' +
       '<div data-mvideo-slot="' + m.id + '">' + (w.video ? '<p class="muted small">Video reaction saved on this device.</p>' : '') + '</div>' +
@@ -1278,6 +1300,46 @@ function monthlyCard(m, pid){
       '<div class="actions"><button class="btn small" data-monthly="monthly-open" data-month="' + m.id + '">Check in on ' + esc(m.label) + '</button></div>';
   }
   html += '</div></div>';
+  return html;
+}
+function guestBlockHtml(m, pid){
+  if(!m.guest) return "";
+  var gp = guestPickFor(m.id);
+  var html = '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><div class="day">Guest Curator</div>';
+  if(gp){
+    html += '<p class="small"><b>' + esc(gp.name) + '</b> picked this month. No points for curating, just the credit.</p>';
+    if(guestDraft.month === m.id){
+      html += guestFormHtml(m);
+    } else {
+      html += '<div class="actions"><button class="btn ghost small" data-monthly="guest-open" data-month="' + m.id + '">Change the guest pick</button></div>';
+    }
+  } else {
+    html += '<p class="small"><b>A friend picks this month.</b> August belongs to a guest curator, not the house list. Know someone with great taste? Hand them the month: they pick the film and the alternate, and everybody else watches what they chose.</p>';
+    if(guestDraft.month === m.id){
+      html += guestFormHtml(m);
+    } else {
+      html += '<p class="small muted">If nobody steps up, the house pick above stands: ' + esc(m.main.title) + ', with ' + esc(m.alt.title) + ' as the alternate.</p>' +
+        '<div class="actions"><button class="btn small" data-monthly="guest-open" data-month="' + m.id + '">Claim August as guest curator</button></div>';
+    }
+  }
+  html += '</div>';
+  return html;
+}
+function guestFormHtml(m){
+  var d = guestDraft;
+  var html = '<label class="small" for="guestName-' + m.id + '">Your name</label>' +
+    '<input type="text" id="guestName-' + m.id + '" maxlength="60" placeholder="The guest curator" value="' + esc(d.name) + '">' +
+    '<label class="small" for="guestMain-' + m.id + '">The film</label>' +
+    '<input type="text" id="guestMain-' + m.id + '" maxlength="120" placeholder="The main pick" value="' + esc(d.mainTitle) + '">' +
+    '<label class="small" for="guestMainYear-' + m.id + '">Year (optional)</label>' +
+    '<input type="text" id="guestMainYear-' + m.id + '" maxlength="4" inputmode="numeric" placeholder="e.g. 1986" value="' + esc(d.mainYear) + '">' +
+    '<label class="small" for="guestAlt-' + m.id + '">The alternate</label>' +
+    '<input type="text" id="guestAlt-' + m.id + '" maxlength="120" placeholder="If someone does not want the main pick" value="' + esc(d.altTitle) + '">' +
+    '<label class="small" for="guestAltYear-' + m.id + '">Year (optional)</label>' +
+    '<input type="text" id="guestAltYear-' + m.id + '" maxlength="4" inputmode="numeric" placeholder="e.g. 1993" value="' + esc(d.altYear) + '">' +
+    '<p class="muted small">No points for curating, just the credit. The picks go through the normal check-in below, with stars, one line, and a photo or video reaction.</p>' +
+    '<div class="actions"><button class="btn small" data-monthly="guest-save" data-month="' + m.id + '">Save the guest pick</button>' +
+    '<button class="btn ghost small" data-monthly="guest-cancel">Cancel</button></div>';
   return html;
 }
 function monthlyCrownBlock(m, pid){
@@ -1309,8 +1371,9 @@ function monthlyCrownBlock(m, pid){
     '<div class="actions"><button class="btn small" data-monthly="crown-nominate" data-month="' + m.id + '">Nominate for Reaction of the Month</button></div></div>';
   return html;
 }
-function monthlyForm(m){
+function monthlyForm(m, eff){
   var d = monthlyDraft;
+  if(!eff) eff = { main:m.main, alt:m.alt };
   var starsHtml = '<div class="stars">';
   for(var i=1;i<=5;i++){
     starsHtml += '<button type="button" class="' + (i <= d.stars ? 'on' : '') + '" data-monthly="monthly-star" data-month="' + m.id + '" data-n="' + i + '" aria-label="' + i + ' star' + (i>1 ? 's' : '') + '">' + (i <= d.stars ? '★' : '☆') + '</button>';
@@ -1318,8 +1381,8 @@ function monthlyForm(m){
   starsHtml += '</div>';
   var html = '<label class="small" for="monthlyPick">Which did you watch?</label>' +
     '<select id="monthlyPick">' +
-    '<option value="main"' + (d.pick === "main" ? ' selected' : '') + '>Main pick: ' + esc(m.main.title) + '</option>' +
-    '<option value="alt"' + (d.pick === "alt" ? ' selected' : '') + '>Alternate: ' + esc(m.alt.title) + '</option>' +
+    '<option value="main"' + (d.pick === "main" ? ' selected' : '') + '>Main pick: ' + esc(eff.main.title) + '</option>' +
+    '<option value="alt"' + (d.pick === "alt" ? ' selected' : '') + '>Alternate: ' + esc(eff.alt.title) + '</option>' +
     '</select>' +
     '<label class="small">Your stars</label>' + starsHtml +
     '<label class="small" for="monthlyNote">One line on it (140 characters max)</label>' +
@@ -1386,6 +1449,31 @@ function handleMonthlyAction(action, el){
   var pid = currentPlayerId();
   var state = monthlyFor(pid);
   var mid = el.getAttribute("data-month");
+  if(action === "guest-open"){
+    var gp0 = guestPickFor(mid);
+    guestDraft = { month:mid, name:(gp0 ? gp0.name : ""), mainTitle:(gp0 ? gp0.main.title : ""), mainYear:(gp0 ? (gp0.main.year || "") : ""), altTitle:(gp0 ? gp0.alt.title : ""), altYear:(gp0 ? (gp0.alt.year || "") : "") };
+    renderMonthly();
+    return;
+  }
+  if(action === "guest-cancel"){
+    guestDraft = { month:null, name:"", mainTitle:"", mainYear:"", altTitle:"", altYear:"" };
+    renderMonthly();
+    return;
+  }
+  if(action === "guest-save"){
+    if(!mid) return;
+    var gName = readGuestInput("guestName-" + mid) || guestDraft.name;
+    var gMain = readGuestInput("guestMain-" + mid) || guestDraft.mainTitle;
+    var gMainYear = (readGuestInput("guestMainYear-" + mid) || guestDraft.mainYear).replace(/[^0-9]/g, "").slice(0, 4);
+    var gAlt = readGuestInput("guestAlt-" + mid) || guestDraft.altTitle;
+    var gAltYear = (readGuestInput("guestAltYear-" + mid) || guestDraft.altYear).replace(/[^0-9]/g, "").slice(0, 4);
+    if(!gName || !gMain || !gAlt){ toast("Add a name, a film, and an alternate to save the guest pick."); return; }
+    saveGuestPick(mid, { name:gName, main:{ title:gMain, year:gMainYear }, alt:{ title:gAlt, year:gAltYear }, ts:new Date().toISOString() });
+    guestDraft = { month:null, name:"", mainTitle:"", mainYear:"", altTitle:"", altYear:"" };
+    renderMonthly();
+    toast(gName + " is the guest curator for " + (monthById(mid) ? monthById(mid).label : mid) + ".");
+    return;
+  }
   if(action === "monthly-open"){
     var w0 = (state.watches || {})[mid];
     monthlyDraft = { month:mid, pick:(w0 ? w0.pick : "main"), stars:(w0 ? (w0.stars || 0) : 0), note:(w0 ? (w0.note || "") : "") };
@@ -2083,7 +2171,7 @@ var wheelCtx = null;
 function wheelOptions(){
   var opts = [];
   FILMS.forEach(function(f){ opts.push({id:"dec-" + f.day, label:"Dec " + f.day + ": " + f.title}); });
-  MONTHS.forEach(function(m){ if(m.kind === "monthly") opts.push({id:"m-" + m.id, label:m.label + ": " + m.main.title}); });
+  MONTHS.forEach(function(m){ if(m.kind === "monthly") opts.push({id:"m-" + m.id, label:m.label + ": " + effectivePicks(m).main.title}); });
   return opts;
 }
 function wheelContextFilm(ctx){
@@ -2093,7 +2181,8 @@ function wheelContextFilm(ctx){
     return { main:{title:f.title, year:f.year}, alt:{title:f.alt.title, year:f.alt.year}, label:"Dec " + ctx.day };
   }
   var m = monthById(ctx.mid);
-  return { main:m.main, alt:m.alt, label:m.label };
+  var eff = effectivePicks(m);
+  return { main:eff.main, alt:eff.alt, label:m.label };
 }
 function wheelCtxId(ctx){
   if(!ctx) return "dec-" + tonightDay();
@@ -2154,7 +2243,7 @@ function renderWheel(){
     '<div style="text-align:center;margin-top:10px"><canvas id="wheelCanvas" width="300" height="300"></canvas></div>' +
     '<div class="actions" style="justify-content:center"><button class="btn" data-wheel="spin">Spin the wheel</button></div>' +
     '<p class="small" id="wheelResult" style="text-align:center"></p>' +
-    '<p class="muted small" style="text-align:center">Main: ' + esc(ctx.main.title) + ' (' + ctx.main.year + ') &middot; Alternate: ' + esc(ctx.alt.title) + ' (' + ctx.alt.year + ') &middot; Wild card: drawn from Daniel\u2019s watchlist.</p>';
+    '<p class="muted small" style="text-align:center">Main: ' + filmTitleYear(ctx.main) + ' &middot; Alternate: ' + filmTitleYear(ctx.alt) + ' &middot; Wild card: drawn from Daniel\u2019s watchlist.</p>';
   drawWheel(wheelAngle);
 }
 function spinWheel(){
@@ -2189,8 +2278,8 @@ function spinWheel(){
       btn.disabled = false;
       var res = $("wheelResult");
       if(res){
-        if(seg === 0) res.innerHTML = 'The wheel says: <b>' + esc(ctx.main.title) + ' (' + ctx.main.year + ')</b> &mdash; the main pick for ' + esc(ctx.label) + '. Watch it.';
-        else if(seg === 1) res.innerHTML = 'The wheel says: <b>' + esc(ctx.alt.title) + ' (' + ctx.alt.year + ')</b> &mdash; the alternate. The wheel overruled the main pick.';
+        if(seg === 0) res.innerHTML = 'The wheel says: <b>' + filmTitleYear(ctx.main) + '</b> &mdash; the main pick for ' + esc(ctx.label) + '. Watch it.';
+        else if(seg === 1) res.innerHTML = 'The wheel says: <b>' + filmTitleYear(ctx.alt) + '</b> &mdash; the alternate. The wheel overruled the main pick.';
         else res.innerHTML = 'The wheel says: <b>' + esc(wild.title) + ' (' + wild.year + ')</b> &mdash; a wild card from Daniel\u2019s watchlist.';
       }
     }
@@ -2228,6 +2317,56 @@ function renderJanuary(){
   box.innerHTML = html;
 }
 
+/* ---------- Season Two Vote ---------- */
+var SEASON2_THEMES = [
+  { id:"horror", title:"Horror marathon", blurb:"A whole season of scary movies, one fright a month." },
+  { id:"heist", title:"Heist season", blurb:"Capers, cons, and crew movies." },
+  { id:"musicals", title:"Musicals", blurb:"Sing along, all season. Jazz hands encouraged." },
+  { id:"scifi", title:"Sci-fi odyssey", blurb:"Space, time travel, and robots." },
+  { id:"comfort", title:"Comfort food", blurb:"Cozy favorites and rewatches, the cinematic equivalent of soup." },
+  { id:"roadtrip", title:"Road trip summer", blurb:"Movies about the open road, best watched with the windows down." }
+];
+function loadSeason2(){ return lsGet("cd_season2vote", {}); }
+function saveSeason2(v){ lsSet("cd_season2vote", v); }
+function season2VoteHtml(){
+  var pid = currentPlayerId();
+  var votes = loadSeason2();
+  var counts = {};
+  SEASON2_THEMES.forEach(function(t){ counts[t.id] = 0; });
+  Object.keys(votes).forEach(function(vpid){ if(counts[votes[vpid]] !== undefined) counts[votes[vpid]]++; });
+  var total = Object.keys(votes).length;
+  var mine = votes[pid] || null;
+  var html = '<div style="border-top:1px dashed var(--line);margin-top:14px;padding-top:10px"><div class="day">Season Two Vote</div>' +
+    '<p class="small">December is almost over, so it is time to pick what season two is about. One vote each, no points, only the decision. The theme with the most votes wins the next season.</p>';
+  var best = 0, leaders = [];
+  SEASON2_THEMES.forEach(function(t){
+    if(counts[t.id] > best){ best = counts[t.id]; leaders = [t]; }
+    else if(counts[t.id] === best && best > 0){ leaders.push(t); }
+  });
+  if(best > 0){
+    html += '<p class="small"><b>Leading: ' + leaders.map(function(t){ return esc(t.title); }).join(" and ") + '</b> (' + best + ' vote' + (best === 1 ? "" : "s") + (total > 1 ? " of " + total : "") + ').</p>';
+  } else {
+    html += '<p class="muted small">No votes yet. Be the first to call it.</p>';
+  }
+  SEASON2_THEMES.forEach(function(t){
+    var isMine = (mine === t.id);
+    html += '<p class="small"><button class="btn ' + (isMine ? "" : "ghost") + ' small" data-vote="' + t.id + '">' + esc(t.title) + ' (' + counts[t.id] + ')' + (isMine ? ' ★ Your vote' : '') + '</button> <span class="muted">' + esc(t.blurb) + '</span></p>';
+  });
+  html += '<p class="muted small">Votes live on this device only, under the profile at the top. They are not part of the diary export. You can change your vote until the season starts.</p></div>';
+  return html;
+}
+function handleSeason2Vote(themeId){
+  var t = null;
+  SEASON2_THEMES.forEach(function(x){ if(x.id === themeId) t = x; });
+  if(!t) return;
+  var pid = currentPlayerId();
+  var votes = loadSeason2();
+  votes[pid] = themeId;
+  saveSeason2(votes);
+  renderAwards();
+  toast("Your Season Two vote: " + t.title + ".");
+}
+
 /* ---------- Season Finale Awards ---------- */
 var awardsMonthSel = "dec";
 function computeAwards(mid){
@@ -2257,7 +2396,8 @@ function computeAwards(mid){
       if(w && w.stars){
         var m = monthById(mid);
         if(!m || !m.main) return;
-        var pick = w.pick === "alt" ? m.alt : m.main;
+        var effm = effectivePicks(m);
+        var pick = w.pick === "alt" ? effm.alt : effm.main;
         entries.push({player:p.name, pid:p.id, film:pick.title, year:pick.year, stars:w.stars, photo:!!w.photo, video:!!w.video, ts:w.ts || "", key:duelKeyMonth(mid, w.pick === "alt")});
       }
     }
@@ -2320,6 +2460,7 @@ function renderAwards(){
   if(a.grinch) html += '<p class="small"><b>' + esc(a.grinch.player) + '</b> gave ' + esc(a.grinch.film) + ' (' + a.grinch.year + ') ' + starsText(a.grinch.stars) + ' ' + a.grinch.stars + ' stars, the lowest of the month.</p><p class="muted small">Lowest-rated film of the month. Bah humbug.</p>';
   else html += '<p class="muted small">Nobody has rated anything yet this month.</p>';
   html += '</div></div>';
+  html += season2VoteHtml();
   box.innerHTML = html;
 }
 
@@ -2362,7 +2503,8 @@ function watchedFilms(pid){
     var w = m.watches[mid];
     var mm = monthById(mid);
     if(!mm || !mm.main) return;
-    var pick = w.pick === "alt" ? mm.alt : mm.main;
+    var effmm = effectivePicks(mm);
+    var pick = w.pick === "alt" ? effmm.alt : effmm.main;
     out.push({title: pick.title, year: pick.year, genre: pick.genre});
   });
   Object.keys(duelFor(pid)).forEach(function(k){
@@ -2442,6 +2584,11 @@ document.addEventListener("click", function(e){
   handleMonthlyAction(t.getAttribute("data-monthly"), t);
 });
 document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-vote]");
+  if(!t) return;
+  handleSeason2Vote(t.getAttribute("data-vote"));
+});
+document.addEventListener("click", function(e){
   var t = e.target.closest("[data-duel]");
   if(!t) return;
   handleDuelAction(t.getAttribute("data-duel"), t);
@@ -2453,6 +2600,14 @@ document.addEventListener("click", function(e){
 });
 document.addEventListener("input", function(e){
   if(e.target && e.target.id === "monthlyNote"){ monthlyDraft.note = e.target.value; }
+  if(e.target && e.target.id){
+    var gid = e.target.id;
+    if(gid.indexOf("guestName-") === 0){ guestDraft.name = e.target.value; }
+    else if(gid.indexOf("guestMainYear-") === 0){ guestDraft.mainYear = e.target.value; }
+    else if(gid.indexOf("guestMain-") === 0){ guestDraft.mainTitle = e.target.value; }
+    else if(gid.indexOf("guestAltYear-") === 0){ guestDraft.altYear = e.target.value; }
+    else if(gid.indexOf("guestAlt-") === 0){ guestDraft.altTitle = e.target.value; }
+  }
 });
 document.addEventListener("change", function(e){
   if(e.target && e.target.id === "monthlyPick"){ monthlyDraft.pick = e.target.value; }
