@@ -2,25 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Couch Dimension: The December Movie Challenge</title>
 <meta name="description" content="Daniel vs Keller. 31 Christmas movies, one a night, all December. Watch it, prove it, earn the points.">
 <style>
 :root{
-  --bg:#fff3d6; --panel:#ffffff; --panel2:#fff9ec; --ink:#241335; --muted:#6b5a86;
-  --pink:#ff2e9a; --blue:#00a8ff; --yellow:#ffe600; --green:#2fd66b; --purple:#8a2be2;
-  --orange:#ff7a1a; --line:#241335;
+  --bg:#fff6da; --panel:#ffffff; --panel2:#fff9ec; --ink:#241335; --muted:#6b5a86;
+  --pink:#ff0a8a; --blue:#00b3ff; --yellow:#ffe600; --green:#39ff6a; --purple:#a020f0;
+  --orange:#ff7a1a; --cyan:#00f0ff; --magenta:#ff00c8; --line:#241335;
 }
 *{box-sizing:border-box}
+html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
-  background-image:radial-gradient(circle at 12% 18%, rgba(255,46,154,.14) 0 90px, transparent 91px),
-  radial-gradient(circle at 88% 8%, rgba(0,168,255,.14) 0 70px, transparent 71px),
+  background-image:radial-gradient(circle at 50% -8%, rgba(255,0,200,.20) 0 240px, transparent 241px),
+  radial-gradient(circle at 12% 18%, rgba(255,10,138,.16) 0 90px, transparent 91px),
+  radial-gradient(circle at 88% 8%, rgba(0,179,255,.16) 0 70px, transparent 71px),
   radial-gradient(circle at 78% 88%, rgba(255,230,0,.35) 0 60px, transparent 61px),
   repeating-linear-gradient(45deg, rgba(36,19,53,.03) 0 14px, transparent 14px 28px)}
 a{color:var(--purple)}
-.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px;position:relative}
+.wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(124px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(255,10,138,.45),0 0 36px rgba(0,179,255,.35)}
 h1 .w1{color:var(--pink)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
 .sub{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
 .deco-star{position:absolute;font-size:1.6rem;line-height:1;animation:twinkle 2.4s ease-in-out infinite}
@@ -28,27 +30,33 @@ h1 .w1{color:var(--pink)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
 .deco-star.s2{color:var(--blue);right:4%;top:2%;animation-delay:.7s}
 .deco-star.s3{color:var(--orange);left:8%;bottom:8%;animation-delay:1.2s}
 .deco-star.s4{color:var(--purple);right:8%;bottom:14%;animation-delay:1.7s}
+.deco-star.s5{color:var(--cyan);left:44%;top:0;animation-delay:.4s}
+.deco-star.s6{color:var(--yellow);right:22%;bottom:2%;animation-delay:2s}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.15) rotate(10deg)}}
 .zigzag{height:14px;margin:16px auto 4px;max-width:420px;
   background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,var(--yellow) 14px 28px,var(--blue) 28px 42px,var(--green) 42px 56px);
   clip-path:polygon(0 50%,4% 0,8% 50%,12% 0,16% 50%,20% 0,24% 50%,28% 0,32% 50%,36% 0,40% 50%,44% 0,48% 50%,52% 0,56% 50%,60% 0,64% 50%,68% 0,72% 50%,76% 0,80% 50%,84% 0,88% 50%,92% 0,96% 50%,100% 0,100% 100%,0 100%)}
 .versus{display:flex;gap:12px;justify-content:center;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
 .vs{font-weight:800;color:var(--pink)}
-.player-chip{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.player-chip{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 var(--line);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px}
+.player-wrap{display:inline-flex;align-items:center;gap:4px}
+.player-remove{min-width:44px;min-height:44px;border:3px solid var(--line);background:#fff;color:var(--pink);border-radius:50%;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);line-height:1;padding:0}
+.player-remove:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .player-chip.active{border-color:var(--pink);background:var(--yellow)}
 .player-chip.imported{opacity:.75}
-.player-chip .tag{font-size:.7rem;color:var(--muted);display:block}
+.player-chip .tag{font-size:.75rem;color:var(--muted);display:block}
 button{font-family:inherit}
-.btn{background:var(--yellow);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:3px 3px 0 var(--line)}
+.btn{background:var(--yellow);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:3px 3px 0 var(--line),0 0 14px rgba(255,230,0,.55);min-height:44px}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line)}
-.btn.pink{background:var(--pink);color:#fff}
-.btn.blue{background:var(--blue);color:#fff}
-.btn.small{padding:6px 10px;font-size:.85rem}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(255,10,138,.55)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(0,179,255,.55)}
+.btn.small{padding:8px 12px;font-size:.85rem;min-height:44px}
 .btn:disabled{opacity:.5;cursor:default}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 4px}
-.tabs button{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
-.tabs button.active{background:var(--pink);color:#fff}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;justify-content:space-around;background:#fff;border-top:3px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0;box-shadow:0 -4px 0 rgba(36,19,53,.12),0 -8px 26px rgba(255,10,138,.20)}
+.tabs button{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:56px;padding:6px 2px;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.tabs button .tab-ico{font-size:1.3rem;line-height:1}
+.tabs button.active{background:var(--pink);color:#fff;box-shadow:0 0 14px rgba(255,10,138,.6),2px 2px 0 var(--line)}
 .screen{display:none}
 .screen.active{display:block}
 section{background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
@@ -56,7 +64,7 @@ h2{margin:0 0 4px;font-size:1.35rem}
 h3{margin:14px 0 6px;font-size:1.05rem}
 p{margin:6px 0}
 .muted{color:var(--muted);font-size:.92rem}
-.small{font-size:.85rem}
+.small{font-size:.88rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
 .card{background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:14px;position:relative;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .card.tonight{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink),4px 4px 0 rgba(36,19,53,.85)}
@@ -77,12 +85,13 @@ th,td{padding:8px 6px;border-bottom:2px solid #ead9ff;text-align:left;vertical-a
 th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
 tr.leader td{font-weight:700}
 .stars{display:flex;gap:4px;margin:6px 0}
-.stars button{background:#fff;border:2px solid var(--line);color:var(--muted);border-radius:8px;font-size:1.15rem;padding:4px 10px;cursor:pointer}
+.stars button{background:#fff;border:2px solid var(--line);color:var(--muted);border-radius:8px;font-size:1.15rem;padding:4px 10px;cursor:pointer;min-width:44px;min-height:44px}
 .stars button.on{background:var(--yellow);color:var(--ink);border-color:var(--line)}
 input[type=text],textarea{width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
+select{min-height:44px;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:64px;resize:vertical}
 label{display:block;font-weight:700;margin:12px 0 4px}
-.modal{position:fixed;inset:0;background:rgba(36,19,53,.72);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(36,19,53,.72);display:none;align-items:flex-start;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));overflow:auto;z-index:50}
 .modal.open{display:flex}
 .sheet{background:var(--panel);border:3px solid var(--line);border-radius:20px;max-width:620px;width:100%;padding:20px;box-shadow:8px 8px 0 rgba(36,19,53,.9)}
 .sheet img,.sheet video{max-width:100%;border-radius:10px;margin-top:8px;display:block}
@@ -94,13 +103,13 @@ footer{margin-top:24px;color:var(--muted);font-size:.88rem}
 footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#ff2e9a,#00a8ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
 .hero .poster-wrap{flex:0 0 260px;max-width:40%}
-.hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line)}
+.hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(255,10,138,.45)}
 .hero .hero-body{flex:1;min-width:0}
 .hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
 @media (max-width:600px){ .hero{flex-direction:column} .hero .poster-wrap{flex:none;max-width:260px;width:100%} }
@@ -119,7 +128,9 @@ footer li{margin:4px 0}
 .night-view{text-align:left}
 .night-nav{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .night-nav .day{font-size:1rem}
-.flip{perspective:1200px;max-width:340px;margin:0 auto;cursor:pointer}
+.flip{perspective:1200px;max-width:340px;width:100%;margin:0 auto;cursor:pointer;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.flip .poster{box-shadow:6px 6px 0 var(--line),0 0 22px rgba(0,179,255,.4)}
 .flip-inner{position:relative;transform-style:preserve-3d;transition:transform .55s ease}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -127,10 +138,10 @@ footer li{margin:4px 0}
 .flip-cap{text-align:center;font-weight:800;margin:8px 0 0}
 .flip-hint{text-align:center}
 .month-switch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 2px}
-.month-switch button{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.month-switch button{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px}
 .month-switch button.active{background:var(--blue);color:#fff}
 .reactions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.react-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:.95rem;cursor:pointer;font-weight:700}
+.react-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.95rem;cursor:pointer;font-weight:700;min-height:44px}
 .react-btn.on{background:var(--yellow)}
 .comment{border:2px solid #ead9ff;border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--panel2)}
 .comment p{margin:4px 0 0}
@@ -138,6 +149,41 @@ footer li{margin:4px 0}
 .landing-big{font-size:1.15rem;font-weight:700}
 .landing-stars{text-align:center;font-size:1.6rem;letter-spacing:.35em}
 .landing-stars .s1{color:var(--pink)} .landing-stars .s2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4{color:var(--purple)} .landing-stars .s5{color:var(--green)}
+.media-cta{display:flex;gap:10px;margin:12px 0}
+.media-cta .media-big{flex:1;min-height:56px;font-size:1.05rem}
+.media-big{font-size:1.05rem;min-height:56px;padding:12px 14px}
+.media-section{margin-top:14px;background:linear-gradient(135deg,#fff0f8,#eaf7ff,#fffbe0);border:3px dashed var(--pink);border-radius:16px;padding:16px;box-shadow:0 0 18px rgba(255,10,138,.25)}
+.media-section.flash{animation:media-flash .45s ease-in-out 3}
+@keyframes media-flash{0%,100%{box-shadow:0 0 18px rgba(255,10,138,.25)}50%{box-shadow:0 0 34px rgba(255,10,138,.8)}}
+.media-section .media-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.media-section .media-big{flex:1}
+.file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.night-view .tonight-cta{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.night-nav .btn{min-width:44px;min-height:44px}
+.marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:var(--pink);text-shadow:0 0 12px rgba(255,10,138,.65);font-size:.92rem;margin:4px 0 2px}
+.bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px),radial-gradient(circle,#00b3ff 5px,transparent 6px),radial-gradient(circle,#39ff6a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
+@keyframes bulb-chase{to{background-position:64px 0,80px 0,96px 0,112px 0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.fx-bit{position:absolute;left:50%;top:42%;width:10px;height:14px;border-radius:2px;animation:fx-burst .95s ease-out forwards}
+@keyframes fx-burst{to{transform:translate(var(--dx,0px),var(--dy,-80px)) rotate(var(--rot,180deg)) scale(.6);opacity:0}}
+.progress-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.progress-ring{width:44px;height:44px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#ffe9f6;stroke-width:5}
+.ring-fg{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,10,138,.7))}
+.progress-text{font-weight:800;margin:0}
+.streak-line{font-weight:800;margin:8px 0 0;font-size:1rem}
+.first-hint{background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(255,10,138,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.hint-pulse{animation:hint-pulse 1.2s ease-in-out infinite}
+@keyframes hint-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(255,10,138,.4)}50%{box-shadow:3px 3px 0 var(--line),0 0 26px rgba(255,10,138,.9)}}
+@media (prefers-reduced-motion: reduce){
+  .flip{animation:none}
+  .flip-inner{transition:none}
+  .deco-star{animation:none}
+  .bulb-strip{animation:none}
+  .media-section.flash{animation:none}
+  .hint-pulse{animation:none}
+  .fx-bit{animation:none}
+}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -151,6 +197,8 @@ footer li{margin:4px 0}
   <span class="deco-star s2" aria-hidden="true">✦</span>
   <span class="deco-star s3" aria-hidden="true">★</span>
   <span class="deco-star s4" aria-hidden="true">✦</span>
+  <span class="deco-star s5" aria-hidden="true">✦</span>
+  <span class="deco-star s6" aria-hidden="true">★</span>
   <h1><span class="w1">Couch</span> <span class="w2">Dimension</span></h1>
   <div class="zigzag" aria-hidden="true"></div>
   <p class="sub">One movie a night. All year. Two people, one couch, zero excuses.</p>
@@ -160,14 +208,15 @@ footer li{margin:4px 0}
     <span class="muted small" id="currentPlayerNote"></span>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
   </div>
+  <p class="muted small" style="text-align:center;margin:6px 0 0">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
 </header>
 
 <nav class="tabs" id="screenNav" aria-label="Sections">
-  <button data-screen="tonight" class="active">Tonight</button>
-  <button data-screen="months">Months</button>
-  <button data-screen="diary">Diary</button>
-  <button data-screen="board">Scoreboard</button>
-  <button data-screen="game">The Game</button>
+  <button data-screen="tonight" class="active"><span class="tab-ico" aria-hidden="true">★</span>Tonight</button>
+  <button data-screen="months"><span class="tab-ico" aria-hidden="true">▦</span>Months</button>
+  <button data-screen="diary"><span class="tab-ico" aria-hidden="true">✎</span>Diary</button>
+  <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Scoreboard</button>
+  <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>The Game</button>
 </nav>
 
 <div class="screen active" id="screen-tonight">
@@ -252,7 +301,7 @@ footer li{margin:4px 0}
   <h2>How this works</h2>
   <ul>
     <li>Pick your profile at the top. Your check-ins sync live, so the other player sees them as you save them.</li>
-    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick.</li>
+    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big Add photo and Record video buttons on Tonight open the check-in with the camera ready.</li>
     <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
     <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
     <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
@@ -271,6 +320,7 @@ footer li{margin:4px 0}
     <li>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</li>
     <li>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</li>
     <li>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</li>
+    <li>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</li>
     <li>Built by Finch for Daniel Marlin and Keller Davis, December 2026.</li>
   </ul>
 </footer>
@@ -284,19 +334,21 @@ footer li{margin:4px 0}
     <div class="stars" id="starRow"></div>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
-    <label>Photo reaction</label>
-    <input type="file" id="photoInput" accept="image/*">
-    <p class="muted small">Upload from your camera or gallery. It uploads with your check-in so the other player can see it.</p>
-    <div id="photoPreview"></div>
-    <label>Video reaction</label>
-    <div class="flex">
-      <button class="btn small" id="recStartBtn">Record video reaction</button>
-      <button class="btn ghost small hidden" id="recStopBtn">Stop (30 sec max)</button>
+    <div class="media-section" id="mediaSection">
+    <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
+    <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
+    <div class="media-row">
+      <label class="btn pink media-big" for="photoInput" style="cursor:pointer;text-align:center">&#128247; Add photo</label>
+      <input type="file" id="photoInput" accept="image/*" class="file-hidden">
+      <button type="button" class="btn blue media-big" id="recStartBtn">&#127909; Record video</button>
+      <button type="button" class="btn ghost media-big hidden" id="recStopBtn">Stop (30 sec max)</button>
     </div>
+    <div id="photoPreview"></div>
     <p class="muted small" id="recStatus">Recorded in this browser, then uploaded with your check-in.</p>
     <video id="recPreview" playsinline muted class="hidden"></video>
     <video id="recPlayback" controls playsinline class="hidden"></video>
     <div id="videoPreview"></div>
+    </div>
     <p class="muted small" id="checkinMeta"></p>
     <div class="flex" style="margin-top:14px">
       <button class="btn" id="saveCheckinBtn">Save check-in</button>
@@ -305,6 +357,20 @@ footer li{margin:4px 0}
     </div>
   </div>
 </div>
+
+<div class="modal" id="removeModal" role="dialog" aria-modal="true" aria-labelledby="removeTitle">
+  <div class="sheet">
+    <h2 id="removeTitle">Remove player?</h2>
+    <p id="removeText"></p>
+    <p class="muted small">Their photos and videos stay in cloud storage. Removing them here does not delete those files.</p>
+    <div class="flex" style="margin-top:14px">
+      <button class="btn pink" id="confirmRemoveBtn">Remove player</button>
+      <button class="btn ghost" id="cancelRemoveBtn">Keep them</button>
+    </div>
+  </div>
+</div>
+
+<div id="fx" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -966,8 +1032,43 @@ function sfx(kind){
       o.start(start); o.stop(start + dur + 0.05);
     }
     if(kind === "pop"){ tone(520, t, 0.08, "triangle", 0.18); tone(780, t + 0.05, 0.08, "triangle", 0.12); }
-    else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); }
+    else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); tone(1760, t + 0.32, 0.2, "sine", 0.1); tone(2093, t + 0.42, 0.3, "sine", 0.08); }
     else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
+  } catch(e){}
+}
+
+/* ---------- motion and haptics ---------- */
+function motionOK(){
+  try {
+    if(typeof window !== "undefined" && window.matchMedia) return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch(e){}
+  return true;
+}
+function buzz(ms){
+  try { if(typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate(ms || 15); } catch(e){}
+}
+
+/* ---------- confetti: a little neon burst when a check-in lands ---------- */
+function confetti(){
+  if(!motionOK()) return;
+  try {
+    var box = $("fx");
+    if(!box || !document.createElement) return;
+    var colors = ["#ff0a8a", "#00b3ff", "#ffe600", "#39ff6a", "#a020f0", "#ff7a1a", "#00f0ff"];
+    for(var i = 0; i < 28; i++){
+      var b = document.createElement("span");
+      b.className = "fx-bit";
+      b.style.background = colors[i % colors.length];
+      var ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.5;
+      var dist = 70 + Math.random() * 130;
+      if(b.style.setProperty){
+        b.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+        b.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 60) + "px");
+        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
+      }
+      box.appendChild(b);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 1100);
   } catch(e){}
 }
 
@@ -1014,6 +1115,7 @@ function flipPoster(){
   var card = document.querySelector(".flip");
   if(card) card.classList.toggle("flipped");
   sfx("sparkle");
+  buzz(12);
   flipBusy = true;
   setTimeout(function(){
     flipBusy = false;
@@ -1033,14 +1135,14 @@ function flipPoster(){
 /* ---------- comments: one thread per night, Firestore "comments" ---------- */
 var commentsCache = {};
 function commentKey(set, day){ return set + "-" + day; }
-function syncSubscribeComments(){
-  if(!syncDb) return;
-  try {
-    syncDb.collection("comments").onSnapshot(function(snap){
-      var changed = false;
-      snap.docs.forEach(function(doc){
-        var c = doc.data();
-        if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null || !c.text) return;
+var lastCommentsDocs = [];
+function syncApplyComments(docs){
+  lastCommentsDocs = docs;
+  var changed = false;
+  docs.forEach(function(doc){
+    var c = doc.data();
+    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null || !c.text) return;
+    if(!playerById(c.playerId)) return;
         var k = commentKey(c.set, c.day);
         if(!commentsCache[k]) commentsCache[k] = [];
         var list = commentsCache[k];
@@ -1052,9 +1154,13 @@ function syncSubscribeComments(){
           list.sort(function(a, b){ return new Date(a.ts || 0) - new Date(b.ts || 0); });
           changed = true;
         }
-      });
-      if(changed) renderComments();
-    }, function(){});
+  });
+  if(changed) renderComments();
+}
+function syncSubscribeComments(){
+  if(!syncDb) return;
+  try {
+    syncDb.collection("comments").onSnapshot(function(snap){ syncApplyComments(snap.docs); }, function(){});
   } catch(e){}
 }
 function postComment(){
@@ -1074,8 +1180,21 @@ function postComment(){
   var doc = { playerId: pid, set: v.set, day: v.day, text: text, ts: ts };
   if(!syncDb){ syncQueueAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); return; }
   try {
-    syncDb.collection("comments").add(doc).then(function(){ renderComments(); }).catch(function(){ syncQueueAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); });
-  } catch(e){ syncQueueAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); }
+    syncDb.collection("comments").add(doc).then(function(){ renderComments(); }).catch(function(){ syncQueueAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); rollbackPendingComment(cid); });
+  } catch(e){ syncQueueAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); rollbackPendingComment(cid); }
+}
+/* Optimistic comments render instantly and stay queued when offline. When
+   the device is online and the save still fails, pull the pending bubble
+   back out and say so; the queued copy still retries later. */
+function rollbackPendingComment(cid){
+  if(typeof navigator === "undefined" || navigator.onLine !== true) return;
+  var removed = false;
+  Object.keys(commentsCache).forEach(function(k){
+    var before = commentsCache[k].length;
+    commentsCache[k] = commentsCache[k].filter(function(c){ return c.id !== cid; });
+    if(commentsCache[k].length !== before) removed = true;
+  });
+  if(removed){ renderComments(); toast("That comment did not send. Try again."); }
 }
 function syncFlushComment(item){
   if(!syncDb) return;
@@ -1118,11 +1237,27 @@ function toggleReaction(ownerPid, set, day, emoji){
   var e = d[day];
   if(!e) return;
   if(!e.reactions) e.reactions = {};
+  var prev = {};
+  Object.keys(e.reactions).forEach(function(k){ prev[k] = e.reactions[k]; });
   if(e.reactions[reactor] === emoji) delete e.reactions[reactor];
   else e.reactions[reactor] = emoji;
   if(isJan) saveDiaryJanFor(ownerPid, d); else saveDiaryFor(ownerPid, d);
-  syncPush(ownerPid, set, day);
   renderAll();
+  var p = syncPush(ownerPid, set, day);
+  if(p && p.then){
+    p.then(function(status){
+      if(status === "failed" && typeof navigator !== "undefined" && navigator.onLine === true){
+        var d2 = isJan ? diaryJanFor(ownerPid) : diaryFor(ownerPid);
+        var e2 = d2[day];
+        if(e2){
+          e2.reactions = prev;
+          if(isJan) saveDiaryJanFor(ownerPid, d2); else saveDiaryFor(ownerPid, d2);
+          renderAll();
+          toast("That reaction did not send. Try again.");
+        }
+      }
+    });
+  }
 }
 function reactionsHtml(ownerPid, set, day, entry){
   var counts = {};
@@ -1238,15 +1373,17 @@ function syncQueueRemove(pid, set, day, op, cid){
     return false;
   }));
 }
+/* Returns a promise: "ok" when the doc landed, "queued" when it waits
+   for a connection, "failed" when the write was attempted and failed. */
 function syncPush(pid, set, day){
   var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
   var e = d[day];
-  if(!e) return;
-  if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return; }
+  if(!e) return Promise.resolve("failed");
+  if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return Promise.resolve("queued"); }
   var doc = syncCloudDoc(pid, set, day, e);
-  syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
-    .then(function(){ syncQueueRemove(pid, set, day, "set"); })
-    .catch(function(){ syncQueueAdd(pid, set, day, "set"); });
+  return syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
+    .then(function(){ syncQueueRemove(pid, set, day, "set"); return "ok"; })
+    .catch(function(){ syncQueueAdd(pid, set, day, "set"); return "failed"; });
 }
 function syncDelete(pid, set, day){
   if(!syncDb){ syncQueueAdd(pid, set, day, "delete"); return; }
@@ -1258,6 +1395,8 @@ function syncFlushPending(){
   if(!syncDb) return;
   syncLoadPending().forEach(function(item){
     if(item.op === "delete"){ syncDelete(item.pid, item.set, item.day); return; }
+    if(item.op === "remove-player"){ syncDeletePlayer(item.pid); return; }
+    if(item.op === "add-player"){ return; }
     if(item.op === "comment"){ syncFlushComment(item); return; }
     if(item.op === "media") return;
     var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
@@ -1266,18 +1405,30 @@ function syncFlushPending(){
   });
   syncFlushMedia();
 }
+var lastCheckinsDocs = [];
+var syncSettled = false;
 function syncApplyCheckins(docs){
+  lastCheckinsDocs = docs;
+  var wasSettled = syncSettled;
   var all = loadDiaryAll(), allJ = loadDiaryJanAll();
   var changed = false;
+  var liveNote = "";
   docs.forEach(function(doc){
     var c = doc.data();
     if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null) return;
+    if(!playerById(c.playerId)) return;
     var isJan = c.set === "jan";
     var store = isJan ? allJ : all;
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
     var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", reactions: c.reactions || {} };
-    if(!local){ store[c.playerId][c.day] = cloudEntry; changed = true; }
+    if(!local){
+      store[c.playerId][c.day] = cloudEntry; changed = true;
+      if(wasSettled && c.playerId !== currentPlayerId()){
+        var pp = playerById(c.playerId);
+        liveNote = (pp ? pp.name : c.playerId) + " just checked in to " + (c.title || "tonight's film");
+      }
+    }
     else if(new Date(c.ts || 0) > new Date(local.ts || 0)){
       cloudEntry.photo = local.photo;
       cloudEntry.video = local.video;
@@ -1302,8 +1453,25 @@ function syncApplyCheckins(docs){
     }
   });
   if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); renderAll(); }
+  syncSettled = true;
+  if(liveNote) toast(liveNote);
+}
+/* The players roster, as last seen from the cloud, and the state of our
+   own push of it. A removal is only mirrored once our push has finished:
+   while the push is still writing docs one at a time, a snapshot can show
+   a half-written roster, and treating that as a removal would wipe a
+   player who is still in the game. */
+var lastPlayersDocs = [];
+var playersSnapSeen = false;
+var playersPushDone = false;
+var playersPushStarted = false;
+var sessionAddedPlayers = {};
+function hasPendingAddPlayer(pid){
+  return syncLoadPending().some(function(item){ return item.op === "add-player" && item.pid === pid; });
 }
 function syncApplyPlayers(docs){
+  lastPlayersDocs = docs;
+  playersSnapSeen = true;
   var local = loadPlayers();
   var changed = false;
   docs.forEach(function(doc){
@@ -1311,13 +1479,129 @@ function syncApplyPlayers(docs){
     if(!d || !d.name) return;
     if(!local.some(function(p){ return p.id === doc.id; })){ local.push({ id: doc.id, name: d.name }); changed = true; }
   });
-  if(changed){ savePlayers(local); renderAll(); }
+  if(changed){
+    savePlayers(local);
+    /* A check-in or comment that arrived before its player doc was
+       skipped above. Now that the player is known, merge again. */
+    if(lastCheckinsDocs.length) syncApplyCheckins(lastCheckinsDocs);
+    if(lastCommentsDocs.length) syncApplyComments(lastCommentsDocs);
+  }
+  /* A player removed on another device disappears from the cloud roster.
+     Mirror that removal locally so the player does not come back. Only
+     once our own push has finished, and never from an empty roster, so an
+     empty offline cache can never wipe the local players. Players with a
+     queued offline add are exempt: they were added on this device while
+     offline and have not reached the cloud yet. */
+  if(playersPushDone && docs.length){
+    var cloudIds = {};
+    docs.forEach(function(doc){ cloudIds[doc.id] = true; });
+    var gone = loadPlayers().filter(function(p){ return !p.imported && !cloudIds[p.id] && !hasPendingAddPlayer(p.id); });
+    if(gone.length){
+      gone.forEach(function(p){ purgePlayerLocal(p.id); });
+      renderAll();
+      return;
+    }
+  }
+  if(changed) renderAll();
+  if(!playersPushStarted){ playersPushStarted = true; syncPushPlayers(); }
 }
 function syncPushPlayers(){
-  if(!syncDb) return;
-  loadPlayers().forEach(function(p){
-    syncDb.collection("players").doc(p.id).set({ name: p.name }).catch(function(){});
+  if(!syncDb) return Promise.resolve(false);
+  var inSnap = {};
+  lastPlayersDocs.forEach(function(d){ inSnap[d.id] = true; });
+  /* Push everyone while no roster has been seen yet (fresh cloud) or the
+     roster is empty. Once a roster exists, push only the players it
+     knows, players added on this device in this session, and players
+     queued while offline, so a player removed elsewhere is never written
+     back by this device. */
+  var targets = loadPlayers().filter(function(p){
+    if(!playersSnapSeen || lastPlayersDocs.length === 0) return true;
+    return inSnap[p.id] || sessionAddedPlayers[p.id] || hasPendingAddPlayer(p.id);
   });
+  var writes = targets.map(function(p){
+    return syncDb.collection("players").doc(p.id).set({ name: p.name }).then(function(){
+      syncQueueRemove(p.id, "dec", 0, "add-player");
+    }).catch(function(){
+      syncQueueAdd(p.id, "dec", 0, "add-player", null, { name: p.name });
+    });
+  });
+  return Promise.all(writes).then(function(){
+    playersPushDone = true;
+    if(lastPlayersDocs.length) syncApplyPlayers(lastPlayersDocs);
+    return true;
+  });
+}
+
+/* ---------- remove a player, everywhere ----------
+   Local purge (players list, both diaries, swaps, imports, queued sync
+   items, comment cache, local media blobs) plus cloud deletes (players
+   doc, that player's check-in docs, their comments). Cloud media files
+   are left in Storage, the same as when a check-in is deleted. */
+var pendingRemoveId = null;
+function syncQueueRemovePlayer(pid){
+  syncSavePending(syncLoadPending().filter(function(item){ return item.pid !== pid; }));
+}
+function idbDelPlayer(pid){
+  idb().then(function(db){
+    var tx = db.transaction("media", "readwrite");
+    var store = tx.objectStore("media");
+    if(!store.getAllKeys) return;
+    var req = store.getAllKeys();
+    req.onsuccess = function(){
+      (req.result || []).forEach(function(k){ if(String(k).indexOf(pid + ":") === 0){ try { store.delete(k); } catch(e){} } });
+    };
+  }).catch(function(){});
+}
+function purgePlayerLocal(pid){
+  savePlayers(loadPlayers().filter(function(x){ return x.id !== pid; }));
+  var all = loadDiaryAll(); delete all[pid]; saveDiaryAll(all);
+  var allJ = loadDiaryJanAll(); delete allJ[pid]; saveDiaryJanAll(allJ);
+  var s = loadSwaps(); delete s[pid]; saveSwaps(s);
+  var sj = loadSwapsJan(); delete sj[pid]; saveSwapsJan(sj);
+  var imp = loadImported(); if(imp[pid]){ delete imp[pid]; saveImported(imp); }
+  syncQueueRemovePlayer(pid);
+  Object.keys(commentsCache).forEach(function(k){
+    commentsCache[k] = commentsCache[k].filter(function(c){ return c.playerId !== pid; });
+  });
+  idbDelPlayer(pid);
+  if(currentPlayerId() === pid){
+    var rest = loadPlayers();
+    if(rest.length) setCurrentPlayerId(rest[0].id);
+  }
+}
+function syncDeletePlayer(pid){
+  if(!syncDb){ syncQueueAdd(pid, "dec", 0, "remove-player"); return; }
+  try {
+    syncDb.collection("players").doc(pid).delete().catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
+    syncDb.collection("checkins").where("playerId", "==", pid).get().then(function(snap){
+      snap.docs.forEach(function(d){ syncDb.collection("checkins").doc(d.id).delete().catch(function(){}); });
+    }).catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
+    syncDb.collection("comments").where("playerId", "==", pid).get().then(function(snap){
+      snap.docs.forEach(function(d){ syncDb.collection("comments").doc(d.id).delete().catch(function(){}); });
+    }).catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
+    syncQueueRemovePlayer(pid);
+  } catch(e){ syncQueueAdd(pid, "dec", 0, "remove-player"); }
+}
+function removePlayer(id, confirmed){
+  var p = playerById(id);
+  if(!p) return false;
+  var real = allPlayers().filter(function(x){ return !x.imported; });
+  if(!p.imported && real.length <= 1){ toast("You need at least one player."); return false; }
+  if(!confirmed){
+    pendingRemoveId = id;
+    $("removeText").textContent = "Remove " + p.name + "? This removes them from the game and deletes their check-ins, comments, and reactions.";
+    $("removeModal").classList.add("open");
+    return false;
+  }
+  $("removeModal").classList.remove("open");
+  pendingRemoveId = null;
+  var name = p.name;
+  var wasImported = !!p.imported;
+  purgePlayerLocal(id);
+  if(!wasImported) syncDeletePlayer(id);
+  renderAll();
+  toast("Removed " + name + ".");
+  return true;
 }
 function syncSubscribe(){
   if(!syncDb) return;
@@ -1343,7 +1627,6 @@ function syncInit(){
     try { syncDb.enablePersistence().catch(function(){}); } catch(e){}
     syncSetStatus("Live sync is on. Diary entries sync with the other player.");
     syncSubscribe();
-    syncPushPlayers();
     syncFlushPending();
   } catch(e){
     syncDb = null;
@@ -1536,8 +1819,9 @@ function renderProfiles(){
   var cur = currentPlayerId();
   wrap.innerHTML = allPlayers().map(function(p, i){
     var s = playerStats(p.id);
-    var html = '<button class="player-chip' + (p.id===cur ? ' active' : '') + (p.imported ? ' imported' : '') + '" data-player="' + esc(p.id) + '">' + esc(p.name) +
-      '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span></button>';
+    var html = '<span class="player-wrap"><button class="player-chip' + (p.id===cur ? ' active' : '') + (p.imported ? ' imported' : '') + '" data-player="' + esc(p.id) + '">' + esc(p.name) +
+      '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span></button>' +
+      '<button type="button" class="player-remove" data-remove-player="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">&#215;</button></span>';
     if(i < allPlayers().length - 1) html += '<span class="vs">VS</span>';
     return html;
   }).join("");
@@ -1558,6 +1842,20 @@ function tonightSet(){
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return { set:"dec", day:n.getDate() };
   if(n.getFullYear() === 2027 && n.getMonth() === 0) return { set:"jan", day:n.getDate() };
   return { set:"dec", day:1 };
+}
+/* Day X of 365: Dec 1, 2026 is Day 1, Nov 30, 2027 is Day 365. */
+function gameDayNumber(d){
+  var start = new Date(2026, 11, 1);
+  var day = Math.floor((d - start) / 86400000) + 1;
+  if(day < 1) day = 1;
+  if(day > 365) day = 365;
+  return day;
+}
+function progressRingHtml(){
+  var n = gameDayNumber(new Date());
+  var circ = 2 * Math.PI * 19;
+  var off = circ * (1 - n / 365);
+  return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
 }
 function renderTonight(){
   var v = viewNight();
@@ -1581,10 +1879,15 @@ function renderTonight(){
   var draft = "";
   var oldInput = $("commentInput");
   if(oldInput) draft = oldInput.value;
+  var st = playerStats(pid).streak;
+  var showHint = !lsGet("cd_hint_seen", false) && !entry;
   var html = '<div class="night-view">' +
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
+    '<div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
+    '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
+    '<div class="bulb-strip" aria-hidden="true"></div>' +
     '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
     '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
@@ -1597,9 +1900,12 @@ function renderTonight(){
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>' +
     checkmarksHtml(v.set, v.day) +
-    '<div class="actions"><button class="btn" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
+    (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
+    '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>' +
     (isToday ? '' : '<button class="btn ghost" data-back-tonight>Back to tonight</button>') + '</div>' +
+    '<div class="media-cta"><button type="button" class="btn pink media-big" data-media-photo="' + v.day + '" data-set="' + v.set + '">&#128247; Add photo</button>' +
+    '<button type="button" class="btn blue media-big" data-media-video="' + v.day + '" data-set="' + v.set + '">&#127909; Record video</button></div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
     '</div>';
@@ -1619,7 +1925,7 @@ function renderLeaderboard(){
     html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td>' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + '</td>' +
       '<td>' + r.s.nights + '</td><td>' + r.s.points + '</td>' +
       '<td>' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starsText(Math.round(r.s.avg)) : 'n/a') + '</td>' +
-      '<td>' + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
+      '<td>' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
   });
   $("leaderboardTable").innerHTML = html;
 }
@@ -1809,7 +2115,7 @@ function renderDiary(){
 var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 
-function openCheckin(set, day){
+function openCheckin(set, day, mediaFocus){
   checkinSet = set;
   checkinDay = day;
   pendingPhoto = null; pendingVideo = null;
@@ -1841,6 +2147,26 @@ function openCheckin(set, day){
   $("checkinMeta").textContent = entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.";
   $("deleteCheckinBtn").classList.toggle("hidden", !entry);
   $("checkinModal").classList.add("open");
+  if(mediaFocus){
+    var ms = $("mediaSection");
+    if(ms){
+      if(ms.scrollIntoView) ms.scrollIntoView({ block: "nearest" });
+      ms.classList.add("flash");
+      setTimeout(function(){ ms.classList.remove("flash"); }, 1400);
+    }
+    if(mediaFocus === "photo"){
+      var pi = $("photoInput");
+      if(pi && pi.click) pi.click();
+    }
+  }
+}
+function mediaCta(set, day, kind){
+  openCheckin(set, day, kind);
+}
+function dismissHint(){
+  lsSet("cd_hint_seen", true);
+  var h = $("firstHint");
+  if(h && h.remove) h.remove();
 }
 function closeCheckin(){
   stopRecording(true);
@@ -1923,8 +2249,12 @@ function saveCheckin(){
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
-    toast("Checked in: " + entry.film + " (10 pts)");
+    var st = playerStats(pid).streak;
+    if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); }
+    else { toast("Checked in: " + entry.film + " (10 pts)"); }
     sfx("chime");
+    confetti();
+    buzz(15);
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     d[checkinDay] = entry;
@@ -1933,6 +2263,7 @@ function saveCheckin(){
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
+    confetti();
   });
 }
 
@@ -2027,7 +2358,7 @@ function renderAll(){
   renderDiary();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2051,6 +2382,10 @@ function bindGlobalClicks(e){
     }
     return;
   }
+  if(t.hasAttribute("data-remove-player")){ removePlayer(t.getAttribute("data-remove-player")); return; }
+  if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
+  if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
+  if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
@@ -2091,11 +2426,20 @@ $("addPlayerBtn").addEventListener("click", function(){
   var id = "p" + Date.now();
   players.push({ id:id, name:name });
   savePlayers(players);
+  sessionAddedPlayers[id] = true;
   syncPushPlayers();
   setCurrentPlayerId(id);
   renderAll();
   toast("Welcome in, " + name + ".");
 });
+$("confirmRemoveBtn").addEventListener("click", function(){
+  if(pendingRemoveId) removePlayer(pendingRemoveId, true);
+});
+$("cancelRemoveBtn").addEventListener("click", function(){
+  pendingRemoveId = null;
+  $("removeModal").classList.remove("open");
+});
+$("removeModal").addEventListener("click", function(e){ if(e.target === $("removeModal")){ pendingRemoveId = null; $("removeModal").classList.remove("open"); } });
 $("saveCheckinBtn").addEventListener("click", saveCheckin);
 $("cancelCheckinBtn").addEventListener("click", closeCheckin);
 $("checkinModal").addEventListener("click", function(e){ if(e.target === $("checkinModal")) closeCheckin(); });
@@ -2172,7 +2516,7 @@ $("diaryViewer").addEventListener("change", renderDiary);
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCheckin(); return; }
+  if(e.key === "Escape"){ closeCheckin(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -2182,7 +2526,7 @@ document.addEventListener("keydown", function(e){
 loadPlayers();
 renderAll();
 syncInit();
-window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); } else { syncInit(); } });
+window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
 setMuted(muted());
 showMonth("dec");

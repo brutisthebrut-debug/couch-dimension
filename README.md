@@ -7,7 +7,12 @@ Live: https://brutisthebrut-debug.github.io/couch-dimension/
 
 ## What is on the page
 
-Screens, not one long scroll. Tabs across the top switch between them:
+Screens, not one long scroll. A fixed tab bar sits at the bottom of the
+screen, within thumb reach, with five destinations: Tonight, Months,
+Diary, Scoreboard, The Game. Buttons, tabs, chips, and check-in controls
+are at least 44px tall, text stays readable at phone width, safe-area
+insets keep content clear of notches and home indicators, and the page
+never scrolls sideways at 390px wide.
 
 - **Tonight.** Opens on tonight's film automatically: Dec 1 shows Dec 1,
   January dates show the January film, other dates show the year hub. Swipe
@@ -47,6 +52,38 @@ Screens, not one long scroll. Tabs across the top switch between them:
   check-in, a sparkle on flip. No audio files, never autoplay, only on
   your tap. The speaker button in the header mutes them, and the setting
   sticks in this browser.
+- **Remove a player.** Every player chip has a small remove button. Tap
+  it and the page asks you to confirm, naming the player and saying
+  plainly that this removes them from the game and deletes their
+  check-ins, comments, and reactions. On confirm, their player document,
+  all their check-in documents, and their comments are deleted from the
+  cloud, so the removal syncs to the other device, and their local diary
+  entries and saved media are purged here too. If they were the current
+  player, the page switches to another player. You cannot remove the last
+  player. Their Storage files are left in place, the same as when a
+  check-in is deleted.
+- **Tonight, up front.** Tonight is full-screen-first: the big poster,
+  the film, the ratings, the checkmarks, and a sticky check-in button
+  that stays put while you scroll. Under the poster, two big buttons,
+  Add photo and Record video, open the check-in sheet with the media
+  section at the top and highlighted, so the upload controls are
+  impossible to miss.
+- **Sparkle.** When the other player checks in, a small toast says so
+  ("Keller just checked in to Die Hard") and fades on its own. A flame
+  shows your current streak on Tonight and on the Scoreboard, and seven
+  nights in a row earns a confetti burst and a line: "A full week, nice."
+  Streaks count only real check-ins, never just opening the app, and
+  nothing on the page shames a broken streak. Tonight also shows a small
+  progress ring: Day X of 365 for the year. Check-ins and flips give a
+  light vibration on phones that support it. Comments and quick reactions
+  appear instantly and only roll back with a short note if the save
+  actually fails while you are online; offline ones stay queued and send
+  later. If your device has reduced motion on, the confetti, sparkles,
+  and flip animation are skipped and the swap just happens. The first
+  time you open the site, the check-in button gets one short hint ("Tap
+  here after you watch") with a Got it button, and it never shows again.
+  The camera and microphone are only ever asked for when you tap Record,
+  never at launch.
 
 ## Ratings
 
@@ -58,8 +95,10 @@ Stalker) the card says "No score". Nothing else is invented.
 ## Check-in
 
 Stars, one line (140 characters max), and a photo or video reaction if you
-want the proof to stick. Photo and video reactions upload to Firebase
-Storage (`reactions/{playerId}/{set}/{day}/{tsMillis}.jpg` for photos,
+want the proof to stick. The media section inside the check-in sheet is
+big and visual: a large Add photo button and a large Record video button
+with camera icons, a clear label, and a preview area. Photo and video
+reactions upload to Firebase Storage (`reactions/{playerId}/{set}/{day}/{tsMillis}.jpg` for photos,
 `.webm` for videos) and their download URLs land on the check-in as
 `photoUrl`/`videoUrl`, so both players see the same reactions on any
 device. A copy also stays in this browser (IndexedDB) as the offline
@@ -91,9 +130,18 @@ id with a name. A `comments` collection holds one document per comment,
 fields playerId, set, day, text, ts; live listeners show both players'
 comments as they post. Quick reactions live on the check-in document as
 a `reactions` map from playerId to one emoji (heart, laugh, wow,
-applause) and travel with the existing check-in listener. Live listeners
+applause) and travel with the existing check-in listener. A roster push
+only mirrors a removal once the push itself has finished, so a half-written
+roster during startup can never wipe a player, and a player added while
+offline is queued as an `add-player` op and retried on reconnect instead of
+being dropped. Removing a player on one device deletes their `players`
+document, their `checkins` documents, and their `comments` documents, so
+the other device mirrors the removal; their Storage files are left in
+place. Live listeners
 update the leaderboard, head to head, and diary views as the other player
-checks in. The page renders immediately
+checks in. A new check-in from the other player also shows a small toast
+on this device; your own check-ins never toast, and nothing toasts on the
+first load. The page renders immediately
 from the local cache, then the snapshot replaces it with the merged cloud
 data. A check-in written while offline is queued in localStorage
 (`cd_pending_sync`) and retried on load and on the browser online event.
@@ -137,8 +185,11 @@ local media; the Storage files themselves are not deleted.
 - `cd_imported` (imported player snapshots)
 - `cd_pending_sync` (check-ins and media uploads written while offline,
   waiting to sync; diary items are op `set`/`delete`, media items are op
-  `media` with the kinds still to upload, comments are op `comment`)
+  `media` with the kinds still to upload, comments are op `comment`,
+  player adds are op `add-player`, player removals are op
+  `remove-player`)
 - `cd_muted` (sound effects on or off)
+- `cd_hint_seen` (the first-run check-in hint has been shown and dismissed)
 - Media (photos, videos) lives in IndexedDB, database `couch-dimension`,
   store `media`, under the key `playerId:set-day:kind` (for example
   `daniel:dec-5:photo`); an older build used `playerId:day:kind` for
@@ -155,6 +206,15 @@ local media; the Storage files themselves are not deleted.
   smoke test), `build-redesign.py` (rebuilds the shell and navigation around
   the working core: screens, Tonight swipe and flip, ratings, Save/Share,
   comments, reactions, sounds), `validate-redesign.js` (DOM-stubbed smoke
-  test for the redesign).
+  test for the redesign), `build-polish.py` (remove player, mobile-first
+  bottom tab bar, unmissable photo/video buttons, hotter neon, confetti),
+  `build-polish-fix.py` (prevents cloud check-ins from coming back after a
+  player is removed), `build-polish-fix2.py` (gates roster removals on the
+  push finishing and queues offline player adds), `build-sparkle.py`
+  (live check-in toasts, streaks, progress ring, haptics, optimistic
+  comments and reactions, reduced motion, first-run hint),
+  `validate-polish.js` (DOM-stubbed smoke test for the polish pass and the
+  roster sync fixes), `validate-sparkle.js` (DOM-stubbed smoke test for the
+  sparkle layer).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
