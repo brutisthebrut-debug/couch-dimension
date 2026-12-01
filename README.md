@@ -23,10 +23,14 @@ Live: https://brutisthebrut-debug.github.io/couch-dimension/
   10 points per night checked in. That is the whole scoring system.
 - **Head to head.** Nights and points per player, plus the night-by-night
   table with stars and notes.
-- **Diary, export and import.** There is no server and no account. Your diary
-  lives only in this browser on this device. Export your diary file, send it
-  to the other player however you like, and they import it here. Importing
-  never overwrites your own diary; a newer check-in for a night wins.
+- **Diary, export and import.** Diary entries, stars, and notes sync live
+  through the cloud (Firebase Firestore, project couch-dimension), so both
+  players see each other's check-ins on any device, as they happen. No
+  account needed. Export still works as a backup and now exports every
+  player's diary this device knows about. Importing never overwrites your
+  own diary; a newer check-in for a night wins. Photos and videos are not
+  synced and are not in the export file; they stay on the device where they
+  were recorded.
 
 ## Check-in
 
@@ -45,10 +49,30 @@ it is parked. The page got too unwieldy, and the point is the watching.
 That version is safe in git history (commit `2f37e1c`) if anything ever needs
 to come back.
 
+## Live sync
+
+Diary data syncs through Firebase Firestore (project `couch-dimension`,
+database `(default)`, us-central1, production mode, open read/write rules:
+the data is just movie ratings and reactions for a two-player game). The
+page loads the Firebase app and Firestore compat libraries (v10) from
+Google's CDN. One document per check-in in the `checkins` collection, id
+`{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month id), fields
+playerId, set, day, title, year, stars, note, swapped, ts. A `players`
+collection holds one document per player id with a name. Live listeners
+update the leaderboard, head to head, and diary views as the other player
+checks in. The page renders immediately from the local cache, then the
+snapshot replaces it with the merged cloud data. A check-in written while
+offline is queued in localStorage (`cd_pending_sync`) and retried on load
+and on the browser online event. Photos and videos are NOT synced: no
+Firebase Storage bucket exists yet, so they stay in IndexedDB on the
+device where they were recorded.
+
 ## Honest fine print
 
-- No accounts, no server, no sync. If you clear this browser's data, your
-  diary goes with it, so export your diary now and then.
+- Diary entries, stars, and notes sync live through the cloud (Firebase
+  Firestore). No account needed. Photos and videos still stay in this
+  browser only, until cloud storage is set up. Export your diary now and
+  then as a backup.
 - December streaming was verified live on JustWatch US on Nov 30, 2026.
   Elf has conflicting listings, so check it in the app on Dec 5. A Christmas
   Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no
@@ -65,9 +89,11 @@ to come back.
 ## Storage keys (localStorage, this browser only)
 
 - `cd_players`, `cd_current` (profiles)
-- `cd_diary` (December check-ins), `cd_diary_jan` (January check-ins)
+- `cd_diary` (December check-ins), `cd_diary_jan` (January check-ins).
+  Both now also hold entries synced down from the cloud.
 - `cd_swaps`, `cd_swaps_jan` (swaps made before any check-in on that night)
 - `cd_imported` (imported player snapshots)
+- `cd_pending_sync` (check-ins written while offline, waiting to sync)
 - Media (photos, videos) lives in IndexedDB, database `couch-dimension`,
   store `media`.
 

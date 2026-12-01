@@ -89,6 +89,8 @@ footer li{margin:4px 0}
 .hub-theme{font-size:1.15rem;font-weight:800;margin:2px 0}
 .diary-thumb{width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -146,17 +148,18 @@ footer li{margin:4px 0}
   <div class="flex">
     <label for="diaryViewer" class="small" style="margin:0">Viewing diary of</label>
     <select id="diaryViewer"></select>
-    <button class="btn ghost small" id="downloadDiaryBtn">Download my diary</button>
+    <button class="btn ghost small" id="downloadDiaryBtn">Download diary</button>
   </div>
   <div id="diaryList"></div>
 </section>
 
 <section>
   <h2>Share and compare</h2>
-  <p>There is no server here and no account. Your diary, photos, and videos live only in this browser on this device. To compare with the other player, export your diary file, send it to them however you like, and they import it here. Importing never overwrites your own diary. It only adds or updates that player's imported snapshot.</p>
-  <p class="muted small">Photos and videos are not included in the export file. They stay on the device where they were recorded. The export carries your stars, notes, timestamps, and swaps.</p>
+  <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos still stay on the device where they were recorded, until cloud storage is set up, and the export file still does not include them.</p>
+  <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
   <div class="flex">
-    <button class="btn" id="exportBtn">Export my diary</button>
+    <button class="btn" id="exportBtn">Export the diary</button>
     <label class="btn ghost" for="importFile" style="cursor:pointer">Import a diary file</label>
     <input type="file" id="importFile" accept=".json,application/json" class="hidden">
   </div>
@@ -166,17 +169,18 @@ footer li{margin:4px 0}
 <section id="how-it-works">
   <h2>How this works</h2>
   <ul>
-    <li>Pick your profile at the top. Everything you do is saved under that name, on this device only.</li>
+    <li>Pick your profile at the top. Your check-ins sync live, so the other player sees them as you save them.</li>
     <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick.</li>
     <li>Do not want tonight's film? Swap in the alternate. It still counts. 10 points a night.</li>
-    <li>To compare with the other player, export your diary and send them the file. They import it here.</li>
+    <li>Photos and videos stay on the device where they were recorded. Everything else syncs.</li>
   </ul>
 </section>
 
 <footer>
   <h3>Honest fine print</h3>
   <ul>
-    <li>No accounts, no server, no sync. If you clear this browser's data, your diary goes with it, so export your diary now and then.</li>
+    <li>Diary entries, stars, and notes sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photos and videos still stay in this browser only, until cloud storage is set up. Export your diary now and then as a backup.</li>
+    <li>The page loads the Firebase app and Firestore libraries from Google's CDN (gstatic.com) so the diary can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</li>
     <li>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January streaming is not listed on this page.</li>
     <li>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</li>
     <li>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</li>
@@ -738,7 +742,7 @@ function posterHtml(title, year, eager){
   return '<div class="poster-fallback">' + esc(title) + '</div>';
 }
 
-/* ---------- storage (local only, no server) ---------- */
+/* ---------- storage (local cache; live sync is below) ---------- */
 var memStore = {};
 function lsGet(k, fb){ try { var v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch(e){ return (k in memStore) ? memStore[k] : fb; } }
 function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ memStore[k] = v; } }
@@ -757,6 +761,138 @@ function loadSwapsJan(){ return lsGet("cd_swaps_jan", {}); }
 function saveSwapsJan(s){ lsSet("cd_swaps_jan", s); }
 function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
+
+/* ---------- live sync: Firestore diary sync ----------
+   Diary entries, stars, and notes sync live so both players see each other
+   on any device. Photos and videos are NOT synced; they stay in IndexedDB
+   on the device where they were recorded. Data model: a "checkins"
+   collection, one document per check-in, id "{playerId}__{set}__{day}"
+   (set is "dec", "jan", or a month id), fields playerId, set, day, title,
+   year, stars, note, swapped, ts. A "players" collection holds one doc per
+   player id with a name field. Writes that fail (offline) are queued in
+   localStorage and retried on load and on the browser online event. The
+   page renders immediately from the local cache, then the live snapshot
+   replaces it with the merged cloud data when it arrives. */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
+  authDomain: "couch-dimension.firebaseapp.com",
+  projectId: "couch-dimension",
+  storageBucket: "couch-dimension.firebasestorage.app",
+  messagingSenderId: "1019381427904",
+  appId: "1:1019381427904:web:120af4b5ccdd5a06118725"
+};
+var syncDb = null;
+function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
+function syncDocId(pid, set, day){ return pid + "__" + set + "__" + day; }
+function syncCloudDoc(pid, set, day, e){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var shown = e.swapped ? f.alt : f;
+  return { playerId: pid, set: set, day: day, title: shown.title, year: shown.year, stars: e.stars || 0, note: e.note || "", swapped: !!e.swapped, ts: e.ts || new Date().toISOString() };
+}
+function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
+function syncSavePending(q){ lsSet("cd_pending_sync", q); }
+function syncQueueAdd(pid, set, day, op){
+  var q = syncLoadPending();
+  var found = false;
+  q.forEach(function(item){ if(item.pid === pid && item.set === set && item.day === day){ item.op = op; found = true; } });
+  if(!found) q.push({ pid: pid, set: set, day: day, op: op });
+  syncSavePending(q);
+  syncSetStatus("Live sync is off right now. " + q.length + " check-in" + (q.length === 1 ? "" : "s") + " waiting to sync. They will send when you are back online.");
+}
+function syncQueueRemove(pid, set, day){
+  syncSavePending(syncLoadPending().filter(function(item){ return !(item.pid === pid && item.set === set && item.day === day); }));
+}
+function syncPush(pid, set, day){
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var e = d[day];
+  if(!e) return;
+  if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return; }
+  var doc = syncCloudDoc(pid, set, day, e);
+  syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
+    .then(function(){ syncQueueRemove(pid, set, day); })
+    .catch(function(){ syncQueueAdd(pid, set, day, "set"); });
+}
+function syncDelete(pid, set, day){
+  if(!syncDb){ syncQueueAdd(pid, set, day, "delete"); return; }
+  syncDb.collection("checkins").doc(syncDocId(pid, set, day)).delete()
+    .then(function(){ syncQueueRemove(pid, set, day); })
+    .catch(function(){ syncQueueAdd(pid, set, day, "delete"); });
+}
+function syncFlushPending(){
+  if(!syncDb) return;
+  syncLoadPending().forEach(function(item){
+    if(item.op === "delete"){ syncDelete(item.pid, item.set, item.day); return; }
+    var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
+    if(d[item.day]) syncPush(item.pid, item.set, item.day);
+    else syncQueueRemove(item.pid, item.set, item.day);
+  });
+}
+function syncApplyCheckins(docs){
+  var all = loadDiaryAll(), allJ = loadDiaryJanAll();
+  var changed = false;
+  docs.forEach(function(doc){
+    var c = doc.data();
+    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null) return;
+    var isJan = c.set === "jan";
+    var store = isJan ? allJ : all;
+    if(!store[c.playerId]) store[c.playerId] = {};
+    var local = store[c.playerId][c.day];
+    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "" };
+    if(!local){ store[c.playerId][c.day] = cloudEntry; changed = true; }
+    else if(new Date(c.ts || 0) > new Date(local.ts || 0)){
+      cloudEntry.photo = local.photo;
+      cloudEntry.video = local.video;
+      store[c.playerId][c.day] = cloudEntry;
+      changed = true;
+    }
+  });
+  if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); renderAll(); }
+}
+function syncApplyPlayers(docs){
+  var local = loadPlayers();
+  var changed = false;
+  docs.forEach(function(doc){
+    var d = doc.data();
+    if(!d || !d.name) return;
+    if(!local.some(function(p){ return p.id === doc.id; })){ local.push({ id: doc.id, name: d.name }); changed = true; }
+  });
+  if(changed){ savePlayers(local); renderAll(); }
+}
+function syncPushPlayers(){
+  if(!syncDb) return;
+  loadPlayers().forEach(function(p){
+    syncDb.collection("players").doc(p.id).set({ name: p.name }).catch(function(){});
+  });
+}
+function syncSubscribe(){
+  if(!syncDb) return;
+  try {
+    syncDb.collection("checkins").onSnapshot(function(snap){ syncApplyCheckins(snap.docs); }, function(){
+      syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
+    });
+    syncDb.collection("players").onSnapshot(function(snap){ syncApplyPlayers(snap.docs); }, function(){});
+  } catch(e){
+    syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
+  }
+}
+function syncInit(){
+  if(typeof firebase === "undefined" || !firebase.apps){
+    syncSetStatus("Live sync is off: the sync library did not load. Check-ins save on this device only.");
+    return;
+  }
+  try {
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    syncDb = firebase.firestore();
+    try { syncDb.enablePersistence().catch(function(){}); } catch(e){}
+    syncSetStatus("Live sync is on. Diary entries sync with the other player.");
+    syncSubscribe();
+    syncPushPlayers();
+    syncFlushPending();
+  } catch(e){
+    syncDb = null;
+    syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
+  }
+}
 
 function allPlayers(){
   var local = loadPlayers();
@@ -1203,6 +1339,7 @@ function saveCheckin(){
   Promise.all(jobs).then(function(){
     d[checkinDay] = entry;
     if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
+    syncPush(pid, checkinSet, checkinDay);
     closeCheckin();
     renderAll();
     toast("Checked in: " + entry.film + " (10 pts)");
@@ -1210,59 +1347,83 @@ function saveCheckin(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     d[checkinDay] = entry;
     if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
+    syncPush(pid, checkinSet, checkinDay);
     closeCheckin();
     renderAll();
   });
 }
 
-/* ---------- export / import ---------- */
+/* ---------- export / import ----------
+   Export covers every player's diary this device knows about, local and
+   synced. Import merges by newer check-in wins and never deletes. */
 function exportDiary(){
-  var p = currentPlayer();
-  var data = { app:"couch-dimension", version:1, player:{ id:p.id, name:p.name }, exportedAt:new Date().toISOString(), diary: diaryFor(p.id), janDiary: diaryJanFor(p.id) };
+  var players = allPlayers().filter(function(p){ return !p.imported; });
+  var mine = currentPlayer();
+  var outPlayers = players.map(function(p){
+    return { id: p.id, name: p.name, diary: diaryFor(p.id), janDiary: diaryJanFor(p.id) };
+  });
+  var data = { app:"couch-dimension", version:2, exportedAt:new Date().toISOString(), players: outPlayers,
+    player:{ id:mine.id, name:mine.name }, diary: diaryFor(mine.id), janDiary: diaryJanFor(mine.id) };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "couch-dimension-diary-" + p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".json";
+  a.download = "couch-dimension-diary.json";
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
-  toast("Exported " + p.name + "'s diary.");
+  toast("Exported the diary for " + outPlayers.length + " player" + (outPlayers.length === 1 ? "" : "s") + ".");
+}
+function mergeImportedPlayer(id, name, diary, janDiary){
+  var imp = loadImported();
+  imp[id] = { name:name, importedAt:new Date().toISOString() };
+  saveImported(imp);
+  var all = loadDiaryAll();
+  if(!all[id]) all[id] = {};
+  var added = 0, updated = 0;
+  Object.keys(diary || {}).forEach(function(day){
+    var e = diary[day];
+    if(!e || !e.day) return;
+    var old = all[id][day];
+    if(!old){ all[id][day] = e; added++; }
+    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ all[id][day] = e; updated++; }
+  });
+  saveDiaryAll(all);
+  var allJ = loadDiaryJanAll();
+  if(!allJ[id]) allJ[id] = {};
+  var addedJ = 0, updatedJ = 0;
+  Object.keys(janDiary || {}).forEach(function(day){
+    var e = janDiary[day];
+    if(!e || !e.day) return;
+    var old = allJ[id][day];
+    if(!old){ allJ[id][day] = e; addedJ++; }
+    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allJ[id][day] = e; updatedJ++; }
+  });
+  saveDiaryJanAll(allJ);
+  return { added: added + addedJ, updated: updated + updatedJ };
 }
 function importDiaryFile(file){
   var r = new FileReader();
   r.onload = function(){
     try {
       var data = JSON.parse(r.result);
-      if(!data || data.app !== "couch-dimension" || !data.player || !data.diary) throw new Error("not a Couch Dimension diary file");
-      var id = data.player.id || ("imported-" + String(data.player.name || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-"));
-      var name = data.player.name || "Imported player";
-      var imp = loadImported();
-      imp[id] = { name:name, importedAt:new Date().toISOString() };
-      saveImported(imp);
-      var all = loadDiaryAll();
-      if(!all[id]) all[id] = {};
-      var added = 0, updated = 0;
-      Object.keys(data.diary).forEach(function(day){
-        var e = data.diary[day];
-        if(!e || !e.day) return;
-        var old = all[id][day];
-        if(!old){ all[id][day] = e; added++; }
-        else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ all[id][day] = e; updated++; }
-      });
-      saveDiaryAll(all);
-      var allJ = loadDiaryJanAll();
-      if(!allJ[id]) allJ[id] = {};
-      var addedJ = 0, updatedJ = 0;
-      Object.keys(data.janDiary || {}).forEach(function(day){
-        var e = data.janDiary[day];
-        if(!e || !e.day) return;
-        var old = allJ[id][day];
-        if(!old){ allJ[id][day] = e; addedJ++; }
-        else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allJ[id][day] = e; updatedJ++; }
-      });
-      saveDiaryJanAll(allJ);
-      $("importStatus").textContent = "Imported " + name + ": " + (added + addedJ) + " new nights, " + (updated + updatedJ) + " updated. Nothing was deleted; a newer check-in for a night wins.";
+      if(!data || data.app !== "couch-dimension") throw new Error("not a Couch Dimension diary file");
+      var totalAdded = 0, totalUpdated = 0, names = [];
+      if(Array.isArray(data.players)){
+        data.players.forEach(function(pl){
+          if(!pl || !pl.id) return;
+          var res = mergeImportedPlayer(pl.id, pl.name || "Imported player", pl.diary, pl.janDiary);
+          totalAdded += res.added; totalUpdated += res.updated; names.push(pl.name || "Imported player");
+        });
+      } else if(data.player && data.diary){
+        var id = data.player.id || ("imported-" + String(data.player.name || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+        var res2 = mergeImportedPlayer(id, data.player.name || "Imported player", data.diary, data.janDiary);
+        totalAdded += res2.added; totalUpdated += res2.updated; names.push(data.player.name || "Imported player");
+      } else {
+        throw new Error("not a Couch Dimension diary file");
+      }
+      if(!names.length) throw new Error("that file has no players in it");
+      $("importStatus").textContent = "Imported " + names.join(", ") + ": " + totalAdded + " new nights, " + totalUpdated + " updated. Nothing was deleted; a newer check-in for a night wins.";
       renderAll();
     } catch(err){
       $("importStatus").textContent = "That file could not be imported: " + err.message;
@@ -1293,10 +1454,12 @@ function bindGlobalClicks(e){
     var label = set === "jan" ? "Jan " : "Dec ";
     if(set === "jan"){
       setJanSwapped(pid, day, !isJanSwapped(pid, day));
+      if(diaryJanFor(pid)[day]) syncPush(pid, "jan", day);
       renderAll();
       toast(isJanSwapped(pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
     } else {
       setSwapped(pid, day, !isSwapped(pid, day));
+      if(diaryFor(pid)[day]) syncPush(pid, "dec", day);
       renderAll();
       toast(isSwapped(pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
     }
@@ -1312,6 +1475,7 @@ $("addPlayerBtn").addEventListener("click", function(){
   var id = "p" + Date.now();
   players.push({ id:id, name:name });
   savePlayers(players);
+  syncPushPlayers();
   setCurrentPlayerId(id);
   renderAll();
   toast("Welcome in, " + name + ".");
@@ -1326,6 +1490,7 @@ $("deleteCheckinBtn").addEventListener("click", function(){
   var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
   delete d[checkinDay];
   if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
+  syncDelete(pid, isJan ? "jan" : "dec", checkinDay);
   var mkey = (isJan ? "jan-" : "") + checkinDay;
   idbDel(mediaKey(pid, mkey, "photo"));
   idbDel(mediaKey(pid, mkey, "video"));
@@ -1391,6 +1556,8 @@ document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeCh
 
 loadPlayers();
 renderAll();
+syncInit();
+window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); } else { syncInit(); } });
 </script>
 </body>
 </html>
