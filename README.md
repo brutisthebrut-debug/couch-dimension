@@ -26,18 +26,24 @@ Live: https://brutisthebrut-debug.github.io/couch-dimension/
 - **Diary, export and import.** Diary entries, stars, and notes sync live
   through the cloud (Firebase Firestore, project couch-dimension), so both
   players see each other's check-ins on any device, as they happen. No
-  account needed. Export still works as a backup and now exports every
+  account needed. Photo and video reactions sync live through the cloud
+  too (Firebase Storage), so both players see each other's reactions on
+  any device. Export still works as a backup and now exports every
   player's diary this device knows about. Importing never overwrites your
-  own diary; a newer check-in for a night wins. Photos and videos are not
-  synced and are not in the export file; they stay on the device where they
-  were recorded.
+  own diary; a newer check-in for a night wins. Photos and videos
+  themselves are not in the export file.
 
 ## Check-in
 
 Stars, one line (140 characters max), and a photo or video reaction if you
-want the proof to stick. Photo and video reactions are stored in this
-browser only (IndexedDB). They are not included in the diary export file,
-which carries stars, notes, timestamps, and swaps.
+want the proof to stick. Photo and video reactions upload to Firebase
+Storage (`reactions/{playerId}/{set}/{day}/{tsMillis}.jpg` for photos,
+`.webm` for videos) and their download URLs land on the check-in as
+`photoUrl`/`videoUrl`, so both players see the same reactions on any
+device. A copy also stays in this browser (IndexedDB) as the offline
+fallback, and a failed upload is queued and retried when you are back
+online. Reactions are not included in the diary export file, which
+carries stars, notes, timestamps, and swaps.
 
 ## What was cut
 
@@ -54,25 +60,34 @@ to come back.
 Diary data syncs through Firebase Firestore (project `couch-dimension`,
 database `(default)`, us-central1, production mode, open read/write rules:
 the data is just movie ratings and reactions for a two-player game). The
-page loads the Firebase app and Firestore compat libraries (v10) from
-Google's CDN. One document per check-in in the `checkins` collection, id
-`{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month id), fields
-playerId, set, day, title, year, stars, note, swapped, ts. A `players`
-collection holds one document per player id with a name. Live listeners
-update the leaderboard, head to head, and diary views as the other player
-checks in. The page renders immediately from the local cache, then the
-snapshot replaces it with the merged cloud data. A check-in written while
-offline is queued in localStorage (`cd_pending_sync`) and retried on load
-and on the browser online event. Photos and videos are NOT synced: no
-Firebase Storage bucket exists yet, so they stay in IndexedDB on the
-device where they were recorded.
+page loads the Firebase app, Firestore, and Storage compat libraries
+(v10) from Google's CDN. One document per check-in in the `checkins`
+collection, id `{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month
+id), fields playerId, set, day, title, year, stars, note, swapped, ts,
+photoUrl, videoUrl. A `players` collection holds one document per player
+id with a name. Live listeners update the leaderboard, head to head, and
+diary views as the other player checks in. The page renders immediately
+from the local cache, then the snapshot replaces it with the merged cloud
+data. A check-in written while offline is queued in localStorage
+(`cd_pending_sync`) and retried on load and on the browser online event.
+Photo and video reactions upload to Firebase Storage (bucket
+`couch-dimension.firebasestorage.app`, production mode, us-central1, open
+read/write rules: the data is just movie reactions for a two-player
+game). If a reaction is recorded while offline, the upload is queued in
+`cd_pending_sync` (op `media`) alongside the diary write and retried the
+same way; the check-in still saves locally first. When an upload later
+succeeds, its URL is written back onto the check-in document, so the
+other player sees the reaction as soon as it lands. If a cloud image or
+video fails to load, the page falls back to the copy in this browser's
+IndexedDB. Deleting a check-in removes the Firestore document and the
+local media; the Storage files themselves are not deleted.
 
 ## Honest fine print
 
 - Diary entries, stars, and notes sync live through the cloud (Firebase
-  Firestore). No account needed. Photos and videos still stay in this
-  browser only, until cloud storage is set up. Export your diary now and
-  then as a backup.
+  Firestore). No account needed. Photo and video reactions sync live
+  through the cloud too (Firebase Storage, same project). Export your
+  diary now and then as a backup.
 - December streaming was verified live on JustWatch US on Nov 30, 2026.
   Elf has conflicting listings, so check it in the app on Dec 5. A Christmas
   Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no
@@ -93,9 +108,13 @@ device where they were recorded.
   Both now also hold entries synced down from the cloud.
 - `cd_swaps`, `cd_swaps_jan` (swaps made before any check-in on that night)
 - `cd_imported` (imported player snapshots)
-- `cd_pending_sync` (check-ins written while offline, waiting to sync)
+- `cd_pending_sync` (check-ins and media uploads written while offline,
+  waiting to sync; diary items are op `set`/`delete`, media items are op
+  `media` with the kinds still to upload)
 - Media (photos, videos) lives in IndexedDB, database `couch-dimension`,
-  store `media`.
+  store `media`, under the key `playerId:set-day:kind` (for example
+  `daniel:dec-5:photo`); an older build used `playerId:day:kind` for
+  December, and reads still try that key as a fallback.
 
 ## Files
 

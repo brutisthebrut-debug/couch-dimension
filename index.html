@@ -91,6 +91,7 @@ footer li{margin:4px 0}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -155,7 +156,7 @@ footer li{margin:4px 0}
 
 <section>
   <h2>Share and compare</h2>
-  <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos still stay on the device where they were recorded, until cloud storage is set up, and the export file still does not include them.</p>
+  <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
   <div class="flex">
@@ -172,15 +173,15 @@ footer li{margin:4px 0}
     <li>Pick your profile at the top. Your check-ins sync live, so the other player sees them as you save them.</li>
     <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick.</li>
     <li>Do not want tonight's film? Swap in the alternate. It still counts. 10 points a night.</li>
-    <li>Photos and videos stay on the device where they were recorded. Everything else syncs.</li>
+    <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
   </ul>
 </section>
 
 <footer>
   <h3>Honest fine print</h3>
   <ul>
-    <li>Diary entries, stars, and notes sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photos and videos still stay in this browser only, until cloud storage is set up. Export your diary now and then as a backup.</li>
-    <li>The page loads the Firebase app and Firestore libraries from Google's CDN (gstatic.com) so the diary can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</li>
+    <li>Diary entries, stars, and notes sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photo and video reactions sync live through the cloud too (Firebase Storage, same project), so both players see each other's reactions on any device. Export your diary now and then as a backup.</li>
+    <li>The page loads the Firebase app, Firestore, and Storage libraries from Google's CDN (gstatic.com) so the diary and reactions can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</li>
     <li>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January streaming is not listed on this page.</li>
     <li>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</li>
     <li>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</li>
@@ -199,14 +200,14 @@ footer li{margin:4px 0}
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
     <label>Photo reaction</label>
     <input type="file" id="photoInput" accept="image/*">
-    <p class="muted small">Upload from your camera or gallery. It stays in this browser only.</p>
+    <p class="muted small">Upload from your camera or gallery. It uploads with your check-in so the other player can see it.</p>
     <div id="photoPreview"></div>
     <label>Video reaction</label>
     <div class="flex">
       <button class="btn small" id="recStartBtn">Record video reaction</button>
       <button class="btn ghost small hidden" id="recStopBtn">Stop (30 sec max)</button>
     </div>
-    <p class="muted small" id="recStatus">Recorded in this browser. Nothing uploads anywhere.</p>
+    <p class="muted small" id="recStatus">Recorded in this browser, then uploaded with your check-in.</p>
     <video id="recPreview" playsinline muted class="hidden"></video>
     <video id="recPlayback" controls playsinline class="hidden"></video>
     <div id="videoPreview"></div>
@@ -762,17 +763,20 @@ function saveSwapsJan(s){ lsSet("cd_swaps_jan", s); }
 function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
-/* ---------- live sync: Firestore diary sync ----------
+/* ---------- live sync: Firestore diary sync + Storage media sync ----------
    Diary entries, stars, and notes sync live so both players see each other
-   on any device. Photos and videos are NOT synced; they stay in IndexedDB
-   on the device where they were recorded. Data model: a "checkins"
-   collection, one document per check-in, id "{playerId}__{set}__{day}"
-   (set is "dec", "jan", or a month id), fields playerId, set, day, title,
-   year, stars, note, swapped, ts. A "players" collection holds one doc per
-   player id with a name field. Writes that fail (offline) are queued in
-   localStorage and retried on load and on the browser online event. The
-   page renders immediately from the local cache, then the live snapshot
-   replaces it with the merged cloud data when it arrives. */
+   on any device. Photo and video reactions upload to Firebase Storage and
+   their download URLs land on the check-in document as photoUrl/videoUrl,
+   so both players see the same reactions on any device. Data model: a
+   "checkins" collection, one document per check-in, id
+   "{playerId}__{set}__{day}" (set is "dec", "jan", or a month id), fields
+   playerId, set, day, title, year, stars, note, swapped, ts, photoUrl,
+   videoUrl. Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
+   for photos and ".webm" for videos. A "players" collection holds one doc
+   per player id with a name field. Writes and uploads that fail (offline)
+   are queued in localStorage and retried on load and on the browser online
+   event. The page renders immediately from the local cache, then the live
+   snapshot replaces it with the merged cloud data when it arrives. */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -782,25 +786,44 @@ var FIREBASE_CONFIG = {
   appId: "1:1019381427904:web:120af4b5ccdd5a06118725"
 };
 var syncDb = null;
+var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
 function syncDocId(pid, set, day){ return pid + "__" + set + "__" + day; }
 function syncCloudDoc(pid, set, day, e){
   var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
   var shown = e.swapped ? f.alt : f;
-  return { playerId: pid, set: set, day: day, title: shown.title, year: shown.year, stars: e.stars || 0, note: e.note || "", swapped: !!e.swapped, ts: e.ts || new Date().toISOString() };
+  var doc = { playerId: pid, set: set, day: day, title: shown.title, year: shown.year, stars: e.stars || 0, note: e.note || "", swapped: !!e.swapped, ts: e.ts || new Date().toISOString() };
+  if(e.photoUrl) doc.photoUrl = e.photoUrl;
+  if(e.videoUrl) doc.videoUrl = e.videoUrl;
+  return doc;
 }
 function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
 function syncSavePending(q){ lsSet("cd_pending_sync", q); }
-function syncQueueAdd(pid, set, day, op){
+function syncQueueAdd(pid, set, day, op, kinds){
   var q = syncLoadPending();
   var found = false;
-  q.forEach(function(item){ if(item.pid === pid && item.set === set && item.day === day){ item.op = op; found = true; } });
-  if(!found) q.push({ pid: pid, set: set, day: day, op: op });
+  q.forEach(function(item){
+    if(item.pid === pid && item.set === set && item.day === day && item.op === op){
+      found = true;
+      if(op === "media" && kinds){
+        item.kinds = item.kinds || [];
+        kinds.forEach(function(k){ if(item.kinds.indexOf(k) < 0) item.kinds.push(k); });
+      }
+    }
+  });
+  if(!found){
+    var item = { pid: pid, set: set, day: day, op: op };
+    if(op === "media") item.kinds = kinds ? kinds.slice() : [];
+    q.push(item);
+  }
   syncSavePending(q);
-  syncSetStatus("Live sync is off right now. " + q.length + " check-in" + (q.length === 1 ? "" : "s") + " waiting to sync. They will send when you are back online.");
+  if(op !== "media") syncSetStatus("Live sync is off right now. " + q.length + " check-in" + (q.length === 1 ? "" : "s") + " waiting to sync. They will send when you are back online.");
 }
-function syncQueueRemove(pid, set, day){
-  syncSavePending(syncLoadPending().filter(function(item){ return !(item.pid === pid && item.set === set && item.day === day); }));
+function syncQueueRemove(pid, set, day, op){
+  syncSavePending(syncLoadPending().filter(function(item){
+    if(item.pid !== pid || item.set !== set || item.day !== day) return true;
+    return op ? item.op !== op : false;
+  }));
 }
 function syncPush(pid, set, day){
   var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
@@ -809,23 +832,25 @@ function syncPush(pid, set, day){
   if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return; }
   var doc = syncCloudDoc(pid, set, day, e);
   syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
-    .then(function(){ syncQueueRemove(pid, set, day); })
+    .then(function(){ syncQueueRemove(pid, set, day, "set"); })
     .catch(function(){ syncQueueAdd(pid, set, day, "set"); });
 }
 function syncDelete(pid, set, day){
   if(!syncDb){ syncQueueAdd(pid, set, day, "delete"); return; }
   syncDb.collection("checkins").doc(syncDocId(pid, set, day)).delete()
-    .then(function(){ syncQueueRemove(pid, set, day); })
+    .then(function(){ syncQueueRemove(pid, set, day, "delete"); })
     .catch(function(){ syncQueueAdd(pid, set, day, "delete"); });
 }
 function syncFlushPending(){
   if(!syncDb) return;
   syncLoadPending().forEach(function(item){
     if(item.op === "delete"){ syncDelete(item.pid, item.set, item.day); return; }
+    if(item.op === "media") return;
     var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
     if(d[item.day]) syncPush(item.pid, item.set, item.day);
-    else syncQueueRemove(item.pid, item.set, item.day);
+    else syncQueueRemove(item.pid, item.set, item.day, "set");
   });
+  syncFlushMedia();
 }
 function syncApplyCheckins(docs){
   var all = loadDiaryAll(), allJ = loadDiaryJanAll();
@@ -837,13 +862,22 @@ function syncApplyCheckins(docs){
     var store = isJan ? allJ : all;
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
-    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "" };
+    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "" };
     if(!local){ store[c.playerId][c.day] = cloudEntry; changed = true; }
     else if(new Date(c.ts || 0) > new Date(local.ts || 0)){
       cloudEntry.photo = local.photo;
       cloudEntry.video = local.video;
+      if(!cloudEntry.photoUrl) cloudEntry.photoUrl = local.photoUrl || "";
+      if(!cloudEntry.videoUrl) cloudEntry.videoUrl = local.videoUrl || "";
       store[c.playerId][c.day] = cloudEntry;
       changed = true;
+    }
+    else {
+      // Same or older timestamp, but the cloud may hold media URLs this
+      // device has not seen yet (the other player uploaded a reaction
+      // after the check-in itself first synced). Copy those in.
+      if(c.photoUrl && local.photoUrl !== c.photoUrl){ local.photoUrl = c.photoUrl; changed = true; }
+      if(c.videoUrl && local.videoUrl !== c.videoUrl){ local.videoUrl = c.videoUrl; changed = true; }
     }
   });
   if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); renderAll(); }
@@ -883,6 +917,7 @@ function syncInit(){
   try {
     if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
     syncDb = firebase.firestore();
+    if(firebase.storage) syncStorage = firebase.storage();
     try { syncDb.enablePersistence().catch(function(){}); } catch(e){}
     syncSetStatus("Live sync is on. Diary entries sync with the other player.");
     syncSubscribe();
@@ -892,6 +927,93 @@ function syncInit(){
     syncDb = null;
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
+}
+
+/* ---------- media upload: Firebase Storage ----------
+   Photo and video reactions upload to Storage at
+   reactions/{playerId}/{set}/{day}/{tsMillis}.jpg for photos and
+   .webm for videos. The download URL lands on the check-in document as
+   photoUrl/videoUrl and on the local entry, so both players see the same
+   reaction on any device. Uploads happen after the local save, so a
+   check-in still works offline: a failed upload is queued in
+   cd_pending_sync (op "media") and retried on load and on the browser
+   online event. Deleting a check-in removes the Firestore doc and the
+   local media; the Storage files themselves are not deleted (they are
+   small, and the game is two players). */
+function storagePath(pid, set, day, kind, tsMillis){
+  return "reactions/" + pid + "/" + set + "/" + day + "/" + tsMillis + (kind === "photo" ? ".jpg" : ".webm");
+}
+function syncQueueMedia(pid, set, day, kinds){
+  syncQueueAdd(pid, set, day, "media", kinds);
+  var n = 0;
+  syncLoadPending().forEach(function(item){ if(item.op === "media") n += (item.kinds || []).length; });
+  if(!n) return;
+  if(syncDb) syncSetStatus("Live sync is on for the diary. " + n + " photo/video reaction" + (n === 1 ? "" : "s") + " waiting to upload. They will send when you are back online.");
+  else syncSetStatus("Live sync is off right now. " + n + " photo/video reaction" + (n === 1 ? "" : "s") + " waiting to upload. They will send when you are back online.");
+}
+function syncQueueMediaRemove(pid, set, day, kind){
+  var q = syncLoadPending();
+  var changed = false;
+  q.forEach(function(item){
+    if(item.op === "media" && item.pid === pid && item.set === set && item.day === day){
+      item.kinds = (item.kinds || []).filter(function(k){ return k !== kind; });
+      changed = true;
+    }
+  });
+  q = q.filter(function(item){ return !(item.op === "media" && (item.kinds || []).length === 0); });
+  if(changed) syncSavePending(q);
+  var left = 0;
+  q.forEach(function(item){ if(item.op === "media") left += (item.kinds || []).length; });
+  if(!left && syncDb) syncSetStatus("Live sync is on. Diary entries sync with the other player.");
+}
+function syncUploadMedia(pid, set, day, blobs){
+  var isJan = set === "jan";
+  var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
+  var e = d[day];
+  if(!e) return;
+  var kinds = [];
+  if(blobs && blobs.photo) kinds.push("photo");
+  else if(e.photo && !e.photoUrl) kinds.push("photo");
+  if(blobs && blobs.video) kinds.push("video");
+  else if(e.video && !e.videoUrl) kinds.push("video");
+  if(!kinds.length) return;
+  if(!syncStorage){ syncQueueMedia(pid, set, day, kinds); return; }
+  var tsMillis = Date.parse(e.ts || "") || Date.now();
+  kinds.forEach(function(kind){
+    var done = function(blob){
+      if(!blob) return;
+      var path = storagePath(pid, set, day, kind, tsMillis);
+      var ref = syncStorage.ref(path);
+      ref.put(blob).then(function(){ return ref.getDownloadURL(); }).then(function(url){
+        var cur = (set === "jan" ? diaryJanFor(pid) : diaryFor(pid))[day];
+        if(cur){
+          if(kind === "photo") cur.photoUrl = url; else cur.videoUrl = url;
+          if(set === "jan") saveDiaryJanFor(pid, diaryJanFor(pid)); else saveDiaryFor(pid, diaryFor(pid));
+        }
+        if(syncDb){
+          var patch = {};
+          if(kind === "photo") patch.photoUrl = url; else patch.videoUrl = url;
+          syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(patch, { merge: true }).catch(function(){});
+        }
+        syncQueueMediaRemove(pid, set, day, kind);
+        renderDiary();
+      }).catch(function(){ syncQueueMedia(pid, set, day, [kind]); });
+    };
+    if(blobs && blobs[kind]) done(blobs[kind]);
+    else idbGetMedia(pid, set, day, kind).then(done);
+  });
+}
+function syncFlushMediaItem(item){
+  if(!syncStorage) return;
+  var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
+  if(!d[item.day]){ syncQueueRemove(item.pid, item.set, item.day, "media"); return; }
+  syncUploadMedia(item.pid, item.set, item.day);
+}
+function syncFlushMedia(){
+  if(!syncStorage) return;
+  syncLoadPending().forEach(function(item){
+    if(item.op === "media") syncFlushMediaItem(item);
+  });
 }
 
 function allPlayers(){
@@ -1174,7 +1296,35 @@ function renderHeadToHead(){
 }
 
 /* ---------- render: diary ---------- */
-function mediaKey(pid, day, kind){ return pid + ":" + day + ":" + kind; }
+/* Media keys: the canonical key is "playerId:set-day:kind" (for example
+   "daniel:dec-5:photo"). An older build saved December media under
+   "playerId:day:kind" ("daniel:5:photo"); reads try the canonical key
+   first, then the older one, so nothing saved before is lost. */
+function mediaStoreKey(pid, set, day, kind){ return pid + ":" + set + "-" + day + ":" + kind; }
+function mediaLegacyKey(pid, set, day, kind){ return pid + ":" + (set === "jan" ? "jan-" + day : day) + ":" + kind; }
+function idbGetMedia(pid, set, day, kind){
+  return idbGet(mediaStoreKey(pid, set, day, kind)).then(function(blob){
+    if(blob) return blob;
+    return idbGet(mediaLegacyKey(pid, set, day, kind));
+  });
+}
+function mediaUrlFallback(el, pid, set, day, kind){
+  el.onerror = null;
+  idbGetMedia(pid, set, day, kind).then(function(blob){
+    if(blob){ el.src = URL.createObjectURL(blob); }
+    else if(el.parentNode){ el.parentNode.removeChild(el); }
+  });
+}
+function photoSlotHtml(e, pid, set, day){
+  if(e.photoUrl) return '<img src="' + esc(e.photoUrl) + '" alt="Photo reaction" onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'photo\')">';
+  if(e.photo) return '<p class="muted small">Photo reaction saved on this device.</p>';
+  return "";
+}
+function videoSlotHtml(e, pid, set, day){
+  if(e.videoUrl) return '<video src="' + esc(e.videoUrl) + '" controls playsinline onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'video\')"></video>';
+  if(e.video) return '<p class="muted small">Video reaction saved on this device.</p>';
+  return "";
+}
 function renderDiary(){
   var viewer = $("diaryViewer");
   var players = allPlayers();
@@ -1205,23 +1355,23 @@ function renderDiary(){
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
-      '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + (it.e.photo ? '<p class="muted small">Photo reaction saved on this device.</p>' : '') + '</div>' +
-      '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + (it.e.video ? '<p class="muted small">Video reaction saved on this device.</p>' : '') + '</div>' +
+      '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
+      '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '</div>';
   });
   box.innerHTML = html;
   items.forEach(function(it){
     var e = it.e;
     var mkey = it.set + "-" + it.day;
-    if(e.photo){
-      idbGet(mediaKey(pid, mkey, "photo")).then(function(blob){
+    if(e.photo && !e.photoUrl){
+      idbGetMedia(pid, it.set, it.day, "photo").then(function(blob){
         if(!blob) return;
         var slot = box.querySelector('[data-photo-slot="' + pid + ':' + mkey + '"]');
         if(slot){ var img = document.createElement("img"); img.src = URL.createObjectURL(blob); img.alt = "Photo reaction, " + mkey; slot.innerHTML = ""; slot.appendChild(img); }
       });
     }
-    if(e.video){
-      idbGet(mediaKey(pid, mkey, "video")).then(function(blob){
+    if(e.video && !e.videoUrl){
+      idbGetMedia(pid, it.set, it.day, "video").then(function(blob){
         if(!blob) return;
         var slot = box.querySelector('[data-video-slot="' + pid + ':' + mkey + '"]');
         if(slot){ var v = document.createElement("video"); v.src = URL.createObjectURL(blob); v.controls = true; v.playsInline = true; slot.innerHTML = ""; slot.appendChild(v); }
@@ -1332,14 +1482,20 @@ function saveCheckin(){
     photo: old.photo || !!pendingPhoto,
     video: old.video || !!pendingVideo
   };
-  var mkey = (isJan ? "jan-" : "") + checkinDay;
+  if(old.photoUrl) entry.photoUrl = old.photoUrl;
+  if(old.videoUrl) entry.videoUrl = old.videoUrl;
+  var mkey = checkinSet + "-" + checkinDay;
   var jobs = [];
-  if(pendingPhoto) jobs.push(idbPut(mediaKey(pid, mkey, "photo"), pendingPhoto));
-  if(pendingVideo) jobs.push(idbPut(mediaKey(pid, mkey, "video"), pendingVideo));
+  if(pendingPhoto) jobs.push(idbPut(mediaStoreKey(pid, checkinSet, checkinDay, "photo"), pendingPhoto));
+  if(pendingVideo) jobs.push(idbPut(mediaStoreKey(pid, checkinSet, checkinDay, "video"), pendingVideo));
+  var mediaBlobs = {};
+  if(pendingPhoto) mediaBlobs.photo = pendingPhoto;
+  if(pendingVideo) mediaBlobs.video = pendingVideo;
   Promise.all(jobs).then(function(){
     d[checkinDay] = entry;
     if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
     syncPush(pid, checkinSet, checkinDay);
+    syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
     toast("Checked in: " + entry.film + " (10 pts)");
@@ -1348,6 +1504,7 @@ function saveCheckin(){
     d[checkinDay] = entry;
     if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
     syncPush(pid, checkinSet, checkinDay);
+    syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
   });
@@ -1491,9 +1648,12 @@ $("deleteCheckinBtn").addEventListener("click", function(){
   delete d[checkinDay];
   if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
   syncDelete(pid, isJan ? "jan" : "dec", checkinDay);
-  var mkey = (isJan ? "jan-" : "") + checkinDay;
-  idbDel(mediaKey(pid, mkey, "photo"));
-  idbDel(mediaKey(pid, mkey, "video"));
+  var setName = isJan ? "jan" : "dec";
+  idbDel(mediaStoreKey(pid, setName, checkinDay, "photo"));
+  idbDel(mediaStoreKey(pid, setName, checkinDay, "video"));
+  idbDel(mediaLegacyKey(pid, setName, checkinDay, "photo"));
+  idbDel(mediaLegacyKey(pid, setName, checkinDay, "video"));
+  syncQueueRemove(pid, setName, checkinDay, "media");
   closeCheckin();
   renderAll();
   toast("Check-in deleted.");
@@ -1526,7 +1686,7 @@ $("recStartBtn").addEventListener("click", function(){
       var pb = $("recPlayback");
       pb.src = url;
       pb.classList.remove("hidden");
-      $("recStatus").textContent = "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It saves with your check-in, in this browser only.";
+      $("recStatus").textContent = "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it.";
     };
     mediaRecorder.start();
     $("recStartBtn").classList.add("hidden");
