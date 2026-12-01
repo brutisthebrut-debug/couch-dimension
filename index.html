@@ -629,6 +629,8 @@ function challengePoints(pid){
   var parts = { grinch:0, mystery:0, bingo:0, costume:0, hotTake:0 };
   Object.keys(c.grinch || {}).forEach(function(){ parts.grinch += POINTS.grinch; });
   Object.keys(c.mystery || {}).forEach(function(w){ if(c.mystery[w].watched) parts.mystery += POINTS.mystery; });
+  var mm = monthlyFor(pid);
+  Object.keys(mm.mystery || {}).forEach(function(mid){ if(mm.mystery[mid].correct) parts.mystery += POINTS.mystery; });
   parts.bingo = bingoLinesDone((c.bingo || {}).cells || {}) * POINTS.bingo;
   Object.keys(c.costume || {}).forEach(function(){ parts.costume += POINTS.costume; });
   if(c.hotTake) parts.hotTake = POINTS.hotTake;
@@ -676,10 +678,11 @@ function loadMonthly(){ return lsGet("cd_monthly", {}); }
 function saveMonthly(m){ lsSet("cd_monthly", m); }
 function monthlyFor(pid){
   var all = loadMonthly();
-  if(!all[pid]) all[pid] = { watches:{}, trailer:{}, crown:{} };
+  if(!all[pid]) all[pid] = { watches:{}, trailer:{}, crown:{}, mystery:{} };
   if(!all[pid].watches) all[pid].watches = {};
   if(!all[pid].trailer) all[pid].trailer = {};
   if(!all[pid].crown) all[pid].crown = {};
+  if(!all[pid].mystery) all[pid].mystery = {};
   return all[pid];
 }
 function saveMonthlyFor(pid, m){ var all = loadMonthly(); all[pid] = m; saveMonthly(all); }
@@ -753,6 +756,7 @@ function renderTonight(){
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason) + '</p>' +
     (entry ? '<span class="badge">Checked in ' + esc(fmtDate(entry.ts)) + ' ' + starsText(entry.stars || 0) + '</span>' : '') +
+    duelRowHtml(pid, duelKeyDec(day, isSwapped(pid, day)), isSwapped(pid, day) ? f.alt.title : f.title, isSwapped(pid, day) ? f.alt.year : f.year) +
     '<div class="actions"><button class="btn" data-checkin="' + day + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost" data-swap="' + day + '">' + (isSwapped(pid, day) ? 'Unswap (back to main film)' : 'Swap in the alternate') + '</button></div>';
 }
@@ -798,6 +802,7 @@ function renderCalendar(){
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       (entry && entry.extras && entry.extras.alt ? '<span class="badge alt-done">Alternate watched too</span>' : '') +
+      duelRowHtml(pid, duelKeyDec(f.day, swapped), shown.title, shown.year) +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
       '<button class="btn ghost small" data-swap="' + f.day + '">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button></div>' +
       '</div>';
@@ -1181,7 +1186,7 @@ function renderMonthly(){
     html += (m.kind === "daily") ? monthlyOverviewCard(m) : monthlyCard(m, pid);
   });
   html += '</div>';
-  html += '<p class="muted small">Monthly check-ins, trailer reactions, and crown nominations live on this device only, under the profile at the top, just like the wacky challenges. The diary export carries your December check-ins, not your monthly challenge state. The trailer reaction and the crown are just for fun: no points, only glory.</p>';
+  html += '<p class="muted small">Monthly check-ins, trailer reactions, crown nominations, Mystery Movie Night guesses, and Does It Hold Up ratings live on this device only, under the profile at the top, just like the wacky challenges. The diary export carries your December check-ins, not your monthly challenge state. The trailer reaction, the crown, and the rewatch are just for fun: no points, only glory. A Mystery Movie Night guess is +5 if you get it right on your first guess.</p>';
   box.innerHTML = html;
   if(monthlyDraft.month && monthlyPendingPhoto){
     var pv = $("monthlyPhotoPreview");
@@ -1240,6 +1245,8 @@ function monthlyCard(m, pid){
   if(tally.upset){
     html += '<p><span class="badge swap">Alternate upset: the alternate won ' + esc(m.label) + '!</span></p><p class="small">More people watched the alternate than the main pick. The main pick lost the couch.</p>';
   }
+  var duelFilmInfo = (w && w.pick === "alt") ? m.alt : m.main;
+  html += duelRowHtml(pid, duelKeyMonth(m.id, w && w.pick === "alt"), duelFilmInfo.title, duelFilmInfo.year);
   html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><div class="day">Trailer Reaction</div>' +
     '<p class="small">Record your reaction to the trailer before you watch, then compare it after. No points, just the receipts.</p>';
   if(tr.before){
@@ -1251,6 +1258,8 @@ function monthlyCard(m, pid){
   }
   html += '</div></div>';
   html += monthlyCrownBlock(m, pid);
+  html += monthlyMysteryBlock(m, pid);
+  html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px">' + holdupBlockHtml(m.id) + '</div>';
   html += '<div style="border-top:1px dashed var(--line);padding-top:8px;margin-top:8px"><div class="day">Check in</div>';
   if(monthlyDraft.month === m.id){
     html += monthlyForm(m);
@@ -1470,6 +1479,36 @@ function handleMonthlyAction(action, el){
     toast(tr2.after ? "Compared! How did the trailer hold up?" : "Comparison undone.");
     return;
   }
+  if(action === "mystery-guess"){
+    if(!mid) return;
+    var spec = MONTHLY_MYSTERY[mid];
+    if(!spec) return;
+    var my = (state.mystery || {})[mid] || {};
+    if(my.revealed){ toast("Already revealed for this month."); return; }
+    var inp = $("mysteryGuess-" + mid);
+    var guess = inp ? inp.value.trim() : "";
+    if(!guess){ toast("Type your guess first."); return; }
+    var ok = guessMatches(guess, spec.title);
+    if(!state.mystery) state.mystery = {};
+    state.mystery[mid] = { guessed:true, correct:ok, revealed:true, ts:new Date().toISOString() };
+    saveMonthlyFor(pid, state);
+    renderAll();
+    toast(ok ? "That's it. " + spec.title + " (" + spec.year + "). +5 points." : "Not it. The mystery was " + spec.title + " (" + spec.year + "). No points this time.");
+    return;
+  }
+  if(action === "mystery-reveal"){
+    if(!mid) return;
+    var spec2 = MONTHLY_MYSTERY[mid];
+    if(!spec2) return;
+    var my2 = (state.mystery || {})[mid] || {};
+    if(my2.revealed) return;
+    if(!state.mystery) state.mystery = {};
+    state.mystery[mid] = { guessed:false, correct:false, revealed:true, ts:new Date().toISOString() };
+    saveMonthlyFor(pid, state);
+    renderAll();
+    toast("The mystery was " + spec2.title + " (" + spec2.year + "). Revealed without a guess, no points.");
+    return;
+  }
   if(action === "crown-nominate"){
     if(!mid) return;
     var sel = $("crownPlayer-" + mid);
@@ -1515,7 +1554,7 @@ function renderHeadToHead(){
   var leader = sA.points === sB.points ? "Tied." : (sA.points > sB.points ? esc(A.name) + " leads by " + (sA.points - sB.points) + " points." : esc(B.name) + " leads by " + (sB.points - sA.points) + " points.");
   var html = '<p><b>' + esc(A.name) + ':</b> ' + sA.nights + ' nights, ' + sA.points + ' points, ' + (sA.starCount ? sA.avg.toFixed(1) + ' avg stars' : 'no ratings yet') + ', ' + sA.streak + ' night streak. &nbsp; <b>' + esc(B.name) + ':</b> ' + sB.nights + ' nights, ' + sB.points + ' points, ' + (sB.starCount ? sB.avg.toFixed(1) + ' avg stars' : 'no ratings yet') + ', ' + sB.streak + ' night streak.</p>' +
     '<p>' + leader + '</p>';
-  if(!sorted.length){ html += '<p class="muted">Nobody has checked in yet. The first check-in starts the race.</p>'; box.innerHTML = html; return; }
+  if(!sorted.length){ html += '<p class="muted">Nobody has checked in yet. The first check-in starts the race.</p>'; html += duelBlockHtml(A, B); box.innerHTML = html; return; }
   html += '<div style="overflow-x:auto"><table><tr><th>Night</th><th>Film</th><th>' + esc(A.name) + '</th><th>' + esc(B.name) + '</th></tr>';
   sorted.forEach(function(day){
     var f = FILMS[day-1];
@@ -1527,6 +1566,7 @@ function renderHeadToHead(){
     html += '<tr><td>Dec ' + day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
   });
   html += '</table></div>';
+  html += duelBlockHtml(A, B);
   box.innerHTML = html;
 }
 
@@ -2232,7 +2272,19 @@ function computeAwards(mid){
   });
   var maxErr = -1;
   allPlayers().forEach(function(p){
-    Object.keys(duelFor(p.id)).forEach(function(k){
+    /* Candidates are every film this player rated this month, not just films
+       with a stored duel record: Daniel's Brain predictions are computed on
+       the fly and have no record until he files a guess. */
+    var cand = {};
+    Object.keys(duelFor(p.id)).forEach(function(k){ cand[k] = 1; });
+    if(mid === "dec"){
+      var dd = diaryFor(p.id);
+      Object.keys(dd).forEach(function(day){ cand[duelKeyDec(Number(day), !!dd[day].swapped)] = 1; });
+    } else if(mid !== "jan"){
+      var ww = (monthlyFor(p.id).watches || {})[mid];
+      if(ww) cand[duelKeyMonth(mid, ww.pick === "alt")] = 1;
+    }
+    Object.keys(cand).forEach(function(k){
       var inMonth = (mid === "dec" && k.indexOf("dec-") === 0) || (mid === "jan" && k.indexOf("jan-") === 0) || (k === "m-" + mid || k === "m-" + mid + "-alt");
       if(!inMonth) return;
       var f = duelFilm(k);
@@ -2284,7 +2336,7 @@ function genreStampNames(genre){
     ["Drama", "drama"], ["Erotic", "erotic"], ["Family", "family"],
     ["Fantasy", "fantasy"], ["Gothic", "gothic"], ["Heist", "heist"],
     ["Horror", "horror"], ["Musical", "musical"], ["Mystery", "mystery"],
-    ["Road", "road"], ["Romance", "romance"], ["Sci-Fi", "sci-fi"],
+    ["Road", "road"], ["Romance", "romance"], ["Romance", "romantic"], ["Sci-Fi", "sci-fi"],
     ["Superhero", "superhero"], ["Survival", "survival"], ["Thriller", "thriller"],
     ["Western", "western"]
   ];
@@ -2354,12 +2406,16 @@ function renderPassport(){
 function renderAll(){
   renderProfiles();
   renderTonight();
+  renderWheel();
   renderLeaderboard();
   renderWacky();
   renderMonthly();
   renderCalendar();
+  renderJanuary();
   renderForYou();
   renderHeadToHead();
+  renderAwards();
+  renderPassport();
   renderDiary();
 }
 function bindGlobalClicks(e){
@@ -2385,11 +2441,28 @@ document.addEventListener("click", function(e){
   if(!t) return;
   handleMonthlyAction(t.getAttribute("data-monthly"), t);
 });
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-duel]");
+  if(!t) return;
+  handleDuelAction(t.getAttribute("data-duel"), t);
+});
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-wheel]");
+  if(!t) return;
+  handleWheelAction(t.getAttribute("data-wheel"));
+});
 document.addEventListener("input", function(e){
   if(e.target && e.target.id === "monthlyNote"){ monthlyDraft.note = e.target.value; }
 });
 document.addEventListener("change", function(e){
   if(e.target && e.target.id === "monthlyPick"){ monthlyDraft.pick = e.target.value; }
+  if(e.target && e.target.id === "wheelCtx"){
+    var v = e.target.value;
+    if(v.indexOf("dec-") === 0) wheelCtx = {type:"dec", day:Number(v.slice(4))};
+    else wheelCtx = {type:"month", mid:v.slice(2)};
+    renderWheel();
+  }
+  if(e.target && e.target.id === "awardsMonth"){ awardsMonthSel = e.target.value; renderAwards(); }
   if(e.target && e.target.id === "monthlyPhotoInput"){
     var file = e.target.files && e.target.files[0];
     if(!file) return;
