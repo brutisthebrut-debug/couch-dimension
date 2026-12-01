@@ -33,8 +33,10 @@ never scrolls sideways at 390px wide.
   points per night) and the head to head night-by-night table.
 - **The Game.** A short, whimsical explainer of the whole thing: one movie
   a night, all year, 365 movies, you and your couch partner, check in with
-  proof, 10 points a night. Also the share, export, and import controls
-  and the how-it-works notes.
+  proof, 10 points a night. Also the share, export, and import controls,
+  the how-it-works notes, and an About section with the fine print (sync,
+  ratings, streaming, posters, deleting). A link at the top of the screen
+  jumps straight to it.
 - **Comments.** A running thread under each movie on its night view. Short
   comments (280 characters max) sync live so both players see each other's
   as they post. A comment written offline is queued and sent on reconnect.
@@ -68,6 +70,13 @@ never scrolls sideways at 390px wide.
   Add photo and Record video, open the check-in sheet with the media
   section at the top and highlighted, so the upload controls are
   impossible to miss.
+- **Concessions.** On Tonight, a small concessions row lets each player
+  pick their snack for the night: popcorn, candy, or a drink. The pick
+  saves with the check-in as a `snack` field, syncs live, shows next to
+  your checkmark, and rides along in the diary export. You can change it
+  before you check in; once checked in it sticks, and Edit check-in can
+  change it. Tapping the popcorn sets off a tiny popcorn burst, and
+  tapping the drink three times earns a refill.
 - **Sparkle.** When the other player checks in, a small toast says so
   ("Keller just checked in to Die Hard") and fades on its own. A flame
   shows your current streak on Tonight and on the Scoreboard, and seven
@@ -84,6 +93,11 @@ never scrolls sideways at 390px wide.
   here after you watch") with a Got it button, and it never shows again.
   The camera and microphone are only ever asked for when you tap Record,
   never at launch.
+- **The look.** Memphis Group 80s shapes layered on the Pee-wee neon
+  shell: dots, stripes, triangles, and zigzag dividers, in Speed Racer
+  colors (Mach 5 red, bright yellow, electric blue, crisp white, with the
+  hot pink kept as a supporting accent). The Hollywood marquee stays on
+  Tonight.
 
 ## Ratings
 
@@ -94,8 +108,9 @@ Stalker) the card says "No score". Nothing else is invented.
 
 ## Check-in
 
-Stars, one line (140 characters max), and a photo or video reaction if you
-want the proof to stick. The media section inside the check-in sheet is
+Stars, one line (140 characters max), a snack pick (popcorn, candy, or a
+drink, from the concessions row on Tonight or in the check-in sheet), and
+a photo or video reaction if you want the proof to stick. The media section inside the check-in sheet is
 big and visual: a large Add photo button and a large Record video button
 with camera icons, a clear label, and a preview area. Photo and video
 reactions upload to Firebase Storage (`reactions/{playerId}/{set}/{day}/{tsMillis}.jpg` for photos,
@@ -104,7 +119,7 @@ reactions upload to Firebase Storage (`reactions/{playerId}/{set}/{day}/{tsMilli
 device. A copy also stays in this browser (IndexedDB) as the offline
 fallback, and a failed upload is queued and retried when you are back
 online. Reactions are not included in the diary export file, which
-carries stars, notes, timestamps, and swaps.
+carries stars, notes, timestamps, swaps, and snack picks.
 
 ## What was cut
 
@@ -125,7 +140,7 @@ page loads the Firebase app, Firestore, and Storage compat libraries
 (v10) from Google's CDN. One document per check-in in the `checkins`
 collection, id `{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month
 id), fields playerId, set, day, title, year, stars, note, swapped, ts,
-photoUrl, videoUrl. A `players` collection holds one document per player
+photoUrl, videoUrl, snack. A `players` collection holds one document per player
 id with a name. A `comments` collection holds one document per comment,
 fields playerId, set, day, text, ts; live listeners show both players'
 comments as they post. Quick reactions live on the check-in document as
@@ -157,7 +172,11 @@ video fails to load, the page falls back to the copy in this browser's
 IndexedDB. Deleting a check-in removes the Firestore document and the
 local media; the Storage files themselves are not deleted.
 
-## Honest fine print
+## About the game
+
+The fine print used to sit in the page footer. It now lives in an About
+section on The Game screen, linked from the top of that screen; the footer
+keeps only a one-line credit. The notes below are the same ones on the page.
 
 - Diary entries, stars, and notes sync live through the cloud (Firebase
   Firestore). No account needed. Photo and video reactions sync live
@@ -215,6 +234,8 @@ local media; the Storage files themselves are not deleted.
   comments and reactions, reduced motion, first-run hint),
   `validate-polish.js` (DOM-stubbed smoke test for the polish pass and the
   roster sync fixes), `validate-sparkle.js` (DOM-stubbed smoke test for the
-  sparkle layer).
+  sparkle layer), `build-memphis.py` (footer to About, Memphis and Speed
+  Racer styling, concessions picker and Easter eggs),
+  `validate-memphis.js` (DOM-stubbed smoke test for the Memphis revision).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

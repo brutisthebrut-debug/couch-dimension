@@ -7,42 +7,42 @@
 <meta name="description" content="Daniel vs Keller. 31 Christmas movies, one a night, all December. Watch it, prove it, earn the points.">
 <style>
 :root{
-  --bg:#fff6da; --panel:#ffffff; --panel2:#fff9ec; --ink:#241335; --muted:#6b5a86;
-  --pink:#ff0a8a; --blue:#00b3ff; --yellow:#ffe600; --green:#39ff6a; --purple:#a020f0;
-  --orange:#ff7a1a; --cyan:#00f0ff; --magenta:#ff00c8; --line:#241335;
+  --bg:#fff6da; --panel:#ffffff; --panel2:#fff9ec; --ink:#141414; --muted:#6b5a86;
+  --red:#e10600; --pink:#ff0a8a; --blue:#0057ff; --yellow:#ffe600; --green:#39ff6a; --purple:#a020f0;
+  --orange:#ff7a1a; --cyan:#00f0ff; --magenta:#ff00c8; --line:#141414;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
-  background-image:radial-gradient(circle at 50% -8%, rgba(255,0,200,.20) 0 240px, transparent 241px),
+  background-image:radial-gradient(circle at 50% -8%, rgba(225,6,0,.18) 0 240px, transparent 241px),
   radial-gradient(circle at 12% 18%, rgba(255,10,138,.16) 0 90px, transparent 91px),
-  radial-gradient(circle at 88% 8%, rgba(0,179,255,.16) 0 70px, transparent 71px),
+  radial-gradient(circle at 88% 8%, rgba(0,87,255,.16) 0 70px, transparent 71px),
   radial-gradient(circle at 78% 88%, rgba(255,230,0,.35) 0 60px, transparent 61px),
   repeating-linear-gradient(45deg, rgba(36,19,53,.03) 0 14px, transparent 14px 28px)}
 a{color:var(--purple)}
 .wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(124px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(255,10,138,.45),0 0 36px rgba(0,179,255,.35)}
-h1 .w1{color:var(--pink)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
+h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
 .sub{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
 .deco-star{position:absolute;font-size:1.6rem;line-height:1;animation:twinkle 2.4s ease-in-out infinite}
 .deco-star.s1{color:var(--pink);left:2%;top:6%}
 .deco-star.s2{color:var(--blue);right:4%;top:2%;animation-delay:.7s}
-.deco-star.s3{color:var(--orange);left:8%;bottom:8%;animation-delay:1.2s}
+.deco-star.s3{color:var(--red);left:8%;bottom:8%;animation-delay:1.2s}
 .deco-star.s4{color:var(--purple);right:8%;bottom:14%;animation-delay:1.7s}
 .deco-star.s5{color:var(--cyan);left:44%;top:0;animation-delay:.4s}
 .deco-star.s6{color:var(--yellow);right:22%;bottom:2%;animation-delay:2s}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.15) rotate(10deg)}}
 .zigzag{height:14px;margin:16px auto 4px;max-width:420px;
-  background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,var(--yellow) 14px 28px,var(--blue) 28px 42px,var(--green) 42px 56px);
+  background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--yellow) 14px 28px,var(--blue) 28px 42px,var(--pink) 42px 56px);
   clip-path:polygon(0 50%,4% 0,8% 50%,12% 0,16% 50%,20% 0,24% 50%,28% 0,32% 50%,36% 0,40% 50%,44% 0,48% 50%,52% 0,56% 50%,60% 0,64% 50%,68% 0,72% 50%,76% 0,80% 50%,84% 0,88% 50%,92% 0,96% 50%,100% 0,100% 100%,0 100%)}
 .versus{display:flex;gap:12px;justify-content:center;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
-.vs{font-weight:800;color:var(--pink)}
+.vs{font-weight:800;color:var(--red)}
 .player-chip{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 var(--line);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px}
 .player-wrap{display:inline-flex;align-items:center;gap:4px}
 .player-remove{min-width:44px;min-height:44px;border:3px solid var(--line);background:#fff;color:var(--pink);border-radius:50%;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);line-height:1;padding:0}
 .player-remove:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.player-chip.active{border-color:var(--pink);background:var(--yellow)}
+.player-chip.active{border-color:var(--red);background:var(--yellow)}
 .player-chip.imported{opacity:.75}
 .player-chip .tag{font-size:.75rem;color:var(--muted);display:block}
 button{font-family:inherit}
@@ -50,13 +50,13 @@ button{font-family:inherit}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line)}
 .btn.pink{background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(255,10,138,.55)}
-.btn.blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(0,179,255,.55)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(0,87,255,.55)}
 .btn.small{padding:8px 12px;font-size:.85rem;min-height:44px}
 .btn:disabled{opacity:.5;cursor:default}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;justify-content:space-around;background:#fff;border-top:3px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0;box-shadow:0 -4px 0 rgba(36,19,53,.12),0 -8px 26px rgba(255,10,138,.20)}
 .tabs button{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:56px;padding:6px 2px;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .tabs button .tab-ico{font-size:1.3rem;line-height:1}
-.tabs button.active{background:var(--pink);color:#fff;box-shadow:0 0 14px rgba(255,10,138,.6),2px 2px 0 var(--line)}
+.tabs button.active{background:var(--red);color:#fff;box-shadow:0 0 14px rgba(225,6,0,.6),2px 2px 0 var(--line)}
 .screen{display:none}
 .screen.active{display:block}
 section{background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
@@ -67,7 +67,7 @@ p{margin:6px 0}
 .small{font-size:.88rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
 .card{background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:14px;position:relative;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
-.card.tonight{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink),4px 4px 0 rgba(36,19,53,.85)}
+.card.tonight{border-color:var(--red);box-shadow:0 0 0 3px var(--red),4px 4px 0 rgba(36,19,53,.85)}
 .card.done{border-color:var(--green)}
 .day{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .title{font-size:1.08rem;font-weight:800;margin:2px 0}
@@ -106,16 +106,16 @@ footer li{margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
-.poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#ff2e9a,#00a8ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
+.poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
 .hero .poster-wrap{flex:0 0 260px;max-width:40%}
-.hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(255,10,138,.45)}
+.hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(225,6,0,.45)}
 .hero .hero-body{flex:1;min-width:0}
 .hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
 @media (max-width:600px){ .hero{flex-direction:column} .hero .poster-wrap{flex:none;max-width:260px;width:100%} }
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:12px}
 .hub-card{background:var(--panel2);border:3px solid var(--line);border-radius:16px;padding:14px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
-.hub-card.live{border-color:var(--pink)}
+.hub-card.live{border-color:var(--red)}
 .hub-month{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .hub-theme{font-size:1.15rem;font-weight:800;margin:2px 0}
 .diary-thumb{width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
@@ -130,7 +130,7 @@ footer li{margin:4px 0}
 .night-nav .day{font-size:1rem}
 .flip{perspective:1200px;max-width:340px;width:100%;margin:0 auto;cursor:pointer;animation:bob 5s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.flip .poster{box-shadow:6px 6px 0 var(--line),0 0 22px rgba(0,179,255,.4)}
+.flip .poster{box-shadow:6px 6px 0 var(--line),0 0 22px rgba(0,87,255,.45)}
 .flip-inner{position:relative;transform-style:preserve-3d;transition:transform .55s ease}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -160,8 +160,8 @@ footer li{margin:4px 0}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .night-view .tonight-cta{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .night-nav .btn{min-width:44px;min-height:44px}
-.marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:var(--pink);text-shadow:0 0 12px rgba(255,10,138,.65);font-size:.92rem;margin:4px 0 2px}
-.bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px),radial-gradient(circle,#00b3ff 5px,transparent 6px),radial-gradient(circle,#39ff6a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
+.marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:var(--red);text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
+.bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
 @keyframes bulb-chase{to{background-position:64px 0,80px 0,96px 0,112px 0}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
 .fx-bit{position:absolute;left:50%;top:42%;width:10px;height:14px;border-radius:2px;animation:fx-burst .95s ease-out forwards}
@@ -169,10 +169,10 @@ footer li{margin:4px 0}
 .progress-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
 .progress-ring{width:44px;height:44px;transform:rotate(-90deg)}
 .ring-bg{fill:none;stroke:#ffe9f6;stroke-width:5}
-.ring-fg{fill:none;stroke:var(--pink);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(255,10,138,.7))}
+.ring-fg{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(225,6,0,.7))}
 .progress-text{font-weight:800;margin:0}
 .streak-line{font-weight:800;margin:8px 0 0;font-size:1rem}
-.first-hint{background:var(--pink);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(255,10,138,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.first-hint{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .hint-pulse{animation:hint-pulse 1.2s ease-in-out infinite}
 @keyframes hint-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(255,10,138,.4)}50%{box-shadow:3px 3px 0 var(--line),0 0 26px rgba(255,10,138,.9)}}
 @media (prefers-reduced-motion: reduce){
@@ -184,6 +184,27 @@ footer li{margin:4px 0}
   .hint-pulse{animation:none}
   .fx-bit{animation:none}
 }
+/* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
+.memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
+  background-image:radial-gradient(circle at 12px 10px, #fff 4px, transparent 5px), radial-gradient(circle at 36px 10px, var(--red) 4px, transparent 5px), repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--blue) 12px 24px);
+  background-size:48px 20px, 48px 20px, auto;
+  box-shadow:3px 3px 0 var(--line)}
+.memphis-zig{height:10px;margin:10px auto;max-width:340px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--yellow) 10px 20px,var(--blue) 20px 30px);
+  clip-path:polygon(0 50%,5% 0,10% 50%,15% 0,20% 50%,25% 0,30% 50%,35% 0,40% 50%,45% 0,50% 50%,55% 0,60% 50%,65% 0,70% 50%,75% 0,80% 50%,85% 0,90% 50%,95% 0,100% 50%,100% 100%,0 100%)}
+.deco-tri{position:absolute;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid var(--red)}
+.deco-tri.t1{left:6%;top:22%;transform:rotate(-18deg)}
+.deco-tri.t2{right:6%;top:30%;border-bottom-color:var(--blue);transform:rotate(14deg)}
+/* ---------- concessions: snack picker on Tonight ---------- */
+.snack-row{margin:12px 0 4px}
+.snack-label{font-weight:800;margin:0 0 6px}
+.snack-btns{display:flex;gap:8px;flex-wrap:wrap}
+.snack-btn{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px}
+.snack-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.snack-btn.on{background:var(--red);color:#fff}
+.snack-btn:disabled{opacity:.6;cursor:default}
+.snack-btn.on:disabled{opacity:1}
+.fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -199,8 +220,11 @@ footer li{margin:4px 0}
   <span class="deco-star s4" aria-hidden="true">✦</span>
   <span class="deco-star s5" aria-hidden="true">✦</span>
   <span class="deco-star s6" aria-hidden="true">★</span>
+  <span class="deco-tri t1" aria-hidden="true"></span>
+  <span class="deco-tri t2" aria-hidden="true"></span>
   <h1><span class="w1">Couch</span> <span class="w2">Dimension</span></h1>
   <div class="zigzag" aria-hidden="true"></div>
+  <div class="memphis-strip" aria-hidden="true"></div>
   <p class="sub">One movie a night. All year. Two people, one couch, zero excuses.</p>
   <div class="versus" id="versus"></div>
   <div class="flex" style="justify-content:center">
@@ -284,6 +308,7 @@ footer li{margin:4px 0}
   <p class="landing-big">One movie a night, all year long. 365 movies. Two people. One couch. Zero excuses.</p>
   <p>Pick your name, watch tonight's film, then check in with stars, one line, and a photo or video reaction. Ten points a night. Not feeling tonight's pick? Flip the poster to the alternate. It still counts.</p>
   <p>December is Christmas. January is bleak and weird. Every month after that lands the month before, with its streaming checked the month before. Grab the remote. Press play. See you on the couch.</p>
+  <p class="muted small"><a href="#about">About the game: sync, ratings, posters, and the fine print.</a></p>
 </section>
 <section>
   <h2>Share and compare</h2>
@@ -308,21 +333,29 @@ footer li{margin:4px 0}
     <li>Save any reaction to your device, or share it to your apps from the share sheet.</li>
   </ul>
 </section>
+<section class="card" id="about">
+  <h3>About the game</h3>
+  <p>The fine print for the challenge: how it syncs, where the ratings and posters come from, and what happens when things get deleted.</p>
+  <h3>Sync</h3>
+  <p>Diary entries, stars, notes, comments, and quick reactions sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photo and video reactions sync live through the cloud too (Firebase Storage, same project), so both players see each other's reactions on any device. Export your diary now and then as a backup.</p>
+  <p>The page loads the Firebase app, Firestore, and Storage libraries from Google's CDN (gstatic.com) so the diary and reactions can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</p>
+  <h3>Ratings</h3>
+  <p>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</p>
+  <h3>Streaming</h3>
+  <p>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January streaming is not listed on this page.</p>
+  <h3>Posters</h3>
+  <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
+  <h3>Recording</h3>
+  <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
+  <h3>Deleting and removing players</h3>
+  <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
+  <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
+  <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
+</section>
 </div>
 
 <footer>
-  <h3>Honest fine print</h3>
-  <ul>
-    <li>Diary entries, stars, notes, comments, and quick reactions sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photo and video reactions sync live through the cloud too (Firebase Storage, same project), so both players see each other's reactions on any device. Export your diary now and then as a backup.</li>
-    <li>The page loads the Firebase app, Firestore, and Storage libraries from Google's CDN (gstatic.com) so the diary and reactions can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</li>
-    <li>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</li>
-    <li>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January streaming is not listed on this page.</li>
-    <li>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</li>
-    <li>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</li>
-    <li>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</li>
-    <li>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</li>
-    <li>Built by Finch for Daniel Marlin and Keller Davis, December 2026.</li>
-  </ul>
+  <p class="muted small">Couch Dimension, 2026.</p>
 </footer>
 </div>
 
@@ -334,6 +367,9 @@ footer li{margin:4px 0}
     <div class="stars" id="starRow"></div>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
+    <label>Concessions</label>
+    <div class="snack-btns" id="modalSnackRow"></div>
+    <p class="muted small">Pick your snack for the night. It saves with your check-in.</p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
@@ -922,12 +958,106 @@ function checkmarksHtml(set, day){
     var e = d[day];
     if(e){
       var watched = e.swapped ? ("the alternate (" + (e.film || f.alt.title) + ")") : (e.film || f.title);
-      html += '<div><span class="yes">&#10003;</span> ' + esc(p.name) + ' watched ' + esc(watched) + '</div>';
+      html += '<div><span class="yes">&#10003;</span> ' + esc(p.name) + ' watched ' + esc(watched) + (e.snack ? ' ' + snackPill(e.snack) : '') + '</div>';
     } else {
       html += '<div><span class="no">&#9675;</span> ' + esc(p.name) + ' has not checked in yet</div>';
     }
   });
   return html + '</div>';
+}
+
+/* ---------- concessions: popcorn, candy, or a drink for the night ----------
+   The pick lives on the check-in document as a "snack" field and syncs
+   live like the rest of the check-in. Before a check-in it is a draft
+   (this session only); saving the check-in writes it onto the entry, and
+   after that the Tonight row shows it locked. Edit the check-in to
+   change it. */
+var SNACKS = {
+  popcorn: { label: "Popcorn", icon: "\ud83c\udf7f" },
+  candy: { label: "Candy", icon: "\ud83c\udf6c" },
+  drink: { label: "A drink", icon: "\ud83e\udd64" }
+};
+var snackDraft = {};
+var drinkTaps = {};
+function snackKey(pid, set, day){ return pid + ":" + set + "-" + day; }
+function snackFor(pid, set, day){
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var e = d[day];
+  if(e && e.snack) return e.snack;
+  return snackDraft[snackKey(pid, set, day)] || "";
+}
+function snackPill(snack){
+  var s = SNACKS[snack];
+  if(!s) return "";
+  return '<span class="pill">' + s.icon + ' ' + s.label + '</span>';
+}
+function snackButtonsHtml(set, day){
+  var pid = currentPlayerId();
+  var cur = snackFor(pid, set, day);
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var locked = !!d[day];
+  var html = '<div class="snack-btns">';
+  ["popcorn", "candy", "drink"].forEach(function(k){
+    html += '<button type="button" class="snack-btn' + (cur === k ? ' on' : '') + '" data-snack="' + k + '" data-set="' + set + '" data-day="' + day + '" aria-label="' + SNACKS[k].label + '"' + (locked ? ' disabled' : '') + '>' + SNACKS[k].icon + ' ' + SNACKS[k].label + '</button>';
+  });
+  return html + '</div>';
+}
+function popcornBurst(){
+  if(!motionOK()) return;
+  try {
+    var box = $("fx");
+    if(!box || !document.createElement) return;
+    for(var i = 0; i < 10; i++){
+      var b = document.createElement("span");
+      b.className = "fx-bit fx-pop";
+      b.textContent = "\ud83c\udf7f";
+      var ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
+      var dist = 60 + Math.random() * 100;
+      if(b.style.setProperty){
+        b.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+        b.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 50) + "px");
+        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
+      }
+      box.appendChild(b);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 1100);
+  } catch(e){}
+}
+function pickSnack(set, day, snack){
+  var pid = currentPlayerId();
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  if(d[day]){
+    toast("Your snack is set with this check-in. Open Edit check-in to change it.");
+    return;
+  }
+  var k = snackKey(pid, set, day);
+  if(snack === "drink"){
+    drinkTaps[k] = (drinkTaps[k] || 0) + 1;
+    if(drinkTaps[k] >= 3){ drinkTaps[k] = 0; toast("Refill! The drink is bottomless here."); }
+  }
+  if(snackDraft[k] === snack) delete snackDraft[k];
+  else {
+    snackDraft[k] = snack;
+    if(snack === "popcorn") popcornBurst();
+  }
+  sfx("pop");
+  buzz(12);
+  renderTonight();
+}
+function toggleModalSnack(k){
+  checkinSnack = (checkinSnack === k) ? "" : k;
+  if(!checkinSnack) delete snackDraft[snackKey(currentPlayerId(), checkinSet, checkinDay)];
+  if(k === "popcorn" && checkinSnack) popcornBurst();
+  renderModalSnacks();
+}
+function renderModalSnacks(){
+  var row = $("modalSnackRow");
+  if(!row) return;
+  var html = "";
+  ["popcorn", "candy", "drink"].forEach(function(k){
+    html += '<button type="button" class="snack-btn' + (checkinSnack === k ? ' on' : '') + '" data-modal-snack="' + k + '" aria-label="' + SNACKS[k].label + '">' + SNACKS[k].icon + ' ' + SNACKS[k].label + '</button>';
+  });
+  row.innerHTML = html;
 }
 
 /* ---------- Save and Share for photo and video reactions ---------- */
@@ -1054,7 +1184,7 @@ function confetti(){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
-    var colors = ["#ff0a8a", "#00b3ff", "#ffe600", "#39ff6a", "#a020f0", "#ff7a1a", "#00f0ff"];
+    var colors = ["#e10600", "#ffe600", "#0057ff", "#ff0a8a", "#39ff6a", "#a020f0", "#00f0ff"];
     for(var i = 0; i < 28; i++){
       var b = document.createElement("span");
       b.className = "fx-bit";
@@ -1308,14 +1438,14 @@ function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
 /* ---------- live sync: Firestore diary sync + Storage media sync ----------
-   Diary entries, stars, and notes sync live so both players see each other
-   on any device. Photo and video reactions upload to Firebase Storage and
+   Diary entries, stars, notes, and snack picks sync live so both players see
+   each other on any device. Photo and video reactions upload to Firebase Storage and
    their download URLs land on the check-in document as photoUrl/videoUrl,
    so both players see the same reactions on any device. Data model: a
    "checkins" collection, one document per check-in, id
    "{playerId}__{set}__{day}" (set is "dec", "jan", or a month id), fields
    playerId, set, day, title, year, stars, note, swapped, ts, photoUrl,
-   videoUrl. Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
+   videoUrl, snack. Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
    for photos and ".webm" for videos. A "players" collection holds one doc
    per player id with a name field. Writes and uploads that fail (offline)
    are queued in localStorage and retried on load and on the browser online
@@ -1340,6 +1470,7 @@ function syncCloudDoc(pid, set, day, e){
   if(e.photoUrl) doc.photoUrl = e.photoUrl;
   if(e.videoUrl) doc.videoUrl = e.videoUrl;
   if(e.reactions) doc.reactions = e.reactions;
+  if(e.snack) doc.snack = e.snack;
   return doc;
 }
 function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
@@ -1421,7 +1552,7 @@ function syncApplyCheckins(docs){
     var store = isJan ? allJ : all;
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
-    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", reactions: c.reactions || {} };
+    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", snack: c.snack || "", reactions: c.reactions || {} };
     if(!local){
       store[c.playerId][c.day] = cloudEntry; changed = true;
       if(wasSettled && c.playerId !== currentPlayerId()){
@@ -1435,6 +1566,7 @@ function syncApplyCheckins(docs){
       if(!cloudEntry.photoUrl) cloudEntry.photoUrl = local.photoUrl || "";
       if(!cloudEntry.videoUrl) cloudEntry.videoUrl = local.videoUrl || "";
       if(!cloudEntry.reactions || !Object.keys(cloudEntry.reactions).length) cloudEntry.reactions = local.reactions || {};
+      if(!cloudEntry.snack && local.snack) cloudEntry.snack = local.snack;
       store[c.playerId][c.day] = cloudEntry;
       changed = true;
     }
@@ -1444,6 +1576,7 @@ function syncApplyCheckins(docs){
       // after the check-in itself first synced). Copy those in.
       if(c.photoUrl && local.photoUrl !== c.photoUrl){ local.photoUrl = c.photoUrl; changed = true; }
       if(c.videoUrl && local.videoUrl !== c.videoUrl){ local.videoUrl = c.videoUrl; changed = true; }
+      if(c.snack && local.snack !== c.snack){ local.snack = c.snack; changed = true; }
       if(c.reactions){
         var lr = local.reactions || {};
         var rkeys = Object.keys(c.reactions);
@@ -1888,6 +2021,7 @@ function renderTonight(){
     '<div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
+    '<div class="memphis-zig" aria-hidden="true"></div>' +
     '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
     '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
@@ -1900,6 +2034,7 @@ function renderTonight(){
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>' +
     checkmarksHtml(v.set, v.day) +
+    '<div class="snack-row"><p class="snack-label">Concessions</p>' + snackButtonsHtml(v.set, v.day) + (entry ? '<p class="muted small">Snack set with your check-in. Edit the check-in to change it.</p>' : '<p class="muted small">Pick your snack for the night.</p>') + '</div>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>' +
@@ -2099,6 +2234,7 @@ function renderDiary(){
       posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') +
       '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0) +
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
+      (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
@@ -2112,7 +2248,7 @@ function renderDiary(){
 }
 
 /* ---------- check-in modal ---------- */
-var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
+var checkinSet = "dec", checkinDay = null, checkinStars = 0, checkinSnack = "", pendingPhoto = null, pendingVideo = null;
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 
 function openCheckin(set, day, mediaFocus){
@@ -2134,7 +2270,9 @@ function openCheckin(set, day, mediaFocus){
   $("checkinTitle").textContent = (set === "jan" ? "Jan " : "Dec ") + day + ": " + shown.title + " (" + shown.year + ")";
   $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
   checkinStars = entry ? (entry.stars || 0) : 0;
+  checkinSnack = entry ? (entry.snack || "") : (snackDraft[snackKey(pid, set, day)] || "");
   renderStars();
+  renderModalSnacks();
   $("noteInput").value = entry ? (entry.note || "") : "";
   $("photoInput").value = "";
   $("photoPreview").innerHTML = entry && entry.photo ? '<p class="muted small">A photo reaction is already saved for this night. Uploading a new one replaces it.</p>' : "";
@@ -2235,6 +2373,9 @@ function saveCheckin(){
   };
   if(old.photoUrl) entry.photoUrl = old.photoUrl;
   if(old.videoUrl) entry.videoUrl = old.videoUrl;
+  var finalSnack = checkinSnack || snackDraft[snackKey(pid, checkinSet, checkinDay)] || "";
+  if(finalSnack) entry.snack = finalSnack;
+  delete snackDraft[snackKey(pid, checkinSet, checkinDay)];
   var mkey = checkinSet + "-" + checkinDay;
   var jobs = [];
   if(pendingPhoto) jobs.push(idbPut(mediaStoreKey(pid, checkinSet, checkinDay, "photo"), pendingPhoto));
@@ -2358,7 +2499,7 @@ function renderAll(){
   renderDiary();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack],[data-modal-snack]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2386,6 +2527,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
+  if(t.hasAttribute("data-modal-snack")){ toggleModalSnack(t.getAttribute("data-modal-snack")); return; }
+  if(t.hasAttribute("data-snack")){ pickSnack(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-snack")); return; }
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
