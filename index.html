@@ -308,11 +308,15 @@ footer li{margin:4px 0}
 .awards-card{border:3px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .awards-card h3{margin:0 0 8px}
 .awards-card p{margin:6px 0}
+/* ---------- v2 phase 6: diary filter, push toggle ---------- */
+#diarySearch,#diaryStars{font:inherit;padding:10px;border:3px solid var(--line);border-radius:10px;background:#fff}
+#diarySearch{flex:1;min-width:0}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -335,8 +339,10 @@ footer li{margin:4px 0}
   <div class="flex">
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
+    <button class="btn ghost small" id="pushBtn">Push off</button>
   </div>
   <p class="muted small" id="currentPlayerNote"></p>
+  <p class="muted small" id="pushNote"></p>
   <p class="muted small">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
   <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
 </nav>
@@ -404,6 +410,17 @@ footer li{margin:4px 0}
     <label for="diaryViewer" class="small" style="margin:0">Viewing diary of</label>
     <select id="diaryViewer"></select>
     <button class="btn ghost small" id="downloadDiaryBtn">Download diary</button>
+  </div>
+  <div class="flex" style="margin-top:8px">
+    <input id="diarySearch" type="search" placeholder="Search a film title" aria-label="Search diary by film title">
+    <select id="diaryStars" aria-label="Filter diary by stars">
+      <option value="0">Any stars</option>
+      <option value="5">5 stars</option>
+      <option value="4">4 stars</option>
+      <option value="3">3 stars</option>
+      <option value="2">2 stars</option>
+      <option value="1">1 star</option>
+    </select>
   </div>
   <div id="diaryList"></div>
 </section>
@@ -492,6 +509,12 @@ footer li{margin:4px 0}
   <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar still lists the film, so do not peek if you want the surprise. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
+  <h3>Push notifications</h3>
+  <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
+  <h3>Watched early and watched late</h3>
+  <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
+  <h3>Diary filter</h3>
+  <p>On the Diary screen, search by film title or filter by stars. The player picker still switches whose diary you are reading. The month cards on the Months screen show how many nights are watched so far.</p>
   <h3>Deleting and removing players</h3>
   <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
   <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
@@ -576,37 +599,37 @@ footer li{margin:4px 0}
 "use strict";
 /* Data: the 31 December films, in day order, streaming verified Nov 30, 2026 on JustWatch US. */
 var FILMS = [
-{day:1, title:"It's a Wonderful Life", year:1946, genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", reason:"Another black-and-white Christmas miracle, gentler and more romantic."}},
-{day:2, title:"Die Hard", year:1988, genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", reason:"Another Christmas action movie, buddy cops instead of a lone hero."}},
-{day:3, title:"The Muppet Christmas Carol", year:1992, genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", reason:"More Muppets, more Christmas, less Dickens."}},
-{day:4, title:"Gremlins", year:1984, genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", reason:"Mischievous Christmas chaos with a warm heart underneath."}},
-{day:5, title:"Elf", year:2003, genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", reason:"Another fish-out-of-water Santa family comedy."}},
-{day:6, title:"Klaus", year:2019, genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", reason:"A different answer to how Santa reaches every kid."}},
-{day:7, title:"A Christmas Story", year:1983, genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", reason:"Ralphie all grown up, back in the same house."}},
-{day:8, title:"Black Christmas", year:1974, genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", reason:"The other notorious 80s Christmas slasher."}},
-{day:9, title:"Love Actually", year:2003, genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", reason:"A messy family Christmas with a big ensemble and real heart."}},
-{day:10, title:"The Nightmare Before Christmas", year:1993, genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", reason:"Burton's other macabre musical fairy tale."}},
-{day:11, title:"National Lampoon's Christmas Vacation", year:1989, genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", reason:"A couple surviving four family Christmases in one day."}},
-{day:12, title:"Carol", year:2015, genre:"Romance drama", stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", reason:"A queer Christmas romance, sweet and unapologetic."}},
-{day:13, title:"Home Alone", year:1990, genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", reason:"Same traps, bigger city."}},
-{day:14, title:"Krampus", year:2015, genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", reason:"Another dark European Christmas creature feature."}},
-{day:15, title:"Edward Scissorhands", year:1990, genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", reason:"Another gothic family that is weird on purpose."}},
-{day:16, title:"Scrooged", year:1988, genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", reason:"The straight, stately version of the same story. George C. Scott as Scrooge."}},
-{day:17, title:"The Shop Around the Corner", year:1940, genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", reason:"The remake. Same shopkeepers, email instead of letters."}},
-{day:18, title:"Batman Returns", year:1992, genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", reason:"Another Christmas action movie with a secret past."}},
-{day:19, title:"Happiest Season", year:2020, genre:"Romantic comedy", stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", reason:"Hallmark's first gay-led Christmas movie, sweet and light."}},
-{day:20, title:"The Holiday", year:2006, genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", reason:"Another London Christmas romance with a twist."}},
-{day:21, title:"Tokyo Godfathers", year:2003, genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family."}},
-{day:22, title:"White Christmas", year:1954, genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", reason:"The film that introduced White Christmas. Same song, same era."}},
-{day:23, title:"Miracle on 34th Street", year:1947, genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", reason:"The remake. Same story, modern New York."}},
-{day:24, title:"A Christmas Carol", year:1951, genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", reason:"The motion-capture version. Same story, spookier ghosts."}},
-{day:25, title:"The Santa Clause", year:1994, genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", reason:"Another Santa who is real, warmer and funnier than you expect."}},
-{day:26, title:"Tangerine", year:2015, genre:"Indie drama", stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", reason:"Sean Baker's other sun-bleached story of people on the edge."}},
-{day:27, title:"Violent Night", year:2022, genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", reason:"Another violent Santa, meaner and weirder."}},
-{day:28, title:"Trading Places", year:1983, genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", reason:"Same director, same rich and poor swap energy, funnier."}},
-{day:29, title:"Single All the Way", year:2021, genre:"Romantic comedy", stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", reason:"A Christmas rom-com about catfishing, sweet and funny."}},
-{day:30, title:"Eyes Wide Shut", year:1999, genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny."}},
-{day:31, title:"When Harry Met Sally...", year:1989, genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", reason:"The other great Ephron New York romance, same ache."}}
+{day:1, title:"It's a Wonderful Life", year:1946, genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", reason:"Another black-and-white Christmas miracle, gentler and more romantic.", stream:"Prime Video; free with ads on Tubi, The Roku Channel, Plex, YouTube Free; free on Kanopy, Hoopla"}},
+{day:2, title:"Die Hard", year:1988, genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", reason:"Another Christmas action movie, buddy cops instead of a lone hero.", stream:"Philo; rent or buy on Apple TV, Prime Video, YouTube, Fandango at Home"}},
+{day:3, title:"The Muppet Christmas Carol", year:1992, genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", reason:"More Muppets, more Christmas, less Dickens.", stream:"No authorized US stream, rent, or buy home (music licensing). Physical media only."}},
+{day:4, title:"Gremlins", year:1984, genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
+{day:5, title:"Elf", year:2003, genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
+{day:6, title:"Klaus", year:2019, genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
+{day:7, title:"A Christmas Story", year:1983, genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", reason:"Ralphie all grown up, back in the same house.", stream:"HBO Max"}},
+{day:8, title:"Black Christmas", year:1974, genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
+{day:9, title:"Love Actually", year:2003, genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
+{day:10, title:"The Nightmare Before Christmas", year:1993, genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", reason:"Burton's other macabre musical fairy tale.", stream:"No subscription home; free with ads on YouTube; rent from $2.99"}},
+{day:11, title:"National Lampoon's Christmas Vacation", year:1989, genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", reason:"A couple surviving four family Christmases in one day.", stream:"HBO Max, Hulu"}},
+{day:12, title:"Carol", year:2015, genre:"Romance drama", stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
+{day:13, title:"Home Alone", year:1990, genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
+{day:14, title:"Krampus", year:2015, genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
+{day:15, title:"Edward Scissorhands", year:1990, genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", reason:"Another gothic family that is weird on purpose.", stream:"Paramount+; free with ads on Pluto TV; free on Kanopy, Hoopla"}},
+{day:16, title:"Scrooged", year:1988, genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
+{day:17, title:"The Shop Around the Corner", year:1940, genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
+{day:18, title:"Batman Returns", year:1992, genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
+{day:19, title:"Happiest Season", year:2020, genre:"Romantic comedy", stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
+{day:20, title:"The Holiday", year:2006, genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
+{day:21, title:"Tokyo Godfathers", year:2003, genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
+{day:22, title:"White Christmas", year:1954, genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
+{day:23, title:"Miracle on 34th Street", year:1947, genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
+{day:24, title:"A Christmas Carol", year:1951, genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", reason:"The motion-capture version. Same story, spookier ghosts.", stream:"Disney+, Prime Video, Hulu"}},
+{day:25, title:"The Santa Clause", year:1994, genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", reason:"Another Santa who is real, warmer and funnier than you expect.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:26, title:"Tangerine", year:2015, genre:"Indie drama", stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
+{day:27, title:"Violent Night", year:2022, genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
+{day:28, title:"Trading Places", year:1983, genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
+{day:29, title:"Single All the Way", year:2021, genre:"Romantic comedy", stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:30, title:"Eyes Wide Shut", year:1999, genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny.", stream:"Prime Video; free on Hoopla with a library card"}},
+{day:31, title:"When Harry Met Sally...", year:1989, genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", reason:"The other great Ephron New York romance, same ache.", stream:"No subscription home (left Netflix Dec 1, 2026); rent $3.99 on Prime Video, Apple TV"}}
 ];
 /* January 2027: the 31 Bleak and Weird nights, in day order. Alternates are
    bleak-and-weird matches for each night, chosen for the theme. */
@@ -618,7 +641,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "The Shining",
-      "year": 1980
+      "year": 1980,
+      "stream": "No subscription home per JustWatch US (rent only); other listings claim HBO Max, AMC+"
     }
   },
   {
@@ -628,7 +652,8 @@ var JAN_FILMS = [
     "genre": "Crime",
     "alt": {
       "title": "A Simple Plan",
-      "year": 1998
+      "year": 1998,
+      "stream": "Paramount+, fuboTV; free with ads on Tubi, Pluto TV; free on Kanopy"
     }
   },
   {
@@ -638,7 +663,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "The Others",
-      "year": 2001
+      "year": 2001,
+      "stream": "AMC+, Shudder, Philo, Showtime, Criterion Channel"
     }
   },
   {
@@ -648,7 +674,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "Frozen River",
-      "year": 2008
+      "year": 2008,
+      "stream": "No mainstream subscription home (only Sony Pictures Core Amazon Channel); rent or buy"
     }
   },
   {
@@ -658,7 +685,8 @@ var JAN_FILMS = [
     "genre": "Horror Romance",
     "alt": {
       "title": "A Girl Walks Home Alone at Night",
-      "year": 2014
+      "year": 2014,
+      "stream": "Kino Film Collection; free on Kanopy (through Feb 7, 2027)"
     }
   },
   {
@@ -668,7 +696,9 @@ var JAN_FILMS = [
     "genre": "Folk Horror",
     "alt": {
       "title": "Hagazussa",
-      "year": 2017
+      "year": 2017,
+      "stream": "Prime Video, Philo, AMC+, Shudder, MUBI, Metrograph, Fandor, Screambox, Cineverse; free with ads on Tubi, Plex, Fandango at Home Free, Fandor, JustWatch TV Free; free on Kanopy, Hoopla",
+      "jw": "https://www.justwatch.com/us/movie/hagazussa"
     }
   },
   {
@@ -678,7 +708,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "The Sweet Hereafter",
-      "year": 1997
+      "year": 1997,
+      "stream": "Criterion Channel"
     }
   },
   {
@@ -688,7 +719,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "Repulsion",
-      "year": 1965
+      "year": 1965,
+      "stream": "fuboTV, Midnight Pulp, Brew; free with ads on Tubi, JustWatch TV Free, Fawesome, Cineverse"
     }
   },
   {
@@ -698,7 +730,8 @@ var JAN_FILMS = [
     "genre": "Surreal Horror",
     "alt": {
       "title": "Tetsuo: The Iron Man",
-      "year": 1989
+      "year": 1989,
+      "stream": "Night Flight Plus, AsianCrush, Midnight Pulp, ARROW; free with ads on JustWatch TV Free, Fandor, Cineverse; free on Kanopy"
     }
   },
   {
@@ -708,7 +741,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "3 Women",
-      "year": 1977
+      "year": 1977,
+      "stream": "No subscription home; rent or buy only"
     }
   },
   {
@@ -718,7 +752,8 @@ var JAN_FILMS = [
     "genre": "Sci-Fi Drama",
     "alt": {
       "title": "Solaris",
-      "year": 1972
+      "year": 1972,
+      "stream": "HBO Max, Criterion Channel; free with ads on Tubi, Plex, YouTube Free, Shout! Factory TV"
     }
   },
   {
@@ -728,7 +763,8 @@ var JAN_FILMS = [
     "genre": "Sci-Fi Horror",
     "alt": {
       "title": "High Life",
-      "year": 2018
+      "year": 2018,
+      "stream": "Prime Video, JustWatch TV Plus; free with ads on JustWatch TV Free"
     }
   },
   {
@@ -738,7 +774,8 @@ var JAN_FILMS = [
     "genre": "Thriller",
     "alt": {
       "title": "The Double",
-      "year": 2013
+      "year": 2013,
+      "stream": "Netflix, Prime Video; free with ads on Tubi, Roku Channel, Fandango at Home Free"
     }
   },
   {
@@ -748,7 +785,8 @@ var JAN_FILMS = [
     "genre": "Sci-Fi Thriller",
     "alt": {
       "title": "Triangle",
-      "year": 2009
+      "year": 2009,
+      "stream": "Prime Video, fuboTV, Peacock, Philo; free with ads on Roku Channel, Pluto TV, Tubi"
     }
   },
   {
@@ -758,7 +796,8 @@ var JAN_FILMS = [
     "genre": "Thriller",
     "alt": {
       "title": "Dogtooth",
-      "year": 2009
+      "year": 2009,
+      "stream": "Kino Film Collection; free with ads on Tubi; free on Kanopy"
     }
   },
   {
@@ -768,7 +807,8 @@ var JAN_FILMS = [
     "genre": "Dark Comedy",
     "alt": {
       "title": "Sorry to Bother You",
-      "year": 2018
+      "year": 2018,
+      "stream": "No base subscription home (only paid add-on MovieSphere+ Amazon Channel); free on Kanopy"
     }
   },
   {
@@ -778,7 +818,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "Rosemary's Baby",
-      "year": 1968
+      "year": 1968,
+      "stream": "Paramount+, fuboTV, Criterion Channel"
     }
   },
   {
@@ -788,7 +829,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "Green Room",
-      "year": 2015
+      "year": 2015,
+      "stream": "No subscription home (left Netflix Nov 30, 2026); free with ads on Tubi, Pluto TV, JustWatch TV, Plex, Fandango"
     }
   },
   {
@@ -798,7 +840,9 @@ var JAN_FILMS = [
     "genre": "Sci-Fi Horror",
     "alt": {
       "title": "Arrival",
-      "year": 2016
+      "year": 2016,
+      "stream": "Paramount+; free with ads on Fandango at Home Free; free on Kanopy, Hoopla",
+      "jw": "https://www.justwatch.com/us/movie/arrival-2016"
     }
   },
   {
@@ -808,7 +852,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "Being John Malkovich",
-      "year": 1999
+      "year": 1999,
+      "stream": "Criterion Channel; rent $3.99 on Prime Video, Apple TV"
     }
   },
   {
@@ -818,7 +863,8 @@ var JAN_FILMS = [
     "genre": "Drama Horror",
     "alt": {
       "title": "Mulholland Drive",
-      "year": 2001
+      "year": 2001,
+      "stream": "No subscription home; rent $3.99 on Apple TV, Prime Video, Google TV, YouTube"
     }
   },
   {
@@ -828,7 +874,8 @@ var JAN_FILMS = [
     "genre": "Drama Comedy",
     "alt": {
       "title": "In Bruges",
-      "year": 2008
+      "year": 2008,
+      "stream": "No subscription home verified; rent $3.99 on Prime Video, Apple TV"
     }
   },
   {
@@ -838,7 +885,8 @@ var JAN_FILMS = [
     "genre": "Western Horror",
     "alt": {
       "title": "Bone Tomahawk",
-      "year": 2015
+      "year": 2015,
+      "stream": "Shudder, AMC+, Sundance Now, Philo; free with ads on Tubi, Pluto TV, The Roku Channel; free on Hoopla"
     }
   },
   {
@@ -848,7 +896,8 @@ var JAN_FILMS = [
     "genre": "Fantasy Drama",
     "alt": {
       "title": "Thelma",
-      "year": 2017
+      "year": 2017,
+      "stream": "MUBI, fuboTV; free with ads on Fandango at Home Free"
     }
   },
   {
@@ -858,7 +907,8 @@ var JAN_FILMS = [
     "genre": "Crime Thriller",
     "alt": {
       "title": "Hell or High Water",
-      "year": 2016
+      "year": 2016,
+      "stream": "HBO Max"
     }
   },
   {
@@ -868,7 +918,8 @@ var JAN_FILMS = [
     "genre": "Thriller",
     "alt": {
       "title": "Zodiac",
-      "year": 2007
+      "year": 2007,
+      "stream": "Paramount+; free with ads on YouTube Free; free on Kanopy, Hoopla"
     }
   },
   {
@@ -878,7 +929,8 @@ var JAN_FILMS = [
     "genre": "Western Survival",
     "alt": {
       "title": "The Grey",
-      "year": 2011
+      "year": 2011,
+      "stream": "fuboTV; free with ads on Shout! Factory TV, Plex; free on Kanopy"
     }
   },
   {
@@ -888,7 +940,8 @@ var JAN_FILMS = [
     "genre": "Horror",
     "alt": {
       "title": "The Wailing",
-      "year": 2016
+      "year": 2016,
+      "stream": "Criterion Channel, fuboTV, Hi-YAH!; free with ads on Rakuten Viki"
     }
   },
   {
@@ -898,7 +951,8 @@ var JAN_FILMS = [
     "genre": "Body Horror",
     "alt": {
       "title": "Raw",
-      "year": 2016
+      "year": 2016,
+      "stream": "No subscription home; rent $3.99 on Apple TV, Google Play, YouTube, Fandango"
     }
   },
   {
@@ -908,7 +962,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "Another Round",
-      "year": 2020
+      "year": 2020,
+      "stream": "Prime Video (left Netflix Dec 4, 2026); free with ads on Tubi, The Roku Channel; free on Kanopy, Hoopla"
     }
   },
   {
@@ -918,7 +973,8 @@ var JAN_FILMS = [
     "genre": "Drama",
     "alt": {
       "title": "The Green Knight",
-      "year": 2021
+      "year": 2021,
+      "stream": "No subscription home (left Hulu Dec 1, 2026); free with ads on Tubi"
     }
   }
 ];
@@ -1410,7 +1466,7 @@ function mysteryPosterHtml(set, day, f, swapped){
   return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
     '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
-    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, true) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p></div>' +
+    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, true) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p>' + (f.alt.stream ? '<p class="flip-cap muted small">Stream: ' + esc(f.alt.stream) + '</p>' : '') + (f.alt.jw ? '<p class="flip-cap"><a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a></p>' : '') + '</div>' +
     '</div></div>' +
     '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>';
 }
@@ -1886,6 +1942,126 @@ function bothWatchedTonight(set, day, pid){
   });
 }
 
+/* ---------- v2 phase 6: watched early / watched late ----------
+   A check-in landing on a night other than the real date is labeled
+   plainly. Early means the check-in came before the night, late means
+   after. On the night itself the label is empty. */
+function scheduleLabel(e, set, day){
+  if(!e || !e.ts) return "";
+  var t = new Date(e.ts);
+  var iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  var night = nightDateISO(set, day);
+  if(iso < night) return "Watched early";
+  if(iso > night) return "Watched late";
+  return "";
+}
+
+/* ---------- v2 phase 6: diary filter ----------
+   Search by film title (main or alternate) and filter by stars. The
+   player picker still decides whose diary is shown. */
+var diaryFilterText = "";
+var diaryFilterStars = 0;
+function diaryFilterMatches(it){
+  if(diaryFilterStars && (it.e.stars || 0) !== diaryFilterStars) return false;
+  if(diaryFilterText){
+    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var shown = it.e.swapped ? f.alt : f;
+    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "")).toLowerCase();
+    if(hay.indexOf(diaryFilterText) === -1) return false;
+  }
+  return true;
+}
+
+/* ---------- v2 phase 6: push notifications ----------
+   Infrastructure only, plus a local notification when the other player's
+   check-in arrives while this site is open. The VAPID key is a Firebase
+   console step Daniel does once; until it is set, everything here is a
+   no-op with an honest message. A notification while the site is fully
+   closed needs a Cloud Function, which is not built in this phase. */
+var pushRegistration = null;
+var pushMessaging = null;
+function pushSupported(){
+  try {
+    return typeof firebase !== "undefined" && typeof firebase.messaging === "function" &&
+      typeof navigator !== "undefined" && "serviceWorker" in navigator &&
+      typeof Notification !== "undefined";
+  } catch(e){ return false; }
+}
+function pushOptedIn(){ return lsGet("cd_push_optin", false) === true; }
+function pushStatusText(){
+  if(!FCM_VAPID_KEY) return "Push is not set up yet. The VAPID key step in the Firebase console is still open.";
+  if(!pushSupported()) return "Push is not available in this browser.";
+  if(typeof Notification !== "undefined" && Notification.permission === "denied") return "Push is blocked for this site. Allow notifications in your browser settings to turn it on.";
+  if(pushOptedIn()) return "Push is on for this device. You will get a ping when the other player checks in.";
+  return "Push is off for this device. Tap to turn it on.";
+}
+function renderPushToggle(){
+  var b = $("pushBtn");
+  if(b) b.textContent = pushOptedIn() ? "Push on" : "Push off";
+  var n = $("pushNote");
+  if(n) n.textContent = pushStatusText();
+}
+function pushInit(){
+  renderPushToggle();
+  if(!pushSupported() || !FCM_VAPID_KEY) return;
+  try {
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    pushMessaging = firebase.messaging();
+    navigator.serviceWorker.register("firebase-messaging-sw.js").then(function(reg){
+      pushRegistration = reg;
+      if(pushOptedIn() && Notification.permission === "granted"){
+        pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).then(function(){ }).catch(function(){});
+      }
+      if(pushMessaging.onMessage){
+        pushMessaging.onMessage(function(payload){
+          var title = (payload.notification && payload.notification.title) || "Couch Dimension";
+          var body = (payload.notification && payload.notification.body) || "";
+          toast(title + (body ? ": " + body : ""));
+        });
+      }
+    }).catch(function(){});
+  } catch(e){}
+}
+function pushToggle(){
+  if(!FCM_VAPID_KEY){ toast("Push is not set up yet. The VAPID key step in the Firebase console is still open."); return; }
+  if(!pushSupported()){ toast("Push is not available in this browser."); return; }
+  if(typeof Notification !== "undefined" && Notification.permission === "denied"){ toast("Push is blocked for this site. Allow notifications in your browser settings to turn it on."); return; }
+  if(pushOptedIn()){
+    lsSet("cd_push_optin", false);
+    renderPushToggle();
+    toast("Push is off for this device.");
+    return;
+  }
+  function enable(){
+    lsSet("cd_push_optin", true);
+    renderPushToggle();
+    toast("Push is on for this device.");
+    if(pushMessaging && pushRegistration){
+      pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).catch(function(){});
+    }
+  }
+  if(typeof Notification !== "undefined" && Notification.permission === "default"){
+    try {
+      var p = Notification.requestPermission();
+      if(p && p.then){
+        p.then(function(res){
+          if(res === "granted") enable();
+          else { renderPushToggle(); toast("Push stays off. You can turn it on later from the menu."); }
+        });
+      } else if(Notification.permission === "granted") enable();
+      return;
+    } catch(e){}
+  }
+  enable();
+}
+function pushNotifyOther(title, body){
+  if(!pushOptedIn()) return;
+  try {
+    if(pushRegistration && pushRegistration.showNotification){ pushRegistration.showNotification(title, { body: body }); }
+    else if(typeof Notification !== "undefined" && Notification.permission === "granted"){ new Notification(title, { body: body }); }
+  } catch(e){}
+}
+
 /* ---------- per-player checkmarks for a night ---------- */
 function checkmarksHtml(set, day){
   var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
@@ -1895,7 +2071,8 @@ function checkmarksHtml(set, day){
     var e = d[day];
     if(e){
       var watched = e.swapped ? ("the alternate (" + (e.film || f.alt.title) + ")") : (e.film || f.title);
-      html += '<div><span class="yes">&#10003;</span> ' + esc(p.name) + ' watched ' + esc(watched) + (e.snack ? ' ' + snackPill(e.snack) : '') + '</div>';
+      var sched = scheduleLabel(e, set, day);
+      html += '<div><span class="yes">&#10003;</span> ' + esc(p.name) + ' watched ' + esc(watched) + (e.snack ? ' ' + snackPill(e.snack) : '') + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</div>';
     } else {
       html += '<div><span class="no">&#9675;</span> ' + esc(p.name) + ' has not checked in yet</div>';
     }
@@ -2487,6 +2664,11 @@ var FIREBASE_CONFIG = {
   messagingSenderId: "1019381427904",
   appId: "1:1019381427904:web:120af4b5ccdd5a06118725"
 };
+/* v2 phase 6: push notifications. The VAPID key comes from the Firebase
+   console (Cloud Messaging, Web Push certificates). Daniel does that step
+   once; until the key is pasted here the toggle says so honestly and
+   nothing tries to register. */
+var FCM_VAPID_KEY = "";
 var syncDb = null;
 var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
@@ -2617,7 +2799,7 @@ function syncApplyCheckins(docs){
   });
   if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); renderAll(); }
   syncSettled = true;
-  if(liveNote) toast(liveNote);
+  if(liveNote){ toast(liveNote); pushNotifyOther("Couch Dimension", liveNote); }
 }
 /* The players roster, as last seen from the cloud, and the state of our
    own push of it. A removal is only mirrored once our push has finished:
@@ -2797,6 +2979,7 @@ function syncInit(){
     syncDb = null;
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
+  pushInit();
 }
 
 /* ---------- media upload: Firebase Storage ----------
@@ -3106,7 +3289,7 @@ function renderTonight(){
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
-    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>')) +
+    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>')) +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
@@ -3173,7 +3356,7 @@ function renderCalendar(){
       vibeHtml("dec", f.day) +
       '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' +
       (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')</div>' +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
       checkmarksHtml("dec", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
@@ -3203,7 +3386,7 @@ function renderJanuary(){
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("jan", f.day) +
       vibeHtml("jan", f.day) +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')</div>' +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
       checkmarksHtml("jan", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
@@ -3224,7 +3407,7 @@ function renderHub(){
       '<div class="hub-theme">' + esc(m.theme) + '</div>' +
       '<p class="muted small">' + m.days + ' nights, one a night.</p>' +
       (m.live
-        ? '<p><span class="badge">Live now</span></p><div class="actions" style="margin-top:10px"><button class="btn small" data-hub-month="' + m.id + '">Jump to the nights</button></div>'
+        ? '<p><b>' + couchNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p><p><span class="badge">Live now</span></p><div class="actions" style="margin-top:10px"><button class="btn small" data-hub-month="' + m.id + '">Jump to the nights</button></div>'
         : '<p class="muted small">The full daily list lands in ' + esc(m.lands) + '. Streaming gets verified the month before.</p>') +
       '</div>';
   });
@@ -3316,11 +3499,13 @@ function renderDiary(){
   Object.keys(d).forEach(function(day){ items.push({ set:"dec", day:Number(day), e:d[day], date:"2026-12-" + String(day).padStart(2, "0") }); });
   Object.keys(dj).forEach(function(day){ items.push({ set:"jan", day:Number(day), e:dj[day], date:"2027-01-" + String(day).padStart(2, "0") }); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
+  items = items.filter(diaryFilterMatches);
   var box = $("diaryList");
-  if(!items.length){ box.innerHTML = '<p class="muted">No check-ins yet. Watch tonight&rsquo;s film and check in.</p>'; return; }
+  if(!items.length){ box.innerHTML = '<p class="muted">' + (diaryFilterText || diaryFilterStars ? 'No check-ins match that filter. Clear the search or pick Any stars.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
   var html = photoWallHtml(pid, items);
   items.forEach(function(it){
     var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
     var label = (it.set === "jan" ? "Jan " : "Dec ") + it.day;
     html += '<div class="diary-entry">' +
@@ -3329,7 +3514,7 @@ function renderDiary(){
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
-      '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + '</p>' +
+      '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
       '<div class="actions"><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button></div>' +
       reactionsHtml(pid, it.set, it.day, it.e) +
@@ -3939,6 +4124,8 @@ $("importFile").addEventListener("change", function(){
   $("importFile").value = "";
 });
 $("diaryViewer").addEventListener("change", renderDiary);
+$("diarySearch").addEventListener("input", function(){ diaryFilterText = $("diarySearch").value.trim().toLowerCase(); renderDiary(); });
+$("diaryStars").addEventListener("change", function(){ diaryFilterStars = Number($("diaryStars").value || 0); renderDiary(); });
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
@@ -3956,6 +4143,7 @@ syncInit();
 window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("hashchange", function(){ if(applyNightHash()){ showScreen("tonight"); renderTonight(); } });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
+$("pushBtn").addEventListener("click", pushToggle);
 $("burgerBtn").addEventListener("click", toggleDrawer);
 $("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
 $("switchPlayerCheckinBtn").addEventListener("click", switchPlayerInCheckin);

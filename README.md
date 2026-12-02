@@ -56,7 +56,16 @@ indicators, and the page never scrolls sideways at 390px wide.
 - **Reactions.** On each check-in, tap a quick emoji reaction: heart, laugh,
   wow, applause. One reaction per player per check-in; tapping a different
   one replaces it, tapping the same one removes it. Reactions sync live
-  with the check-in.
+  with the check-in. A `duels` collection holds one document per Saturday
+  duel night, id `{set}__{day}`, with each player's star guess before they
+  watch; guesses sync live like check-ins, and the closest guess wins.
+  Push notifications are per-device opt-in through Firebase Cloud
+  Messaging: each player allows them on their own device, a VAPID key
+  from the Firebase console is needed before anything can register, and
+  true server-side push while the site is fully closed needs a Cloud
+  Function, which is not built. While the site is open, the other
+  player's check-in shows a local notification on this device if opted
+  in.
 - **Save and Share.** Every photo and video reaction has a Save button (a
   download link to the synced Storage file, or the local copy if it has not
   synced yet) and a Share button (your phone's share sheet, with the media
@@ -141,10 +150,12 @@ snack field in the export, new ones have none.
 The full-featured version had a Prediction Duel, a For You shelf, a Couch
 Passport, Season Finale Awards, Does It Hold Up, The Wheel, Mystery Movie
 Night, Wacky Challenges, extra credit, trailer reactions, Alternate Upset,
-Reaction of the Month, a guest curator month, and a Season Two vote. All of
-it is parked. The page got too unwieldy, and the point is the watching.
-That version is safe in git history (commit `2f37e1c`) if anything ever needs
-to come back.
+Reaction of the Month, a guest curator month, and a Season Two vote. Four
+of those came back in v2 and are live now: the Prediction Duel and the
+season finale awards (Phase 5), The Wheel (Phase 4), and Mystery Movie
+Night (Phase 5). The rest is still parked. The page got too unwieldy, and
+the point is the watching. That version is safe in git history (commit
+`2f37e1c`) if anything ever needs to come back.
 
 ## Live sync
 
@@ -202,7 +213,10 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   Elf has conflicting listings, so check it in the app on Dec 5. A Christmas
   Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no
   US subscription home: free on Hoopla with a library card, or $3.99 to rent.
-  January streaming is not listed on this page.
+  January main-film streaming is not listed on this page. The alternates
+  for all 62 nights were verified on JustWatch US on Dec 2, 2026, and each
+  alternate shows its streaming home on the page; the full record is in
+  `streaming-verified.md` in the build folder.
 - Posters come from Wikipedia (film infobox art). Thumbnails are served by
   Wikimedia (upload.wikimedia.org, with some scaled thumbs from
   thumb.wikimedia.org). This ends the site's old zero-external-URL property.
@@ -225,6 +239,11 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   `remove-player`)
 - `cd_muted` (sound effects on or off)
 - `cd_hint_seen` (the first-run check-in hint has been shown and dismissed)
+- `cd_snack_rain` (snack rain count, per month, this browser only)
+- `cd_snackdex` (Snackdex collection: which snacks have rained, this
+  browser only; golden stars and mystery masks included)
+- `cd_mystery` (Mystery Movie Night reveal state, this browser only)
+- `cd_push_optin` (push notifications allowed on this device or not)
 - Media (photos, videos) lives in IndexedDB, database `couch-dimension`,
   store `media`, under the key `playerId:set-day:kind` (for example
   `daniel:dec-5:photo`); an older build used `playerId:day:kind` for
@@ -257,8 +276,19 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   concession stand was retired: they now assert no picker anywhere, no
   snack field on new check-ins, old snack fields still syncing and
   rendering, and snack rain firing and respecting reduced motion).
+  `build-v2p4.py` (bigger poster, vibe line, snack counter, photo wall,
+  monthly wrap-up, presence dot, sound layer, The Wheel),
+  `build-v2p5.py` plus `build-v2p5-fix1.py` and `build-v2p5-fix2.py`
+  (badges, titles, the shared Couch, trivia cards, Mystery Movie Night,
+  Prediction Duel, canvas share cards, Saturday double features,
+  Snackdex, season finale awards, both-watched celebration),
+  `build-v2p6.py` (watched early/late labels, push infrastructure with
+  `firebase-messaging-sw.js`, month progress on hub cards, Diary filter,
+  alternate stream display) and `build-v2p6-stream.py` (bakes the
+  verified Dec 2, 2026 alternate streaming homes into the film data),
+  `validate-v2.js` (DOM-stubbed smoke test for the whole v2 build).
 
-## Version 2 (December 2026, seven phases, Daniel approved all of it)
+## Version 2 (December 2026, twelve phases, Daniel approved all of it)
 
 Data safety, every phase: the file holds code only. All progress lives in
 the cloud (Firestore check-ins, players, comments; Storage photos and
@@ -369,5 +399,86 @@ This lands with the month-view work in Phase 7.
   and the sheet says so. On a browser without canvas.captureStream the
   video records the raw stream and the sheet says so.
 - Build: `build-v2p3.py`. Harness: `validate-v2.js` section 13.
+
+### Phase 4: bigger poster, vibe line, snack counter, photo wall, monthly wrap-up, presence dot, sound layer, The Wheel (live)
+
+- Tonight's poster got bigger, with a vibe line under it, and a snack
+  counter that counts the snacks that have rained this month.
+- A photo wall on the Scoreboard shows every photo and video reaction
+  from the month, newest first.
+- The Months screen has a monthly wrap-up card: nights checked in,
+  average stars, and the best night so far, with a share button that
+  makes a picture of it.
+- A small green presence dot next to a name means that player has the
+  site open right now. It never says what they are doing, only that
+  they are here.
+- A sound layer: chimes and pops on check-in and streaks, made with
+  WebAudio, no audio files, with a mute toggle in the drawer.
+- The Wheel on Tonight picks a random night you have not checked in
+  yet, for the nights you cannot decide.
+- Build: `build-v2p4.py`. Harness: `validate-v2.js` section 14.
+
+### Phase 5: the glorious ideas (live)
+
+- Badges, earned never bought, never punishing: first swap (the Muppet
+  rule, for watching a film off schedule), a perfect week, giving five
+  stars, checking in after 11 PM, and first photo and video reactions.
+- Titles grow with your nights: Couch Potato, Couch Regular, Couch
+  Loyalist, Couch Devotee, Couch Royalty, Couch Legend.
+- The shared Couch on the Scoreboard fills with pillows, a blanket,
+  popcorn, a mug, a cat, a remote, string lights, and a second cat as
+  the month's nights get watched by anyone. One couch per month,
+  shared by both players.
+- Trivia cards unlock on check-in, built only from facts already on
+  the page: the year, the ratings, and the notes.
+- Mystery Movie Night on the 13th of each month: on Tonight the poster
+  stays hidden until you tap it. The calendar still lists the film, so
+  do not peek if you want the surprise.
+- Prediction Duel on Saturdays: guess the stars you will give before
+  you watch, closest guess wins the duel. Guesses sync live in the
+  `duels` collection.
+- Canvas share cards for check-ins, made for Instagram and Threads.
+- Saturday double-feature ribbons: Dec 5 Elf, Dec 12 Carol, Dec 19
+  Happiest Season, Dec 26 Tangerine.
+- Snackdex: every snack that rains gets collected here, this browser
+  only. Golden stars rain on a 7-night streak, mystery masks on a
+  Mystery reveal.
+- Season finale awards as one month-end card: best reaction, boldest
+  take, most on-time, best one-liner, all computed from your own
+  check-ins.
+- Both-watched celebration: when the second player checks in for a
+  night, a toast and confetti celebrate it. Never for your own
+  check-in, never on first load, reduced motion safe.
+- Build: `build-v2p5.py` plus `build-v2p5-fix1.py` and
+  `build-v2p5-fix2.py` (two real harness-caught bugs: the celebration
+  never fired because the check-in was closed before it ran, and the
+  celebration toast overwrote the check-in confirmation). Harness:
+  `validate-v2.js` section 15.
+
+### Phase 6: the six audit gaps (live)
+
+- Alternate streaming homes: all 62 alternates (31 December, 31
+  January) verified on JustWatch US on Dec 2, 2026 and baked into the
+  film data. Titles with no subscription home say so honestly, with
+  the free or rent fallback. Four titles carry a verified JustWatch
+  link for a conflicted check. The full record, conflicts included,
+  is in `streaming-verified.md` in the build folder.
+- Watched early and Watched late labels: a check-in landing on a night
+  other than the real date is labeled plainly in the Diary and on the
+  night view, next to the checkmark. A fact, never a judgment.
+- Push notifications: Firebase Cloud Messaging with a service worker
+  (`firebase-messaging-sw.js`) and a per-device opt-in toggle in the
+  drawer. Honest limits in About: each person allows on their own
+  device, iPhone needs Add to Home Screen, the VAPID key is a Firebase
+  console step Daniel does once, and server-side push while fully
+  closed needs a Cloud Function, which is not built.
+- Month progress on hub cards: live months show how many nights are
+  watched so far.
+- Diary filter: search by film title and filter by stars, on the Diary
+  screen; the player picker still switches whose diary you read.
+- Both-watched celebration: built in Phase 5, not rebuilt here.
+- Build: `build-v2p6.py` and `build-v2p6-stream.py`. Harness:
+  `validate-v2.js` section 16, plus a check that all 62 alternates
+  carry a stream string.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
