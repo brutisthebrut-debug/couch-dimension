@@ -513,4 +513,35 @@ This lands with the month-view work in Phase 7.
   the plan file and stays parked until he says so.
 - Build: `build-v2p7.py`. Harness: `validate-v2.js` section 17.
 
+### Phase 8: channel surf, mood filters, season premiere, holiday easter eggs, VHS rewind strip
+
+- Channel surf: a remote-style button in the month nav flips to the next
+  live month behind a burst of TV static (pure CSS). Reduced motion gets
+  an instant cut, no flicker.
+- Mood filters: "something light", "something scary", "something gay",
+  "something weird", "something bleak". Genre drives the mapping; queer
+  films are flagged in the film data (queer:true on Carol, Happiest
+  Season, Tangerine, Single All the Way, and the alternates Dashing in
+  December, The Christmas House, and Thelma). January alternates carry
+  no genre in the data, so a swapped January night borrows the main
+  film's moods. On Months the mood row dims nights that do not match;
+  in the Diary a mood select filters the list. Moods overlap on
+  purpose: a film can be light and gay, or scary and weird and bleak.
+- Season premiere: when the real date rolls into a new live month, the
+  first open of that month shows a ceremony card (theme plus opening
+  night). New local key cd_last_month_seen. First ever load just
+  records the month, no card. First real premiere: Dec 31 to Jan 1,
+  Christmas flips to Bleak and Weird.
+- Holiday easter eggs, on the real date, one shot per page load, through
+  the fx layer: snow on Christmas Day, fireworks on New Year's Eve and
+  July 4th, hearts on Valentine's Day, rainbows all Pride Month, fog and
+  bats on Halloween. Reduced motion stays quiet.
+- VHS rewind strip: a scrubber at the bottom of the Diary and under the
+  year hub that travels back through the nights already watched, showing
+  the night's film and check-in as you scrub. One tap goes to that night.
+  It wakes up after the first check-in.
+- No film, rating, stream, or HUB data changes apart from the seven
+  queer flags. No new hosts, no new collections.
+- Build: `build-v2p8.py`. Harness: `validate-v2.js` section 18.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

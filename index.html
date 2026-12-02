@@ -257,6 +257,22 @@ footer li{margin:4px 0}
 .checkin-as .btn{margin-left:8px}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
+
+/* ---------- v2 phase 8: channel surf static, mood rows, rewind strip ----------
+   Static is pure CSS, no images. The mood row sits above the calendar
+   grids. Dimmed nights stay visible at low opacity so the grid keeps
+   its shape. */
+#staticFlicker{position:fixed;inset:0;z-index:80;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,#141414 0 2px,#f5f5f5 2px 4px,#0057ff 4px 6px,#ff0a8a 6px 8px)}
+#staticFlicker.on{display:block;animation:staticFlicker .12s steps(2) infinite}
+@keyframes staticFlicker{0%{opacity:.85;transform:translateY(0)}50%{opacity:.6;transform:translateY(-3px)}100%{opacity:.9;transform:translateY(2px)}}
+@media (prefers-reduced-motion: reduce){ #staticFlicker.on{animation:none} }
+.mood-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.mood-btn{min-height:44px}
+.mood-btn.active{background:var(--pink);color:#fff}
+.mood-dim{opacity:.22;filter:grayscale(1)}
+.rewind-strip{margin:14px 0;text-align:center}
+.rewind-strip input[type="range"]{width:100%;min-height:44px}
+.rewind-preview{margin-top:6px}
 /* ---------- v2 phase 3: camera filters and movie overlays ---------- */
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
@@ -429,12 +445,15 @@ footer li{margin:4px 0}
   <div class="hub-grid" id="yearHub"></div>
   <div id="wrapUp"></div>
   <div id="awardsCard"></div>
+  <div id="rewindStrip"></div>
 </section>
 <div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
 <div class="month-nav">
   <button class="btn ghost small" data-month-step="-1" aria-label="Previous month">&#9664; Prev month</button>
+  <button class="btn ghost small" data-channel-surf aria-label="Channel surf to the next month">&#128250; Channel surf</button>
   <button class="btn ghost small" data-month-step="1" aria-label="Next month">Next month &#9654;</button>
 </div>
+<div class="mood-row" id="moodRow" role="group" aria-label="Browse nights by mood"></div>
 <div id="monthToy" style="margin-top:12px"></div>
 <section id="decemberSection">
   <h2>The 31 nights</h2>
@@ -468,8 +487,17 @@ footer li{margin:4px 0}
       <option value="2">2 stars</option>
       <option value="1">1 star</option>
     </select>
+    <select id="diaryMood" aria-label="Filter diary by mood">
+      <option value="">Any mood</option>
+      <option value="light">Something light</option>
+      <option value="scary">Something scary</option>
+      <option value="gay">Something gay</option>
+      <option value="weird">Something weird</option>
+      <option value="bleak">Something bleak</option>
+    </select>
   </div>
   <div id="diaryList"></div>
+  <div id="rewindStripDiary"></div>
 </section>
 </div>
 
@@ -646,8 +674,20 @@ footer li{margin:4px 0}
   </div>
 </div>
 
+<div class="modal" id="premiereModal" role="dialog" aria-modal="true" aria-labelledby="premiereTitle">
+  <div class="modal-card">
+    <h2 id="premiereTitle">Season premiere</h2>
+    <p id="premiereText"></p>
+    <div class="flex" style="margin-top:14px">
+      <button class="btn" id="premiereGoBtn">Start the month</button>
+      <button class="btn ghost" id="premiereLaterBtn">Later</button>
+    </div>
+  </div>
+</div>
+
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo reaction enlarged"><img id="lightboxImg" alt="Photo reaction enlarged"><p id="lightboxCap"></p><button class="btn" id="lightboxClose">Close</button></div>
 <div id="fx" aria-hidden="true"></div>
+<div id="staticFlicker" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -667,24 +707,24 @@ var FILMS = [
 {day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", year:2003, genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
 {day:10, emoji:"🎃👻🎄💀", title:"The Nightmare Before Christmas", year:1993, genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", emoji:"💀💍🦋", reason:"Burton's other macabre musical fairy tale.", stream:"No subscription home; free with ads on YouTube; rent from $2.99"}},
 {day:11, emoji:"💡🎄🦃😵", title:"National Lampoon's Christmas Vacation", year:1989, genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", emoji:"✈️🎄😬", reason:"A couple surviving four family Christmases in one day.", stream:"HBO Max, Hulu"}},
-{day:12, emoji:"📷🚂❤️🎄", title:"Carol", year:2015, genre:"Romance drama", stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", emoji:"🐴❤️🏳️‍🌈", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
+{day:12, emoji:"📷🚂❤️🎄", title:"Carol", year:2015, genre:"Romance drama", queer:true, stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", queer:true, emoji:"🐴❤️🏳️‍🌈", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
 {day:13, emoji:"🏠🪤😱🎄", title:"Home Alone", year:1990, genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", emoji:"🏨🗽🪤", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
 {day:14, emoji:"😈⛓️🎄❄️", title:"Krampus", year:2015, genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", emoji:"🎅😈❄️", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
 {day:15, emoji:"✂️❄️🏰🌹", title:"Edward Scissorhands", year:1990, genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", emoji:"🖤🌹👻", reason:"Another gothic family that is weird on purpose.", stream:"Paramount+; free with ads on Pluto TV; free on Kanopy, Hoopla"}},
 {day:16, emoji:"📺👻💰🎄", title:"Scrooged", year:1988, genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", emoji:"👻⛓️🎄", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
 {day:17, emoji:"💌🏪🎄❤️", title:"The Shop Around the Corner", year:1940, genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", emoji:"💌💻🏪", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
 {day:18, emoji:"🦇🐧🎄❄️", title:"Batman Returns", year:1992, genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", emoji:"🔫🤫🎄", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
-{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", year:2020, genre:"Romantic comedy", stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
+{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", year:2020, genre:"Romantic comedy", queer:true, stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", queer:true, emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
 {day:20, emoji:"✈️🏡❤️🎄", title:"The Holiday", year:2006, genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", emoji:"🎤💛🎄", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
 {day:21, emoji:"👶🍼🌃🎄", title:"Tokyo Godfathers", year:2003, genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", emoji:"☎️🎄😵", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
 {day:22, emoji:"🎤⛄🎄✨", title:"White Christmas", year:1954, genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", emoji:"🎤🎄🕺", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
 {day:23, emoji:"🎅⚖️🎄💌", title:"Miracle on 34th Street", year:1947, genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", emoji:"🎅🏬🎄", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
 {day:24, emoji:"⛓️👻🕯️🎄", title:"A Christmas Carol", year:1951, genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", emoji:"👻🎄✨", reason:"The motion-capture version. Same story, spookier ghosts.", stream:"Disney+, Prime Video, Hulu"}},
 {day:25, emoji:"🎅🍪🥛🎄", title:"The Santa Clause", year:1994, genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", emoji:"🎅🦌🎄", reason:"Another Santa who is real, warmer and funnier than you expect.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
-{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", year:2015, genre:"Indie drama", stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
+{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", year:2015, genre:"Indie drama", queer:true, stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
 {day:27, emoji:"🎅🔨💥🎄", title:"Violent Night", year:2022, genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", emoji:"🎅🔫😠", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
 {day:28, emoji:"💰👔🎄🦃", title:"Trading Places", year:1983, genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", emoji:"👑💰🗽", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
-{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", year:2021, genre:"Romantic comedy", stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", year:2021, genre:"Romantic comedy", queer:true, stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
 {day:30, emoji:"🎭👁️🔑🌃", title:"Eyes Wide Shut", year:1999, genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", emoji:"🔫🎄😤", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny.", stream:"Prime Video; free on Hoopla with a library card"}},
 {day:31, emoji:"🥪🗽❤️☕", title:"When Harry Met Sally...", year:1989, genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", emoji:"📻❤️🗽", reason:"The other great Ephron New York romance, same ache.", stream:"No subscription home (left Netflix Dec 1, 2026); rent $3.99 on Prime Video, Apple TV"}}
 ];
@@ -1001,6 +1041,7 @@ var JAN_FILMS = [
     "alt": {
       "title": "Thelma",
       "year": 2017,
+      "queer": true,
       "emoji": "🔥🌲🕊️",
       "stream": "MUBI, fuboTV; free with ads on Fandango at Home Free"
     }
@@ -2083,6 +2124,7 @@ var diaryFilterText = "";
 var diaryFilterStars = 0;
 function diaryFilterMatches(it){
   if(diaryFilterStars && (it.e.stars || 0) !== diaryFilterStars) return false;
+  if(diaryFilterMood && moodsForShown(it.set, it.day).indexOf(diaryFilterMood) < 0) return false;
   if(diaryFilterText){
     var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
@@ -2545,6 +2587,203 @@ function monthToy(){
   emojiStorm(t.emojis, 16);
   sfx("sparkle");
   buzz(12);
+}
+
+/* ---------- v2 phase 8: channel surf, mood filters, season premiere,
+   holiday easter eggs, VHS rewind strip ----------
+   Moods are vibes, not partitions: a film can be light and gay, or
+   scary and weird and bleak at once. Genre drives the mapping; queer
+   films are flagged in the film data (queer:true). January alternates
+   carry no genre in the data, so a swapped January night borrows the
+   main film's moods, plus the alternate's queer flag when it has one. */
+var MOODS = {
+  light: "Something light",
+  scary: "Something scary",
+  gay: "Something gay",
+  weird: "Something weird",
+  bleak: "Something bleak"
+};
+var WEIRD_EXTRA_TITLES = ["The Nightmare Before Christmas", "The Corpse Bride"];
+function moodsForFilm(f, set){
+  var out = [];
+  var g = ((f && f.genre) || "").toLowerCase();
+  function has(s){ return g.indexOf(s) >= 0; }
+  if((has("comedy") || has("family") || has("musical") || has("animated") || has("romance")) && !has("horror") && !has("thriller") && !has("crime") && !has("erotic") && !has("sci-fi")) out.push("light");
+  if(has("horror") || has("thriller")) out.push("scary");
+  if(f && f.queer) out.push("gay");
+  if(has("horror") || has("sci-fi") || has("gothic") || has("erotic") || has("surreal") || has("fantasy") || set === "jan" || WEIRD_EXTRA_TITLES.indexOf(f ? f.title : "") >= 0) out.push("weird");
+  if(has("drama") || has("crime") || set === "jan") out.push("bleak");
+  return out;
+}
+function moodsFor(set, day){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  if(!f) return [];
+  return moodsForFilm(f, set);
+}
+function moodsForShown(set, day){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  if(!f) return [];
+  var pid = currentPlayerId();
+  var swapped = set === "jan" ? isJanSwapped(pid, day) : isSwapped(pid, day);
+  if(!swapped) return moodsForFilm(f, set);
+  var alt = f.alt || {};
+  if(alt.genre) return moodsForFilm(alt, set);
+  var m = moodsForFilm(f, set);
+  if(alt.queer && m.indexOf("gay") < 0) m.push("gay");
+  return m;
+}
+
+/* Channel surf: flip to the next live month behind a burst of TV static.
+   Reduced motion gets an instant cut, no flicker. */
+function channelSurf(){
+  if(!motionOK()){ monthStep(1); return; }
+  var ov = $("staticFlicker");
+  if(ov && ov.classList) ov.classList.add("on");
+  sfx("pop");
+  setTimeout(function(){
+    monthStep(1);
+    setTimeout(function(){ if(ov && ov.classList) ov.classList.remove("on"); }, 140);
+  }, 380);
+}
+
+/* Mood browsing on Months: dim the nights that do not match, keep the
+   grid intact. The Diary mood select filters the diary list instead. */
+var monthsMood = "";
+var diaryFilterMood = "";
+function renderMoodRow(){
+  var row = $("moodRow");
+  if(!row) return;
+  var html = '<button type="button" class="btn ghost small mood-btn' + (monthsMood === "" ? " active" : "") + '" data-mood="">All moods</button>';
+  Object.keys(MOODS).forEach(function(k){
+    html += '<button type="button" class="btn ghost small mood-btn' + (monthsMood === k ? " active" : "") + '" data-mood="' + k + '">' + esc(MOODS[k]) + '</button>';
+  });
+  row.innerHTML = html;
+}
+function setMonthsMood(m){
+  monthsMood = m || "";
+  renderMoodRow();
+  applyMonthsMood();
+}
+function applyMonthsMood(){
+  function dim(gridId, set){
+    var grid = $(gridId);
+    if(!grid || !grid.querySelectorAll) return;
+    var cards = grid.querySelectorAll(".card");
+    for(var i = 0; i < cards.length; i++){
+      var day = Number(cards[i].getAttribute("data-day") || (i + 1));
+      var ok = !monthsMood || moodsFor(set, day).indexOf(monthsMood) >= 0;
+      if(cards[i].classList) cards[i].classList.toggle("mood-dim", !ok);
+    }
+  }
+  dim("calendarGrid", "dec");
+  dim("januaryGrid", "jan");
+}
+
+/* Season premiere: when the real date rolls into a new live month, the
+   first open of that month gets a small ceremony card. The old month's
+   look flips to the new one when you tap Start. One key,
+   cd_last_month_seen, remembers the last month seen; first ever load
+   just records it, no card. */
+var premiereSet = null;
+function premiereShouldShow(current, last){
+  return !!last && last !== current;
+}
+function premiereTextFor(set){
+  var m = monthById(set);
+  if(!m) return null;
+  return { title: "Season premiere: " + m.label, body: "Theme: " + m.theme + ". " + m.days + " nights, one a night. Opening night: " + m.anchor.title + " (" + m.anchor.year + ")." };
+}
+function showPremiere(set){
+  var t = premiereTextFor(set);
+  if(!t) return;
+  premiereSet = set;
+  var title = $("premiereTitle"), body = $("premiereText"), modal = $("premiereModal");
+  if(title) title.textContent = t.title;
+  if(body) body.textContent = t.body;
+  if(modal && modal.classList) modal.classList.add("open");
+  sfx("fanfare");
+}
+function closePremiere(){ var m = $("premiereModal"); if(m && m.classList) m.classList.remove("open"); }
+function premiereCheck(){
+  var t = tonightSet();
+  var last = "";
+  try { last = lsGet("cd_last_month_seen", ""); } catch(e){}
+  try { lsSet("cd_last_month_seen", t.set); } catch(e){}
+  if(premiereShouldShow(t.set, last)) showPremiere(t.set);
+}
+
+/* Holiday easter eggs, on the real date, through the fx layer. One shot
+   per page load. Reduced motion stays quiet. */
+var eggsFired = false;
+function holidayEggFor(d){
+  var m = d.getMonth(), day = d.getDate();
+  if(m === 11 && day === 25) return { emojis: "❄️⛄🎄", toast: "Merry Christmas. It is snowing on the couch." };
+  if(m === 11 && day === 31) return { emojis: "🎆🎉🥂", toast: "Last night of the year. Make it count." };
+  if(m === 1 && day === 14) return { emojis: "❤️💕💘", toast: "Valentine's Day. Love is in the air, and on the couch." };
+  if(m === 5) return { emojis: "🌈🏳️‍🌈✨", toast: "Pride Month. The couch is rainbows all month." };
+  if(m === 6 && day === 4) return { emojis: "🎆✨🎇", toast: "Fourth of July. Fireworks on the couch." };
+  if(m === 9 && day === 31) return { emojis: "🎃🦇👻", toast: "Halloween. It is foggy and the bats are out." };
+  return null;
+}
+function holidayEggs(){
+  if(eggsFired) return;
+  eggsFired = true;
+  var egg = holidayEggFor(new Date());
+  if(!egg) return;
+  emojiStorm(egg.emojis, 18);
+  toast(egg.toast);
+}
+
+/* VHS rewind strip: scrub back through the nights already watched, with
+   the night's film and check-in shown as you scrub. One tap goes there. */
+function watchedNights(pid){
+  var out = [];
+  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  Object.keys(d).forEach(function(day){
+    var f = FILMS[Number(day)-1];
+    if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
+  });
+  Object.keys(dj).forEach(function(day){
+    var f = JAN_FILMS[Number(day)-1];
+    if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
+  });
+  out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  return out;
+}
+function rewindPreviewText(n){
+  return (n.set === "jan" ? "Jan " : "Dec ") + n.day + ": " + n.title + " " + starsText(n.stars) + (n.note ? " \u201c" + n.note + "\u201d" : "");
+}
+function rewindStripHtml(suffix){
+  var pid = currentPlayerId();
+  var nights = watchedNights(pid);
+  if(!nights.length) return '<p class="muted small">The rewind strip wakes up after your first check-in.</p>';
+  var last = nights[nights.length-1];
+  return '<div class="rewind-strip"><p class="muted small">📼 Rewind the year</p>' +
+    '<input type="range" id="rewindRange' + suffix + '" min="0" max="' + (nights.length-1) + '" value="' + (nights.length-1) + '" step="1" aria-label="Rewind to a watched night">' +
+    '<p class="rewind-preview" id="rewindPreview' + suffix + '">' + esc(rewindPreviewText(last)) + '</p>' +
+    '<button type="button" class="btn ghost small" data-rewind-go="' + suffix + '">Go to this night</button></div>';
+}
+function renderRewindStrips(){
+  var a = $("rewindStrip"); if(a) a.innerHTML = rewindStripHtml("Hub");
+  var b = $("rewindStripDiary"); if(b) b.innerHTML = rewindStripHtml("Diary");
+  bindRewind("Hub"); bindRewind("Diary");
+}
+function bindRewind(suffix){
+  var r = $("rewindRange" + suffix);
+  if(!r || !r.addEventListener) return;
+  r.addEventListener("input", function(){
+    var nights = watchedNights(currentPlayerId());
+    var n = nights[Number(r.value) || 0];
+    var p = $("rewindPreview" + suffix);
+    if(n && p) p.textContent = rewindPreviewText(n);
+  });
+}
+function rewindGo(suffix){
+  var r = $("rewindRange" + suffix);
+  var nights = watchedNights(currentPlayerId());
+  var n = nights[r ? (Number(r.value) || 0) : (nights.length - 1)];
+  if(!n) return;
+  goNight(n.set, n.day);
 }
 
 /* ---------- hamburger drawer (left) ----------
@@ -3683,7 +3922,7 @@ function renderCalendar(){
     var swapped = isSwapped(pid, f.day);
     var shown = swapped ? f.alt : f;
     var isTonight = (t.set === "dec" && n.getFullYear() === 2026 && n.getMonth() === 11 && f.day === t.day);
-    html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '">' +
+    html += '<div class=\"card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '\" data-day=\"' + f.day + '\">' +
       posterHtml(shown.title, shown.year, false) +
       '<div class="day" style="margin-top:8px">Dec ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
       (isSaturdayNight("dec", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
@@ -3716,7 +3955,7 @@ function renderJanuary(){
     var swapped = isJanSwapped(pid, f.day);
     var shown = swapped ? f.alt : f;
     var isTonight = (t.set === "jan" && n.getFullYear() === 2027 && n.getMonth() === 0 && f.day === t.day);
-    html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '">' +
+    html += '<div class=\"card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '\" data-day=\"' + f.day + '\">' +
       posterHtml(shown.title, shown.year, false) +
       '<div class="day" style="margin-top:8px">Jan ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
       (isSaturdayNight("jan", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
@@ -3839,7 +4078,7 @@ function renderDiary(){
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
   items = items.filter(diaryFilterMatches);
   var box = $("diaryList");
-  if(!items.length){ box.innerHTML = '<p class="muted">' + (diaryFilterText || diaryFilterStars ? 'No check-ins match that filter. Clear the search or pick Any stars.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
+  if(!items.length){ box.innerHTML = '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
   var html = photoWallHtml(pid, items);
   items.forEach(function(it){
     var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
@@ -4240,6 +4479,8 @@ function renderAll(){
   renderLeaderboard();
   renderCalendar();
   renderJanuary();
+  renderMoodRow();
+  applyMonthsMood();
   renderMonthStrip();
   renderNightPickers();
   applyMonthTheme(currentMonth);
@@ -4251,11 +4492,12 @@ function renderAll(){
   renderSnackdex();
   renderAwards();
   renderDiary();
+  renderRewindStrips();
   if(currentScreen === "film" && filmSet) renderFilm(filmSet, filmDay);
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -4305,6 +4547,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
   if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
+  if(t.hasAttribute("data-channel-surf")){ channelSurf(); return; }
+  if(t.hasAttribute("data-mood")){ setMonthsMood(t.getAttribute("data-mood") || ""); return; }
+  if(t.hasAttribute("data-rewind-go")){ rewindGo(t.getAttribute("data-rewind-go") || "Hub"); return; }
   if(t.hasAttribute("data-month-step")){ monthStep(Number(t.getAttribute("data-month-step"))); return; }
   if(t.hasAttribute("data-jump-night")){ var j = (t.getAttribute("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
   if(t.hasAttribute("data-goto-about")){ showScreen("game"); var ab = $("about"); if(ab && ab.scrollIntoView) ab.scrollIntoView(); return; }
@@ -4475,10 +4720,11 @@ $("importFile").addEventListener("change", function(){
 $("diaryViewer").addEventListener("change", renderDiary);
 $("diarySearch").addEventListener("input", function(){ diaryFilterText = $("diarySearch").value.trim().toLowerCase(); renderDiary(); });
 $("diaryStars").addEventListener("change", function(){ diaryFilterStars = Number($("diaryStars").value || 0); renderDiary(); });
+$("diaryMood").addEventListener("change", function(){ diaryFilterMood = $("diaryMood").value || ""; renderDiary(); });
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -4489,6 +4735,8 @@ var routedFilm = applyFilmHash();
 if(!routedFilm) applyNightHash();
 loadPlayers();
 renderAll();
+premiereCheck();
+holidayEggs();
 if(routedFilm) openFilm(filmSet, filmDay);
 syncInit();
 window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
@@ -4506,6 +4754,8 @@ $("drawerBackdrop").addEventListener("click", closeDrawer);
 $("lightboxClose").addEventListener("click", closeLightbox);
 $("lightbox").addEventListener("click", function(e){ if(e.target === $("lightbox")) closeLightbox(); });
 $("drawerCloseBtn").addEventListener("click", closeDrawer);
+$("premiereGoBtn").addEventListener("click", function(){ var s = premiereSet || tonightSet().set; closePremiere(); showScreen("months"); showMonth(s); });
+$("premiereLaterBtn").addEventListener("click", closePremiere);
 var drawerEl = $("drawer");
 if(drawerEl){
   var drawerTouchX = null;
