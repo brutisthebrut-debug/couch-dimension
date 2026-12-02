@@ -256,6 +256,10 @@ footer li{margin:4px 0}
 .checkin-as .btn{margin-left:8px}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
+/* ---------- v2 phase 3: camera filters and movie overlays ---------- */
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
+.filter-btn.on{background:var(--pink);color:#fff}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -417,6 +421,7 @@ footer li{margin:4px 0}
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
   <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
+    <p>Pick a filter and a frame before you shoot and the saved photo or video keeps it. On an older browser the preview shows the effect but the saved file comes out plain, and the sheet says so.</p>
   <h3>Deleting and removing players</h3>
   <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
   <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
@@ -447,6 +452,23 @@ footer li{margin:4px 0}
       <button type="button" class="btn blue media-big" id="recStartBtn">&#127909; Record video</button>
       <button type="button" class="btn ghost media-big hidden" id="recStopBtn">Stop (30 sec max)</button>
     </div>
+    <label style="margin-top:12px">Make it goofy</label>
+    <p class="muted small">Pick a filter and a frame. The preview shows what you get, and the saved photo or video keeps it.</p>
+    <div class="filter-row" role="group" aria-label="Camera filter">
+      <button type="button" class="filter-btn on" data-filter="">None</button>
+      <button type="button" class="filter-btn" data-filter="noir">Noir</button>
+      <button type="button" class="filter-btn" data-filter="technicolor">Technicolor</button>
+      <button type="button" class="filter-btn" data-filter="drivein">Drive-In Sepia</button>
+      <button type="button" class="filter-btn" data-filter="vhs">VHS</button>
+      <button type="button" class="filter-btn" data-filter="popcorn">Popcorn Glow</button>
+    </div>
+    <div class="filter-row" role="group" aria-label="Movie overlay">
+      <button type="button" class="filter-btn on" data-overlay="">None</button>
+      <button type="button" class="filter-btn" data-overlay="clapper">Clapperboard</button>
+      <button type="button" class="filter-btn" data-overlay="strip">Film strip</button>
+      <button type="button" class="filter-btn" data-overlay="marquee">Marquee</button>
+    </div>
+    <p class="muted small" id="filterNote"></p>
     <div id="photoPreview"></div>
     <p class="muted small" id="recStatus">Recorded in this browser, then uploaded with your check-in.</p>
     <video id="recPreview" playsinline muted class="hidden"></video>
@@ -2462,7 +2484,7 @@ var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 function openCheckin(set, day, mediaFocus){
   checkinSet = set;
   checkinDay = day;
-  pendingPhoto = null; pendingVideo = null;
+  pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null;
   var pid = currentPlayerId();
   var f, entry, swapped, shown;
   if(set === "jan"){
@@ -2492,6 +2514,7 @@ function openCheckin(set, day, mediaFocus){
   $("recStatus").textContent = "Recorded in this browser. Nothing uploads anywhere.";
   $("checkinMeta").textContent = entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.";
   $("deleteCheckinBtn").classList.toggle("hidden", !entry);
+  renderMediaPickers();
   $("checkinModal").classList.add("open");
   if(mediaFocus){
     var ms = $("mediaSection");
@@ -2534,6 +2557,114 @@ function renderStars(){
     })(i);
   }
 }
+/* ---------- camera filters and movie overlays (v2 phase 3) ----------
+   Five filters, three frames, picked in the check-in sheet. Photos bake
+   the filter and frame into the JPEG at encode time. Video runs the camera
+   through a hidden canvas (720p max) and records the canvas stream plus
+   the microphone, so the filter can even change mid-recording. On a
+   browser without canvas filter support the preview shows the effect with
+   a CSS filter but the saved file comes out plain, and the sheet says so.
+   On a browser without canvas.captureStream the video records the raw
+   stream and the sheet says so. */
+var FILTERS = {
+  noir: { label: "Noir", css: "grayscale(1) contrast(1.25) brightness(1.02)" },
+  technicolor: { label: "Technicolor", css: "saturate(1.9) contrast(1.12) brightness(1.05)" },
+  drivein: { label: "Drive-In Sepia", css: "sepia(0.85) contrast(1.05) brightness(1.03)" },
+  vhs: { label: "VHS", css: "saturate(0.65) contrast(1.15) brightness(1.1) hue-rotate(-8deg)" },
+  popcorn: { label: "Popcorn Glow", css: "saturate(1.35) brightness(1.12) sepia(0.22)" }
+};
+var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee" };
+var mediaFilter = "", mediaOverlay = "";
+var pendingPhotoSrc = null;
+var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
+function filterCss(){ return mediaFilter && FILTERS[mediaFilter] ? FILTERS[mediaFilter].css : ""; }
+function canvasFilterSupported(){
+  try { var c = document.createElement("canvas"); var x = c.getContext("2d"); return !!(x && ("filter" in x)); } catch(e){ return false; }
+}
+function canvasCaptureSupported(){
+  try { var c = document.createElement("canvas"); return !!(c.captureStream); } catch(e){ return false; }
+}
+function applyFilterPreview(){
+  if(canvasFilterSupported()) return;
+  var css = filterCss();
+  var pv = $("recPreview"); if(pv) pv.style.filter = css;
+  var pb = $("recPlayback"); if(pb) pb.style.filter = css;
+  var pp = $("photoPreview"); if(pp){ var img = pp.querySelector("img"); if(img) img.style.filter = css; }
+}
+function updateFilterNote(){
+  var n = $("filterNote");
+  if(!n) return;
+  if(!mediaFilter && !mediaOverlay){ n.textContent = ""; return; }
+  if(canvasFilterSupported() && canvasCaptureSupported()){ n.textContent = "Saved with the filter and frame baked in."; return; }
+  if(canvasFilterSupported()){ n.textContent = "Photos keep the filter and frame. Video on this browser records plain."; return; }
+  n.textContent = "This browser shows the filter in the preview, but the saved photo or video comes out plain.";
+}
+function renderMediaPickers(){
+  try {
+    document.querySelectorAll("[data-filter]").forEach(function(b){ b.classList.toggle("on", (b.getAttribute("data-filter") || "") === mediaFilter); });
+    document.querySelectorAll("[data-overlay]").forEach(function(b){ b.classList.toggle("on", (b.getAttribute("data-overlay") || "") === mediaOverlay); });
+  } catch(e){}
+  updateFilterNote();
+  applyFilterPreview();
+}
+function setMediaFilter(id){
+  mediaFilter = (id && FILTERS[id]) ? id : "";
+  renderMediaPickers();
+  if(pendingPhotoSrc) reencodePendingPhoto();
+}
+function setMediaOverlay(id){
+  mediaOverlay = (id && OVERLAYS[id]) ? id : "";
+  renderMediaPickers();
+  if(pendingPhotoSrc) reencodePendingPhoto();
+}
+function reencodePendingPhoto(){
+  if(!pendingPhotoSrc) return;
+  fileToJpegBlob(pendingPhotoSrc).then(function(blob){
+    pendingPhoto = blob;
+    var url = URL.createObjectURL(blob);
+    $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
+  }).catch(function(err){ toast(err.message); });
+}
+function drawOverlay(ctx, w, h, overlay, title, label){
+  if(!overlay || !ctx) return;
+  ctx.save();
+  if(overlay === "clapper"){
+    var bh = Math.max(34, Math.round(h * 0.09));
+    ctx.fillStyle = "#141414"; ctx.fillRect(0, 0, w, bh);
+    var i;
+    for(i = 0; i < 8; i++){
+      ctx.fillStyle = (i % 2 === 0) ? "#fff" : "#e10600";
+      ctx.save(); ctx.translate(i * (w / 8), 0); ctx.transform(1, 0, -0.35, 1, 0, 0); ctx.fillRect(0, 0, w / 8, bh * 0.55); ctx.restore();
+    }
+    ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(bh * 0.42)) + "px system-ui, sans-serif"; ctx.textBaseline = "middle";
+    ctx.fillText((title || "").slice(0, 28), 10, bh * 0.76);
+    if(label){ ctx.textAlign = "right"; ctx.fillText(label, w - 10, bh * 0.76); ctx.textAlign = "left"; }
+  } else if(overlay === "strip"){
+    var sw = Math.max(22, Math.round(w * 0.07));
+    ctx.fillStyle = "rgba(20,20,20,0.92)";
+    ctx.fillRect(0, 0, sw, h); ctx.fillRect(w - sw, 0, sw, h);
+    ctx.fillStyle = "#fff";
+    var hole = Math.max(10, Math.round(sw * 0.55)), gap = hole + 8, y;
+    for(y = 6; y + hole < h; y += gap){ ctx.fillRect((sw - hole) / 2, y, hole, hole * 0.7); ctx.fillRect(w - sw + (sw - hole) / 2, y, hole, hole * 0.7); }
+  } else if(overlay === "marquee"){
+    var mh = Math.max(30, Math.round(h * 0.08));
+    ctx.fillStyle = "#e10600"; ctx.fillRect(0, 0, w, mh);
+    ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(13, Math.round(mh * 0.55)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("NOW SHOWING", w / 2, mh / 2 + 1); ctx.textAlign = "left";
+    var d;
+    for(d = 0; d < w; d += 24){ ctx.beginPath(); ctx.arc(d + 12, mh - 4, 3, 0, 6.284); ctx.fill(); }
+  }
+  ctx.restore();
+}
+function mediaOverlayTitle(){
+  if(checkinDay == null) return "";
+  var f = checkinSet === "jan" ? JAN_FILMS[checkinDay-1] : FILMS[checkinDay-1];
+  if(!f) return "";
+  var swapped = checkinSet === "jan" ? isJanSwapped(currentPlayerId(), checkinDay) : isSwapped(currentPlayerId(), checkinDay);
+  return (swapped ? f.alt : f).title;
+}
+function mediaOverlayLabel(){ return checkinDay == null ? "" : ((checkinSet === "jan" ? "Jan " : "Dec ") + checkinDay); }
+
 function fileToJpegBlob(file){
   return new Promise(function(res, rej){
     var img = new Image();
@@ -2544,7 +2675,11 @@ function fileToJpegBlob(file){
       w = Math.round(w * s); h = Math.round(h * s);
       var c = document.createElement("canvas");
       c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      var fctx = c.getContext("2d");
+      if(canvasFilterSupported() && filterCss()){ try { fctx.filter = filterCss(); } catch(e){} }
+      fctx.drawImage(img, 0, 0, w, h);
+      try { fctx.filter = "none"; } catch(e){}
+      drawOverlay(fctx, w, h, mediaOverlay, mediaOverlayTitle(), mediaOverlayLabel());
       URL.revokeObjectURL(url);
       c.toBlob(function(b){ b ? res(b) : rej(new Error("could not encode photo")); }, "image/jpeg", 0.85);
     };
@@ -2554,6 +2689,10 @@ function fileToJpegBlob(file){
 }
 function stopRecording(silent){
   if(recTimer){ clearTimeout(recTimer); recTimer = null; }
+  if(recRaf){ try { cancelAnimationFrame(recRaf); } catch(e){} recRaf = 0; }
+  if(recCanvasStream){ recCanvasStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); recCanvasStream = null; }
+  if(recVideoEl){ try { recVideoEl.pause(); } catch(e){} recVideoEl.srcObject = null; recVideoEl = null; }
+  recCanvas = null; recCanvasCtx = null;
   if(mediaRecorder && mediaRecorder.state !== "inactive"){ try { mediaRecorder.stop(); } catch(e){} }
   if(mediaStream){ mediaStream.getTracks().forEach(function(t){ t.stop(); }); mediaStream = null; }
   var pv = $("recPreview");
@@ -2711,7 +2850,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-month-step],[data-jump-night],[data-goto-about]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2740,6 +2879,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-snack-attack")){ snackRain(16); return; }
+  if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
+  if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-month-step")){ monthStep(Number(t.getAttribute("data-month-step"))); return; }
   if(t.hasAttribute("data-jump-night")){ var j = (t.getAttribute("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
@@ -2822,6 +2963,7 @@ $("deleteCheckinBtn").addEventListener("click", function(){
 $("photoInput").addEventListener("change", function(){
   var file = $("photoInput").files && $("photoInput").files[0];
   if(!file) return;
+  pendingPhotoSrc = file;
   fileToJpegBlob(file).then(function(blob){
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
@@ -2833,11 +2975,45 @@ $("recStartBtn").addEventListener("click", function(){
   navigator.mediaDevices.getUserMedia({ video:true, audio:true }).then(function(stream){
     mediaStream = stream;
     var pv = $("recPreview");
-    pv.srcObject = stream;
+    var useCanvas = canvasCaptureSupported() && canvasFilterSupported();
+    var recStream = stream;
+    if(useCanvas){
+      try {
+        var vt = stream.getVideoTracks()[0];
+        var st = (vt && vt.getSettings) ? vt.getSettings() : {};
+        var vw = st.width || 640, vh = st.height || 480;
+        var sc = Math.min(1, 720 / Math.max(vw, vh));
+        recCanvas = document.createElement("canvas");
+        recCanvas.width = Math.max(2, Math.round(vw * sc / 2) * 2);
+        recCanvas.height = Math.max(2, Math.round(vh * sc / 2) * 2);
+        recCanvasCtx = recCanvas.getContext("2d");
+        recVideoEl = document.createElement("video");
+        recVideoEl.muted = true;
+        recVideoEl.playsInline = true;
+        recVideoEl.srcObject = stream;
+        recVideoEl.play().catch(function(){});
+        var drawFrame = function(){
+          if(!mediaStream || !recCanvasCtx) return;
+          var ctx = recCanvasCtx;
+          var css = filterCss();
+          try { ctx.filter = css || "none"; } catch(e){}
+          ctx.drawImage(recVideoEl, 0, 0, recCanvas.width, recCanvas.height);
+          try { ctx.filter = "none"; } catch(e){}
+          drawOverlay(ctx, recCanvas.width, recCanvas.height, mediaOverlay, mediaOverlayTitle(), mediaOverlayLabel());
+          recRaf = requestAnimationFrame(drawFrame);
+        };
+        drawFrame();
+        recCanvasStream = recCanvas.captureStream(30);
+        recStream = new MediaStream(recCanvasStream.getVideoTracks().concat(stream.getAudioTracks()));
+        pv.srcObject = recCanvasStream;
+      } catch(err){ useCanvas = false; recStream = stream; pv.srcObject = stream; }
+    } else {
+      pv.srcObject = stream;
+    }
     pv.classList.remove("hidden");
     pv.play().catch(function(){});
     recChunks = [];
-    try { mediaRecorder = new MediaRecorder(stream); }
+    try { mediaRecorder = new MediaRecorder(recStream); }
     catch(err){ $("recStatus").textContent = "Video recording is not available in this browser. A photo reaction still counts."; stopRecording(true); return; }
     mediaRecorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) recChunks.push(ev.data); };
     mediaRecorder.onstop = function(){
@@ -2847,7 +3023,7 @@ $("recStartBtn").addEventListener("click", function(){
       var pb = $("recPlayback");
       pb.src = url;
       pb.classList.remove("hidden");
-      $("recStatus").textContent = "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it.";
+      $("recStatus").textContent = "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it." + (useCanvas ? "" : ((mediaFilter || mediaOverlay) ? " This browser recorded it plain; the filter shows in the preview only." : ""));
     };
     mediaRecorder.start();
     $("recStartBtn").classList.add("hidden");

@@ -258,7 +258,7 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   snack field on new check-ins, old snack fields still syncing and
   rendering, and snack rain firing and respecting reduced motion).
 
-## Version 2 (December 2026, four phases, Daniel approved all of it)
+## Version 2 (December 2026, seven phases, Daniel approved all of it)
 
 Data safety, every phase: the file holds code only. All progress lives in
 the cloud (Firestore check-ins, players, comments; Storage photos and
@@ -270,6 +270,21 @@ backup of index.html and README.md is taken before Phase 1
 `~/workspace/christmas-movies/`), and every phase starts from the previous
 phase's verified file. Films and ratings are verified byte-identical to
 that backup after every phase.
+
+Brand rule (Daniel, Dec 1): every month gets its own independent crazy
+view, and every film page gets its own little world, all under one brand:
+over the top, vibrant, wildly vivid colors, Pee-wee's Playhouse goofy 90s
+and 80s Memphis. June rainbows and October dark are not exceptions, they
+are the pattern. Each month's view is its own world with its own colors,
+shapes, and dumb tricks, but every one of them uses the same language:
+loud vivid color, thick Memphis shapes, hard shadows, playful 80s and 90s
+goofiness, never muted, never minimal, never corporate. A month view
+should be recognizable as Couch Dimension at a glance and unmistakable
+as its own month at a second glance. Same rule for the per-film pages.
+June is Pride Month: the June films are queer-related and the entire
+June view is rainbows. October keeps the horror marathon and the
+October view goes dark with animated Halloween touches throughout.
+This lands with the month-view work in Phase 7.
 
 ### Phase 1: mobile-first pass and left hamburger drawer (live)
 
@@ -335,5 +350,24 @@ that backup after every phase.
   state so they always agree. The per-player checkmarks on the night
   view still name who watched the main or the alternate. Build:
   `build-v2p2-toggle.py`. Harness: `validate-v2.js` section 11.
+
+### Phase 3: camera filters and movie overlays (live)
+
+- Make it goofy, in the check-in sheet: five camera filters (Noir,
+  Technicolor, Drive-In Sepia, VHS, Popcorn Glow) and three movie
+  overlays (Clapperboard, Film strip, Marquee), picked before you shoot.
+  The preview shows what you get, and the saved photo or video keeps it.
+- Photos bake the filter and frame into the JPEG at encode time (canvas,
+  ctx.filter plus overlay drawing). Changing the filter after picking a
+  photo re-encodes it from the original file, so the preview always
+  matches the saved photo.
+- Video runs the camera through a hidden canvas (720p max) and records
+  the canvas stream plus the microphone track, so the filter and frame
+  draw onto every frame and can even change mid-recording.
+- Honest fallback: on a browser without canvas filter support the preview
+  shows the effect with a CSS filter but the saved file comes out plain,
+  and the sheet says so. On a browser without canvas.captureStream the
+  video records the raw stream and the sheet says so.
+- Build: `build-v2p3.py`. Harness: `validate-v2.js` section 13.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
