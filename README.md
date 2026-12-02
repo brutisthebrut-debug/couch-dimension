@@ -774,4 +774,60 @@ This lands with the month-view work in Phase 7.
   same way December and January films do.
 - Build: `build-v2p19.py`. Harness: `validate-v2.js` section 29.
 
+### Phase 20: Safety and trust
+
+- The app now treats every delete as a tombstone, never an erasure:
+  deleting a check-in or a player marks the cloud copy deleted
+  (deleted: true) instead of deleting the document, and the other
+  device sees the tombstone and drops its local copy too. No Firestore
+  .delete() call is left in the page; the only deletes are local
+  IndexedDB media blobs. This also fixes the old gap where a delete on
+  one device never reached the other.
+- The locked rules are written and verified offline, ready to paste:
+  firestore.rules and storage.rules in the build folder, wired into
+  firebase.json. Firestore: reads stay open, writes must match the
+  exact shape the app writes (check-ins, players, comments, presence,
+  duels, push tokens), deletes are denied everywhere, tombstones can
+  never be edited or brought back, check-in identity fields can never
+  change, player names never change, push token reads are denied.
+  Storage: uploads only under reactions/{player}/{month}/{day}/{timestamp}.jpg
+  or .webm, under 50 MB, content type matching the extension; deletes
+  denied; listing open so the orphan report can run.
+- The rules are NOT live yet: they go live when Daniel pastes them into
+  the Firebase console (Firestore Database, Rules, and Storage, Rules,
+  then Publish), which no agent can do from here. The About section
+  says so plainly until then, and the link should stay between the two
+  players until the lock is on. The budget alert is the same kind of
+  console step: Cloud console, Billing, Budgets and alerts, a budget
+  for the couch-dimension project (for example $10 a month) with
+  alerts at 50, 90, and 100 percent to brutisthebrut@gmail.com. The
+  50 MB per-file cap bounds a single upload, but nothing caps the
+  total until the alert is set.
+- The orphan report lives in About: Check for orphaned files lists
+  every file in cloud storage with no diary entry pointing at it,
+  grouped into uploaded but never linked and left over from a deleted
+  check-in. Read-only, it deletes nothing and shows the first 50 of
+  each group.
+- Imported diary entries now warn in the Diary: viewing an imported
+  player shows "Imported snapshot: these nights live only on this
+  device. They do not sync to the cloud." A player added while offline
+  is marked "offline, not synced yet" in the menu until their add
+  reaches the cloud.
+- Small gap fixed along the way: February comments were written to the
+  cloud but dropped on read, because the comment merge only accepted
+  December and January. February comments now land.
+- Rules verified offline against the local emulators (test-rules.js):
+  legit writes from both players pass, attacker writes fail, 46
+  checks, all 46 pass. The emulator run needs firebase-tools 15.37.0
+  and Java 21 on the machine; neither is installed system-wide, the
+  test used a local copy in ~/workspace/.phase20-emu/. On this machine
+  the Firestore emulator also needs -Djava.net.preferIPv4Stack=true
+  (JAVA_TOOL_OPTIONS) or every document op fails with 503, because
+  localhost resolves to IPv6 first and the emulator's internal backend
+  is IPv4 only. The first version of the rules failed this test: the
+  recursive helpers are not allowed in Firestore rules, so they were
+  rewritten as per-index checks.
+- Build: `build-v2p20.py`. Harness: `validate-v2.js` section 30.
+  Rules: `firestore.rules`, `storage.rules`. Test: `test-rules.js`.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

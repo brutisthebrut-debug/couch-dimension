@@ -754,8 +754,14 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Month themes</h3>
   <p>Every month has its own look. December is Christmas, January is bleak and weird, February is romance, June is Pride Month with rainbows everywhere, October goes dark with fog and bats. The look changes with the month, the same loud Memphis language underneath. The month toy button on the Months screen does one goofy thing for the current month.</p>
   <h3>Deleting and removing players</h3>
-  <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
-  <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
+  <p>Deleting a check-in removes the diary entry and the local media. The cloud copy of the check-in is kept, marked deleted, so the other device sees it go too and nothing is ever truly erased. The cloud copies of a photo or video stay in Storage.</p>
+  <p>Tap the × next to a player to remove them. That removes them from the game and marks their check-ins, comments, and reactions deleted everywhere. Their photos and videos stay in cloud storage.</p>
+  <h3>Safety and storage</h3>
+  <p>The cloud rules are still open right now: anyone with the project ID can read and write the diary and upload files, and the Storage bill has no budget alert yet. The locked rules are written and ready (firestore.rules and storage.rules in the build folder) and the app already follows them: deleting a check-in or a player now marks the cloud copy deleted instead of erasing it, so nothing is ever truly wiped. The rules go live when they are pasted into the Firebase console, and the budget alert is set in the Cloud console billing page. Until then, do not share the link beyond the two players.</p>
+  <p>Imported diary entries live only on the device that imported them. They do not sync to the cloud, and the Diary says so when you are viewing one. A player added while offline stays marked offline in the menu until their add reaches the cloud.</p>
+  <p><button class="btn small" id="orphanBtn">Check for orphaned files</button></p>
+  <p class="muted small" id="orphanStatus">Orphaned files are photos and videos in cloud storage with no diary entry pointing at them, usually left over from a deleted check-in. This check only lists them, it deletes nothing.</p>
+  <div id="orphanList"></div>
   <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </section>
 </div>
@@ -4305,7 +4311,19 @@ function syncApplyComments(docs){
   var changed = false;
   docs.forEach(function(doc){
     var c = doc.data();
-    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null || !c.text) return;
+    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan" && c.set !== "feb") || c.day == null) return;
+    /* A tombstone means the comment was deleted on another device.
+       Pull it out of the cache too, so a delete reaches everywhere. */
+    if(c.deleted){
+      var ck = commentKey(c.set, c.day);
+      if(commentsCache[ck]){
+        var before = commentsCache[ck].length;
+        commentsCache[ck] = commentsCache[ck].filter(function(x){ return x.id !== doc.id; });
+        if(commentsCache[ck].length !== before) changed = true;
+      }
+      return;
+    }
+    if(!c.text) return;
     if(!playerById(c.playerId)) return;
         var k = commentKey(c.set, c.day);
         if(!commentsCache[k]) commentsCache[k] = [];
@@ -4367,6 +4385,110 @@ function syncFlushComment(item){
     syncDb.collection("comments").add(c).then(function(){ syncQueueRemove(item.pid, item.set, item.day, "comment", item.cid); }).catch(function(){});
   } catch(e){}
 }
+
+/* ---------- Phase 20: orphan report ----------
+   Read-only: lists the files under reactions/ in cloud storage and
+   compares them against every photo and video URL the cloud and local
+   diaries know. A file with no diary entry pointing at it is an
+   orphan, usually left over from a deleted check-in (photos stay in
+   Storage on purpose). This lists them so cleanup is a decision,
+   never a surprise. It deletes nothing. */
+function storagePathFromUrl(url){
+  if(!url || typeof url !== "string") return "";
+  var i = url.indexOf("/o/");
+  if(i < 0) return "";
+  var rest = url.slice(i + 3);
+  var q = rest.indexOf("?");
+  if(q >= 0) rest = rest.slice(0, q);
+  try { return decodeURIComponent(rest); } catch(e){ return rest; }
+}
+function orphanClassify(listedPaths, expectedPaths, checkinKeys){
+  var out = { total: 0, leftover: [], unlinked: [] };
+  var seen = {};
+  listedPaths.forEach(function(p){
+    if(seen[p] || expectedPaths[p]) return;
+    seen[p] = true;
+    out.total++;
+    var parts = String(p).split("/");
+    var key = parts.length >= 4 ? (parts[1] + "__" + parts[2] + "__" + parts[3]) : "";
+    if(key && checkinKeys[key]) out.unlinked.push(p);
+    else out.leftover.push(p);
+  });
+  return out;
+}
+function orphanExpectedPaths(){
+  var expected = {};
+  function addUrl(u){ var p = storagePathFromUrl(u); if(p) expected[p] = true; }
+  (lastCheckinsDocs || []).forEach(function(doc){
+    var c = doc.data ? doc.data() : null;
+    if(!c) return;
+    addUrl(c.photoUrl); addUrl(c.videoUrl);
+  });
+  ["dec", "jan", "feb"].forEach(function(set){
+    var all = set === "jan" ? loadDiaryJanAll() : (set === "feb" ? loadDiaryFebAll() : loadDiaryAll());
+    Object.keys(all).forEach(function(pid){
+      Object.keys(all[pid] || {}).forEach(function(day){
+        var e = all[pid][day];
+        if(e){ addUrl(e.photoUrl); addUrl(e.videoUrl); }
+      });
+    });
+  });
+  return expected;
+}
+function orphanCheckinKeys(){
+  var keys = {};
+  (lastCheckinsDocs || []).forEach(function(doc){
+    var c = doc.data ? doc.data() : null;
+    if(c && c.playerId && c.set && c.day != null) keys[c.playerId + "__" + c.set + "__" + c.day] = true;
+  });
+  ["dec", "jan", "feb"].forEach(function(set){
+    var all = set === "jan" ? loadDiaryJanAll() : (set === "feb" ? loadDiaryFebAll() : loadDiaryAll());
+    Object.keys(all).forEach(function(pid){
+      Object.keys(all[pid] || {}).forEach(function(day){ keys[pid + "__" + set + "__" + day] = true; });
+    });
+  });
+  return keys;
+}
+function runOrphanReport(){
+  var status = $("orphanStatus"), list = $("orphanList");
+  if(!syncStorage){
+    if(status) status.textContent = "Storage is not connected right now. Try again when you are back online.";
+    return;
+  }
+  if(status) status.textContent = "Checking cloud storage...";
+  if(list) list.innerHTML = "";
+  var found = [];
+  function listPrefix(r){
+    return r.listAll().then(function(res){
+      (res.items || []).forEach(function(it){ found.push(it.fullPath); });
+      var subs = (res.prefixes || []).map(function(p){ return listPrefix(p); });
+      return Promise.all(subs);
+    });
+  }
+  listPrefix(syncStorage.ref("reactions")).then(function(){
+    var rep = orphanClassify(found, orphanExpectedPaths(), orphanCheckinKeys());
+    var html = "";
+    if(!rep.total){
+      html = '<p class="muted small">No orphaned files. Every file in cloud storage has a diary entry.</p>';
+    } else {
+      html = '<p><b>' + rep.total + ' orphaned file' + (rep.total === 1 ? '' : 's') + '.</b> Nothing was deleted.</p>';
+      if(rep.unlinked.length){
+        html += '<p class="muted small">Uploaded but never linked to a check-in (' + rep.unlinked.length + '):</p><ul class="small">' +
+          rep.unlinked.slice(0, 50).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>';
+      }
+      if(rep.leftover.length){
+        html += '<p class="muted small">Left over from a deleted check-in (' + rep.leftover.length + '):</p><ul class="small">' +
+          rep.leftover.slice(0, 50).map(function(p){ return '<li>' + esc(p) + '</li>'; }).join("") + '</ul>';
+      }
+      if(rep.total > 50) html += '<p class="muted small">Showing the first 50 of each group.</p>';
+    }
+    if(status) status.textContent = "";
+    if(list) list.innerHTML = html;
+  }).catch(function(){
+    if(status) status.textContent = "The storage check did not finish. Try again in a moment.";
+  });
+}
+
 function commentsHtml(set, day){
   var list = commentsCache[commentKey(set, day)] || [];
   var html = '<h3>Talk about it</h3>';
@@ -4559,9 +4681,13 @@ function syncPush(pid, set, day){
     .then(function(){ syncQueueRemove(pid, set, day, "set"); return "ok"; })
     .catch(function(){ syncQueueAdd(pid, set, day, "set"); return "failed"; });
 }
+/* Deletes are tombstones now, never erasures: the check-in doc stays
+   in the cloud marked deleted, so a delete can never wipe the year, and
+   the other device sees the tombstone and drops its local copy too. The
+   locked rules (firestore.rules, Phase 20) deny deletes outright. */
 function syncDelete(pid, set, day){
   if(!syncDb){ syncQueueAdd(pid, set, day, "delete"); return; }
-  syncDb.collection("checkins").doc(syncDocId(pid, set, day)).delete()
+  syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set({ deleted: true }, { merge: true })
     .then(function(){ syncQueueRemove(pid, set, day, "delete"); })
     .catch(function(){ syncQueueAdd(pid, set, day, "delete"); });
 }
@@ -4592,6 +4718,19 @@ function syncApplyCheckins(docs){
     var c = doc.data();
     if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan" && c.set !== "feb") || c.day == null) return;
     if(!playerById(c.playerId)) return;
+    /* A tombstone means the check-in was deleted on another device.
+       Drop the local copy too, so a delete reaches everywhere, and
+       forget any local media blobs for the night. */
+    if(c.deleted){
+      var tstore = c.set === "jan" ? allJ : (c.set === "feb" ? allF : all);
+      if(tstore[c.playerId] && tstore[c.playerId][c.day]){
+        delete tstore[c.playerId][c.day];
+        changed = true;
+        idbDel(mediaStoreKey(c.playerId, c.set, c.day, "photo"));
+        idbDel(mediaStoreKey(c.playerId, c.set, c.day, "video"));
+      }
+      return;
+    }
     var store = c.set === "jan" ? allJ : (c.set === "feb" ? allF : all);
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
@@ -4654,6 +4793,7 @@ function syncApplyPlayers(docs){
   docs.forEach(function(doc){
     var d = doc.data();
     if(!d || !d.name) return;
+    if(d.deleted) return;
     if(!local.some(function(p){ return p.id === doc.id; })){ local.push({ id: doc.id, name: d.name }); changed = true; }
   });
   if(changed){
@@ -4671,7 +4811,7 @@ function syncApplyPlayers(docs){
      offline and have not reached the cloud yet. */
   if(playersPushDone && docs.length){
     var cloudIds = {};
-    docs.forEach(function(doc){ cloudIds[doc.id] = true; });
+    docs.forEach(function(doc){ var dd = doc.data ? doc.data() : null; if(dd && !dd.deleted) cloudIds[doc.id] = true; });
     var gone = loadPlayers().filter(function(p){ return !p.imported && !cloudIds[p.id] && !hasPendingAddPlayer(p.id); });
     if(gone.length){
       gone.forEach(function(p){ purgePlayerLocal(p.id); });
@@ -4685,7 +4825,7 @@ function syncApplyPlayers(docs){
 function syncPushPlayers(){
   if(!syncDb) return Promise.resolve(false);
   var inSnap = {};
-  lastPlayersDocs.forEach(function(d){ inSnap[d.id] = true; });
+  lastPlayersDocs.forEach(function(d){ var dd = d.data ? d.data() : null; if(dd && !dd.deleted) inSnap[d.id] = true; });
   /* Push everyone while no roster has been seen yet (fresh cloud) or the
      roster is empty. Once a roster exists, push only the players it
      knows, players added on this device in this session, and players
@@ -4711,9 +4851,10 @@ function syncPushPlayers(){
 
 /* ---------- remove a player, everywhere ----------
    Local purge (players list, both diaries, swaps, imports, queued sync
-   items, comment cache, local media blobs) plus cloud deletes (players
-   doc, that player's check-in docs, their comments). Cloud media files
-   are left in Storage, the same as when a check-in is deleted. */
+   items, comment cache, local media blobs) plus cloud tombstones
+   (players doc, that player's check-in docs, their comments, all marked
+   deleted, never erased). Cloud media files are left in Storage, the
+   same as when a check-in is deleted. */
 var pendingRemoveId = null;
 function syncQueueRemovePlayer(pid){
   syncSavePending(syncLoadPending().filter(function(item){ return item.pid !== pid; }));
@@ -4751,12 +4892,12 @@ function purgePlayerLocal(pid){
 function syncDeletePlayer(pid){
   if(!syncDb){ syncQueueAdd(pid, "dec", 0, "remove-player"); return; }
   try {
-    syncDb.collection("players").doc(pid).delete().catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
+    syncDb.collection("players").doc(pid).set({ deleted: true }, { merge: true }).catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
     syncDb.collection("checkins").where("playerId", "==", pid).get().then(function(snap){
-      snap.docs.forEach(function(d){ syncDb.collection("checkins").doc(d.id).delete().catch(function(){}); });
+      snap.docs.forEach(function(d){ syncDb.collection("checkins").doc(d.id).set({ deleted: true }, { merge: true }).catch(function(){}); });
     }).catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
     syncDb.collection("comments").where("playerId", "==", pid).get().then(function(snap){
-      snap.docs.forEach(function(d){ syncDb.collection("comments").doc(d.id).delete().catch(function(){}); });
+      snap.docs.forEach(function(d){ syncDb.collection("comments").doc(d.id).set({ deleted: true }, { merge: true }).catch(function(){}); });
     }).catch(function(){ syncQueueAdd(pid, "dec", 0, "remove-player"); });
     syncQueueRemovePlayer(pid);
   } catch(e){ syncQueueAdd(pid, "dec", 0, "remove-player"); }
@@ -5017,6 +5158,7 @@ function renderProfiles(){
     var s = playerStats(p.id);
     var html = '<span class="player-wrap"><button class="player-chip' + (p.id===cur ? ' active' : '') + (p.imported ? ' imported' : '') + '" data-player="' + esc(p.id) + '">' + esc(p.name) +
       '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span>' + (presenceIsHere(p.id) && p.id !== cur ? ' <span class="presence-dot" title="Here now"></span>' : '') + '</button>' +
+      ((!p.imported && hasPendingAddPlayer(p.id)) ? ' <span class="pill">offline, not synced yet</span>' : '') +
       '<button type="button" class="player-remove" data-remove-player="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">&#215;</button></span>';
     if(i < allPlayers().length - 1) html += '<span class="vs">VS</span>';
     return html;
@@ -5672,7 +5814,8 @@ function renderDiary(){
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
   items = items.filter(diaryFilterMatches);
   var box = $("diaryList");
-  if(!items.length){ box.innerHTML = '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
+  var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
+  if(!items.length){ box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
   var html = photoWallHtml(pid, items);
   items.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
@@ -5693,7 +5836,7 @@ function renderDiary(){
       '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '</div>';
   });
-  box.innerHTML = html;
+  box.innerHTML = importNote + html;
   hydrateMediaSlots(box);
   hydrateWallSlots(box);
 }
@@ -6219,6 +6362,7 @@ $("addPlayerBtn").addEventListener("click", function(){
 $("confirmRemoveBtn").addEventListener("click", function(){
   if(pendingRemoveId) removePlayer(pendingRemoveId, true);
 });
+$("orphanBtn").addEventListener("click", runOrphanReport);
 $("cancelRemoveBtn").addEventListener("click", function(){
   pendingRemoveId = null;
   $("removeModal").classList.remove("open");
