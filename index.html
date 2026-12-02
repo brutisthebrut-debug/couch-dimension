@@ -258,6 +258,21 @@ footer li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
+/* ---------- v2 phase 9: hero stills and trailer facades ----------
+   The still sits under the poster on the film page. The trailer facade
+   reuses the poster as its art (no new image host) with a play button
+   on top; tapping swaps in the youtube-nocookie embed, 16:9. */
+.film-still{margin:12px 0;text-align:center}
+.film-still img{max-width:100%;height:auto;border-radius:10px;border:3px solid var(--pink);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.film-still figcaption{margin-top:6px}
+.trailer-box{margin:14px 0}
+.trailer-facade{position:relative;display:block;width:100%;padding:0;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#111;cursor:pointer;min-height:44px}
+.trailer-facade img{width:100%;height:auto;display:block;opacity:.85}
+.trailer-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pink);color:#fff;font-weight:800;font-size:1.1rem;padding:12px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:nowrap}
+.trailer-meta{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:rgba(0,0,0,.65);color:#fff;font-size:.85rem;text-align:center}
+.trailer-frame{position:relative;width:100%;padding-top:56.25%;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#000}
+.trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 /* ---------- v2 phase 8: channel surf static, mood rows, rewind strip ----------
    Static is pure CSS, no images. The mood row sits above the calendar
    grids. Dimmed nights stay visible at low opacity so the grid keeps
@@ -696,35 +711,35 @@ footer li{margin:4px 0}
 "use strict";
 /* Data: the 31 December films, in day order, streaming verified Nov 30, 2026 on JustWatch US. */
 var FILMS = [
-{day:1, emoji:"👼🔔❄️🌟", title:"It's a Wonderful Life", year:1946, genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", emoji:"👼💌🎄", reason:"Another black-and-white Christmas miracle, gentler and more romantic.", stream:"Prime Video; free with ads on Tubi, The Roku Channel, Plex, YouTube Free; free on Kanopy, Hoopla"}},
-{day:2, emoji:"💥🔫🏢🎄", title:"Die Hard", year:1988, genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", emoji:"🔫💥🎄", reason:"Another Christmas action movie, buddy cops instead of a lone hero.", stream:"Philo; rent or buy on Apple TV, Prime Video, YouTube, Fandango at Home"}},
+{day:1, emoji:"👼🔔❄️🌟", title:"It's a Wonderful Life", year:1946, trailer:"iLR3gZrU2Xo", trailerChannel:"Paramount Movies", trailerName:"IT'S A WONDERFUL LIFE | Official Trailer | Paramount Movies", still:"https://upload.wikimedia.org/wikipedia/commons/5/52/James_Stewart_It%27s_a_Wonderful_Life_Still.jpg", genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", emoji:"👼💌🎄", reason:"Another black-and-white Christmas miracle, gentler and more romantic.", stream:"Prime Video; free with ads on Tubi, The Roku Channel, Plex, YouTube Free; free on Kanopy, Hoopla"}},
+{day:2, emoji:"💥🔫🏢🎄", title:"Die Hard", year:1988, trailer:"gYWvwkXreaI", trailerChannel:"20th Century Studios", trailerName:"Die Hard | 30th Anniversary Trailer | 20th Century FOX", genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", emoji:"🔫💥🎄", reason:"Another Christmas action movie, buddy cops instead of a lone hero.", stream:"Philo; rent or buy on Apple TV, Prime Video, YouTube, Fandango at Home"}},
 {day:3, emoji:"🐸🎩👻🎄", title:"The Muppet Christmas Carol", year:1992, genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", emoji:"🐸🐷🎄", reason:"More Muppets, more Christmas, less Dickens.", stream:"No authorized US stream, rent, or buy home (music licensing). Physical media only."}},
-{day:4, emoji:"💧😈🎄🍿", title:"Gremlins", year:1984, genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", emoji:"🎉🎄🍻", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
-{day:5, emoji:"🍝🍬🎄🗽", title:"Elf", year:2003, genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", emoji:"🎅😤🎄", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
-{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", year:2019, genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
+{day:4, emoji:"💧😈🎄🍿", title:"Gremlins", year:1984, trailer:"gd20j2Hb-0Y", trailerChannel:"Warner Bros. Entertainment", trailerName:"Gremlins | Trailer | Warner Bros. Entertainment", genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", emoji:"🎉🎄🍻", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
+{day:5, emoji:"🍝🍬🎄🗽", title:"Elf", year:2003, trailer:"14o38xfHlXc", trailerChannel:"Warner Bros. Entertainment", trailerName:"Elf | 4K Trailer | Warner Bros. Entertainment", genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", emoji:"🎅😤🎄", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
+{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", year:2019, trailer:"taE3PwurhYM", trailerChannel:"Netflix", trailerName:"Klaus | Official Trailer | Netflix", genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
 {day:7, emoji:"👓🦵🎄🔫", title:"A Christmas Story", year:1983, genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", emoji:"🦵🎄😂", reason:"Ralphie all grown up, back in the same house.", stream:"HBO Max"}},
-{day:8, emoji:"🔪🎄☎️😱", title:"Black Christmas", year:1974, genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", emoji:"🔪🎅😱", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
-{day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", year:2003, genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
+{day:8, emoji:"🔪🎄☎️😱", title:"Black Christmas", year:1974, trailer:"TbzMWFXkOaY", trailerChannel:"Arrow Video", trailerName:"Black Christmas | Official Trailer", genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", emoji:"🔪🎅😱", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
+{day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", year:2003, trailer:"r3mJrSA1x5s", trailerChannel:"STUDIOCANAL", trailerName:"LOVE ACTUALLY | Official 20th Anniversary Trailer | STUDIOCANAL", genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
 {day:10, emoji:"🎃👻🎄💀", title:"The Nightmare Before Christmas", year:1993, genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", emoji:"💀💍🦋", reason:"Burton's other macabre musical fairy tale.", stream:"No subscription home; free with ads on YouTube; rent from $2.99"}},
 {day:11, emoji:"💡🎄🦃😵", title:"National Lampoon's Christmas Vacation", year:1989, genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", emoji:"✈️🎄😬", reason:"A couple surviving four family Christmases in one day.", stream:"HBO Max, Hulu"}},
 {day:12, emoji:"📷🚂❤️🎄", title:"Carol", year:2015, genre:"Romance drama", queer:true, stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", queer:true, emoji:"🐴❤️🏳️‍🌈", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
-{day:13, emoji:"🏠🪤😱🎄", title:"Home Alone", year:1990, genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", emoji:"🏨🗽🪤", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
-{day:14, emoji:"😈⛓️🎄❄️", title:"Krampus", year:2015, genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", emoji:"🎅😈❄️", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
+{day:13, emoji:"🏠🪤😱🎄", title:"Home Alone", year:1990, trailer:"dzdpqRGA1qc", trailerChannel:"Park Circus", trailerName:"Home Alone Official Trailer", genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", emoji:"🏨🗽🪤", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
+{day:14, emoji:"😈⛓️🎄❄️", title:"Krampus", year:2015, trailer:"h6cVyoMH4QE", trailerChannel:"Legendary", trailerName:"Krampus - Official Trailer (HD)", genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", emoji:"🎅😈❄️", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
 {day:15, emoji:"✂️❄️🏰🌹", title:"Edward Scissorhands", year:1990, genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", emoji:"🖤🌹👻", reason:"Another gothic family that is weird on purpose.", stream:"Paramount+; free with ads on Pluto TV; free on Kanopy, Hoopla"}},
-{day:16, emoji:"📺👻💰🎄", title:"Scrooged", year:1988, genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", emoji:"👻⛓️🎄", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
-{day:17, emoji:"💌🏪🎄❤️", title:"The Shop Around the Corner", year:1940, genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", emoji:"💌💻🏪", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
-{day:18, emoji:"🦇🐧🎄❄️", title:"Batman Returns", year:1992, genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", emoji:"🔫🤫🎄", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
-{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", year:2020, genre:"Romantic comedy", queer:true, stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", queer:true, emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
-{day:20, emoji:"✈️🏡❤️🎄", title:"The Holiday", year:2006, genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", emoji:"🎤💛🎄", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
-{day:21, emoji:"👶🍼🌃🎄", title:"Tokyo Godfathers", year:2003, genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", emoji:"☎️🎄😵", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
-{day:22, emoji:"🎤⛄🎄✨", title:"White Christmas", year:1954, genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", emoji:"🎤🎄🕺", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
-{day:23, emoji:"🎅⚖️🎄💌", title:"Miracle on 34th Street", year:1947, genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", emoji:"🎅🏬🎄", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
+{day:16, emoji:"📺👻💰🎄", title:"Scrooged", year:1988, trailer:"3YjrsSEEreY", trailerChannel:"Paramount Movies", trailerName:"SCROOGED | Trailer | Paramount Movies", genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", emoji:"👻⛓️🎄", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
+{day:17, emoji:"💌🏪🎄❤️", title:"The Shop Around the Corner", year:1940, still:"https://upload.wikimedia.org/wikipedia/commons/e/e3/The_Shop_Around_the_Corner_trailer.JPG", genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", emoji:"💌💻🏪", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
+{day:18, emoji:"🦇🐧🎄❄️", title:"Batman Returns", year:1992, trailer:"TlbtLfWvFbo", trailerChannel:"DC", trailerName:"Batman Returns (Trailer)", genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", emoji:"🔫🤫🎄", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
+{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", year:2020, trailer:"h58HkQV1gHY", trailerChannel:"Hulu", trailerName:"Happiest Season - Trailer (Official) | Hulu", genre:"Romantic comedy", queer:true, stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", queer:true, emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
+{day:20, emoji:"✈️🏡❤️🎄", title:"The Holiday", year:2006, trailer:"wk9caHO3pW0", trailerChannel:"Sony Pictures Entertainment", trailerName:"THE HOLIDAY [2006] - Official Trailer (HD)", genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", emoji:"🎤💛🎄", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
+{day:21, emoji:"👶🍼🌃🎄", title:"Tokyo Godfathers", year:2003, trailer:"ZL_2E-HfIZY", trailerChannel:"GKIDS Films", trailerName:"Tokyo Godfathers [Official Subtitled Trailer, GKIDS] - MARCH 9 & 11", genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", emoji:"☎️🎄😵", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
+{day:22, emoji:"🎤⛄🎄✨", title:"White Christmas", year:1954, still:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg/1280px-Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg", genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", emoji:"🎤🎄🕺", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
+{day:23, emoji:"🎅⚖️🎄💌", title:"Miracle on 34th Street", year:1947, still:"https://upload.wikimedia.org/wikipedia/commons/c/c9/Rex_Harrison_in_Miracle_on_34th_Street_trailer.jpg", genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", emoji:"🎅🏬🎄", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
 {day:24, emoji:"⛓️👻🕯️🎄", title:"A Christmas Carol", year:1951, genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", emoji:"👻🎄✨", reason:"The motion-capture version. Same story, spookier ghosts.", stream:"Disney+, Prime Video, Hulu"}},
 {day:25, emoji:"🎅🍪🥛🎄", title:"The Santa Clause", year:1994, genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", emoji:"🎅🦌🎄", reason:"Another Santa who is real, warmer and funnier than you expect.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
-{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", year:2015, genre:"Indie drama", queer:true, stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
-{day:27, emoji:"🎅🔨💥🎄", title:"Violent Night", year:2022, genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", emoji:"🎅🔫😠", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
-{day:28, emoji:"💰👔🎄🦃", title:"Trading Places", year:1983, genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", emoji:"👑💰🗽", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
-{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", year:2021, genre:"Romantic comedy", queer:true, stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", year:2015, trailer:"ALSwWTb88ZU", trailerChannel:"Magnolia Pictures & Magnet Releasing", trailerName:"Tangerine - Red Band Trailer", genre:"Indie drama", queer:true, stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
+{day:27, emoji:"🎅🔨💥🎄", title:"Violent Night", year:2022, trailer:"a53e4HHnx_s", trailerChannel:"Universal Pictures", trailerName:"Violent Night - Official Trailer", genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", emoji:"🎅🔫😠", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
+{day:28, emoji:"💰👔🎄🦃", title:"Trading Places", year:1983, trailer:"Fupg2r1EJ9w", trailerChannel:"Paramount Movies", trailerName:"TRADING PLACES | Trailer | Paramount Movies", genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", emoji:"👑💰🗽", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
+{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", year:2021, trailer:"kCQxxqdowOg", trailerChannel:"Netflix", trailerName:"Single All The Way | Official Trailer | Netflix", genre:"Romantic comedy", queer:true, stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
 {day:30, emoji:"🎭👁️🔑🌃", title:"Eyes Wide Shut", year:1999, genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", emoji:"🔫🎄😤", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny.", stream:"Prime Video; free on Hoopla with a library card"}},
 {day:31, emoji:"🥪🗽❤️☕", title:"When Harry Met Sally...", year:1989, genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", emoji:"📻❤️🗽", reason:"The other great Ephron New York romance, same ache.", stream:"No subscription home (left Netflix Dec 1, 2026); rent $3.99 on Prime Video, Apple TV"}}
 ];
@@ -749,6 +764,9 @@ var JAN_FILMS = [
     "emoji": "❄️💰🔫🪓",
     "title": "Fargo",
     "year": 1996,
+    "trailer": "ju75Sd4yAZw",
+    "trailerChannel": "Amazon MGM Studios",
+    "trailerName": "Fargo (1996) | Official Trailer | MGM Studios",
     "genre": "Crime",
     "alt": {
       "title": "A Simple Plan",
@@ -762,6 +780,9 @@ var JAN_FILMS = [
     "emoji": "🪓🚪❄️😱",
     "title": "The Shining",
     "year": 1980,
+    "trailer": "FZQvIJxG9Xs",
+    "trailerChannel": "Warner Bros. Entertainment",
+    "trailerName": "The Shining | 4K Trailer | Warner Bros. Entertainment",
     "genre": "Horror",
     "alt": {
       "title": "The Others",
@@ -775,6 +796,9 @@ var JAN_FILMS = [
     "emoji": "❄️🌲🔍💔",
     "title": "Winter's Bone",
     "year": 2010,
+    "trailer": "bE_X2pDRXyY",
+    "trailerChannel": "RoadsideFlix",
+    "trailerName": "WINTER'S BONE - Official US Theatrical Trailer in HD",
     "genre": "Drama",
     "alt": {
       "title": "Frozen River",
@@ -788,6 +812,9 @@ var JAN_FILMS = [
     "emoji": "🧛❄️🩸🌨️",
     "title": "Let the Right One In",
     "year": 2008,
+    "trailer": "ICp4g9p_rgo",
+    "trailerChannel": "Magnolia Pictures & Magnet Releasing",
+    "trailerName": "Let the Right One In Official HD Trailer",
     "genre": "Horror Romance",
     "alt": {
       "title": "A Girl Walks Home Alone at Night",
@@ -801,6 +828,9 @@ var JAN_FILMS = [
     "emoji": "🐐🌲😈🕯️",
     "title": "The Witch",
     "year": 2015,
+    "trailer": "iQXmlf3Sefg",
+    "trailerChannel": "A24",
+    "trailerName": "The Witch | Official Trailer HD | A24",
     "genre": "Folk Horror",
     "alt": {
       "title": "Hagazussa",
@@ -828,6 +858,9 @@ var JAN_FILMS = [
     "emoji": "😱🌀🩸🏙️",
     "title": "Possession",
     "year": 1981,
+    "trailer": "Ah4Z1yIAoFM",
+    "trailerChannel": "Metrograph",
+    "trailerName": "Metrograph Pictures presents POSSESSION [4K Restoration, Official Trailer]",
     "genre": "Horror",
     "alt": {
       "title": "Repulsion",
@@ -841,6 +874,9 @@ var JAN_FILMS = [
     "emoji": "👶💡🌀😶‍🌫️",
     "title": "Eraserhead",
     "year": 1977,
+    "trailer": "J0Eq5GtCYdA",
+    "trailerChannel": "CRITERION",
+    "trailerName": "Eraserhead - Trailer",
     "genre": "Surreal Horror",
     "alt": {
       "title": "Tetsuo: The Iron Man",
@@ -854,6 +890,9 @@ var JAN_FILMS = [
     "emoji": "🎭👩‍🦱🏖️🪞",
     "title": "Persona",
     "year": 1966,
+    "trailer": "IO9cvoPcMBs",
+    "trailerChannel": "BFI",
+    "trailerName": "Persona (1966) | 60th anniversary trailer | In cinemas 11 December | BFI",
     "genre": "Drama",
     "alt": {
       "title": "3 Women",
@@ -867,6 +906,9 @@ var JAN_FILMS = [
     "emoji": "🌫️🚧🕯️🌾",
     "title": "Stalker",
     "year": 1979,
+    "trailer": "YuOnfQd-aTw",
+    "trailerChannel": "Film at Lincoln Center",
+    "trailerName": "Stalker | Trailer | New Release",
     "genre": "Sci-Fi Drama",
     "alt": {
       "title": "Solaris",
@@ -880,6 +922,9 @@ var JAN_FILMS = [
     "emoji": "👽🚗🌑🪞",
     "title": "Under the Skin",
     "year": 2013,
+    "trailer": "J7bAZCOk0Sc",
+    "trailerChannel": "A24",
+    "trailerName": "Under The Skin | Official Trailer HD | A24",
     "genre": "Sci-Fi Horror",
     "alt": {
       "title": "High Life",
@@ -906,6 +951,9 @@ var JAN_FILMS = [
     "emoji": "🌠🍽️🌀🪞",
     "title": "Coherence",
     "year": 2013,
+    "trailer": "mon1mn7KHjo",
+    "trailerChannel": "Pinnacle Films",
+    "trailerName": "Coherence Official Trailer",
     "genre": "Sci-Fi Thriller",
     "alt": {
       "title": "Triangle",
@@ -919,6 +967,9 @@ var JAN_FILMS = [
     "emoji": "🦌😷🏥💔",
     "title": "The Killing of a Sacred Deer",
     "year": 2017,
+    "trailer": "CQFdGfwChtw",
+    "trailerChannel": "A24",
+    "trailerName": "The Killing of a Sacred Deer | Official Trailer HD | A24",
     "genre": "Thriller",
     "alt": {
       "title": "Dogtooth",
@@ -932,6 +983,9 @@ var JAN_FILMS = [
     "emoji": "🦞🐕❤️🏨",
     "title": "The Lobster",
     "year": 2015,
+    "trailer": "LTNZmOJxuAc",
+    "trailerChannel": "A24",
+    "trailerName": "The Lobster | Official Trailer HD | A24",
     "genre": "Dark Comedy",
     "alt": {
       "title": "Sorry to Bother You",
@@ -945,6 +999,9 @@ var JAN_FILMS = [
     "emoji": "🏠🔥🤰😱",
     "title": "mother!",
     "year": 2017,
+    "trailer": "XpICoc65uh0",
+    "trailerChannel": "Paramount Pictures",
+    "trailerName": "mother! movie (2017) - official trailer - paramount pictures",
     "genre": "Horror",
     "alt": {
       "title": "Rosemary's Baby",
@@ -958,6 +1015,9 @@ var JAN_FILMS = [
     "emoji": "🌲🚪😷🌑",
     "title": "It Comes at Night",
     "year": 2017,
+    "trailer": "99reuiNZ8ys",
+    "trailerChannel": "A24",
+    "trailerName": "It Comes At Night | Official Trailer 2 HD | A24",
     "genre": "Horror",
     "alt": {
       "title": "Green Room",
@@ -971,6 +1031,9 @@ var JAN_FILMS = [
     "emoji": "🌸🧬👽🌿",
     "title": "Annihilation",
     "year": 2018,
+    "trailer": "89OP78l9oF0",
+    "trailerChannel": "Paramount Pictures",
+    "trailerName": "Annihilation (2018) - Official Trailer - Paramount Pictures",
     "genre": "Sci-Fi Horror",
     "alt": {
       "title": "Arrival",
@@ -985,6 +1048,9 @@ var JAN_FILMS = [
     "emoji": "🎭🏠🌀🎪",
     "title": "Synecdoche, New York",
     "year": 2008,
+    "trailer": "i2q8F0yRmrs",
+    "trailerChannel": "Sony Pictures Classics",
+    "trailerName": "Synecdoche, New York | Official Trailer (2008)",
     "genre": "Drama",
     "alt": {
       "title": "Being John Malkovich",
@@ -998,6 +1064,9 @@ var JAN_FILMS = [
     "emoji": "❄️🚗🧠🌨️",
     "title": "I'm Thinking of Ending Things",
     "year": 2020,
+    "trailer": "cDTg62vsV4U",
+    "trailerChannel": "Netflix",
+    "trailerName": "i'm thinking of ending things | a film by Charlie Kaufman | Official Trailer | Netflix",
     "genre": "Drama Horror",
     "alt": {
       "title": "Mulholland Drive",
@@ -1011,6 +1080,9 @@ var JAN_FILMS = [
     "emoji": "🫏🍺💔✂️",
     "title": "The Banshees of Inisherin",
     "year": 2022,
+    "trailer": "uRu3zLOJN2c",
+    "trailerChannel": "SearchlightPictures",
+    "trailerName": "THE BANSHEES OF INISHERIN | Official Trailer | Searchlight Pictures",
     "genre": "Drama Comedy",
     "alt": {
       "title": "In Bruges",
@@ -1024,6 +1096,9 @@ var JAN_FILMS = [
     "emoji": "🥩❄️🐺🔪",
     "title": "Ravenous",
     "year": 1999,
+    "trailer": "l7BDiNktrLU",
+    "trailerChannel": "ScreamFactoryTV",
+    "trailerName": "Ravenous (1999) - Official Trailer",
     "genre": "Western Horror",
     "alt": {
       "title": "Bone Tomahawk",
@@ -1037,6 +1112,9 @@ var JAN_FILMS = [
     "emoji": "🧌🌲🪨🌊",
     "title": "Border",
     "year": 2018,
+    "trailer": "QMs28A1s1OA",
+    "trailerChannel": "NEON",
+    "trailerName": "BORDER - Official Trailer - In Theaters 10.26",
     "genre": "Fantasy Drama",
     "alt": {
       "title": "Thelma",
@@ -1064,6 +1142,9 @@ var JAN_FILMS = [
     "emoji": "🌧️🔍⛓️😰",
     "title": "Prisoners",
     "year": 2013,
+    "trailer": "doPNgss-ntc",
+    "trailerChannel": "Warner Bros.",
+    "trailerName": "Prisoners - Official Trailer 2 [HD]",
     "genre": "Thriller",
     "alt": {
       "title": "Zodiac",
@@ -1077,6 +1158,9 @@ var JAN_FILMS = [
     "emoji": "🐻❄️🏔️🔥",
     "title": "The Revenant",
     "year": 2015,
+    "trailer": "LoebZZ8K5N0",
+    "trailerChannel": "20th Century Studios",
+    "trailerName": "The Revenant | Official Trailer [HD] | 20th Century FOX",
     "genre": "Western Survival",
     "alt": {
       "title": "The Grey",
@@ -1090,6 +1174,9 @@ var JAN_FILMS = [
     "emoji": "🗼🌊🕯️😵",
     "title": "The Lighthouse",
     "year": 2019,
+    "trailer": "Hyag7lR8CPA",
+    "trailerChannel": "A24",
+    "trailerName": "The Lighthouse | Official Trailer HD | A24",
     "genre": "Horror",
     "alt": {
       "title": "The Wailing",
@@ -1103,6 +1190,9 @@ var JAN_FILMS = [
     "emoji": "🚗🔥💃🩸",
     "title": "Titane",
     "year": 2021,
+    "trailer": "AYm2RETn_oQ",
+    "trailerChannel": "NEON",
+    "trailerName": "TITANE - Official Trailer",
     "genre": "Body Horror",
     "alt": {
       "title": "Raw",
@@ -1129,6 +1219,9 @@ var JAN_FILMS = [
     "emoji": "👻🥧🕰️🏠",
     "title": "A Ghost Story",
     "year": 2017,
+    "trailer": "c_3NMtxeyfk",
+    "trailerChannel": "A24",
+    "trailerName": "A Ghost Story | Official Trailer HD | A24",
     "genre": "Drama",
     "alt": {
       "title": "The Green Knight",
@@ -2786,6 +2879,40 @@ function rewindGo(suffix){
   goNight(n.set, n.day);
 }
 
+/* ---------- v2 phase 9: hero stills and official trailers ----------
+   Stills live in the film data (still:), Wikimedia Commons public
+   domain frames, HEAD-checked at build time. Only 4 of 62 films have
+   one so far; TMDB backdrops are blocked on an API key Daniel has not
+   made yet, so the other 58 simply show no still block. Trailers live
+   in the film data too (trailer, trailerChannel, trailerName), official
+   studio or distributor channel only, re-verified through YouTube
+   oEmbed at build time. The facade reuses the film poster as its art
+   so no new image host is needed; the embed is youtube-nocookie.com.
+   Films with no official trailer get an honest note, never a fan
+   upload. Alternates carry no trailer in this phase. */
+function filmStillHtml(f){
+  if(!f || !f.still) return "";
+  return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '" loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
+}
+function trailerBoxHtml(f){
+  if(!f) return "";
+  if(!f.trailer) return '<p class="muted small">No official trailer found for this film yet. The studio never posted one we could verify, so nothing is embedded here.</p>';
+  return '<div class="trailer-box" id="trailerBox"><button type="button" class="trailer-facade" data-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterHtml(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</span></button></div>';
+}
+function trailerEmbedHtml(id){
+  return '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Official trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+}
+function playTrailer(set, day){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  if(!f || !f.trailer) return false;
+  var box = $("trailerBox");
+  if(!box) return false;
+  box.innerHTML = trailerEmbedHtml(f.trailer);
+  if(box.scrollIntoView) box.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" });
+  return true;
+}
+var trailerAuto = null;
+
 /* ---------- hamburger drawer (left) ----------
    Dots: Tonight shows while tonight has no check-in from the current
    player. Diary shows when the other player checks in, and clears when
@@ -3739,7 +3866,7 @@ function renderTonight(){
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button><button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost small" data-trailer-btn="' + v.set + '-' + v.day + '">&#9654; Watch the trailer</button>' : '') + '<button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
@@ -3815,6 +3942,7 @@ function renderFilm(set, day){
   var html = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
     '<p class="day" style="margin-top:10px">' + label + ' &middot; ' + esc(f.genre) + '</p>' +
     '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, true) + '</button></div>' +
+    filmStillHtml(f) +
     '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
     '<p class="film-emoji" aria-hidden="true">' + esc(f.emoji || "") + '</p>' +
     (swapped ? '<span class="badge swap">Swapped in: the alternate</span>' : '') +
@@ -3822,6 +3950,7 @@ function renderFilm(set, day){
     vibeHtml(set, day) +
     (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '<p class="stream"><b>Stream:</b> Streaming is not listed for January nights on this page.</p>') +
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
+    trailerBoxHtml(f) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
@@ -3835,6 +3964,7 @@ function renderFilm(set, day){
     '<div id="filmReactions">' + nightReactionsHtml(set, day) + '</div>';
   $("filmView").innerHTML = html;
   hydrateMediaSlots($("filmView"));
+  if(trailerAuto && trailerAuto.set === set && trailerAuto.day === day){ trailerAuto = null; playTrailer(set, day); }
 }
 function filmHash(set, day){ return "#/film/" + set + "-" + day; }
 function parseFilmHash(h){
@@ -4497,7 +4627,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -4547,6 +4677,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
   if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
+  if(t.hasAttribute("data-trailer-play")){ playTrailer(filmSet, filmDay); return; }
+  if(t.hasAttribute("data-trailer-btn")){ var tb = t.getAttribute("data-trailer-btn").split("-"); trailerAuto = { set: tb[0], day: Number(tb[1]) }; openFilm(tb[0], Number(tb[1])); return; }
   if(t.hasAttribute("data-channel-surf")){ channelSurf(); return; }
   if(t.hasAttribute("data-mood")){ setMonthsMood(t.getAttribute("data-mood") || ""); return; }
   if(t.hasAttribute("data-rewind-go")){ rewindGo(t.getAttribute("data-rewind-go") || "Hub"); return; }
