@@ -196,6 +196,32 @@ footer li{margin:4px 0}
 .couch-says{text-align:center;margin:6px 0 0}
 .couch-says p{margin:2px 0}
 .birthday-banner{text-align:center;font-weight:900;background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);color:#141414;border:3px solid var(--line);border-radius:16px;padding:10px;margin:0 0 10px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.envelope{border:4px solid var(--line);border-radius:12px;background:#141414;color:#ffe600;text-align:center;padding:0 0 18px;cursor:pointer;box-shadow:4px 4px 0 var(--line);overflow:hidden;position:relative}
+.env-flap{height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-top:56px solid #2a1a3a;margin:0 auto;transition:transform .6s ease;transform-origin:top center}
+.envelope.open .env-flap{transform:rotateX(180deg)}
+.env-seal{font-size:2.2rem;line-height:1;margin:12px 0 4px}
+.envelope.open .env-seal{opacity:0}
+.env-body{font-weight:800;margin:6px 0 0}
+.soundboard{display:flex;justify-content:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.sound-btn{font-size:1.8rem;line-height:1;background:#fff;border:3px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.sound-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.quote-card{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:3px 3px 0 var(--line);text-align:center}
+.quote-card p{margin:4px 0}
+.quote-text{font-size:1.15rem;font-weight:800;font-style:italic}
+.revenge-line{font-weight:800;text-align:center;margin:8px 0 0}
+.revenge-line .grumpy{font-size:1.3rem}
+.do-over-badge{background:var(--green);color:#141414}
+.repair-line{text-align:center;margin:8px 0 0}
+.credits-overlay{position:fixed;inset:0;background:rgba(20,20,20,.96);color:#ffe600;z-index:9999;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.credits-overlay.hidden{display:none}
+.credits-roll{text-align:center;padding:0 20px;animation:credits-roll 9s linear forwards}
+.credits-roll h2{font-size:1.6rem;margin:0 0 12px}
+.credits-roll p{margin:6px 0;font-weight:700}
+.credits-roll .credit-role{color:#00e5ff;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+@keyframes credits-roll{0%{transform:translateY(100vh)}100%{transform:translateY(-110%)}}
+.credits-tap{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#fff;opacity:.8}
+.slot-spin .flip-inner{animation:slot-shake .13s linear infinite}
+@keyframes slot-shake{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
 .first-hint{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .hint-pulse{animation:hint-pulse 1.2s ease-in-out infinite}
 @keyframes hint-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(255,10,138,.4)}50%{box-shadow:3px 3px 0 var(--line),0 0 26px rgba(255,10,138,.9)}}
@@ -212,6 +238,9 @@ footer li{margin:4px 0}
   .couch-pet.bounce{animation:none}
   .kernel.pop{animation:none}
   .cushion.squeak{animation:none}
+  .env-flap{transition:none}
+  .credits-roll{animation:none}
+  .slot-spin .flip-inner{animation:none}
 }
 /* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
@@ -753,7 +782,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Badges, titles, and the Couch</h3>
   <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
   <h3>Trivia, Mystery night, duels, and double features</h3>
-  <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar still lists the film, so do not peek if you want the surprise. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
+  <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar hides the film now, so the surprise stays secret until you reveal it on Tonight. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
+  <h3>The check-in ceremony</h3>
+  <p>Checking in is a little ceremony now. After you check in, the end credits roll, naming both players as cast and crew, and the film&rsquo;s famous line shows as the quote of the night. The soundboard on Tonight plays an air horn, a sad trombone, or a record scratch. Swap in the alternate and it gets a grumpy face and a one-liner. Once a month you can spend a do-over token to re-roll a night to the alternate, and once a month a streak repair keeps the flame alive when life happened, with an honest label that says so. The 13th is a black envelope on Tonight: tap it to open it and reveal the film. The Confessional in the check-in sheet records a 60-second vertical hot take with the Memphis frame burned in; it saves as your video reaction and you post it yourself.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Coming attractions, Guess the still, and share cards</h3>
@@ -842,6 +873,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
     <video id="recPreview" playsinline muted class="hidden"></video>
     <video id="recPlayback" controls playsinline class="hidden"></video>
     <div id="videoPreview"></div>
+    <div class="actions" style="margin-top:12px"><button type="button" class="btn ghost small" id="confessionalBtn" aria-label="Record a 60 second confessional">&#127908; Confessional: 60 seconds</button></div>
+    <p class="muted small">Confessional: a 60-second vertical hot take. Hold the phone upright, the Memphis frame is burned in, and the video saves as this check-in&rsquo;s video reaction. You post it yourself, from your phone.</p>
     </div>
     <p class="muted small" id="checkinMeta"></p>
     <div class="flex" style="margin-top:14px">
@@ -882,6 +915,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 </div>
 
 <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo reaction enlarged"><img id="lightboxImg" alt="Photo reaction enlarged"><p id="lightboxCap"></p><button class="btn" id="lightboxClose">Close</button></div>
+<div id="creditsOverlay" class="credits-overlay hidden" role="dialog" aria-label="End credits"><div id="creditsRoll" class="credits-roll"></div><p class="credits-tap">Tap anywhere to skip the credits.</p></div>
 <div id="fx" aria-hidden="true"></div>
 <div id="staticFlicker" aria-hidden="true"></div>
 
@@ -892,37 +926,37 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 "use strict";
 /* Data: the 31 December films, in day order, streaming verified Nov 30, 2026 on JustWatch US. */
 var FILMS = [
-{day:1, emoji:"👼🔔❄️🌟", title:"It's a Wonderful Life", year:1946, trailer:"iLR3gZrU2Xo", trailerChannel:"Paramount Movies", trailerName:"IT'S A WONDERFUL LIFE | Official Trailer | Paramount Movies", still:"https://upload.wikimedia.org/wikipedia/commons/5/52/James_Stewart_It%27s_a_Wonderful_Life_Still.jpg", genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", emoji:"👼💌🎄", reason:"Another black-and-white Christmas miracle, gentler and more romantic.", stream:"Prime Video; free with ads on Tubi, The Roku Channel, Plex, YouTube Free; free on Kanopy, Hoopla"}},
-{day:2, emoji:"💥🔫🏢🎄", title:"Die Hard", year:1988, trailer:"gYWvwkXreaI", trailerChannel:"20th Century Studios", trailerName:"Die Hard | 30th Anniversary Trailer | 20th Century FOX", still:"https://image.tmdb.org/t/p/w1280/yl7T3riL71VTcO7SaalSJM0C328.jpg", genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", emoji:"🔫💥🎄", reason:"Another Christmas action movie, buddy cops instead of a lone hero.", stream:"Philo; rent or buy on Apple TV, Prime Video, YouTube, Fandango at Home"}},
-{day:3, emoji:"🐸🎩👻🎄", title:"The Muppet Christmas Carol", year:1992, still:"https://image.tmdb.org/t/p/w1280/vB72692xGSputU8Dv4pvZNrdUf5.jpg", genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", emoji:"🐸🐷🎄", reason:"More Muppets, more Christmas, less Dickens.", stream:"No authorized US stream, rent, or buy home (music licensing). Physical media only."}},
-{day:4, emoji:"💧😈🎄🍿", title:"Gremlins", year:1984, trailer:"gd20j2Hb-0Y", trailerChannel:"Warner Bros. Entertainment", trailerName:"Gremlins | Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5UX6M0aEphiW6Xmy5rpYX75glbo.jpg", genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", emoji:"🎉🎄🍻", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
-{day:5, emoji:"🍝🍬🎄🗽", title:"Elf", year:2003, trailer:"14o38xfHlXc", trailerChannel:"Warner Bros. Entertainment", trailerName:"Elf | 4K Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5nhp41gx49vXjwXuDXJwQrRFsng.jpg", genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", emoji:"🎅😤🎄", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
-{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", year:2019, trailer:"taE3PwurhYM", trailerChannel:"Netflix", trailerName:"Klaus | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/cYQvXNPZLow73lhspVQ7CYlT3Mi.jpg", genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
-{day:7, emoji:"👓🦵🎄🔫", title:"A Christmas Story", year:1983, still:"https://image.tmdb.org/t/p/w1280/iFFhLklSvISWFYvC2avDr9aJZK0.jpg", genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", emoji:"🦵🎄😂", reason:"Ralphie all grown up, back in the same house.", stream:"HBO Max"}},
-{day:8, emoji:"🔪🎄☎️😱", title:"Black Christmas", year:1974, trailer:"TbzMWFXkOaY", trailerChannel:"Arrow Video", trailerName:"Black Christmas | Official Trailer", still:"https://image.tmdb.org/t/p/w1280/7nxNnR9yftqVUoFvBdfr2akgu2A.jpg", genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", emoji:"🔪🎅😱", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
-{day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", year:2003, trailer:"r3mJrSA1x5s", trailerChannel:"STUDIOCANAL", trailerName:"LOVE ACTUALLY | Official 20th Anniversary Trailer | STUDIOCANAL", still:"https://image.tmdb.org/t/p/w1280/xUWf5xX0AnZgAnYXAMk03zTbsef.jpg", genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
-{day:10, emoji:"🎃👻🎄💀", title:"The Nightmare Before Christmas", year:1993, still:"https://image.tmdb.org/t/p/w1280/dSfrsjhqC6lYe7LYDYnzWeXZmEl.jpg", genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", emoji:"💀💍🦋", reason:"Burton's other macabre musical fairy tale.", stream:"No subscription home; free with ads on YouTube; rent from $2.99"}},
-{day:11, emoji:"💡🎄🦃😵", title:"National Lampoon's Christmas Vacation", year:1989, still:"https://image.tmdb.org/t/p/w1280/klH8ti8LUaEhktnjdHb1RW8Yq6w.jpg", genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", emoji:"✈️🎄😬", reason:"A couple surviving four family Christmases in one day.", stream:"HBO Max, Hulu"}},
-{day:12, emoji:"📷🚂❤️🎄", title:"Carol", year:2015, still:"https://image.tmdb.org/t/p/w1280/2giW19Qb8Lmyd5XCyVU2avABvhZ.jpg", genre:"Romance drama", queer:true, stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", queer:true, emoji:"🐴❤️🏳️‍🌈", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
-{day:13, emoji:"🏠🪤😱🎄", title:"Home Alone", year:1990, trailer:"dzdpqRGA1qc", trailerChannel:"Park Circus", trailerName:"Home Alone Official Trailer", still:"https://image.tmdb.org/t/p/w1280/ih2xVgeMS8R5WUetYE8Mr9hVTlB.jpg", genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", emoji:"🏨🗽🪤", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
-{day:14, emoji:"😈⛓️🎄❄️", title:"Krampus", year:2015, trailer:"h6cVyoMH4QE", trailerChannel:"Legendary", trailerName:"Krampus - Official Trailer (HD)", still:"https://image.tmdb.org/t/p/w1280/h3X1YZXNeklLNKRVOS6DHGRosog.jpg", genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", emoji:"🎅😈❄️", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
-{day:15, emoji:"✂️❄️🏰🌹", title:"Edward Scissorhands", year:1990, still:"https://image.tmdb.org/t/p/w1280/9565GQVi6wpHIZyXDX8ldUlDeHS.jpg", genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", emoji:"🖤🌹👻", reason:"Another gothic family that is weird on purpose.", stream:"Paramount+; free with ads on Pluto TV; free on Kanopy, Hoopla"}},
-{day:16, emoji:"📺👻💰🎄", title:"Scrooged", year:1988, trailer:"3YjrsSEEreY", trailerChannel:"Paramount Movies", trailerName:"SCROOGED | Trailer | Paramount Movies", still:"https://image.tmdb.org/t/p/w1280/6Cld2xtKYfWnWK3w3gfJRRA82vd.jpg", genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", emoji:"👻⛓️🎄", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
-{day:17, emoji:"💌🏪🎄❤️", title:"The Shop Around the Corner", year:1940, still:"https://upload.wikimedia.org/wikipedia/commons/e/e3/The_Shop_Around_the_Corner_trailer.JPG", genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", emoji:"💌💻🏪", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
-{day:18, emoji:"🦇🐧🎄❄️", title:"Batman Returns", year:1992, trailer:"TlbtLfWvFbo", trailerChannel:"DC", trailerName:"Batman Returns (Trailer)", still:"https://image.tmdb.org/t/p/w1280/9vYIWoJ3EoD8UoCiZOCTszrkRVZ.jpg", genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", emoji:"🔫🤫🎄", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
-{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", year:2020, trailer:"h58HkQV1gHY", trailerChannel:"Hulu", trailerName:"Happiest Season - Trailer (Official) | Hulu", still:"https://image.tmdb.org/t/p/w1280/jOWgFmD1H5t6nL7ChbmX8oDFUZl.jpg", genre:"Romantic comedy", queer:true, stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", queer:true, emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
-{day:20, emoji:"✈️🏡❤️🎄", title:"The Holiday", year:2006, trailer:"wk9caHO3pW0", trailerChannel:"Sony Pictures Entertainment", trailerName:"THE HOLIDAY [2006] - Official Trailer (HD)", still:"https://image.tmdb.org/t/p/w1280/9Ebn8atCcGk5OZrx4xmoTobAxoh.jpg", genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", emoji:"🎤💛🎄", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
-{day:21, emoji:"👶🍼🌃🎄", title:"Tokyo Godfathers", year:2003, trailer:"ZL_2E-HfIZY", trailerChannel:"GKIDS Films", trailerName:"Tokyo Godfathers [Official Subtitled Trailer, GKIDS] - MARCH 9 & 11", still:"https://image.tmdb.org/t/p/w1280/mnppPdfdtKPNoRemzIZDwOKpgfv.jpg", genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", emoji:"☎️🎄😵", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
-{day:22, emoji:"🎤⛄🎄✨", title:"White Christmas", year:1954, still:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg/1280px-Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg", genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", emoji:"🎤🎄🕺", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
-{day:23, emoji:"🎅⚖️🎄💌", title:"Miracle on 34th Street", year:1947, still:"https://upload.wikimedia.org/wikipedia/commons/c/c9/Rex_Harrison_in_Miracle_on_34th_Street_trailer.jpg", genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", emoji:"🎅🏬🎄", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
-{day:24, emoji:"⛓️👻🕯️🎄", title:"A Christmas Carol", year:1951, still:"https://image.tmdb.org/t/p/w1280/bW9fKeoIbq4bDclZ4h9D5BqSqmX.jpg", genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", emoji:"👻🎄✨", reason:"The motion-capture version. Same story, spookier ghosts.", stream:"Disney+, Prime Video, Hulu"}},
-{day:25, emoji:"🎅🍪🥛🎄", title:"The Santa Clause", year:1994, still:"https://image.tmdb.org/t/p/w1280/p89QeYRc2u0rX0eKKU4TLJStwHO.jpg", genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", emoji:"🎅🦌🎄", reason:"Another Santa who is real, warmer and funnier than you expect.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
-{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", year:2015, trailer:"ALSwWTb88ZU", trailerChannel:"Magnolia Pictures & Magnet Releasing", trailerName:"Tangerine - Red Band Trailer", still:"https://image.tmdb.org/t/p/w1280/hSd4jgQjx6GcRAB8ScOXPjKBagC.jpg", genre:"Indie drama", queer:true, stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
-{day:27, emoji:"🎅🔨💥🎄", title:"Violent Night", year:2022, trailer:"a53e4HHnx_s", trailerChannel:"Universal Pictures", trailerName:"Violent Night - Official Trailer", still:"https://image.tmdb.org/t/p/w1280/4osLKux8s7ieEdP9XwmNk446uxm.jpg", genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", emoji:"🎅🔫😠", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
-{day:28, emoji:"💰👔🎄🦃", title:"Trading Places", year:1983, trailer:"Fupg2r1EJ9w", trailerChannel:"Paramount Movies", trailerName:"TRADING PLACES | Trailer | Paramount Movies", still:"https://image.tmdb.org/t/p/w1280/3FO1kbQmRlU1H6Kmn7sTfmd7mw9.jpg", genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", emoji:"👑💰🗽", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
-{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", year:2021, trailer:"kCQxxqdowOg", trailerChannel:"Netflix", trailerName:"Single All The Way | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/2r0O6rOOSfsZ3bIpWTOt0Xabxkf.jpg", genre:"Romantic comedy", queer:true, stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
-{day:30, emoji:"🎭👁️🔑🌃", title:"Eyes Wide Shut", year:1999, still:"https://image.tmdb.org/t/p/w1280/cAZ87S5bONxKMMAlPxK8LZvdOcm.jpg", genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", emoji:"🔫🎄😤", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny.", stream:"Prime Video; free on Hoopla with a library card"}},
-{day:31, emoji:"🥪🗽❤️☕", title:"When Harry Met Sally...", year:1989, still:"https://image.tmdb.org/t/p/w1280/dbdegCWeD4iK5LXxSBjGdIRsVXS.jpg", genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", emoji:"📻❤️🗽", reason:"The other great Ephron New York romance, same ache.", stream:"No subscription home (left Netflix Dec 1, 2026); rent $3.99 on Prime Video, Apple TV"}}
+{day:1, emoji:"👼🔔❄️🌟", title:"It's a Wonderful Life", quote:"Every time a bell rings, an angel gets his wings.", year:1946, trailer:"iLR3gZrU2Xo", trailerChannel:"Paramount Movies", trailerName:"IT'S A WONDERFUL LIFE | Official Trailer | Paramount Movies", still:"https://upload.wikimedia.org/wikipedia/commons/5/52/James_Stewart_It%27s_a_Wonderful_Life_Still.jpg", genre:"Classic drama", stream:"Prime Video, Paramount+, Peacock; free with ads on Roku Channel, Plex, Xumo Play", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"The Bishop's Wife", year:1947, genre:"Classic drama", emoji:"👼💌🎄", reason:"Another black-and-white Christmas miracle, gentler and more romantic.", stream:"Prime Video; free with ads on Tubi, The Roku Channel, Plex, YouTube Free; free on Kanopy, Hoopla"}},
+{day:2, emoji:"💥🔫🏢🎄", title:"Die Hard", quote:"Yippee-ki-yay.", year:1988, trailer:"gYWvwkXreaI", trailerChannel:"20th Century Studios", trailerName:"Die Hard | 30th Anniversary Trailer | 20th Century FOX", still:"https://image.tmdb.org/t/p/w1280/yl7T3riL71VTcO7SaalSJM0C328.jpg", genre:"Action", stream:"Prime Video, Hulu, Philo, YouTube TV, AMC", note:"", alt:{title:"Lethal Weapon", year:1987, genre:"Action", emoji:"🔫💥🎄", reason:"Another Christmas action movie, buddy cops instead of a lone hero.", stream:"Philo; rent or buy on Apple TV, Prime Video, YouTube, Fandango at Home"}},
+{day:3, emoji:"🐸🎩👻🎄", title:"The Muppet Christmas Carol", quote:"Bless us, every one.", year:1992, still:"https://image.tmdb.org/t/p/w1280/vB72692xGSputU8Dv4pvZNrdUf5.jpg", genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", emoji:"🐸🐷🎄", reason:"More Muppets, more Christmas, less Dickens.", stream:"No authorized US stream, rent, or buy home (music licensing). Physical media only."}},
+{day:4, emoji:"💧😈🎄🍿", title:"Gremlins", quote:"Never feed them after midnight.", year:1984, trailer:"gd20j2Hb-0Y", trailerChannel:"Warner Bros. Entertainment", trailerName:"Gremlins | Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5UX6M0aEphiW6Xmy5rpYX75glbo.jpg", genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", emoji:"🎉🎄🍻", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
+{day:5, emoji:"🍝🍬🎄🗽", title:"Elf", quote:"The best way to spread Christmas cheer is singing loud for all to hear.", year:2003, trailer:"14o38xfHlXc", trailerChannel:"Warner Bros. Entertainment", trailerName:"Elf | 4K Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5nhp41gx49vXjwXuDXJwQrRFsng.jpg", genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", emoji:"🎅😤🎄", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
+{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", quote:"A true act of goodwill always sparks another.", year:2019, trailer:"taE3PwurhYM", trailerChannel:"Netflix", trailerName:"Klaus | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/cYQvXNPZLow73lhspVQ7CYlT3Mi.jpg", genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
+{day:7, emoji:"👓🦵🎄🔫", title:"A Christmas Story", quote:"You'll shoot your eye out.", year:1983, still:"https://image.tmdb.org/t/p/w1280/iFFhLklSvISWFYvC2avDr9aJZK0.jpg", genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", emoji:"🦵🎄😂", reason:"Ralphie all grown up, back in the same house.", stream:"HBO Max"}},
+{day:8, emoji:"🔪🎄☎️😱", title:"Black Christmas", quote:"The calls are coming from inside the house.", year:1974, trailer:"TbzMWFXkOaY", trailerChannel:"Arrow Video", trailerName:"Black Christmas | Official Trailer", still:"https://image.tmdb.org/t/p/w1280/7nxNnR9yftqVUoFvBdfr2akgu2A.jpg", genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", emoji:"🔪🎅😱", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
+{day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", quote:"To me, you are perfect.", year:2003, trailer:"r3mJrSA1x5s", trailerChannel:"STUDIOCANAL", trailerName:"LOVE ACTUALLY | Official 20th Anniversary Trailer | STUDIOCANAL", still:"https://image.tmdb.org/t/p/w1280/xUWf5xX0AnZgAnYXAMk03zTbsef.jpg", genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
+{day:10, emoji:"🎃👻🎄💀", title:"The Nightmare Before Christmas", quote:"What's this? What's this?", year:1993, still:"https://image.tmdb.org/t/p/w1280/dSfrsjhqC6lYe7LYDYnzWeXZmEl.jpg", genre:"Animated musical", stream:"Disney+", note:"", alt:{title:"The Corpse Bride", year:2005, genre:"Animated musical", emoji:"💀💍🦋", reason:"Burton's other macabre musical fairy tale.", stream:"No subscription home; free with ads on YouTube; rent from $2.99"}},
+{day:11, emoji:"💡🎄🦃😵", title:"National Lampoon's Christmas Vacation", quote:"Merry Christmas, shitter's full.", year:1989, still:"https://image.tmdb.org/t/p/w1280/klH8ti8LUaEhktnjdHb1RW8Yq6w.jpg", genre:"Comedy", stream:"Hulu, Max, TNT/TBS/truTV", note:"Hulu runs through end of 2026.", alt:{title:"Four Christmases", year:2008, genre:"Comedy", emoji:"✈️🎄😬", reason:"A couple surviving four family Christmases in one day.", stream:"HBO Max, Hulu"}},
+{day:12, emoji:"📷🚂❤️🎄", title:"Carol", quote:"What a strange girl you are.", year:2015, still:"https://image.tmdb.org/t/p/w1280/2giW19Qb8Lmyd5XCyVU2avABvhZ.jpg", genre:"Romance drama", queer:true, stream:"Prime Video, Lionsgate+; free with ads on Tubi; free on Kanopy, Hoopla", note:"", alt:{title:"Dashing in December", year:2020, genre:"Romance drama", queer:true, emoji:"🐴❤️🏳️‍🌈", reason:"A queer Christmas romance, sweet and unapologetic.", stream:"No subscription home; rent or buy on Prime Video"}},
+{day:13, emoji:"🏠🪤😱🎄", title:"Home Alone", quote:"Keep the change, ya filthy animal.", year:1990, trailer:"dzdpqRGA1qc", trailerChannel:"Park Circus", trailerName:"Home Alone Official Trailer", still:"https://image.tmdb.org/t/p/w1280/ih2xVgeMS8R5WUetYE8Mr9hVTlB.jpg", genre:"Family comedy", stream:"Disney+, fuboTV", note:"", alt:{title:"Home Alone 2: Lost in New York", year:1992, genre:"Family comedy", emoji:"🏨🗽🪤", reason:"Same traps, bigger city.", stream:"Disney+, Hulu", jw:"https://www.justwatch.com/us/movie/home-alone-2-lost-in-new-york"}},
+{day:14, emoji:"😈⛓️🎄❄️", title:"Krampus", quote:"I just want Christmas to be like it used to.", year:2015, trailer:"h6cVyoMH4QE", trailerChannel:"Legendary", trailerName:"Krampus - Official Trailer (HD)", still:"https://image.tmdb.org/t/p/w1280/h3X1YZXNeklLNKRVOS6DHGRosog.jpg", genre:"Horror comedy", stream:"Prime Video, Peacock; free with ads on Xumo Play", note:"", alt:{title:"Rare Exports: A Christmas Tale", year:2010, genre:"Horror comedy", emoji:"🎅😈❄️", reason:"Another dark European Christmas creature feature.", stream:"No subscription home; free with ads on Tubi; free on Kanopy, Hoopla"}},
+{day:15, emoji:"✂️❄️🏰🌹", title:"Edward Scissorhands", quote:"Hold me.", year:1990, still:"https://image.tmdb.org/t/p/w1280/9565GQVi6wpHIZyXDX8ldUlDeHS.jpg", genre:"Gothic fantasy", stream:"Disney+, Hulu, YouTube TV; also joins Netflix Dec 1", note:"", alt:{title:"The Addams Family", year:1991, genre:"Gothic fantasy", emoji:"🖤🌹👻", reason:"Another gothic family that is weird on purpose.", stream:"Paramount+; free with ads on Pluto TV; free on Kanopy, Hoopla"}},
+{day:16, emoji:"📺👻💰🎄", title:"Scrooged", quote:"The bitch hit me with a toaster!", year:1988, trailer:"3YjrsSEEreY", trailerChannel:"Paramount Movies", trailerName:"SCROOGED | Trailer | Paramount Movies", still:"https://image.tmdb.org/t/p/w1280/6Cld2xtKYfWnWK3w3gfJRRA82vd.jpg", genre:"Comedy", stream:"Prime Video, Paramount+; free with ads on YouTube", note:"", alt:{title:"A Christmas Carol", year:1984, genre:"Classic drama", emoji:"👻⛓️🎄", reason:"The straight, stately version of the same story. George C. Scott as Scrooge.", stream:"MGM+, Philo; free with ads on Tubi, The Roku Channel, Plex, Xumo Play, Fawesome"}},
+{day:17, emoji:"💌🏪🎄❤️", title:"The Shop Around the Corner", quote:"As long as the envelope is closed, you're a millionaire.", year:1940, still:"https://upload.wikimedia.org/wikipedia/commons/e/e3/The_Shop_Around_the_Corner_trailer.JPG", genre:"Romance", stream:"Max", note:"", alt:{title:"You've Got Mail", year:1998, genre:"Romance", emoji:"💌💻🏪", reason:"The remake. Same shopkeepers, email instead of letters.", stream:"fuboTV, Philo; rent from $2.99 on Plex", jw:"https://www.justwatch.com/us/movie/youve-got-mail"}},
+{day:18, emoji:"🦇🐧🎄❄️", title:"Batman Returns", quote:"Mistletoe can be deadly if you eat it.", year:1992, trailer:"TlbtLfWvFbo", trailerChannel:"DC", trailerName:"Batman Returns (Trailer)", still:"https://image.tmdb.org/t/p/w1280/9vYIWoJ3EoD8UoCiZOCTszrkRVZ.jpg", genre:"Superhero", stream:"Max, Cinemax", note:"", alt:{title:"The Long Kiss Goodnight", year:1996, genre:"Action", emoji:"🔫🤫🎄", reason:"Another Christmas action movie with a secret past.", stream:"No subscription home confirmed; rent $3.99 on Apple TV, Prime Video, YouTube"}},
+{day:19, emoji:"❤️🏳️‍🌈🎄🎁", title:"Happiest Season", quote:"She is my person, and I really want everyone to know that.", year:2020, trailer:"h58HkQV1gHY", trailerChannel:"Hulu", trailerName:"Happiest Season - Trailer (Official) | Hulu", still:"https://image.tmdb.org/t/p/w1280/jOWgFmD1H5t6nL7ChbmX8oDFUZl.jpg", genre:"Romantic comedy", queer:true, stream:"Hulu", note:"", alt:{title:"The Christmas House", year:2020, genre:"Romantic comedy", queer:true, emoji:"🏠❤️🏳️‍🌈", reason:"Hallmark's first gay-led Christmas movie, sweet and light.", stream:"Hallmark+, fuboTV, Philo; rent or buy on Prime Video, Apple TV"}},
+{day:20, emoji:"✈️🏡❤️🎄", title:"The Holiday", quote:"You are supposed to be the leading lady of your own life.", year:2006, trailer:"wk9caHO3pW0", trailerChannel:"Sony Pictures Entertainment", trailerName:"THE HOLIDAY [2006] - Official Trailer (HD)", still:"https://image.tmdb.org/t/p/w1280/9Ebn8atCcGk5OZrx4xmoTobAxoh.jpg", genre:"Romantic comedy", stream:"Hulu", note:"20th anniversary theatrical re-release Dec 11, 2026.", alt:{title:"Last Christmas", year:2019, genre:"Romantic comedy", emoji:"🎤💛🎄", reason:"Another London Christmas romance with a twist.", stream:"Hulu; rent about $3.99 on Amazon Video, Apple TV, Google Play, YouTube"}},
+{day:21, emoji:"👶🍼🌃🎄", title:"Tokyo Godfathers", quote:"I am a man!", year:2003, trailer:"ZL_2E-HfIZY", trailerChannel:"GKIDS Films", trailerName:"Tokyo Godfathers [Official Subtitled Trailer, GKIDS] - MARCH 9 & 11", still:"https://image.tmdb.org/t/p/w1280/mnppPdfdtKPNoRemzIZDwOKpgfv.jpg", genre:"Animated drama", stream:"No US subscription. Free on Hoopla with a library card, or rent $3.99 on Apple TV / Fandango at Home.", note:"", alt:{title:"Mixed Nuts", year:1994, genre:"Comedy", emoji:"☎️🎄😵", reason:"A crisis hotline at Christmas. Dark, chaotic, and full of found family.", stream:"No subscription home; rent about $3.99 on Prime Video, Apple TV, Google Play"}},
+{day:22, emoji:"🎤⛄🎄✨", title:"White Christmas", quote:"Sisters, sisters, there were never such devoted sisters.", year:1954, still:"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg/1280px-Bing_Crosby_and_Danny_Kaye_in_White_Christmas_trailer.jpg", genre:"Musical", stream:"Prime Video, Paramount+; free on Hoopla", note:"One listing showed it available only until Dec 31, 2026.", alt:{title:"Holiday Inn", year:1942, genre:"Musical", emoji:"🎤🎄🕺", reason:"The film that introduced White Christmas. Same song, same era.", stream:"No subscription home; rent $3.79 HD on Amazon Video; also Apple TV, Fandango at Home"}},
+{day:23, emoji:"🎅⚖️🎄💌", title:"Miracle on 34th Street", quote:"Faith is believing in things when common sense tells you not to.", year:1947, still:"https://upload.wikimedia.org/wikipedia/commons/c/c9/Rex_Harrison_in_Miracle_on_34th_Street_trailer.jpg", genre:"Classic drama", stream:"Prime Video, Disney+, fuboTV", note:"The 1947 original, not the 1994 remake.", alt:{title:"Miracle on 34th Street", year:1994, genre:"Classic drama", emoji:"🎅🏬🎄", reason:"The remake. Same story, modern New York.", stream:"Disney+, Hulu; free with ads on The Roku Channel, Pluto TV"}},
+{day:24, emoji:"⛓️👻🕯️🎄", title:"A Christmas Carol", quote:"Bah, humbug!", year:1951, still:"https://image.tmdb.org/t/p/w1280/bW9fKeoIbq4bDclZ4h9D5BqSqmX.jpg", genre:"Classic drama", stream:"fuboTV; free with ads on Plex, Tubi; free on Kanopy", note:"Listed as Scrooge on JustWatch. Alastair Sim as Scrooge.", alt:{title:"A Christmas Carol", year:2009, genre:"Classic drama", emoji:"👻🎄✨", reason:"The motion-capture version. Same story, spookier ghosts.", stream:"Disney+, Prime Video, Hulu"}},
+{day:25, emoji:"🎅🍪🥛🎄", title:"The Santa Clause", quote:"Seeing isn't believing. Believing is seeing.", year:1994, still:"https://image.tmdb.org/t/p/w1280/p89QeYRc2u0rX0eKKU4TLJStwHO.jpg", genre:"Family fantasy", stream:"Disney+", note:"", alt:{title:"The Christmas Chronicles", year:2018, genre:"Family fantasy", emoji:"🎅🦌🎄", reason:"Another Santa who is real, warmer and funnier than you expect.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:26, emoji:"🍊🌴🚕💅", title:"Tangerine", quote:"Merry Christmas Eve, bitch.", year:2015, trailer:"ALSwWTb88ZU", trailerChannel:"Magnolia Pictures & Magnet Releasing", trailerName:"Tangerine - Red Band Trailer", still:"https://image.tmdb.org/t/p/w1280/hSd4jgQjx6GcRAB8ScOXPjKBagC.jpg", genre:"Indie drama", queer:true, stream:"fuboTV; free with ads on Tubi, Roku Channel; free on Kanopy, Hoopla", note:"", alt:{title:"The Florida Project", year:2017, genre:"Indie drama", emoji:"🌴🏨🍦", reason:"Sean Baker's other sun-bleached story of people on the edge.", stream:"No subscription home confirmed; rent $2.99 on Prime Video, $3.99 on Apple TV"}},
+{day:27, emoji:"🎅🔨💥🎄", title:"Violent Night", quote:"Time for some season's beatings.", year:2022, trailer:"a53e4HHnx_s", trailerChannel:"Universal Pictures", trailerName:"Violent Night - Official Trailer", still:"https://image.tmdb.org/t/p/w1280/4osLKux8s7ieEdP9XwmNk446uxm.jpg", genre:"Action horror comedy", stream:"Netflix", note:"Violent Night 2 opens in theaters Dec 4, 2026.", alt:{title:"Fatman", year:2020, genre:"Action horror comedy", emoji:"🎅🔫😠", reason:"Another violent Santa, meaner and weirder.", stream:"Paramount+, fuboTV, YouTube TV; free with ads on Fawesome"}},
+{day:28, emoji:"💰👔🎄🦃", title:"Trading Places", quote:"Looking good, Billy Ray. Feeling good, Louis.", year:1983, trailer:"Fupg2r1EJ9w", trailerChannel:"Paramount Movies", trailerName:"TRADING PLACES | Trailer | Paramount Movies", still:"https://image.tmdb.org/t/p/w1280/3FO1kbQmRlU1H6Kmn7sTfmd7mw9.jpg", genre:"Comedy", stream:"Paramount+, YouTube TV; free with ads on YouTube; free on Kanopy", note:"", alt:{title:"Coming to America", year:1988, genre:"Comedy", emoji:"👑💰🗽", reason:"Same director, same rich and poor swap energy, funnier.", stream:"Prime Video, fuboTV; rent $3.99 on Amazon, Apple TV, Google Play, YouTube"}},
+{day:29, emoji:"❤️🏳️‍🌈🎄⛸️", title:"Single All the Way", quote:"We can pretend we fell in love after all these years.", year:2021, trailer:"kCQxxqdowOg", trailerChannel:"Netflix", trailerName:"Single All The Way | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/2r0O6rOOSfsZ3bIpWTOt0Xabxkf.jpg", genre:"Romantic comedy", queer:true, stream:"Netflix", note:"", alt:{title:"Love Hard", year:2021, genre:"Romantic comedy", emoji:"💌📱🎄", reason:"A Christmas rom-com about catfishing, sweet and funny.", stream:"Netflix (Netflix Original, exclusive; no rent or buy)"}},
+{day:30, emoji:"🎭👁️🔑🌃", title:"Eyes Wide Shut", quote:"Fidelio.", year:1999, still:"https://image.tmdb.org/t/p/w1280/cAZ87S5bONxKMMAlPxK8LZvdOcm.jpg", genre:"Erotic drama", stream:"Criterion Channel; free with ads on Fawesome", note:"", alt:{title:"The Ref", year:1994, genre:"Comedy", emoji:"🔫🎄😤", reason:"A burglar takes a bickering couple hostage on Christmas Eve. Dark and very funny.", stream:"Prime Video; free on Hoopla with a library card"}},
+{day:31, emoji:"🥪🗽❤️☕", title:"When Harry Met Sally...", quote:"I'll have what she's having.", year:1989, still:"https://image.tmdb.org/t/p/w1280/dbdegCWeD4iK5LXxSBjGdIRsVXS.jpg", genre:"Romantic comedy", stream:"Paramount+, fuboTV", note:"", alt:{title:"Sleepless in Seattle", year:1993, genre:"Romantic comedy", emoji:"📻❤️🗽", reason:"The other great Ephron New York romance, same ache.", stream:"No subscription home (left Netflix Dec 1, 2026); rent $3.99 on Prime Video, Apple TV"}}
 ];
 /* January 2027: the 31 Bleak and Weird nights, in day order. Alternates are
    bleak-and-weird matches for each night, chosen for the theme. */
@@ -931,6 +965,7 @@ var JAN_FILMS = [
     "day": 1,
     "emoji": "🐕❄️👽🔬",
     "title": "The Thing",
+    "quote": "You've got to be fucking kidding.",
     "year": 1982,
     "still": "https://image.tmdb.org/t/p/w1280/r9leYNa8nTRCceZrZhP1DXkgKVb.jpg",
     "genre": "Horror",
@@ -946,6 +981,7 @@ var JAN_FILMS = [
     "day": 2,
     "emoji": "❄️💰🔫🪓",
     "title": "Fargo",
+    "quote": "Oh, yah?",
     "year": 1996,
     "trailer": "ju75Sd4yAZw",
     "trailerChannel": "Amazon MGM Studios",
@@ -964,6 +1000,7 @@ var JAN_FILMS = [
     "day": 3,
     "emoji": "🪓🚪❄️😱",
     "title": "The Shining",
+    "quote": "Here's Johnny!",
     "year": 1980,
     "trailer": "FZQvIJxG9Xs",
     "trailerChannel": "Warner Bros. Entertainment",
@@ -982,6 +1019,7 @@ var JAN_FILMS = [
     "day": 4,
     "emoji": "❄️🌲🔍💔",
     "title": "Winter's Bone",
+    "quote": "Don't ask for what ought to be offered.",
     "year": 2010,
     "trailer": "bE_X2pDRXyY",
     "trailerChannel": "RoadsideFlix",
@@ -1000,6 +1038,7 @@ var JAN_FILMS = [
     "day": 5,
     "emoji": "🧛❄️🩸🌨️",
     "title": "Let the Right One In",
+    "quote": "I'm not a girl.",
     "year": 2008,
     "trailer": "ICp4g9p_rgo",
     "trailerChannel": "Magnolia Pictures & Magnet Releasing",
@@ -1018,6 +1057,7 @@ var JAN_FILMS = [
     "day": 6,
     "emoji": "🐐🌲😈🕯️",
     "title": "The Witch",
+    "quote": "Wouldst thou like to live deliciously?",
     "year": 2015,
     "trailer": "iQXmlf3Sefg",
     "trailerChannel": "A24",
@@ -1037,6 +1077,7 @@ var JAN_FILMS = [
     "day": 7,
     "emoji": "❄️⛈️🏠💔",
     "title": "The Ice Storm",
+    "quote": "Mikey's been out of it since the day he was born.",
     "year": 1997,
     "still": "https://image.tmdb.org/t/p/w1280/yu57dADKL9PfxHZqVfpcNEccWNv.jpg",
     "genre": "Drama",
@@ -1052,6 +1093,7 @@ var JAN_FILMS = [
     "day": 8,
     "emoji": "😱🌀🩸🏙️",
     "title": "Possession",
+    "quote": "I can't exist by myself because I'm afraid of myself, because I'm the maker of my own evil.",
     "year": 1981,
     "trailer": "Ah4Z1yIAoFM",
     "trailerChannel": "Metrograph",
@@ -1070,6 +1112,7 @@ var JAN_FILMS = [
     "day": 9,
     "emoji": "👶💡🌀😶‍🌫️",
     "title": "Eraserhead",
+    "quote": "In heaven, everything is fine.",
     "year": 1977,
     "trailer": "J0Eq5GtCYdA",
     "trailerChannel": "CRITERION",
@@ -1088,6 +1131,7 @@ var JAN_FILMS = [
     "day": 10,
     "emoji": "🎭👩‍🦱🏖️🪞",
     "title": "Persona",
+    "quote": "I think I could turn myself into you.",
     "year": 1966,
     "trailer": "IO9cvoPcMBs",
     "trailerChannel": "BFI",
@@ -1106,6 +1150,7 @@ var JAN_FILMS = [
     "day": 11,
     "emoji": "🌫️🚧🕯️🌾",
     "title": "Stalker",
+    "quote": "My dear, our world is hopelessly boring.",
     "year": 1979,
     "trailer": "YuOnfQd-aTw",
     "trailerChannel": "Film at Lincoln Center",
@@ -1124,6 +1169,7 @@ var JAN_FILMS = [
     "day": 12,
     "emoji": "👽🚗🌑🪞",
     "title": "Under the Skin",
+    "quote": "Do you want to come with me?",
     "year": 2013,
     "trailer": "J7bAZCOk0Sc",
     "trailerChannel": "A24",
@@ -1142,6 +1188,7 @@ var JAN_FILMS = [
     "day": 13,
     "emoji": "🕷️🏙️🪞😶",
     "title": "Enemy",
+    "quote": "Chaos is order yet undeciphered.",
     "year": 2013,
     "still": "https://image.tmdb.org/t/p/w1280/deYWtXTc56YdXyIuuMuA8dvBY16.jpg",
     "genre": "Thriller",
@@ -1157,6 +1204,7 @@ var JAN_FILMS = [
     "day": 14,
     "emoji": "🌠🍽️🌀🪞",
     "title": "Coherence",
+    "quote": "It's Schrödinger's cat.",
     "year": 2013,
     "trailer": "mon1mn7KHjo",
     "trailerChannel": "Pinnacle Films",
@@ -1175,6 +1223,7 @@ var JAN_FILMS = [
     "day": 15,
     "emoji": "🦌😷🏥💔",
     "title": "The Killing of a Sacred Deer",
+    "quote": "You have to kill one of them.",
     "year": 2017,
     "trailer": "CQFdGfwChtw",
     "trailerChannel": "A24",
@@ -1193,6 +1242,7 @@ var JAN_FILMS = [
     "day": 16,
     "emoji": "🦞🐕❤️🏨",
     "title": "The Lobster",
+    "quote": "Yes. A lobster.",
     "year": 2015,
     "trailer": "LTNZmOJxuAc",
     "trailerChannel": "A24",
@@ -1211,6 +1261,7 @@ var JAN_FILMS = [
     "day": 17,
     "emoji": "🏠🔥🤰😱",
     "title": "mother!",
+    "quote": "You never loved me. You just loved how much I loved you.",
     "year": 2017,
     "trailer": "XpICoc65uh0",
     "trailerChannel": "Paramount Pictures",
@@ -1229,6 +1280,7 @@ var JAN_FILMS = [
     "day": 18,
     "emoji": "🌲🚪😷🌑",
     "title": "It Comes at Night",
+    "quote": "It comes at night.",
     "year": 2017,
     "trailer": "99reuiNZ8ys",
     "trailerChannel": "A24",
@@ -1247,6 +1299,7 @@ var JAN_FILMS = [
     "day": 19,
     "emoji": "🌸🧬👽🌿",
     "title": "Annihilation",
+    "quote": "It was not destroying. It was changing.",
     "year": 2018,
     "trailer": "89OP78l9oF0",
     "trailerChannel": "Paramount Pictures",
@@ -1266,6 +1319,7 @@ var JAN_FILMS = [
     "day": 20,
     "emoji": "🎭🏠🌀🎪",
     "title": "Synecdoche, New York",
+    "quote": "Everything is more complicated than you think.",
     "year": 2008,
     "trailer": "i2q8F0yRmrs",
     "trailerChannel": "Sony Pictures Classics",
@@ -1284,6 +1338,7 @@ var JAN_FILMS = [
     "day": 21,
     "emoji": "❄️🚗🧠🌨️",
     "title": "I'm Thinking of Ending Things",
+    "quote": "I'm thinking of ending things.",
     "year": 2020,
     "trailer": "cDTg62vsV4U",
     "trailerChannel": "Netflix",
@@ -1302,6 +1357,7 @@ var JAN_FILMS = [
     "day": 22,
     "emoji": "🫏🍺💔✂️",
     "title": "The Banshees of Inisherin",
+    "quote": "I just don't like you no more.",
     "year": 2022,
     "trailer": "uRu3zLOJN2c",
     "trailerChannel": "SearchlightPictures",
@@ -1320,6 +1376,7 @@ var JAN_FILMS = [
     "day": 23,
     "emoji": "🥩❄️🐺🔪",
     "title": "Ravenous",
+    "quote": "You are what you eat.",
     "year": 1999,
     "trailer": "l7BDiNktrLU",
     "trailerChannel": "ScreamFactoryTV",
@@ -1338,6 +1395,7 @@ var JAN_FILMS = [
     "day": 24,
     "emoji": "🧌🌲🪨🌊",
     "title": "Border",
+    "quote": "You are a troll.",
     "year": 2018,
     "trailer": "QMs28A1s1OA",
     "trailerChannel": "NEON",
@@ -1357,6 +1415,7 @@ var JAN_FILMS = [
     "day": 25,
     "emoji": "❄️🏔️🔫🦅",
     "title": "Wind River",
+    "quote": "Luck doesn't live out here.",
     "year": 2017,
     "still": "https://image.tmdb.org/t/p/w1280/kQGxGXzYiCumY8kmXXpgbZyZQK8.jpg",
     "genre": "Crime Thriller",
@@ -1372,6 +1431,7 @@ var JAN_FILMS = [
     "day": 26,
     "emoji": "🌧️🔍⛓️😰",
     "title": "Prisoners",
+    "quote": "Pray for the best, prepare for the worst.",
     "year": 2013,
     "trailer": "doPNgss-ntc",
     "trailerChannel": "Warner Bros.",
@@ -1390,6 +1450,7 @@ var JAN_FILMS = [
     "day": 27,
     "emoji": "🐻❄️🏔️🔥",
     "title": "The Revenant",
+    "quote": "As long as you can still grab a breath, you fight.",
     "year": 2015,
     "trailer": "LoebZZ8K5N0",
     "trailerChannel": "20th Century Studios",
@@ -1408,6 +1469,7 @@ var JAN_FILMS = [
     "day": 28,
     "emoji": "🗼🌊🕯️😵",
     "title": "The Lighthouse",
+    "quote": "Why'd ye spill yer beans?",
     "year": 2019,
     "trailer": "Hyag7lR8CPA",
     "trailerChannel": "A24",
@@ -1426,6 +1488,7 @@ var JAN_FILMS = [
     "day": 29,
     "emoji": "🚗🔥💃🩸",
     "title": "Titane",
+    "quote": "You'll always be my son. Whoever you are.",
     "year": 2021,
     "trailer": "AYm2RETn_oQ",
     "trailerChannel": "NEON",
@@ -1444,6 +1507,7 @@ var JAN_FILMS = [
     "day": 30,
     "emoji": "🪐🌍😔🌌",
     "title": "Melancholia",
+    "quote": "The Earth is evil. We don't need to grieve for it.",
     "year": 2011,
     "still": "https://image.tmdb.org/t/p/w1280/qzrS5ShZZPsPdhM5ZbcQKG7fwFo.jpg",
     "genre": "Drama",
@@ -1459,6 +1523,7 @@ var JAN_FILMS = [
     "day": 31,
     "emoji": "👻🥧🕰️🏠",
     "title": "A Ghost Story",
+    "quote": "I am waiting for someone.",
     "year": 2017,
     "trailer": "c_3NMtxeyfk",
     "trailerChannel": "A24",
@@ -1479,6 +1544,7 @@ var FEB_FILMS = [
     "day": 1,
     "emoji": "🍝🌙❤️🍕",
     "title": "Moonstruck",
+    "quote": "Snap out of it!",
     "year": 1987,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1495,6 +1561,7 @@ var FEB_FILMS = [
     "day": 2,
     "emoji": "💌🏛️❤️🌹",
     "title": "Pride and Prejudice",
+    "quote": "You have bewitched me, body and soul.",
     "year": 2005,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1511,6 +1578,7 @@ var FEB_FILMS = [
     "day": 3,
     "emoji": "⚔️👸❤️🐀",
     "title": "The Princess Bride",
+    "quote": "As you wish.",
     "year": 1987,
     "genre": "Adventure romance",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1527,6 +1595,7 @@ var FEB_FILMS = [
     "day": 4,
     "emoji": "💃🕺❤️🎶",
     "title": "Dirty Dancing",
+    "quote": "Nobody puts Baby in a corner.",
     "year": 1987,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1543,6 +1612,7 @@ var FEB_FILMS = [
     "day": 5,
     "emoji": "🚂🌅❤️💬",
     "title": "Before Sunrise",
+    "quote": "Isn't everything we do in life a way to be loved a little more?",
     "year": 1995,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1559,6 +1629,7 @@ var FEB_FILMS = [
     "day": 6,
     "emoji": "👠💄❤️🏨",
     "title": "Pretty Woman",
+    "quote": "I want the fairy tale.",
     "year": 1990,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1575,6 +1646,7 @@ var FEB_FILMS = [
     "day": 7,
     "emoji": "✈️🎹❤️🌙",
     "title": "Casablanca",
+    "quote": "Here's looking at you, kid.",
     "year": 1942,
     "genre": "Romance",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1591,6 +1663,7 @@ var FEB_FILMS = [
     "day": 8,
     "emoji": "📻❤️🎓😎",
     "title": "Say Anything...",
+    "quote": "I gave her my heart, and she gave me a pen.",
     "year": 1989,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1607,6 +1680,7 @@ var FEB_FILMS = [
     "day": 9,
     "emoji": "📚❤️🌧️😊",
     "title": "Notting Hill",
+    "quote": "I'm just a girl, standing in front of a boy, asking him to love her.",
     "year": 1999,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1623,6 +1697,7 @@ var FEB_FILMS = [
     "day": 10,
     "emoji": "🏔️🐑❤️💔",
     "title": "Brokeback Mountain",
+    "quote": "I wish I knew how to quit you.",
     "year": 2005,
     "genre": "Romance drama",
     "queer": true,
@@ -1641,6 +1716,7 @@ var FEB_FILMS = [
     "day": 11,
     "emoji": "🍑☀️❤️🚲",
     "title": "Call Me by Your Name",
+    "quote": "Call me by your name, and I'll call you by mine.",
     "year": 2017,
     "genre": "Romance drama",
     "queer": true,
@@ -1659,6 +1735,7 @@ var FEB_FILMS = [
     "day": 12,
     "emoji": "🌧️💌❤️🛶",
     "title": "The Notebook",
+    "quote": "If you're a bird, I'm a bird.",
     "year": 2004,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1675,6 +1752,7 @@ var FEB_FILMS = [
     "day": 13,
     "emoji": "🧠❄️❤️💭",
     "title": "Eternal Sunshine of the Spotless Mind",
+    "quote": "I could die right now, Clem. I'm just happy.",
     "year": 2004,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1691,6 +1769,7 @@ var FEB_FILMS = [
     "day": 14,
     "emoji": "🚢🌊❤️💎",
     "title": "Titanic",
+    "quote": "I'm the king of the world!",
     "year": 1997,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1707,6 +1786,7 @@ var FEB_FILMS = [
     "day": 15,
     "emoji": "⏰🐀❤️🎹",
     "title": "Groundhog Day",
+    "quote": "I am a god.",
     "year": 1993,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1723,6 +1803,7 @@ var FEB_FILMS = [
     "day": 16,
     "emoji": "🎬🎶❤️🌆",
     "title": "La La Land",
+    "quote": "Here's to the ones who dream.",
     "year": 2016,
     "genre": "Musical",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1739,6 +1820,7 @@ var FEB_FILMS = [
     "day": 17,
     "emoji": "☕🎨❤️🥐",
     "title": "Amélie",
+    "quote": "Times are hard for dreamers.",
     "year": 2001,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1755,6 +1837,7 @@ var FEB_FILMS = [
     "day": 18,
     "emoji": "💻❤️🎧🌆",
     "title": "Her",
+    "quote": "The past is just a story we tell ourselves.",
     "year": 2013,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1771,6 +1854,7 @@ var FEB_FILMS = [
     "day": 19,
     "emoji": "🏕️❤️⛺🌊",
     "title": "Moonrise Kingdom",
+    "quote": "I love you, but you don't know what you're talking about.",
     "year": 2012,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1787,6 +1871,7 @@ var FEB_FILMS = [
     "day": 20,
     "emoji": "💍✈️❤️🎉",
     "title": "Crazy Rich Asians",
+    "quote": "It is not my job to make you feel like a man.",
     "year": 2018,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1803,6 +1888,7 @@ var FEB_FILMS = [
     "day": 21,
     "emoji": "🎨🔥❤️🌊",
     "title": "Portrait of a Lady on Fire",
+    "quote": "Do all lovers feel like they are inventing something?",
     "year": 2019,
     "genre": "Romance drama",
     "queer": true,
@@ -1821,6 +1907,7 @@ var FEB_FILMS = [
     "day": 22,
     "emoji": "🐑🌿❤️🏔️",
     "title": "God's Own Country",
+    "quote": "I want to be with you.",
     "year": 2017,
     "genre": "Romance drama",
     "queer": true,
@@ -1839,6 +1926,7 @@ var FEB_FILMS = [
     "day": 23,
     "emoji": "🎬❤️💔🌊",
     "title": "The Way We Were",
+    "quote": "Your girl is lovely, Hubbell.",
     "year": 1973,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1855,6 +1943,7 @@ var FEB_FILMS = [
     "day": 24,
     "emoji": "🛵❤️👑🎬",
     "title": "Roman Holiday",
+    "quote": "At midnight, I'll turn into a pumpkin.",
     "year": 1953,
     "genre": "Romance",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1871,6 +1960,7 @@ var FEB_FILMS = [
     "day": 25,
     "emoji": "🌻💀❤️🚗",
     "title": "Harold and Maude",
+    "quote": "Go and love some more.",
     "year": 1971,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1887,6 +1977,7 @@ var FEB_FILMS = [
     "day": 26,
     "emoji": "🏢🔑❤️🍸",
     "title": "The Apartment",
+    "quote": "Shut up and deal.",
     "year": 1960,
     "genre": "Romantic comedy",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1903,6 +1994,7 @@ var FEB_FILMS = [
     "day": 27,
     "emoji": "🎭💃❤️✨",
     "title": "Moulin Rouge!",
+    "quote": "The greatest thing you'll ever learn is just to love and be loved in return.",
     "year": 2001,
     "genre": "Musical",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -1919,6 +2011,7 @@ var FEB_FILMS = [
     "day": 28,
     "emoji": "🌇💬❤️☕",
     "title": "Before Sunset",
+    "quote": "Baby, you are gonna miss that plane.",
     "year": 2004,
     "genre": "Romance drama",
     "stream": "Streaming to be verified in January 2027 on JustWatch US.",
@@ -2394,8 +2487,8 @@ function spinWheel(){
   var pid = currentPlayerId();
   var d = diaryFor(pid), dj = diaryJanFor(pid);
   var open = [];
-  FILMS.forEach(function(f){ if(!d[f.day]) open.push({ set: "dec", day: f.day }); });
-  JAN_FILMS.forEach(function(f){ if(!dj[f.day]) open.push({ set: "jan", day: f.day }); });
+  FILMS.forEach(function(f){ if(!d[f.day] && !mysteryHiddenFor("dec", f.day)) open.push({ set: "dec", day: f.day }); });
+  JAN_FILMS.forEach(function(f){ if(!dj[f.day] && !mysteryHiddenFor("jan", f.day)) open.push({ set: "jan", day: f.day }); });
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
   var f = filmsFor(pick.set)[pick.day-1];
@@ -2438,11 +2531,11 @@ function revealMystery(set, day){
   snackRainRare("mystery", 5);
   toast("The mystery is: " + f.title + " (" + f.year + ").");
   sfx("sparkle");
-  renderTonight(); renderCalendar(); renderJanuary();
+  renderTonight(); renderCalendar(); renderJanuary(); renderFebruary();
 }
 function mysteryPosterHtml(set, day, f, swapped){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
-    return '<div class="mystery-card" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p><p class="muted small">The poster is hidden until you tap it. Tap to reveal tonight&rsquo;s film.</p></div>';
+    return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
   }
   return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
@@ -2708,6 +2801,7 @@ function shareCheckinCard(set, day, pid){
   var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e){ toast("Check in first, then share the card."); return; }
+  if(mysteryHiddenFor(set, day) && pid !== currentPlayerId()){ toast("That night is still a mystery on this device. Reveal it on Tonight first."); return; }
   var f = filmsFor(set)[day-1];
   var shown = e.swapped ? f.alt : f;
   var p = playerById(pid);
@@ -2890,6 +2984,7 @@ function awardsHtml(){
   var html = '<div class="awards-card"><h3>' + esc(label) + ' season finale awards' + (monthComplete(set) ? '' : ' so far') + '</h3>';
   if(!a) return html + '<p class="muted">No check-ins yet this month. The awards need a night or two.</p></div>';
   function filmName(it){
+    if(mysteryHiddenFor(it.set, it.day)) return "Mystery Movie Night";
     var f = filmsFor(it.set)[it.day-1];
     return f ? f.title : "";
   }
@@ -3129,7 +3224,7 @@ function checkmarksHtml(set, day){
     var d = diarySetFor(set, p.id);
     var e = d[day];
     if(e){
-      var watched = e.swapped ? ("the alternate (" + (e.film || f.alt.title) + ")") : (e.film || f.title);
+      var watched = mysteryHiddenFor(set, day) ? "the mystery film" : (e.swapped ? ("the alternate (" + (e.film || f.alt.title) + ")") : (e.film || f.title));
       var sched = scheduleLabel(e, set, day);
       html += '<div><span class="yes">&#10003;</span> ' + esc(p.name) + ' watched ' + esc(watched) + (e.snack ? ' ' + snackPill(e.snack) : '') + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</div>';
     } else {
@@ -3366,6 +3461,21 @@ function sfx(kind){
     else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
     else if(kind === "snackpop"){ tone(980, t, 0.07, "triangle", 0.14); tone(1240, t + 0.06, 0.08, "triangle", 0.1); }
     else if(kind === "squeak"){ tone(1150, t, 0.09, "sine", 0.2); tone(1500, t + 0.08, 0.09, "sine", 0.18); tone(1150, t + 0.16, 0.08, "sine", 0.15); }
+    else if(kind === "airhorn"){ tone(220, t, 0.6, "sawtooth", 0.2); tone(277, t, 0.6, "sawtooth", 0.15); tone(330, t, 0.6, "sawtooth", 0.12); }
+    else if(kind === "trombone"){ tone(233, t, 0.25, "sawtooth", 0.16); tone(220, t + 0.25, 0.25, "sawtooth", 0.16); tone(208, t + 0.5, 0.25, "sawtooth", 0.16); tone(185, t + 0.75, 0.7, "sawtooth", 0.16); }
+    else if(kind === "scratch"){
+      try {
+        var o = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+        o.type = "sawtooth";
+        o.frequency.setValueAtTime(900, t);
+        o.frequency.linearRampToValueAtTime(90, t + 0.35);
+        g2.gain.setValueAtTime(0.0001, t);
+        g2.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        o.connect(g2); g2.connect(audioCtx.destination);
+        o.start(t); o.stop(t + 0.42);
+      } catch(e2){}
+    }
   } catch(e){}
 }
 
@@ -3637,7 +3747,7 @@ function applyMonthsMood(){
     var cards = grid.querySelectorAll(".card");
     for(var i = 0; i < cards.length; i++){
       var day = Number(cards[i].getAttribute("data-day") || (i + 1));
-      var ok = !monthsMood || moodsFor(set, day).indexOf(monthsMood) >= 0;
+      var ok = !monthsMood || mysteryHiddenFor(set, day) || moodsFor(set, day).indexOf(monthsMood) >= 0;
       if(cards[i].classList) cards[i].classList.toggle("mood-dim", !ok);
     }
   }
@@ -3957,11 +4067,12 @@ function yearZoomHtml(id){
     var sub = "";
     if(m.live){
       var f = filmsFor(m.id)[d-1];
+      var disp = mysteryHiddenFor(m.id, d) ? "Mystery Movie Night" : (f ? f.title : "");
       var watched = yearWatched(m.id, d);
       if(watched){ cls += " watched"; sub = "Watched"; }
       else cls += " dim";
       if(today && today.set === m.id && today.day === d){ cls += " today pin"; sub = "Tonight"; }
-      html += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(m.label + " " + d + ": " + (f ? f.title : "")) + '"><b>' + d + '</b><span>' + esc(f ? f.title : "") + '</span>' + (sub ? '<span class="zoom-sub">' + esc(sub) + '</span>' : '') + '</button>';
+      html += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(m.label + " " + d + ": " + disp) + '"><b>' + d + '</b><span>' + esc(disp) + '</span>' + (sub ? '<span class="zoom-sub">' + esc(sub) + '</span>' : '') + '</button>';
     } else {
       cls += " soon";
       html += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(m.label + " " + d + ": lands in " + m.lands) + '"><b>' + d + '</b><span>lands in ' + esc(m.lands) + '</span></button>';
@@ -3997,7 +4108,7 @@ function catchUpHtml(){
   }
   html += '<p class="muted small">Nights that slipped by. No rush, no judgment. Tap one to check in late.</p><div class="catchup-list">';
   missed.forEach(function(n){
-    html += '<button type="button" class="btn ghost small" data-jump-night="' + n.set + '-' + n.day + '">' + (monthShort(n.set)) + n.day + ': ' + esc(n.title) + '</button>';
+    html += '<button type="button" class="btn ghost small" data-jump-night="' + n.set + '-' + n.day + '">' + (monthShort(n.set)) + n.day + ': ' + esc(mysteryHiddenFor(n.set, n.day) ? "Mystery Movie Night" : n.title) + '</button>';
   });
   return html + '</div></div>';
 }
@@ -4038,7 +4149,8 @@ function yearViewHtml(){
   var hereLine = "";
   if(today){
     var tf = filmsFor(today.set)[today.day-1];
-    hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (monthShort(today.set)) + today.day + (tf ? ', ' + esc(tf.title) : '') + '.</p>';
+    var hereTitle = mysteryHiddenFor(today.set, today.day) ? "Mystery Movie Night" : (tf ? tf.title : "");
+    hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (monthShort(today.set)) + today.day + (hereTitle ? ', ' + esc(hereTitle) : '') + '.</p>';
   }
   var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + '</div></div>' +
     '<p class="muted small">One square per night, colored by its month. Glowing squares are watched. The ringed square is tonight. Dim squares are still ahead, or still to come.</p>' +
@@ -4098,7 +4210,7 @@ function reelNights(fromSet, fromDay){
   var set = fromSet, day = fromDay;
   for(var i = 0; i < 7; i++){
     var f = filmsFor(set)[day-1];
-    if(f && f.trailer) list.push({ set: set, day: day });
+    if(f && f.trailer && !mysteryHiddenFor(set, day)) list.push({ set: set, day: day });
     if(set === "dec" && day === 31){ set = "jan"; day = 1; }
     else if(set === "jan" && day === 31){ break; }
     else { day++; }
@@ -4143,9 +4255,9 @@ function reelEnd(){
 var guessRound = null, guessResult = null;
 function stillFilms(){
   var out = [];
-  FILMS.forEach(function(f){ if(f.still) out.push({ set:"dec", day:f.day }); });
-  JAN_FILMS.forEach(function(f){ if(f.still) out.push({ set:"jan", day:f.day }); });
-  FEB_FILMS.forEach(function(f){ if(f.still) out.push({ set:"feb", day:f.day }); });
+  FILMS.forEach(function(f){ if(f.still && !mysteryHiddenFor("dec", f.day)) out.push({ set:"dec", day:f.day }); });
+  JAN_FILMS.forEach(function(f){ if(f.still && !mysteryHiddenFor("jan", f.day)) out.push({ set:"jan", day:f.day }); });
+  FEB_FILMS.forEach(function(f){ if(f.still && !mysteryHiddenFor("feb", f.day)) out.push({ set:"feb", day:f.day }); });
   return out;
 }
 function guessNewRound(){
@@ -4280,6 +4392,7 @@ function flipPoster(){
     setSwappedFor(v.set, pid, v.day, !swappedFor(v.set, pid, v.day));
     if(diarySetFor(v.set, pid)[v.day]) syncPush(pid, v.set, v.day);
     var nowSwapped = swappedFor(v.set, pid, v.day);
+    if(nowSwapped) revengeToast(v.set, v.day);
     emojiBurst(filmEmojis(v.set, v.day, nowSwapped));
     renderTonight();
   }, 450);
@@ -5163,17 +5276,16 @@ function playerStats(pid){
   Object.keys(d).forEach(function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   Object.keys(dj).forEach(function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   Object.keys(df).forEach(function(day){ var e = df[day]; if(e.stars){ starSum += e.stars; starCount++; } });
-  var dates = {};
-  Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
-  Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
-  Object.keys(df).forEach(function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
+  var dates = streakDates(pid, true);
+  var diaryDates = streakDates(pid, false);
   var streak = 0;
-  var keys = Object.keys(dates).sort();
+  var keys = Object.keys(diaryDates).sort();
+  var latest = keys.length ? keys[keys.length - 1] : null;
   if(keys.length){
     var cur = new Date(keys[keys.length - 1] + "T12:00:00");
     while(dates[cur.toISOString().slice(0, 10)]){ streak++; cur.setDate(cur.getDate() - 1); }
   }
-  return { nights:nights, points:nights * 10, avg: starCount ? starSum/starCount : 0, starCount:starCount, streak:streak };
+  return { nights:nights, points:nights * 10, avg: starCount ? starSum/starCount : 0, starCount:starCount, streak:streak, repaired: streakIncludesRepair(pid, streak, latest), latest:latest };
 }
 
 /* ---------- render: profiles ---------- */
@@ -5329,12 +5441,12 @@ function couchFillLine(set){
   var pct = days ? Math.round(n / days * 100) : 0;
   return '<p class="muted small">The couch is ' + pct + '% full: ' + n + ' of ' + days + ' nights watched by someone.</p>';
 }
-function streakLineHtml(st){
+function streakLineHtml(st, repaired){
   if(st <= 0) return "";
   var cls = st >= 21 ? " flame-21" : (st >= 14 ? " flame-14" : (st >= 7 ? " flame-7" : ""));
   var flames = st >= 21 ? "&#128293;&#128293;&#128293;" : (st >= 14 ? "&#128293;&#128293;" : "&#128293;");
   var note = st >= 21 ? " Three weeks. The flame is basically a roommate now." : (st >= 14 ? " Two weeks. The flame has a personality now." : (st >= 7 ? " A full week. The flame is getting ideas." : ""));
-  return '<p class="streak-line' + cls + '">' + flames + ' ' + st + ' night streak.' + note + '</p>';
+  return '<p class="streak-line' + cls + '">' + flames + ' ' + st + ' night streak.' + note + (repaired ? ' (one night repaired, life happened)' : '') + '</p>';
 }
 /* Birthdays are facts Daniel already shared: Keller June 24, Daniel
    July 29. On either day Tonight throws a mini party, once per load. */
@@ -5386,6 +5498,259 @@ function cushionSqueak(el){
   } catch(e){}
 }
 
+
+/* ---------- v2 phase 22: check-in becomes a ceremony ----------
+   Fun 9 soundboard, Fun 11 end credits, Fun 13 quote of the night,
+   Fun 14 the alternate's revenge, Fun 18 Mystery Night envelope,
+   Fun 25 do-over token, Enh 3 Mystery Night stays secret, Enh 9
+   streak repair, plus the Couch Confessional branch idea. Enh 3 is
+   the rule everything else respects: a 13th film stays hidden
+   everywhere until it is revealed on Tonight, and only until its
+   date passes. New storage keys are local only: cd_doover and
+   cd_streak_repair, one use per month per player. Nothing else is
+   stored, nothing is renamed, no Firebase writes change. */
+function mysteryHiddenFor(set, day){
+  if(!isMysteryNight(set, day)) return false;
+  if(mysteryRevealed(set, day)) return false;
+  var nd = nightDate(set, day);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return nd >= today;
+}
+function monthKeyFor(set){
+  var d = monthDate(set, 1);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+function monthKeyOfDate(dt){
+  return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
+}
+function quoteFor(set, day, swapped){
+  if(swapped) return "";
+  var f = filmsFor(set)[day-1];
+  return (f && f.quote) ? f.quote : "";
+}
+function quoteCardHtml(set, day, swapped){
+  var q = quoteFor(set, day, swapped);
+  if(!q) return "";
+  return '<div class="quote-card"><p class="quote-text">&ldquo;' + esc(q) + '&rdquo;</p><p class="muted small">Quote of the night</p></div>';
+}
+var REVENGE_LINES = [
+  "Oh, so NOW you want me.",
+  "I was right here the whole time.",
+  "The main film is crying. I am not sorry.",
+  "Second choice? I am the main event now.",
+  "You took long enough.",
+  "I did not ask to be the backup. But here we are.",
+  "The poster flipped. My time is now.",
+  "Tell the main film I said hi. Actually, do not."
+];
+function revengeLineFor(set, day){
+  var off = set === "jan" ? 31 : (set === "feb" ? 62 : 0);
+  return REVENGE_LINES[(day + off) % REVENGE_LINES.length];
+}
+function revengeToast(set, day){
+  toast("\uD83D\uDE20 The alternate says: \"" + revengeLineFor(set, day) + "\"");
+}
+function revengeLineHtml(set, day){
+  return '<p class="revenge-line"><span class="grumpy" aria-hidden="true">&#128544;</span> The alternate says: &ldquo;' + esc(revengeLineFor(set, day)) + '&rdquo;</p>';
+}
+/* Do-over token: once a month per player. cd_doover maps a player id
+   to { monthKey: "set-day" }. The night it was used on keeps the
+   fun label. */
+function doOverUsed(pid, set){
+  var m = lsGet("cd_doover", {}) || {};
+  var rec = m[pid] || {};
+  return !!rec[monthKeyFor(set)];
+}
+function doOverNightFor(pid, set, day){
+  var m = lsGet("cd_doover", {}) || {};
+  var rec = m[pid] || {};
+  return rec[monthKeyFor(set)] === (set + "-" + day);
+}
+function recordDoOver(pid, set, day){
+  var m = lsGet("cd_doover", {}) || {};
+  if(!m[pid]) m[pid] = {};
+  m[pid][monthKeyFor(set)] = set + "-" + day;
+  lsSet("cd_doover", m);
+}
+function doOverCommit(set, day, pid){
+  pid = pid || currentPlayerId();
+  if(doOverUsed(pid, set)) return false;
+  if(diarySetFor(set, pid)[day]) return false;
+  if(swappedFor(set, pid, day)) return false;
+  setSwappedFor(set, pid, day, true);
+  recordDoOver(pid, set, day);
+  if(diarySetFor(set, pid)[day]) syncPush(pid, set, day);
+  return true;
+}
+function doOverNight(){
+  var v = viewNight();
+  var pid = currentPlayerId();
+  if(doOverUsed(pid, v.set)){ toast("Do-over already used this month. Next month gets a fresh one."); return; }
+  if(diarySetFor(v.set, pid)[v.day]){ toast("Already checked in. No do-over needed."); return; }
+  if(swappedFor(v.set, pid, v.day)){ toast("Already on the alternate."); return; }
+  function commit(){
+    if(!doOverCommit(v.set, v.day, pid)) return;
+    renderAll();
+    toast("Do-over used. The alternate is in. No take-backs.");
+    sfx("sparkle");
+    emojiBurst(filmEmojis(v.set, v.day, true));
+    revengeToast(v.set, v.day);
+  }
+  if(!motionOK()){ commit(); return; }
+  var card = document.querySelector(".flip");
+  if(card) card.classList.add("slot-spin");
+  function spinStep(n){
+    if(card) card.classList.toggle("flipped");
+    sfx("pop");
+    if(n >= 5){
+      if(card) card.classList.remove("slot-spin");
+      commit();
+    } else {
+      setTimeout(function(){ spinStep(n + 1); }, 130);
+    }
+  }
+  spinStep(1);
+}
+/* Streak repair: once a month per player. cd_streak_repair maps a
+   player id to { monthKey: "YYYY-MM-DD" }. The repair fills the one
+   missed day that broke the streak, and the streak line says so. */
+function streakDates(pid, withRepairs){
+  var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
+  var dates = {};
+  Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
+  Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
+  Object.keys(df).forEach(function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
+  if(withRepairs){
+    var r = lsGet("cd_streak_repair", {}) || {};
+    var rec = r[pid] || {};
+    Object.keys(rec).forEach(function(k){ dates[rec[k]] = 1; });
+  }
+  return dates;
+}
+function streakGap(pid){
+  var dates = streakDates(pid, false);
+  var keys = Object.keys(dates).sort();
+  if(!keys.length) return null;
+  var cur = new Date(keys[keys.length - 1] + "T12:00:00");
+  while(dates[cur.toISOString().slice(0, 10)]){ cur.setDate(cur.getDate() - 1); }
+  var gap = cur.toISOString().slice(0, 10);
+  if(gap < keys[0]) return null;
+  return gap;
+}
+function repairUsedForMonth(pid, monthKey){
+  var r = lsGet("cd_streak_repair", {}) || {};
+  var rec = r[pid] || {};
+  return !!rec[monthKey];
+}
+function repairStreak(pid){
+  pid = pid || currentPlayerId();
+  var gap = streakGap(pid);
+  if(!gap) return null;
+  var mk = monthKeyOfDate(new Date(gap + "T12:00:00"));
+  if(repairUsedForMonth(pid, mk)) return null;
+  var r = lsGet("cd_streak_repair", {}) || {};
+  if(!r[pid]) r[pid] = {};
+  r[pid][mk] = gap;
+  lsSet("cd_streak_repair", r);
+  return gap;
+}
+function streakIncludesRepair(pid, streak, latestISO){
+  if(!streak || !latestISO) return false;
+  var r = lsGet("cd_streak_repair", {}) || {};
+  var rec = r[pid] || {};
+  var latest = new Date(latestISO + "T12:00:00");
+  var start = new Date(latestISO + "T12:00:00");
+  start.setDate(start.getDate() - (streak - 1));
+  var startISO = start.toISOString().slice(0, 10);
+  return Object.keys(rec).some(function(k){
+    var d = rec[k];
+    return d >= startISO && d <= latestISO;
+  });
+}
+var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function repairHtml(pid){
+  var gap = streakGap(pid);
+  if(!gap) return "";
+  var mk = monthKeyOfDate(new Date(gap + "T12:00:00"));
+  if(repairUsedForMonth(pid, mk)) return "";
+  var d = new Date(gap + "T12:00:00");
+  var label = MONTHS_SHORT[d.getMonth()] + " " + d.getDate();
+  return '<p class="repair-line"><button type="button" class="btn ghost small" data-repair-streak aria-label="Repair the streak. Life happened.">&#129657; Repair the streak</button> <span class="muted small">Life happened on ' + esc(label) + '? One repair a month keeps the flame alive.</span></p>';
+}
+/* End credits: after a new check-in lands, the credits roll for
+   about nine seconds, tap to skip, then hide themselves. Edits
+   never show them. */
+function creditsHtml(set, day, pid){
+  var me = playerById(pid);
+  var others = allPlayers().filter(function(p){ return !p.imported && p.id !== pid; });
+  var other = others.length ? others[0] : null;
+  var f = filmsFor(set)[day-1];
+  var entry = diarySetFor(set, pid)[day];
+  var shown = entry && entry.swapped ? f.alt : f;
+  var stars = entry ? (entry.stars || 0) : 0;
+  var html = '<h2>THE END</h2><p class="credit-role">of another movie night</p>';
+  html += '<p class="credit-role">Starring</p><p>' + esc(me ? me.name : "You") + ' as The Watcher</p>';
+  if(other) html += '<p>' + esc(other.name) + ' as The Other Watcher</p>';
+  html += '<p class="credit-role">Directed by</p><p>The Couch</p>';
+  html += '<p class="credit-role">Popcorn by</p><p>The Snack Shelf</p>';
+  html += '<p class="credit-role">Stunts by</p><p>The Couch Cushions</p>';
+  html += '<p class="credit-role">Music by</p><p>The Fridge Hum</p>';
+  html += '<p class="credit-role">Wardrobe by</p><p>Blankets</p>';
+  html += '<p class="credit-role">Special effects by</p><p>The Popcorn Kernel</p>';
+  html += '<p class="credit-role">Tonight&rsquo;s film</p><p>' + esc(shown.title) + ' (' + shown.year + '), ' + starsText(stars) + '</p>';
+  var q = quoteFor(set, day, !!(entry && entry.swapped));
+  if(q) html += '<p class="credit-role">Final line</p><p>&ldquo;' + esc(q) + '&rdquo;</p>';
+  html += '<p>Thanks for watching with us.</p><p>No couches were harmed.</p>';
+  return html;
+}
+var creditsTimer = null;
+function showCredits(set, day, pid){
+  var ov = $("creditsOverlay");
+  var roll = $("creditsRoll");
+  if(!ov || !roll) return;
+  roll.innerHTML = creditsHtml(set, day, pid);
+  ov.classList.remove("hidden");
+  sfx("fanfare");
+  if(creditsTimer) clearTimeout(creditsTimer);
+  creditsTimer = setTimeout(function(){ hideCredits(); }, 9000);
+}
+function hideCredits(){
+  var ov = $("creditsOverlay");
+  if(ov) ov.classList.add("hidden");
+  if(creditsTimer){ clearTimeout(creditsTimer); creditsTimer = null; }
+}
+function playSoundboard(kind){
+  sfx(kind);
+  buzz(10);
+  toast(kind === "airhorn" ? "Air horn." : (kind === "trombone" ? "Sad trombone." : "Record scratch."));
+}
+/* The envelope: the mystery card is a black envelope with a gold
+   wax seal and a flap that opens on tap, then the film reveals. */
+function revealMysteryAnimated(set, day, el){
+  if(el && el.classList && motionOK()){
+    el.classList.add("open");
+    sfx("chime");
+    setTimeout(function(){ revealMystery(set, day); }, 650);
+    return;
+  }
+  revealMystery(set, day);
+}
+/* Couch Confessional: a 60-second vertical hot take after check-in,
+   Memphis frame burned in, saved as the check-in's video reaction.
+   Daniel posts it himself from his phone. It reuses the Phase 3
+   capture path; only the cap and the overlay change. The mode and
+   cap live with the recorder variables near the check-in modal. */
+function startConfessional(){
+  confessionalMode = true;
+  recMaxMs = 60000;
+  setMediaOverlay("marquee");
+  var st = $("recStatus");
+  if(st) st.textContent = "Confessional: 60 seconds, vertical, Memphis frame burned in. Hold the phone upright.";
+  var b = $("recStartBtn");
+  if(b && b.click) b.click();
+}
+
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -5402,7 +5767,8 @@ function renderTonight(){
   var draft = "";
   var oldInput = $("commentInput");
   if(oldInput) draft = oldInput.value;
-  var st = playerStats(pid).streak;
+  var pst = playerStats(pid);
+  var st = pst.streak;
   var showHint = !lsGet("cd_hint_seen", false) && !entry;
   var mysteryHidden = isMysteryNight(v.set, v.day) && !mysteryRevealed(v.set, v.day);
   var html = '<div class="night-view">' + birthdayBannerHtml(n) +
@@ -5418,10 +5784,13 @@ function renderTonight(){
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
     weatherLineHtml(v.set, v.day, shown, mysteryHidden) +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
+    (swapped ? revengeLineHtml(v.set, v.day) : '') +
+    (doOverNightFor(pid, v.set, v.day) ? '<span class="badge do-over-badge">Do-over night</span>' : '') +
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
     (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>' + nowPlayingFilmLine(v.set, v.day, swapped))) +
+    (entry ? quoteCardHtml(v.set, v.day, swapped) : '') +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
@@ -5435,12 +5804,18 @@ function renderTonight(){
     '<button type="button" class="snack-tile" data-snack-rain="reel" aria-label="Rain film reels" title="Film reel">\uD83C\uDFAC</button>' +
     '<button type="button" class="snack-tile" data-snack-rain="star" aria-label="Rain stars" title="Star">\u2b50</button>' +
     '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
+    '<div class="soundboard" role="group" aria-label="Soundboard. Tap a sound to play it.">' +
+    '<button type="button" class="sound-btn" data-sound="airhorn" aria-label="Air horn">&#128226;</button>' +
+    '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
+    '<button type="button" class="sound-btn" data-sound="scratch" aria-label="Record scratch">&#128191;</button></div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
-    streakLineHtml(st) +
+    streakLineHtml(st, pst.repaired) +
+    repairHtml(pid) +
     couchFillLine(v.set) +
     '<div class="couch-says"><p class="muted small">' + esc(fortuneFor(n)) + '</p><p class="muted small">' + esc(wisdomPick()) + '</p></div>' +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn icon-btn icon-btn-big' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '" data-delight>&#9989;</button>' +
+    ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
     (mysteryHidden ? '' : '<button class="btn ghost icon-btn" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '" data-delight>&#128260;</button>') +
     (isToday ? '' : '<button class="btn ghost icon-btn" data-back-tonight aria-label="Back to tonight" data-delight>&#11013;</button>') + '</div>' +
     '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247;</button>' +
@@ -5510,6 +5885,13 @@ function renderFilm(set, day){
   var f = filmsFor(set)[day-1];
   if(!f) return;
   filmSet = set; filmDay = day;
+  if(mysteryHiddenFor(set, day)){
+    $("filmView").innerHTML = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
+      '<p class="day" style="margin-top:10px">' + (monthShort(set)) + day + ' &middot; Mystery Movie Night</p>' +
+      '<div class="mystery-card"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p><p class="muted small">This night is still a mystery. Reveal it on Tonight first.</p></div>' +
+      '<div class="actions" style="margin-top:12px"><button type="button" class="btn" data-film-mystery-tonight>Reveal it on Tonight</button></div>';
+    return;
+  }
   var pid = currentPlayerId();
   var entry = (diarySetFor(set, pid))[day];
   var swapped = swappedFor(set, pid, day);
@@ -5561,6 +5943,11 @@ function applyFilmHash(){
   return false;
 }
 function openFilm(set, day){
+  if(mysteryHiddenFor(set, day)){
+    toast("That night is still a mystery. Reveal it on Tonight first.");
+    viewSet = set; viewDay = day; syncNightHash(); showScreen("tonight"); renderTonight();
+    return;
+  }
   filmReturn = currentScreen;
   if(currentScreen === "tonight"){ var v = viewNight(); filmReturnNight = { set: v.set, day: v.day }; }
   else filmReturnNight = null;
@@ -5582,7 +5969,7 @@ function filmSwap(){
   setSwappedFor(fs, pid, fd, !swappedFor(fs, pid, fd));
   if(diarySetFor(fs, pid)[fd]) syncPush(pid, fs, fd);
   renderFilm(fs, fd);
-  toast(swappedFor(fs, pid, fd) ? "Swapped in the alternate." : "Back to the main film.");
+  toast(swappedFor(fs, pid, fd) ? "Swapped in the alternate. " + revengeLineFor(fs, fd) : "Back to the main film.");
   var nowSwapped = swappedFor(fs, pid, fd);
   emojiStorm(filmEmojis(fs, fd, nowSwapped), 16);
   sfx("sparkle");
@@ -5622,6 +6009,16 @@ function renderCalendar(){
   var n = new Date();
   var html = "";
   FILMS.forEach(function(f){
+    if(mysteryHiddenFor("dec", f.day)){
+      html += '<div class="card mystery" data-day="' + f.day + '">' +
+        '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
+        '<div class="day" style="margin-top:8px">Dec ' + f.day + '</div>' +
+        '<div class="title">Mystery Movie Night</div>' +
+        '<p class="muted small">The film stays secret until you reveal it on Tonight.</p>' +
+        '<div class="actions"><button class="btn small" data-jump-night="dec-' + f.day + '">Reveal on Tonight</button></div>' +
+        '</div>';
+      return;
+    }
     var entry = diary[f.day];
     var swapped = isSwapped(pid, f.day);
     var shown = swapped ? f.alt : f;
@@ -5655,6 +6052,16 @@ function renderJanuary(){
   var n = new Date();
   var html = "";
   JAN_FILMS.forEach(function(f){
+    if(mysteryHiddenFor("jan", f.day)){
+      html += '<div class="card mystery" data-day="' + f.day + '">' +
+        '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
+        '<div class="day" style="margin-top:8px">Jan ' + f.day + '</div>' +
+        '<div class="title">Mystery Movie Night</div>' +
+        '<p class="muted small">The film stays secret until you reveal it on Tonight.</p>' +
+        '<div class="actions"><button class="btn small" data-jump-night="jan-' + f.day + '">Reveal on Tonight</button></div>' +
+        '</div>';
+      return;
+    }
     var entry = diary[f.day];
     var swapped = isJanSwapped(pid, f.day);
     var shown = swapped ? f.alt : f;
@@ -5688,6 +6095,16 @@ function renderFebruary(){
   var n = new Date();
   var html = "";
   FEB_FILMS.forEach(function(f){
+    if(mysteryHiddenFor("feb", f.day)){
+      html += '<div class="card mystery" data-day="' + f.day + '">' +
+        '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
+        '<div class="day" style="margin-top:8px">Feb ' + f.day + '</div>' +
+        '<div class="title">Mystery Movie Night</div>' +
+        '<p class="muted small">The film stays secret until you reveal it on Tonight.</p>' +
+        '<div class="actions"><button class="btn small" data-jump-night="feb-' + f.day + '">Reveal on Tonight</button></div>' +
+        '</div>';
+      return;
+    }
     var entry = diary[f.day];
     var swapped = isFebSwapped(pid, f.day);
     var shown = swapped ? f.alt : f;
@@ -5770,6 +6187,7 @@ function nowPlayingSectionHtml(){
   }
   var byTitle = {};
   NOW_PLAYING.matches.forEach(function(m){
+    if(mysteryHiddenFor(m.month, m.day)) return;
     var n = nowPlayingNext(m);
     if(!n) return;
     var cur = byTitle[m.title];
@@ -5903,17 +6321,17 @@ function renderHeadToHead(){
   FILMS.forEach(function(f){
     var eA = dA[f.day], eB = dB[f.day];
     if(!eA && !eB) return;
-    rows += '<tr><td>Dec ' + f.day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+    rows += '<tr><td>Dec ' + f.day + '</td><td>' + esc(mysteryHiddenFor("dec", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
   });
   JAN_FILMS.forEach(function(f){
     var eA = jA[f.day], eB = jB[f.day];
     if(!eA && !eB) return;
-    rows += '<tr><td>Jan ' + f.day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+    rows += '<tr><td>Jan ' + f.day + '</td><td>' + esc(mysteryHiddenFor("jan", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
   });
   FEB_FILMS.forEach(function(f){
     var eA = fA[f.day], eB = fB[f.day];
     if(!eA && !eB) return;
-    rows += '<tr><td>Feb ' + f.day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+    rows += '<tr><td>Feb ' + f.day + '</td><td>' + esc(mysteryHiddenFor("feb", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
   });
   if(!rows){ html += '<p class="muted">Nobody has checked in yet. The first check-in starts the race.</p>'; box.innerHTML = html; return; }
   html += '<div style="overflow-x:auto"><table><tr><th>Night</th><th>Film</th><th>' + esc(A.name) + '</th><th>' + esc(B.name) + '</th></tr>' + rows + '</table></div>';
@@ -5978,15 +6396,16 @@ function renderDiary(){
     var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
     var label = (monthShort(it.set)) + it.day;
+    var hidden = mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId();
     html += '<div class="diary-entry">' +
-      posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') +
-      '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0) +
+      (hidden ? '<span class="mystery-q" aria-hidden="true">?</span>' : posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"')) +
+      (hidden ? '<b>' + label + ': Mystery Movie Night</b> ' : '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0)) +
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
-      '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button></div>' +
+      (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button></div>') +
       reactionsHtml(pid, it.set, it.day, it.e) +
       '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
@@ -6000,6 +6419,8 @@ function renderDiary(){
 /* ---------- check-in modal ---------- */
 var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
+var confessionalMode = false;
+var recMaxMs = 30000;
 
 function openCheckin(set, day, mediaFocus){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
@@ -6203,6 +6624,7 @@ function fileToJpegBlob(file){
   });
 }
 function stopRecording(silent){
+  confessionalMode = false; recMaxMs = 30000;
   if(recTimer){ clearTimeout(recTimer); recTimer = null; }
   if(recRaf){ try { cancelAnimationFrame(recRaf); } catch(e){} recRaf = 0; }
   if(recCanvasStream){ recCanvasStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); recCanvasStream = null; }
@@ -6265,6 +6687,7 @@ function saveCheckin(){
     if(st === 7) snackRainRare("golden", 3);
     if(bothWatched){ confetti(); sfx("fanfare"); }
     buzz(15);
+    if(isNewCheckin) showCredits(savedSet, savedDay, pid);
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     d[checkinDay] = entry;
@@ -6279,6 +6702,7 @@ function saveCheckin(){
     snackRain(12);
     emojiBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
     if(isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid)){ confetti(); sfx("fanfare"); }
+    if(isNewCheckin) showCredits(savedSet, savedDay, pid);
   });
 }
 
@@ -6400,7 +6824,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -6437,9 +6861,13 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-kernel")){ kernelTap(); return; }
   if(t.hasAttribute("data-cushion")){ cushionSqueak(t); return; }
+  if(t.hasAttribute("data-sound")){ playSoundboard(t.getAttribute("data-sound") || "airhorn"); return; }
+  if(t.hasAttribute("data-do-over")){ doOverNight(); return; }
+  if(t.hasAttribute("data-repair-streak")){ var gap = repairStreak(currentPlayerId()); if(gap){ renderAll(); toast("Streak repaired. Life happened, the flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
+  if(t.hasAttribute("data-film-mystery-tonight")){ viewSet = filmSet; viewDay = filmDay; syncNightHash(); showScreen("tonight"); renderTonight(); return; }
   if(t.hasAttribute("data-snack-rain")){ snackRainRare(t.getAttribute("data-snack-rain") || "popcorn", 12); return; }
   if(t.hasAttribute("data-mystery")){ mysteryTap(); return; }
-  if(t.hasAttribute("data-mystery-reveal")){ revealMystery(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1)); return; }
+  if(t.hasAttribute("data-mystery-reveal")){ revealMysteryAnimated(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1), t); return; }
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
@@ -6497,7 +6925,7 @@ function bindGlobalClicks(e){
     setSwappedFor(set, pid, day, !swappedFor(set, pid, day));
     if(diarySetFor(set, pid)[day]) syncPush(pid, set, day);
     renderAll();
-    toast(swappedFor(set, pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
+    toast(swappedFor(set, pid, day) ? "Swapped in the alternate for " + label + day + ". " + revengeLineFor(set, day) : "Back to the main film for " + label + day + ".");
   }
 }
 document.addEventListener("click", bindGlobalClicks);
@@ -6618,12 +7046,16 @@ $("recStartBtn").addEventListener("click", function(){
     mediaRecorder.start();
     $("recStartBtn").classList.add("hidden");
     $("recStopBtn").classList.remove("hidden");
-    $("recStatus").textContent = "Recording. Tap stop when you are done (30 seconds max).";
-    recTimer = setTimeout(function(){ stopRecording(); $("recStartBtn").classList.remove("hidden"); $("recStopBtn").classList.add("hidden"); }, 30000);
+    $("recStatus").textContent = "Recording. Tap stop when you are done (" + (recMaxMs / 1000) + " seconds max).";
+    recTimer = setTimeout(function(){ stopRecording(); $("recStartBtn").classList.remove("hidden"); $("recStopBtn").classList.add("hidden"); }, recMaxMs);
   }).catch(function(){
     $("recStatus").textContent = "Camera or microphone permission was not given. A photo reaction still counts.";
   });
 });
+$("confessionalBtn").addEventListener("click", function(){
+  startConfessional();
+});
+$("creditsOverlay").addEventListener("click", function(){ hideCredits(); });
 $("recStopBtn").addEventListener("click", function(){
   stopRecording();
   $("recStartBtn").classList.remove("hidden");

@@ -865,4 +865,57 @@ This lands with the month-view work in Phase 7.
   under prefers-reduced-motion.
 - Build: `build-v2p21.py`. Harness: `validate-v2.js` section 31.
 
+### Phase 22: Check-in becomes a ceremony
+
+- Checking in is a ceremony now. After a new check-in lands, the
+  end credits roll for about nine seconds: "THE END... of another
+  movie night", starring both players as cast and crew, gag credits
+  (Directed by: The Couch, Catering: The Snack Shelf, Music: The
+  Fridge Hum), the film and its stars, and the famous line as the
+  final line. Tap anywhere to skip. Edits never show credits.
+- The quote of the night: one verified famous line per film, all 90
+  (31 December, 31 January, 28 February), shown on Tonight after
+  check-in and as the final line of the credits. Swapped-in
+  alternates have no quote; they get the revenge instead.
+- The alternate's revenge: swap to the alternate and it gets a
+  grumpy face and a one-liner, one of eight lines, stable per night
+  (for example "Oh, so NOW you want me."). It shows on Tonight and
+  rides along in the swap toast on the calendar and film page.
+- The soundboard: three icon buttons on Tonight under the snack
+  shelf, an air horn, a sad trombone, and a record scratch, all
+  WebAudio under the same mute toggle.
+- The Mystery Night envelope: the 13th is a black envelope with a
+  gold wax seal on Tonight. Tap it and the flap opens, then the
+  film reveals. The calendar hides the film now, everywhere: the
+  calendar card, Tonight checkmarks, the film page and deep links,
+  the Wheel, Guess the Still, the coming attractions reel, the
+  catch-up shelf, the year view and zoom, the diary, the awards,
+  the head-to-head table, the now-playing list, and the trailer
+  button. Once the date passes, the secret is over and the film
+  shows. The About section says the calendar hides the film now.
+- The do-over token: once a month per player, re-roll a night to
+  the alternate with a slot-machine flip and the label "Do-over
+  night" on Tonight and a pill on the diary entry. Stored locally
+  in cd_doover, one per month per player.
+- Streak repair: once a month per player, a "life happened" tap
+  fills the one missed day that broke the streak, and the streak
+  line says so honestly ("one night repaired, life happened").
+  Stored locally in cd_streak_repair, one per month per player.
+- Couch Confessional: a button in the check-in sheet records a
+  60-second vertical hot take with the Memphis frame burned in. It
+  reuses the Phase 3 capture path, saves as the check-in's video
+  reaction, and Daniel posts it himself from his phone.
+- The Eff 2 split: the site source now lives in parts/ (head.html,
+  data.js, app.js, tail.html) and assembles into the same single
+  file with assemble.py. The split was proved lossless against the
+  Phase 21 sha256 before any Phase 22 edit. The harness, the
+  now-playing checker, and the nightly nudge all keep reading the
+  assembled file unchanged. Each part stays under 400 KB; the
+  assembled file passes 400 KB on purpose.
+- Everything new is local and read-only except the two new storage
+  keys: no new Firebase writes, no data touched, no storage keys
+  renamed. Every new animation is disabled under
+  prefers-reduced-motion.
+- Build: `build-v2p22.py`. Harness: `validate-v2.js` section 32.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
