@@ -574,7 +574,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 <div class="oct-bats" aria-hidden="true">&#129415;&nbsp;&#129415;&nbsp;&#129415;</div>
 <section id="yearSection">
   <h2>The year ahead</h2>
-  <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
+  <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December, January, and February are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
   <div class="hub-grid" id="yearHub"></div>
   <div class="actions year-toggle-row"><button class="btn" id="yearViewBtn" data-year-toggle>See the whole year</button></div>
   <div id="yearView" class="hidden"></div>
@@ -602,6 +602,12 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming was checked Dec 2, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="night-picker" id="pickerJan"></div>
   <div class="grid" id="januaryGrid"></div>
+</section>
+<section id="februarySection" class="hidden">
+  <h2>February nights: Romance</h2>
+  <p class="muted">The 28-night February challenge, same as December and January: poster, swap, check in with proof. Streaming will be verified in January 2027 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
+  <div class="night-picker" id="pickerFeb"></div>
+  <div class="grid" id="februaryGrid"></div>
 </section>
 </div>
 
@@ -664,7 +670,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p class="landing-stars" aria-hidden="true"><span class="s1">★</span> <span class="s2">✦</span> <span class="s3">★</span> <span class="s4">✦</span> <span class="s5">★</span></p>
   <p class="landing-big">One movie a night, all year long. 365 movies. Two people. One couch. Zero excuses.</p>
   <p>Pick your name, watch tonight's film, then check in with stars, one line, and a photo or video reaction. Ten points a night. Not feeling tonight's pick? Flip the poster to the alternate. It still counts.</p>
-  <p>December is Christmas. January is bleak and weird. Every month after that lands the month before, with its streaming checked the month before. Grab the remote. Press play. See you on the couch.</p>
+  <p>December is Christmas. January is bleak and weird. February is romance. Every month after that lands the month before, with its streaming checked the month before. Grab the remote. Press play. See you on the couch.</p>
   <p class="muted small"><a href="#about">About the game: sync, ratings, posters, and the fine print.</a></p>
 </section>
 <section>
@@ -746,7 +752,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Film pages and emoji</h3>
   <p>Every film has its own page. Tap the Film page button on Tonight, on any calendar card, in the Diary, or on a live month card, or open a film link like #/film/dec-5, and you get the big poster, the ratings, the alternate with its own stream, the trivia, and that film's diary entries for both players. Each film has its own emoji set, 3 to 5 emojis that fit the film, and each alternate has its own smaller set. The emojis rain down when you open a film page, when you check in, when you flip the poster, and when you tap the poster on the film page. Every film page has one dumb trick tied to its genre: lights out for horror, sing along for musicals, a boom for action, and so on. Tap it and see.</p>
   <h3>Month themes</h3>
-  <p>Every month has its own look. December is Christmas, January is bleak and weird, June is Pride Month with rainbows everywhere, October goes dark with fog and bats. The look changes with the month, the same loud Memphis language underneath. The month toy button on the Months screen does one goofy thing for the current month.</p>
+  <p>Every month has its own look. December is Christmas, January is bleak and weird, February is romance, June is Pride Month with rainbows everywhere, October goes dark with fog and bats. The look changes with the month, the same loud Memphis language underneath. The month toy button on the Months screen does one goofy thing for the current month.</p>
   <h3>Deleting and removing players</h3>
   <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
   <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
@@ -1437,6 +1443,482 @@ var JAN_FILMS = [
     }
   }
 ];
+var FEB_FILMS = [
+  {
+    "day": 1,
+    "emoji": "🍝🌙❤️🍕",
+    "title": "Moonstruck",
+    "year": 1987,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Mystic Pizza",
+      "year": 1988,
+      "genre": "Romantic comedy",
+      "emoji": "🍕❤️🌊",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another small-town romance with a big heart and a great ensemble."
+    }
+  },
+  {
+    "day": 2,
+    "emoji": "💌🏛️❤️🌹",
+    "title": "Pride and Prejudice",
+    "year": 2005,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Sense and Sensibility",
+      "year": 1995,
+      "genre": "Romance drama",
+      "emoji": "💌🏛️🌧️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The other great Austen sisters story, just as romantic."
+    }
+  },
+  {
+    "day": 3,
+    "emoji": "⚔️👸❤️🐀",
+    "title": "The Princess Bride",
+    "year": 1987,
+    "genre": "Adventure romance",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Stardust",
+      "year": 2007,
+      "genre": "Adventure romance",
+      "emoji": "⭐⚔️❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another fairy-tale adventure with a love story at its heart."
+    }
+  },
+  {
+    "day": 4,
+    "emoji": "💃🕺❤️🎶",
+    "title": "Dirty Dancing",
+    "year": 1987,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Footloose",
+      "year": 1984,
+      "genre": "Romance drama",
+      "emoji": "🕺🎶❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another small town where dancing is the way to fall in love."
+    }
+  },
+  {
+    "day": 5,
+    "emoji": "🚂🌅❤️💬",
+    "title": "Before Sunrise",
+    "year": 1995,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Before Midnight",
+      "year": 2013,
+      "genre": "Romance drama",
+      "emoji": "🌅💬❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The same two people, eighteen years later, still talking."
+    }
+  },
+  {
+    "day": 6,
+    "emoji": "👠💄❤️🏨",
+    "title": "Pretty Woman",
+    "year": 1990,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Runaway Bride",
+      "year": 1999,
+      "genre": "Romantic comedy",
+      "emoji": "👰💐❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The same two stars, another wedding that almost does not happen."
+    }
+  },
+  {
+    "day": 7,
+    "emoji": "✈️🎹❤️🌙",
+    "title": "Casablanca",
+    "year": 1942,
+    "genre": "Romance",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Brief Encounter",
+      "year": 1945,
+      "genre": "Romance",
+      "emoji": "🚂💔❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The quietest great romance ever filmed, all glances and restraint."
+    }
+  },
+  {
+    "day": 8,
+    "emoji": "📻❤️🎓😎",
+    "title": "Say Anything...",
+    "year": 1989,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Singles",
+      "year": 1992,
+      "genre": "Romantic comedy",
+      "emoji": "☕🎸❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Cameron Crowe's other Seattle love story, messier and funnier."
+    }
+  },
+  {
+    "day": 9,
+    "emoji": "📚❤️🌧️😊",
+    "title": "Notting Hill",
+    "year": 1999,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Four Weddings and a Funeral",
+      "year": 1994,
+      "genre": "Romantic comedy",
+      "emoji": "💒❤️😂",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Hugh Grant fumbling through love and funerals instead of a bookshop."
+    }
+  },
+  {
+    "day": 10,
+    "emoji": "🏔️🐑❤️💔",
+    "title": "Brokeback Mountain",
+    "year": 2005,
+    "genre": "Romance drama",
+    "queer": true,
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Weekend",
+      "year": 2011,
+      "genre": "Romance drama",
+      "emoji": "🍻❤️🌃",
+      "queer": true,
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "A queer romance over one weekend, small and devastating."
+    }
+  },
+  {
+    "day": 11,
+    "emoji": "🍑☀️❤️🚲",
+    "title": "Call Me by Your Name",
+    "year": 2017,
+    "genre": "Romance drama",
+    "queer": true,
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Maurice",
+      "year": 1987,
+      "genre": "Romance drama",
+      "emoji": "🎓❤️🌿",
+      "queer": true,
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another queer period romance, just as tender, a century earlier."
+    }
+  },
+  {
+    "day": 12,
+    "emoji": "🌧️💌❤️🛶",
+    "title": "The Notebook",
+    "year": 2004,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "A Walk to Remember",
+      "year": 2002,
+      "genre": "Romance drama",
+      "emoji": "🎸💌❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another weepy about young love that refuses to let go."
+    }
+  },
+  {
+    "day": 13,
+    "emoji": "🧠❄️❤️💭",
+    "title": "Eternal Sunshine of the Spotless Mind",
+    "year": 2004,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "The Science of Sleep",
+      "year": 2006,
+      "genre": "Romance drama",
+      "emoji": "💤🎨❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Gondry's other dream-logic romance, just as strange."
+    }
+  },
+  {
+    "day": 14,
+    "emoji": "🚢🌊❤️💎",
+    "title": "Titanic",
+    "year": 1997,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Romeo + Juliet",
+      "year": 1996,
+      "genre": "Romance drama",
+      "emoji": "💔🌹❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another doomed young love, louder and faster."
+    }
+  },
+  {
+    "day": 15,
+    "emoji": "⏰🐀❤️🎹",
+    "title": "Groundhog Day",
+    "year": 1993,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Palm Springs",
+      "year": 2020,
+      "genre": "Romantic comedy",
+      "emoji": "⏰🏜️❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The same time loop, warmer and funnier, with a wedding."
+    }
+  },
+  {
+    "day": 16,
+    "emoji": "🎬🎶❤️🌆",
+    "title": "La La Land",
+    "year": 2016,
+    "genre": "Musical",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Singin' in the Rain",
+      "year": 1952,
+      "genre": "Musical",
+      "emoji": "🌧️🎤💃",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The musical romance all the others are chasing."
+    }
+  },
+  {
+    "day": 17,
+    "emoji": "☕🎨❤️🥐",
+    "title": "Amélie",
+    "year": 2001,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "genre": "Romantic comedy",
+      "emoji": "🌙☕❤️🎨",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another whimsical Paris love letter, with time travel."
+    }
+  },
+  {
+    "day": 18,
+    "emoji": "💻❤️🎧🌆",
+    "title": "Her",
+    "year": 2013,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Lars and the Real Girl",
+      "year": 2007,
+      "genre": "Romance drama",
+      "emoji": "💛🧸❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another gentle, strange love story about a man and an impossible idea."
+    }
+  },
+  {
+    "day": 19,
+    "emoji": "🏕️❤️⛺🌊",
+    "title": "Moonrise Kingdom",
+    "year": 2012,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Submarine",
+      "year": 2010,
+      "genre": "Romantic comedy",
+      "emoji": "🎸❤️🌊",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another young love story, awkward and funny and true."
+    }
+  },
+  {
+    "day": 20,
+    "emoji": "💍✈️❤️🎉",
+    "title": "Crazy Rich Asians",
+    "year": 2018,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Always Be My Maybe",
+      "year": 2019,
+      "genre": "Romantic comedy",
+      "emoji": "🍜❤️😂",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another big-hearted rom-com about coming home to the one who got away."
+    }
+  },
+  {
+    "day": 21,
+    "emoji": "🎨🔥❤️🌊",
+    "title": "Portrait of a Lady on Fire",
+    "year": 2019,
+    "genre": "Romance drama",
+    "queer": true,
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Disobedience",
+      "year": 2017,
+      "genre": "Romance drama",
+      "emoji": "🕍❤️🔥",
+      "queer": true,
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another forbidden queer love, just as beautifully shot."
+    }
+  },
+  {
+    "day": 22,
+    "emoji": "🐑🌿❤️🏔️",
+    "title": "God's Own Country",
+    "year": 2017,
+    "genre": "Romance drama",
+    "queer": true,
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Shelter",
+      "year": 2007,
+      "genre": "Romance drama",
+      "emoji": "🏄❤️🌊",
+      "queer": true,
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another queer love story about two men learning to stay."
+    }
+  },
+  {
+    "day": 23,
+    "emoji": "🎬❤️💔🌊",
+    "title": "The Way We Were",
+    "year": 1973,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Love Story",
+      "year": 1970,
+      "genre": "Romance drama",
+      "emoji": "💔❤️🎓",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The original weepy. Bring the whole tissue box."
+    }
+  },
+  {
+    "day": 24,
+    "emoji": "🛵❤️👑🎬",
+    "title": "Roman Holiday",
+    "year": 1953,
+    "genre": "Romance",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Breakfast at Tiffany's",
+      "year": 1961,
+      "genre": "Romance",
+      "emoji": "🥐💎❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Hepburn again, this time in New York with a cat named Cat."
+    }
+  },
+  {
+    "day": 25,
+    "emoji": "🌻💀❤️🚗",
+    "title": "Harold and Maude",
+    "year": 1971,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "The Graduate",
+      "year": 1967,
+      "genre": "Romantic comedy",
+      "emoji": "🎓❤️😬",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another young man falling for entirely the wrong person, on purpose."
+    }
+  },
+  {
+    "day": 26,
+    "emoji": "🏢🔑❤️🍸",
+    "title": "The Apartment",
+    "year": 1960,
+    "genre": "Romantic comedy",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Some Like It Hot",
+      "year": 1959,
+      "genre": "Romantic comedy",
+      "emoji": "🎷💃❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Billy Wilder again, funnier and even more romantic."
+    }
+  },
+  {
+    "day": 27,
+    "emoji": "🎭💃❤️✨",
+    "title": "Moulin Rouge!",
+    "year": 2001,
+    "genre": "Musical",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Chicago",
+      "year": 2002,
+      "genre": "Musical",
+      "emoji": "🎷💃❤️",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "Another big, loud musical about love and showbiz."
+    }
+  },
+  {
+    "day": 28,
+    "emoji": "🌇💬❤️☕",
+    "title": "Before Sunset",
+    "year": 2004,
+    "genre": "Romance drama",
+    "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+    "alt": {
+      "title": "Past Lives",
+      "year": 2023,
+      "genre": "Romance drama",
+      "emoji": "🌉❤️💭🗽",
+      "stream": "Streaming to be verified in January 2027 on JustWatch US.",
+      "reason": "The modern answer to the same question: what if we had stayed?"
+    }
+  }
+];
+
+/* ---------- v2 phase 19: month helpers (February Romance) ----------
+   December and January were hardcoded as two-way branches in dozens of
+   places. February is the third live month, so the branches become
+   helpers keyed by the set id ("dec", "jan", "feb"). New months land
+   by adding data and a HUB entry, not by adding branches. */
+function filmsFor(set){ return set === "jan" ? JAN_FILMS : (set === "feb" ? FEB_FILMS : FILMS); }
+function diarySetFor(set, pid){ return set === "jan" ? diaryJanFor(pid) : (set === "feb" ? diaryFebFor(pid) : diaryFor(pid)); }
+function saveDiarySetFor(set, pid, d){ if(set === "jan") saveDiaryJanFor(pid, d); else if(set === "feb") saveDiaryFebFor(pid, d); else saveDiaryFor(pid, d); }
+function monthShort(set){ return set === "jan" ? "Jan " : (set === "feb" ? "Feb " : "Dec "); }
+function monthLabel(set){ return set === "jan" ? "January 2027" : (set === "feb" ? "February 2027" : "December 2026"); }
+function monthYear(set){ return set === "dec" ? 2026 : 2027; }
+function monthIndex(set){ return set === "dec" ? 11 : (set === "jan" ? 0 : 1); }
+function monthDate(set, day){ return new Date(monthYear(set), monthIndex(set), day); }
+function monthDays(set){ var m = monthById(set); return m ? m.days : 31; }
+function swappedFor(set, pid, day){ return set === "jan" ? isJanSwapped(pid, day) : (set === "feb" ? isFebSwapped(pid, day) : isSwapped(pid, day)); }
+function setSwappedFor(set, pid, day, val){ if(set === "jan") setJanSwapped(pid, day, val); else if(set === "feb") setFebSwapped(pid, day, val); else setSwapped(pid, day, val); }
+
 /* Posters, from Wikipedia (film infobox art). Every URL was HEAD-checked.
    Thumbnails are served by Wikimedia: upload.wikimedia.org, with some scaled
    thumbs from thumb.wikimedia.org. Key is "Title|Year". */
@@ -1576,13 +2058,13 @@ var POSTERS = {
   "Zodiac|2007": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg/500px-Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg",
   "mother!|2017": "https://upload.wikimedia.org/wikipedia/en/9/94/Mother%212017.jpg"
 };
-/* The year ahead: one daily run per month. December and January are live on
+/* The year ahead: one daily run per month. December, January, and February are live on
    this page. Each month after that lands the month before, with streaming
    verified the month before. The anchor is the poster that stands for the month. */
 var HUB = [
   { id:"dec", label:"December 2026", theme:"Christmas", days:31, anchor:{title:"It's a Wonderful Life", year:1946}, live:true, link:"#decemberSection" },
   { id:"jan", label:"January 2027", theme:"Bleak and Weird", days:31, anchor:{title:"The Thing", year:1982}, live:true, link:"#januarySection" },
-  { id:"feb", label:"February 2027", theme:"Romance", days:28, anchor:{title:"Moonstruck", year:1987}, live:false, lands:"January 2027" },
+  { id:"feb", label:"February 2027", theme:"Romance", days:28, anchor:{title:"Moonstruck", year:1987}, live:true, lands:"January 2027" },
   { id:"mar", label:"March 2027", theme:"Cursed Objects", days:31, anchor:{title:"Gremlins", year:1984}, live:false, lands:"February 2027" },
   { id:"apr", label:"April 2027", theme:"Liars, Cheats, and Humbugs", days:30, anchor:{title:"Scrooged", year:1988}, live:false, lands:"March 2027" },
   { id:"may", label:"May 2027", theme:"Dream Logic", days:31, anchor:{title:"Edward Scissorhands", year:1990}, live:false, lands:"April 2027" },
@@ -1621,7 +2103,7 @@ function posterHtml(title, year, eager){
 }
 
 /* ---------- ratings: Nov 30, 2026 snapshot (ratings.json) ---------- */
-function ratingFor(set, day){ var arr = set === "jan" ? RATINGS.jan : RATINGS.dec; return arr[day-1] || null; }
+function ratingFor(set, day){ var arr = RATINGS[set] || []; return arr[day-1] || null; }
 function ratingsHtml(set, day){
   var r = ratingFor(set, day);
   if(!r) return "";
@@ -1671,7 +2153,7 @@ var VIBES = [
   ["surreal", "Dream logic, all the way down."]
 ];
 function vibeFor(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return "";
   var g = String(f.genre || "").toLowerCase();
   for(var i = 0; i < VIBES.length; i++){ if(g.indexOf(VIBES[i][0]) >= 0) return VIBES[i][1]; }
@@ -1699,9 +2181,9 @@ function photoWallHtml(pid, items){
   if(!photos.length) return "";
   var html = '<h3>Photo wall</h3><p class="muted small">Every photo reaction, tap one to see it big.</p><div class="photo-wall">';
   photos.forEach(function(it){
-    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var cap = (it.set === "jan" ? "Jan " : "Dec ") + it.day + ": " + shown.title;
+    var cap = (monthShort(it.set)) + it.day + ": " + shown.title;
     if(it.e.photoUrl){
       html += '<button type="button" class="wall-item" data-wall-photo="' + esc(it.e.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(it.e.photoUrl) + '" alt="Photo reaction, ' + esc(cap) + '"></button>';
     } else {
@@ -1747,7 +2229,7 @@ function closeLightbox(){
 
 /* ---------- v2 phase 4: monthly wrap-up card ---------- */
 function wrapUpStats(pid, set){
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   var days = Object.keys(d).map(Number).sort(function(a, b){ return a - b; });
   var starSum = 0, starCount = 0, best = null;
   days.forEach(function(day){
@@ -1757,14 +2239,14 @@ function wrapUpStats(pid, set){
       if(!best || e.stars > best.stars) best = { day: day, stars: e.stars, film: e.film || "" };
     }
   });
-  return { set: set, nights: days.length, total: 31, avg: starCount ? starSum / starCount : 0, starCount: starCount, best: best };
+  return { set: set, nights: days.length, total: monthDays(set), avg: starCount ? starSum / starCount : 0, starCount: starCount, best: best };
 }
 function wrapUpHtml(){
   var t = tonightSet();
   var pid = currentPlayerId();
   var p = currentPlayer();
   var s = wrapUpStats(pid, t.set);
-  var label = t.set === "jan" ? "January 2027" : "December 2026";
+  var label = monthLabel(t.set);
   var html = '<div class="wrap-card"><h3>' + esc(label) + ' wrap-up' + (p ? ' for ' + esc(p.name) : '') + '</h3>';
   if(!s.nights){
     return html + '<p class="muted">No nights yet this month. Watch tonight to start the wrap-up.</p></div>';
@@ -1772,7 +2254,7 @@ function wrapUpHtml(){
   html += '<p><b>' + s.nights + ' of ' + s.total + ' nights</b> checked in.</p>' +
     '<p>Average stars: <b>' + (s.starCount ? s.avg.toFixed(1) : 'no ratings yet') + '</b></p>' +
     (s.best
-      ? '<p>Best night so far: <b>' + esc(s.best.film) + '</b> (' + (t.set === "jan" ? "Jan " : "Dec ") + s.best.day + '), ' + starsText(s.best.stars) + '</p>'
+      ? '<p>Best night so far: <b>' + esc(s.best.film) + '</b> (' + (monthShort(t.set)) + s.best.day + '), ' + starsText(s.best.stars) + '</p>'
       : '<p>No stars given yet. Stars make the wrap-up.</p>') +
     '<div class="actions"><button class="btn small" data-wrap-share>Share this wrap-up</button></div></div>';
   return html;
@@ -1785,7 +2267,7 @@ function shareWrapUp(){
   var t = tonightSet();
   var s = wrapUpStats(currentPlayerId(), t.set);
   var p = currentPlayer();
-  var label = t.set === "jan" ? "January 2027" : "December 2026";
+  var label = monthLabel(t.set);
   var canvas = null;
   try { canvas = document.createElement("canvas"); } catch(e){}
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
@@ -1885,8 +2367,8 @@ function spinWheel(){
   JAN_FILMS.forEach(function(f){ if(!dj[f.day]) open.push({ set: "jan", day: f.day }); });
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
-  var f = pick.set === "jan" ? JAN_FILMS[pick.day-1] : FILMS[pick.day-1];
-  var label = (pick.set === "jan" ? "Jan " : "Dec ") + pick.day;
+  var f = filmsFor(pick.set)[pick.day-1];
+  var label = (monthShort(pick.set)) + pick.day;
   goNight(pick.set, pick.day);
   toast("The Wheel says: " + label + ", " + f.title + ".");
   sfx("sparkle");
@@ -1896,7 +2378,7 @@ function spinWheel(){
 /* ---------- v2 phase 5: dates, Saturdays, Mystery night ----------
    nightDate gives the real calendar date of a night. Saturdays are duel
    nights and double-feature nights. The 13th is Mystery Movie Night. */
-function nightDate(set, day){ return set === "jan" ? new Date(2027, 0, day) : new Date(2026, 11, day); }
+function nightDate(set, day){ return monthDate(set, day); }
 function nightDateISO(set, day){
   var d = nightDate(set, day);
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1921,7 +2403,7 @@ function revealMystery(set, day){
   if(m[mysteryKey(set, day)]) return;
   m[mysteryKey(set, day)] = true;
   lsSet("cd_mystery", m);
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   snackRainRare("mystery", 5);
   toast("The mystery is: " + f.title + " (" + f.year + ").");
   sfx("sparkle");
@@ -1966,10 +2448,11 @@ function hasAnySwap(pid){
 }
 function badgesFor(pid){
   var out = [];
-  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
   var all = [];
   Object.keys(d).forEach(function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
   Object.keys(dj).forEach(function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
+  Object.keys(df).forEach(function(day){ all.push({ set:"feb", day:Number(day), e:df[day] }); });
   var swapped = all.some(function(it){ return it.e.swapped; }) || hasAnySwap(pid);
   if(swapped) out.push("swap");
   if(all.some(function(it){ return entryIsOffSchedule(it.e, it.set, it.day); })) out.push("muppet");
@@ -2013,14 +2496,14 @@ function couchNights(set){
   var seen = {};
   allPlayers().forEach(function(p){
     if(p.imported) return;
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     Object.keys(d).forEach(function(day){ seen[day] = 1; });
   });
   return Object.keys(seen).length;
 }
 function couchHtml(){
   var set = tonightSet().set;
-  var label = set === "jan" ? "January 2027" : "December 2026";
+  var label = monthLabel(set);
   var n = couchNights(set);
   var earned = COUCH_ITEMS.filter(function(it){ return n >= it.n; });
   var next = null;
@@ -2029,7 +2512,7 @@ function couchHtml(){
   var locked = COUCH_ITEMS.filter(function(it){ return n < it.n; }).map(function(){ return '<span class="couch-locked">○</span>'; }).join("");
   return '<div class="couch-wrap"><h3>The Couch, ' + esc(label) + '</h3>' +
     '<div class="couch-row" aria-hidden="true">\ud83d\udecb ' + row + locked + '</div>' +
-    '<p><b>' + n + ' of 31 nights</b> watched by someone on this couch.</p>' +
+    '<p><b>' + n + ' of ' + monthDays(set) + ' nights</b> watched by someone on this couch.</p>' +
     (next ? '<p class="muted small">Next: ' + esc(next.label) + ' at ' + next.n + ' nights.</p>' : '<p><b>The couch is full.</b> Everybody in. Popcorn is on the floor and nobody cares.</p>') +
     '</div>';
 }
@@ -2039,10 +2522,10 @@ function couchHtml(){
    already in the file: the year, the ratings snapshot, the verified note,
    and the alternate. Nothing invented. */
 function triviaFor(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return "";
   var r = ratingFor(set, day);
-  var age = (set === "jan" ? 2027 : 2026) - f.year;
+  var age = monthYear(set) - f.year;
   var lines = [];
   lines.push("Made in " + f.year + ", " + age + " years ago.");
   if(f.note) lines.push(f.note);
@@ -2052,7 +2535,7 @@ function triviaFor(set, day){
 }
 function triviaHtml(set, day){
   var pid = currentPlayerId();
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   if(!d[day]) return "";
   var t = triviaFor(set, day);
   if(!t) return "";
@@ -2121,7 +2604,7 @@ function duelResult(set, day){
   playablePlayers().forEach(function(p){
     var pr = preds[p.id];
     if(!pr) return;
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     var e = d[day];
     if(!e || !e.stars) return;
     resolved.push({ pid: p.id, name: p.name, pred: pr.stars, actual: e.stars, diff: Math.abs(pr.stars - e.stars) });
@@ -2135,8 +2618,8 @@ function duelResult(set, day){
 }
 function duelWins(pid){
   var wins = 0;
-  ["dec", "jan"].forEach(function(set){
-    var films = set === "jan" ? JAN_FILMS : FILMS;
+  ["dec", "jan", "feb"].forEach(function(set){
+    var films = filmsFor(set);
     films.forEach(function(f){
       if(!isDuelNight(set, f.day)) return;
       var r = duelResult(set, f.day);
@@ -2184,20 +2667,20 @@ function wrapCanvasText(ctx, text, maxWidth){
   return lines;
 }
 function shareStillFor(set, day, pid){
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e || e.swapped) return null;
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   return (f && f.still) ? f.still : null;
 }
 function shareCheckinCard(set, day, pid){
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e){ toast("Check in first, then share the card."); return; }
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   var shown = e.swapped ? f.alt : f;
   var p = playerById(pid);
-  var label = (set === "jan" ? "Jan " : "Dec ") + day;
+  var label = (monthShort(set)) + day;
   var canvas = null;
   try { canvas = document.createElement("canvas"); } catch(err){}
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
@@ -2339,13 +2822,14 @@ function reactionCountOf(e){ return Object.keys((e && e.reactions) || {}).length
 function monthComplete(set){
   var n = new Date();
   if(set === "dec") return n >= new Date(2027, 0, 1);
-  return n >= new Date(2027, 1, 1);
+  if(set === "jan") return n >= new Date(2027, 1, 1);
+  return n >= new Date(2027, 2, 1);
 }
 function awardsFor(set){
   var players = allPlayers().filter(function(p){ return !p.imported; });
   var entries = [];
   players.forEach(function(p){
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     Object.keys(d).forEach(function(day){
       entries.push({ pid: p.id, name: p.name, set: set, day: Number(day), e: d[day] });
     });
@@ -2371,14 +2855,14 @@ function awardsFor(set){
 function awardsHtml(){
   var set = tonightSet().set;
   var a = awardsFor(set);
-  var label = set === "jan" ? "January 2027" : "December 2026";
+  var label = monthLabel(set);
   var html = '<div class="awards-card"><h3>' + esc(label) + ' season finale awards' + (monthComplete(set) ? '' : ' so far') + '</h3>';
   if(!a) return html + '<p class="muted">No check-ins yet this month. The awards need a night or two.</p></div>';
   function filmName(it){
-    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var f = filmsFor(it.set)[it.day-1];
     return f ? f.title : "";
   }
-  function nightLabel(it){ return (it.set === "jan" ? "Jan " : "Dec ") + it.day; }
+  function nightLabel(it){ return (monthShort(it.set)) + it.day; }
   if(a.bestReaction && reactionCountOf(a.bestReaction.e) > 0){
     html += '<p><b>Best reaction:</b> ' + esc(a.bestReaction.name) + ' on ' + esc(filmName(a.bestReaction)) + ' (' + nightLabel(a.bestReaction) + '), ' + reactionCountOf(a.bestReaction.e) + ' reaction' + (reactionCountOf(a.bestReaction.e) > 1 ? 's' : '') + '.</p>';
   } else {
@@ -2439,7 +2923,7 @@ function renderBoardExtras(){
 function bothWatchedTonight(set, day, pid){
   return allPlayers().some(function(p){
     if(p.id === pid || p.imported) return false;
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     return !!d[day];
   });
 }
@@ -2467,7 +2951,7 @@ function diaryFilterMatches(it){
   if(diaryFilterStars && (it.e.stars || 0) !== diaryFilterStars) return false;
   if(diaryFilterMood && moodsForShown(it.set, it.day).indexOf(diaryFilterMood) < 0) return false;
   if(diaryFilterText){
-    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
     var hay = (shown.title + " " + f.title + " " + (f.alt.title || "")).toLowerCase();
     if(hay.indexOf(diaryFilterText) === -1) return false;
@@ -2608,10 +3092,10 @@ function pushDeactivateToken(){
 
 /* ---------- per-player checkmarks for a night ---------- */
 function checkmarksHtml(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   var html = '<div class="checks">';
   allPlayers().forEach(function(p){
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     var e = d[day];
     if(e){
       var watched = e.swapped ? ("the alternate (" + (e.film || f.alt.title) + ")") : (e.film || f.title);
@@ -2943,7 +3427,7 @@ function showScreen(name){
   updateDrawerDots();
 }
 var currentMonth = "dec";
-var LIVE_MONTHS = ["dec", "jan"];
+var LIVE_MONTHS = ["dec", "jan", "feb"];
 function monthById(id){ var found = null; HUB.forEach(function(m){ if(m.id === id) found = m; }); return found; }
 function showMonth(m){
   var hub = monthById(m);
@@ -2953,13 +3437,14 @@ function showMonth(m){
   applyMonthTheme(m);
   renderMonthToy();
   if(ambienceOn()) startAmbience(m);
-  var d = $("decemberSection"), j = $("januarySection");
+  var d = $("decemberSection"), j = $("januarySection"), fb = $("februarySection");
   if(d) d.classList.toggle("hidden", m !== "dec");
   if(j) j.classList.toggle("hidden", m !== "jan");
+  if(fb) fb.classList.toggle("hidden", m !== "feb");
   renderMonthStrip();
   renderNightPickers();
   if(landingMonth){ landingMonth = m; renderMonthLanding(); }
-  var sec = $(m === "jan" ? "januarySection" : "decemberSection");
+  var sec = $(m === "jan" ? "januarySection" : (m === "feb" ? "februarySection" : "decemberSection"));
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 function monthStep(dir){
@@ -2992,6 +3477,8 @@ function renderNightPickers(){
   if(pd) pd.innerHTML = pickerHtml("dec", FILMS, diaryFor(pid));
   var pj = $("pickerJan");
   if(pj) pj.innerHTML = pickerHtml("jan", JAN_FILMS, diaryJanFor(pid));
+  var pf = $("pickerFeb");
+  if(pf) pf.innerHTML = pickerHtml("feb", FEB_FILMS, diaryFebFor(pid));
 }
 
 /* ---------- v2 phase 7: month theming and the month toy ----------
@@ -3063,15 +3550,15 @@ function moodsForFilm(f, set){
   return out;
 }
 function moodsFor(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return [];
   return moodsForFilm(f, set);
 }
 function moodsForShown(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return [];
   var pid = currentPlayerId();
-  var swapped = set === "jan" ? isJanSwapped(pid, day) : isSwapped(pid, day);
+  var swapped = swappedFor(set, pid, day);
   if(!swapped) return moodsForFilm(f, set);
   var alt = f.alt || {};
   if(alt.genre) return moodsForFilm(alt, set);
@@ -3124,6 +3611,7 @@ function applyMonthsMood(){
   }
   dim("calendarGrid", "dec");
   dim("januaryGrid", "jan");
+  dim("februaryGrid", "feb");
 }
 
 /* Season premiere: when the real date rolls into a new live month, the
@@ -3185,7 +3673,7 @@ function holidayEggs(){
    the night's film and check-in shown as you scrub. One tap goes there. */
 function watchedNights(pid){
   var out = [];
-  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
   Object.keys(d).forEach(function(day){
     var f = FILMS[Number(day)-1];
     if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
@@ -3194,11 +3682,15 @@ function watchedNights(pid){
     var f = JAN_FILMS[Number(day)-1];
     if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
   });
+  Object.keys(df).forEach(function(day){
+    var f = FEB_FILMS[Number(day)-1];
+    if(f) out.push({ set:"feb", day:Number(day), date:"2027-02-" + String(day).padStart(2, "0"), title:f.title, stars:(df[day].stars || 0), note:df[day].note || "" });
+  });
   out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
   return out;
 }
 function rewindPreviewText(n){
-  return (n.set === "jan" ? "Jan " : "Dec ") + n.day + ": " + n.title + " " + starsText(n.stars) + (n.note ? " \u201c" + n.note + "\u201d" : "");
+  return (monthShort(n.set)) + n.day + ": " + n.title + " " + starsText(n.stars) + (n.note ? " \u201c" + n.note + "\u201d" : "");
 }
 function rewindStripHtml(suffix){
   var pid = currentPlayerId();
@@ -3258,7 +3750,7 @@ function trailerEmbedHtml(id){
   return '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Official trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
 }
 function playTrailer(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f || !f.trailer) return false;
   var box = $("trailerBox");
   if(!box) return false;
@@ -3432,7 +3924,7 @@ function yearZoomHtml(id){
     var cls = "zoom-night";
     var sub = "";
     if(m.live){
-      var f = m.id === "jan" ? JAN_FILMS[d-1] : FILMS[d-1];
+      var f = filmsFor(m.id)[d-1];
       var watched = yearWatched(m.id, d);
       if(watched){ cls += " watched"; sub = "Watched"; }
       else cls += " dim";
@@ -3451,12 +3943,12 @@ function missedNights(pid){
   var now = new Date();
   var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function past(set, day){
-    var d = set === "jan" ? new Date(2027, 0, day) : new Date(2026, 11, day);
+    var d = monthDate(set, day);
     return d < t;
   }
-  ["dec", "jan"].forEach(function(set){
-    var films = set === "jan" ? JAN_FILMS : FILMS;
-    var diary = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  ["dec", "jan", "feb"].forEach(function(set){
+    var films = filmsFor(set);
+    var diary = diarySetFor(set, pid);
     films.forEach(function(f){
       if(past(set, f.day) && !diary[f.day]) out.push({set:set, day:f.day, title:f.title});
     });
@@ -3473,7 +3965,7 @@ function catchUpHtml(){
   }
   html += '<p class="muted small">Nights that slipped by. No rush, no judgment. Tap one to check in late.</p><div class="catchup-list">';
   missed.forEach(function(n){
-    html += '<button type="button" class="btn ghost small" data-jump-night="' + n.set + '-' + n.day + '">' + (n.set === "jan" ? "Jan " : "Dec ") + n.day + ': ' + esc(n.title) + '</button>';
+    html += '<button type="button" class="btn ghost small" data-jump-night="' + n.set + '-' + n.day + '">' + (monthShort(n.set)) + n.day + ': ' + esc(n.title) + '</button>';
   });
   return html + '</div></div>';
 }
@@ -3491,7 +3983,7 @@ function yearWatched(set, day){
   var hit = false;
   allPlayers().forEach(function(p){
     if(p.imported) return;
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     if(d[day]) hit = true;
   });
   return hit;
@@ -3500,6 +3992,7 @@ function yearToday(){
   var n = new Date();
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return {set:"dec", day:n.getDate()};
   if(n.getFullYear() === 2027 && n.getMonth() === 0) return {set:"jan", day:n.getDate()};
+  if(n.getFullYear() === 2027 && n.getMonth() === 1) return {set:"feb", day:n.getDate()};
   return null;
 }
 function yearCellAction(set, day){
@@ -3509,11 +4002,11 @@ function yearCellAction(set, day){
 }
 function yearViewHtml(){
   var today = yearToday();
-  var watched = couchNights("dec") + couchNights("jan");
+  var watched = couchNights("dec") + couchNights("jan") + couchNights("feb");
   var hereLine = "";
   if(today){
-    var tf = today.set === "jan" ? JAN_FILMS[today.day-1] : FILMS[today.day-1];
-    hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (today.set === "jan" ? "Jan " : "Dec ") + today.day + (tf ? ', ' + esc(tf.title) : '') + '.</p>';
+    var tf = filmsFor(today.set)[today.day-1];
+    hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (monthShort(today.set)) + today.day + (tf ? ', ' + esc(tf.title) : '') + '.</p>';
   }
   var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + '</div></div>' +
     '<p class="muted small">One square per night, colored by its month. Glowing squares are watched. The ringed square is tonight. Dim squares are still ahead, or still to come.</p>' +
@@ -3524,7 +4017,7 @@ function yearViewHtml(){
       var cls = "ycell";
       var label;
       if(m.live){
-        var f = m.id === "jan" ? JAN_FILMS[d-1] : FILMS[d-1];
+        var f = filmsFor(m.id)[d-1];
         label = m.label + " " + d + ": " + (f ? f.title : "");
         if(yearWatched(m.id, d)) cls += " watched";
         else cls += " dim";
@@ -3565,14 +4058,14 @@ function toggleYearView(){
    start night as arguments so the harness can pin the week; reelStart
    calls it from tonight. Guess the still uses the Phase 9 stills: one
    frame, four film titles, wrong guesses just show the answer. No
-   score anywhere, because a score would punish. Every film now has a
-   verified still, so rounds draw from all 62 frames. */
+   score anywhere, because a score would punish. Every December and
+   January film now has a verified still, so rounds draw from all 62 frames. */
 var reelList = [], reelIdx = 0;
 function reelNights(fromSet, fromDay){
   var list = [];
   var set = fromSet, day = fromDay;
   for(var i = 0; i < 7; i++){
-    var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+    var f = filmsFor(set)[day-1];
     if(f && f.trailer) list.push({ set: set, day: day });
     if(set === "dec" && day === 31){ set = "jan"; day = 1; }
     else if(set === "jan" && day === 31){ break; }
@@ -3594,12 +4087,12 @@ function renderReel(){
   if(!box) return;
   var item = reelList[reelIdx];
   if(!item){ reelEnd(); return; }
-  var f = item.set === "jan" ? JAN_FILMS[item.day-1] : FILMS[item.day-1];
+  var f = filmsFor(item.set)[item.day-1];
   var last = reelIdx === reelList.length - 1;
   box.innerHTML = '<h2>Coming attractions</h2>' +
     '<p class="muted">Trailer ' + (reelIdx + 1) + ' of ' + reelList.length + ' this week. Tap to watch, tap to skip.</p>' +
     '<p class="hero-title" style="font-size:1.2rem">' + esc(f.title) + ' (' + f.year + ')</p>' +
-    '<p class="muted small">' + (item.set === "jan" ? "Jan " : "Dec ") + item.day + ' &middot; Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</p>' +
+    '<p class="muted small">' + (monthShort(item.set)) + item.day + ' &middot; Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</p>' +
     '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + f.trailer + '?autoplay=1&rel=0" title="Official trailer for ' + esc(f.title) + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
     '<div class="actions" style="margin-top:12px"><button class="btn" data-reel-skip>' + (last ? 'That is the week' : 'Skip to the next trailer') + '</button><button class="btn ghost" data-reel-end>Back to Tonight</button></div>';
 }
@@ -3620,14 +4113,15 @@ function stillFilms(){
   var out = [];
   FILMS.forEach(function(f){ if(f.still) out.push({ set:"dec", day:f.day }); });
   JAN_FILMS.forEach(function(f){ if(f.still) out.push({ set:"jan", day:f.day }); });
+  FEB_FILMS.forEach(function(f){ if(f.still) out.push({ set:"feb", day:f.day }); });
   return out;
 }
 function guessNewRound(){
   var stills = stillFilms();
   if(!stills.length) return null;
   var pick = stills[Math.floor(Math.random() * stills.length)];
-  var f = pick.set === "jan" ? JAN_FILMS[pick.day-1] : FILMS[pick.day-1];
-  var all = FILMS.concat(JAN_FILMS);
+  var f = filmsFor(pick.set)[pick.day-1];
+  var all = FILMS.concat(JAN_FILMS, FEB_FILMS);
   var distract = [];
   while(distract.length < 3){
     var c = all[Math.floor(Math.random() * all.length)];
@@ -3665,7 +4159,7 @@ function renderGuess(){
   var stills = stillFilms();
   if(!stills.length){ box.innerHTML = '<p class="muted">No stills yet.</p>'; return; }
   if(!guessRound){
-    box.innerHTML = '<p>' + stills.length + ' frames, one for every film. One frame, four titles, no score, no shame.</p><div class="actions"><button type="button" class="btn" data-guess-start>Start a round</button></div>';
+    box.innerHTML = '<p>' + stills.length + ' frames from the December and January nights. One frame, four titles, no score, no shame.</p><div class="actions"><button type="button" class="btn" data-guess-start>Start a round</button></div>';
     return;
   }
   if(guessResult){
@@ -3705,7 +4199,7 @@ function toggleDrawer(){ if(drawerOpenState) closeDrawer(); else openDrawer(); }
 function updateDrawerDots(){
   var t = tonightSet();
   var pid = currentPlayerId();
-  var d = t.set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(t.set, pid);
   var dotT = $("dotTonight");
   if(dotT) dotT.classList.toggle("show", !d[t.day]);
   var dotD = $("dotDiary");
@@ -3729,9 +4223,11 @@ function stepNight(dir){
   var d = v.day + dir;
   if(d < 1){
     if(v.set === "jan"){ viewSet = "dec"; viewDay = 31; }
+    else if(v.set === "feb"){ viewSet = "jan"; viewDay = 31; }
     else { return; }
-  } else if(d > (v.set === "jan" ? JAN_FILMS.length : FILMS.length)){
+  } else if(d > filmsFor(v.set).length){
     if(v.set === "dec"){ viewSet = "jan"; viewDay = 1; }
+    else if(v.set === "jan"){ viewSet = "feb"; viewDay = 1; }
     else { return; }
   } else { viewDay = d; }
   syncNightHash();
@@ -3749,14 +4245,9 @@ function flipPoster(){
     flipBusy = false;
     var v = viewNight();
     var pid = currentPlayerId();
-    if(v.set === "jan"){
-      setJanSwapped(pid, v.day, !isJanSwapped(pid, v.day));
-      if(diaryJanFor(pid)[v.day]) syncPush(pid, "jan", v.day);
-    } else {
-      setSwapped(pid, v.day, !isSwapped(pid, v.day));
-      if(diaryFor(pid)[v.day]) syncPush(pid, "dec", v.day);
-    }
-    var nowSwapped = v.set === "jan" ? isJanSwapped(pid, v.day) : isSwapped(pid, v.day);
+    setSwappedFor(v.set, pid, v.day, !swappedFor(v.set, pid, v.day));
+    if(diarySetFor(v.set, pid)[v.day]) syncPush(pid, v.set, v.day);
+    var nowSwapped = swappedFor(v.set, pid, v.day);
     emojiBurst(filmEmojis(v.set, v.day, nowSwapped));
     renderTonight();
   }, 450);
@@ -3776,10 +4267,10 @@ function nightLink(set, day){
 function applyNightHash(){
   try {
     var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
-    var m = h.match(/^#\/(dec|jan)-(\d+)$/);
+    var m = h.match(/^#\/(dec|jan|feb)-(\d+)$/);
     if(m){
       var d = Number(m[2]);
-      if(d >= 1 && d <= 31){ viewSet = m[1]; viewDay = d; return true; }
+      if(d >= 1 && d <= filmsFor(m[1]).length){ viewSet = m[1]; viewDay = d; return true; }
     }
   } catch(e){}
   return false;
@@ -3905,8 +4396,7 @@ function renderComments(){
 var REACTION_EMOJIS = { heart: "\u2764\ufe0f", laugh: "\ud83d\ude02", wow: "\ud83d\ude2e", applause: "\ud83d\udc4f" };
 function toggleReaction(ownerPid, set, day, emoji){
   var reactor = currentPlayerId();
-  var isJan = set === "jan";
-  var d = isJan ? diaryJanFor(ownerPid) : diaryFor(ownerPid);
+  var d = diarySetFor(set, ownerPid);
   var e = d[day];
   if(!e) return;
   if(!e.reactions) e.reactions = {};
@@ -3914,17 +4404,17 @@ function toggleReaction(ownerPid, set, day, emoji){
   Object.keys(e.reactions).forEach(function(k){ prev[k] = e.reactions[k]; });
   if(e.reactions[reactor] === emoji) delete e.reactions[reactor];
   else e.reactions[reactor] = emoji;
-  if(isJan) saveDiaryJanFor(ownerPid, d); else saveDiaryFor(ownerPid, d);
+  saveDiarySetFor(set, ownerPid, d);
   renderAll();
   var p = syncPush(ownerPid, set, day);
   if(p && p.then){
     p.then(function(status){
       if(status === "failed" && typeof navigator !== "undefined" && navigator.onLine === true){
-        var d2 = isJan ? diaryJanFor(ownerPid) : diaryFor(ownerPid);
+        var d2 = diarySetFor(set, ownerPid);
         var e2 = d2[day];
         if(e2){
           e2.reactions = prev;
-          if(isJan) saveDiaryJanFor(ownerPid, d2); else saveDiaryFor(ownerPid, d2);
+          saveDiarySetFor(set, ownerPid, d2);
           renderAll();
           toast("That reaction did not send. Try again.");
         }
@@ -3946,7 +4436,7 @@ function nightReactionsHtml(set, day){
   var html = '<h3>Reactions</h3>';
   var any = false;
   allPlayers().forEach(function(p){
-    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var d = diarySetFor(set, p.id);
     var e = d[day];
     if(!e) return;
     any = true;
@@ -3973,10 +4463,14 @@ function loadDiaryAll(){ return lsGet("cd_diary", {}); }
 function saveDiaryAll(d){ lsSet("cd_diary", d); }
 function loadDiaryJanAll(){ return lsGet("cd_diary_jan", {}); }
 function saveDiaryJanAll(d){ lsSet("cd_diary_jan", d); }
+function loadDiaryFebAll(){ return lsGet("cd_diary_feb", {}); }
+function saveDiaryFebAll(d){ lsSet("cd_diary_feb", d); }
 function loadSwaps(){ return lsGet("cd_swaps", {}); }
 function saveSwaps(s){ lsSet("cd_swaps", s); }
 function loadSwapsJan(){ return lsGet("cd_swaps_jan", {}); }
 function saveSwapsJan(s){ lsSet("cd_swaps_jan", s); }
+function loadSwapsFeb(){ return lsGet("cd_swaps_feb", {}); }
+function saveSwapsFeb(s){ lsSet("cd_swaps_feb", s); }
 function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
@@ -4013,7 +4507,7 @@ var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
 function syncDocId(pid, set, day){ return pid + "__" + set + "__" + day; }
 function syncCloudDoc(pid, set, day, e){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   var shown = e.swapped ? f.alt : f;
   var doc = { playerId: pid, set: set, day: day, title: shown.title, year: shown.year, stars: e.stars || 0, note: e.note || "", swapped: !!e.swapped, ts: e.ts || new Date().toISOString() };
   if(e.photoUrl) doc.photoUrl = e.photoUrl;
@@ -4056,7 +4550,7 @@ function syncQueueRemove(pid, set, day, op, cid){
 /* Returns a promise: "ok" when the doc landed, "queued" when it waits
    for a connection, "failed" when the write was attempted and failed. */
 function syncPush(pid, set, day){
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e) return Promise.resolve("failed");
   if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return Promise.resolve("queued"); }
@@ -4080,7 +4574,7 @@ function syncFlushPending(){
     if(item.op === "comment"){ syncFlushComment(item); return; }
     if(item.op === "duel"){ syncFlushDuel(item); return; }
     if(item.op === "media") return;
-    var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
+    var d = diarySetFor(item.set, item.pid);
     if(d[item.day]) syncPush(item.pid, item.set, item.day);
     else syncQueueRemove(item.pid, item.set, item.day, "set");
   });
@@ -4091,15 +4585,14 @@ var syncSettled = false;
 function syncApplyCheckins(docs){
   lastCheckinsDocs = docs;
   var wasSettled = syncSettled;
-  var all = loadDiaryAll(), allJ = loadDiaryJanAll();
+  var all = loadDiaryAll(), allJ = loadDiaryJanAll(), allF = loadDiaryFebAll();
   var changed = false;
   var liveNote = "";
   docs.forEach(function(doc){
     var c = doc.data();
-    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan") || c.day == null) return;
+    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan" && c.set !== "feb") || c.day == null) return;
     if(!playerById(c.playerId)) return;
-    var isJan = c.set === "jan";
-    var store = isJan ? allJ : all;
+    var store = c.set === "jan" ? allJ : (c.set === "feb" ? allF : all);
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
     var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", snack: c.snack || "", reactions: c.reactions || {} };
@@ -4136,7 +4629,7 @@ function syncApplyCheckins(docs){
       }
     }
   });
-  if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); renderAll(); }
+  if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); saveDiaryFebAll(allF); renderAll(); }
   syncSettled = true;
   if(liveNote){ toast(liveNote); pushNotifyOther("Couch Dimension", liveNote); }
 }
@@ -4240,8 +4733,10 @@ function purgePlayerLocal(pid){
   savePlayers(loadPlayers().filter(function(x){ return x.id !== pid; }));
   var all = loadDiaryAll(); delete all[pid]; saveDiaryAll(all);
   var allJ = loadDiaryJanAll(); delete allJ[pid]; saveDiaryJanAll(allJ);
+  var allF = loadDiaryFebAll(); delete allF[pid]; saveDiaryFebAll(allF);
   var s = loadSwaps(); delete s[pid]; saveSwaps(s);
   var sj = loadSwapsJan(); delete sj[pid]; saveSwapsJan(sj);
+  var sf = loadSwapsFeb(); delete sf[pid]; saveSwapsFeb(sf);
   var imp = loadImported(); if(imp[pid]){ delete imp[pid]; saveImported(imp); }
   syncQueueRemovePlayer(pid);
   Object.keys(commentsCache).forEach(function(k){
@@ -4359,8 +4854,7 @@ function syncQueueMediaRemove(pid, set, day, kind){
   if(!left && syncDb) syncSetStatus("Live sync is on. Diary entries sync with the other player.");
 }
 function syncUploadMedia(pid, set, day, blobs){
-  var isJan = set === "jan";
-  var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e) return;
   var kinds = [];
@@ -4377,10 +4871,10 @@ function syncUploadMedia(pid, set, day, blobs){
       var path = storagePath(pid, set, day, kind, tsMillis);
       var ref = syncStorage.ref(path);
       ref.put(blob).then(function(){ return ref.getDownloadURL(); }).then(function(url){
-        var cur = (set === "jan" ? diaryJanFor(pid) : diaryFor(pid))[day];
+        var cur = (diarySetFor(set, pid))[day];
         if(cur){
           if(kind === "photo") cur.photoUrl = url; else cur.videoUrl = url;
-          if(set === "jan") saveDiaryJanFor(pid, diaryJanFor(pid)); else saveDiaryFor(pid, diaryFor(pid));
+          saveDiarySetFor(set, pid, diarySetFor(set, pid));
         }
         if(syncDb){
           var patch = {};
@@ -4397,7 +4891,7 @@ function syncUploadMedia(pid, set, day, blobs){
 }
 function syncFlushMediaItem(item){
   if(!syncStorage) return;
-  var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
+  var d = diarySetFor(item.set, item.pid);
   if(!d[item.day]){ syncQueueRemove(item.pid, item.set, item.day, "media"); return; }
   syncUploadMedia(item.pid, item.set, item.day);
 }
@@ -4423,6 +4917,8 @@ function diaryFor(pid){ var all = loadDiaryAll(); if(!all[pid]) all[pid] = {}; r
 function saveDiaryFor(pid, d){ var all = loadDiaryAll(); all[pid] = d; saveDiaryAll(all); }
 function diaryJanFor(pid){ var all = loadDiaryJanAll(); if(!all[pid]) all[pid] = {}; return all[pid]; }
 function saveDiaryJanFor(pid, d){ var all = loadDiaryJanAll(); all[pid] = d; saveDiaryJanAll(all); }
+function diaryFebFor(pid){ var all = loadDiaryFebAll(); if(!all[pid]) all[pid] = {}; return all[pid]; }
+function saveDiaryFebFor(pid, d){ var all = loadDiaryFebAll(); all[pid] = d; saveDiaryFebAll(all); }
 function isSwapped(pid, day){
   var d = diaryFor(pid)[day];
   if(d) return !!d.swapped;
@@ -4442,6 +4938,16 @@ function setJanSwapped(pid, day, val){
   var d = diaryJanFor(pid);
   if(d[day]){ d[day].swapped = val; saveDiaryJanFor(pid, d); }
   else { var s = loadSwapsJan(); if(!s[pid]) s[pid] = {}; s[pid][day] = val; saveSwapsJan(s); }
+}
+function isFebSwapped(pid, day){
+  var d = diaryFebFor(pid)[day];
+  if(d) return !!d.swapped;
+  var s = loadSwapsFeb(); return !!(s[pid] && s[pid][day]);
+}
+function setFebSwapped(pid, day, val){
+  var d = diaryFebFor(pid);
+  if(d[day]){ d[day].swapped = val; saveDiaryFebFor(pid, d); }
+  else { var s = loadSwapsFeb(); if(!s[pid]) s[pid] = {}; s[pid][day] = val; saveSwapsFeb(s); }
 }
 
 /* ---------- media in IndexedDB (this browser only) ---------- */
@@ -4484,13 +4990,16 @@ function entryPoints(e){ return e ? 10 : 0; }
 function playerStats(pid){
   var d = diaryFor(pid);
   var dj = diaryJanFor(pid);
-  var nights = Object.keys(d).length + Object.keys(dj).length;
+  var df = diaryFebFor(pid);
+  var nights = Object.keys(d).length + Object.keys(dj).length + Object.keys(df).length;
   var starSum = 0, starCount = 0;
   Object.keys(d).forEach(function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   Object.keys(dj).forEach(function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
+  Object.keys(df).forEach(function(day){ var e = df[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   var dates = {};
   Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
   Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
+  Object.keys(df).forEach(function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
   var streak = 0;
   var keys = Object.keys(dates).sort();
   if(keys.length){
@@ -4573,6 +5082,7 @@ function tonightSet(){
   var n = new Date();
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return { set:"dec", day:n.getDate() };
   if(n.getFullYear() === 2027 && n.getMonth() === 0) return { set:"jan", day:n.getDate() };
+  if(n.getFullYear() === 2027 && n.getMonth() === 1) return { set:"feb", day:n.getDate() };
   return { set:"dec", day:1 };
 }
 /* Day X of 365: Dec 1, 2026 is Day 1, Nov 30, 2027 is Day 365. */
@@ -4594,19 +5104,13 @@ function renderTonight(){
   var pid = currentPlayerId();
   var n = new Date();
   var f, entry, swapped, shown, label;
-  if(v.set === "jan"){
-    f = JAN_FILMS[v.day-1];
-    entry = diaryJanFor(pid)[v.day];
-    swapped = isJanSwapped(pid, v.day);
-  } else {
-    f = FILMS[v.day-1];
-    entry = diaryFor(pid)[v.day];
-    swapped = isSwapped(pid, v.day);
-  }
+  f = filmsFor(v.set)[v.day-1];
+  entry = diarySetFor(v.set, pid)[v.day];
+  swapped = swappedFor(v.set, pid, v.day);
   shown = swapped ? f.alt : f;
-  var isToday = (v.set === "dec" && n.getFullYear() === 2026 && n.getMonth() === 11 && v.day === n.getDate()) ||
-    (v.set === "jan" && n.getFullYear() === 2027 && n.getMonth() === 0 && v.day === n.getDate());
-  var monLabel = v.set === "jan" ? "Jan " : "Dec ";
+  var nd = monthDate(v.set, v.day);
+  var isToday = nd.getFullYear() === n.getFullYear() && nd.getMonth() === n.getMonth() && nd.getDate() === n.getDate();
+  var monLabel = monthShort(v.set);
   label = isToday ? ("Tonight, " + monLabel + v.day) : (monLabel + v.day);
   var draft = "";
   var oldInput = $("commentInput");
@@ -4666,7 +5170,7 @@ function renderTonight(){
    point at them; the back button returns to where you came from. */
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
 function filmEmojis(set, day, alt){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return "";
   if(alt) return (f.alt && f.alt.emoji) ? f.alt.emoji : "";
   return f.emoji || "";
@@ -4705,15 +5209,15 @@ function filmToyEffect(key, set, day){
   emojiBurst(filmEmojis(set, day, false));
 }
 function renderFilm(set, day){
-  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var f = filmsFor(set)[day-1];
   if(!f) return;
   filmSet = set; filmDay = day;
   var pid = currentPlayerId();
-  var entry = (set === "jan" ? diaryJanFor(pid) : diaryFor(pid))[day];
-  var swapped = set === "jan" ? isJanSwapped(pid, day) : isSwapped(pid, day);
+  var entry = (diarySetFor(set, pid))[day];
+  var swapped = swappedFor(set, pid, day);
   var shown = swapped ? f.alt : f;
   var toy = filmToyFor(f.genre);
-  var label = (set === "jan" ? "Jan " : "Dec ") + day;
+  var label = (monthShort(set)) + day;
   var html = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
     '<p class="day" style="margin-top:10px">' + label + ' &middot; ' + esc(f.genre) + '</p>' +
     '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, true) + '</button></div>' +
@@ -4745,8 +5249,8 @@ function renderFilm(set, day){
 function filmHash(set, day){ return "#/film/" + set + "-" + day; }
 function parseFilmHash(h){
   try {
-    var m = (h || "").match(/^#\/film\/(dec|jan)-(\d+)$/);
-    if(m){ var d = Number(m[2]); if(d >= 1 && d <= 31) return { set: m[1], day: d }; }
+    var m = (h || "").match(/^#\/film\/(dec|jan|feb)-(\d+)$/);
+    if(m){ var d = Number(m[2]); if(d >= 1 && d <= filmsFor(m[1]).length) return { set: m[1], day: d }; }
   } catch(e){}
   return null;
 }
@@ -4777,18 +5281,11 @@ function backFromFilm(){
 function filmSwap(){
   var fs = filmSet || "dec", fd = filmDay || 1;
   var pid = currentPlayerId();
-  if(fs === "jan"){
-    setJanSwapped(pid, fd, !isJanSwapped(pid, fd));
-    if(diaryJanFor(pid)[fd]) syncPush(pid, "jan", fd);
-    renderFilm(fs, fd);
-    toast(isJanSwapped(pid, fd) ? "Swapped in the alternate." : "Back to the main film.");
-  } else {
-    setSwapped(pid, fd, !isSwapped(pid, fd));
-    if(diaryFor(pid)[fd]) syncPush(pid, "dec", fd);
-    renderFilm(fs, fd);
-    toast(isSwapped(pid, fd) ? "Swapped in the alternate." : "Back to the main film.");
-  }
-  var nowSwapped = (fs === "jan") ? isJanSwapped(pid, fd) : isSwapped(pid, fd);
+  setSwappedFor(fs, pid, fd, !swappedFor(fs, pid, fd));
+  if(diarySetFor(fs, pid)[fd]) syncPush(pid, fs, fd);
+  renderFilm(fs, fd);
+  toast(swappedFor(fs, pid, fd) ? "Swapped in the alternate." : "Back to the main film.");
+  var nowSwapped = swappedFor(fs, pid, fd);
   emojiStorm(filmEmojis(fs, fd, nowSwapped), 16);
   sfx("sparkle");
   renderAll();
@@ -4885,6 +5382,39 @@ function renderJanuary(){
   });
   $("januaryGrid").innerHTML = html;
 }
+
+function renderFebruary(){
+  var pid = currentPlayerId();
+  var diary = diaryFebFor(pid);
+  var t = tonightSet();
+  var n = new Date();
+  var html = "";
+  FEB_FILMS.forEach(function(f){
+    var entry = diary[f.day];
+    var swapped = isFebSwapped(pid, f.day);
+    var shown = swapped ? f.alt : f;
+    var isTonight = (t.set === "feb" && n.getFullYear() === 2027 && n.getMonth() === 1 && f.day === t.day);
+    html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '" data-day="' + f.day + '">' +
+      posterHtml(shown.title, shown.year, false) +
+      '<div class="day" style="margin-top:8px">Feb ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
+      (isSaturdayNight("feb", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
+      '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
+      ratingsHtml("feb", f.day) +
+      vibeHtml("feb", f.day) +
+      (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
+      checkmarksHtml("feb", f.day) +
+      (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
+      (swapped ? '<span class="badge swap">Swapped</span>' : '') +
+      '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="feb">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
+      '<button class="btn ghost small" data-swap="' + f.day + '" data-set="feb">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
+      '<button class="btn ghost small" data-film="feb-' + f.day + '">Film page</button>' +
+      '<button class="btn ghost small" data-share-night="feb" data-day="' + f.day + '">Share</button></div>' +
+      '</div>';
+  });
+  $("februaryGrid").innerHTML = html;
+}
 /* ---------- v2 phase 14: Now Playing Locally ----------
    Helpers over the baked NOW_PLAYING data. Times are baked strings
    like "Dec 2, 7:00 PM"; Dec dates are 2026 and Jan dates are 2027.
@@ -4904,7 +5434,7 @@ function nowPlayingTimeKey(s){
   var m = (s || "").match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(?:, (\d{1,2}):(\d{2}) (AM|PM))?/);
   if(!m) return null;
   var mon = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11}[m[1]];
-  var yr = (mon === 0) ? 2027 : 2026;
+  var yr = (mon === 11) ? 2026 : 2027;
   var hh = m[3] ? Number(m[3]) : 12, mm = m[4] ? Number(m[4]) : 0;
   if(m[5] === "PM" && hh < 12) hh += 12;
   if(m[5] === "AM" && hh === 12) hh = 0;
@@ -4951,7 +5481,7 @@ function nowPlayingSectionHtml(){
   rows.sort(function(a, b){ return a.next.key - b.next.key; });
   var out = head + '<ul>';
   rows.forEach(function(r){
-    var label = (r.match.month === "jan" ? "Jan " : "Dec ") + r.match.day;
+    var label = (monthShort(r.match.month)) + r.match.day;
     out += '<li><b>' + esc(r.match.title) + '</b> (' + label + (r.match.kind === "alt" ? ', alternate' : '') + '): ' + esc(r.next.text) + ' at ' + esc(r.next.theater) + (r.next.note ? ' (' + esc(r.next.note) + ')' : '') + ' <a href="' + esc(r.next.url) + '" target="_blank" rel="noopener">' + nowPlayingLinkText(r.next.theater) + '</a></li>';
   });
   out += '</ul><p class="muted small">Checked ' + esc(NOW_PLAYING_CHECKED) + '. Listings change, so check the theater page before you go.</p></div>';
@@ -5024,7 +5554,7 @@ function landingNights(id){
   var m = monthById(id);
   if(!m || !m.live) return;
   showMonth(id);
-  var sec = $(id === "jan" ? "januarySection" : "decemberSection");
+  var sec = $(id === "jan" ? "januarySection" : (id === "feb" ? "februarySection" : "decemberSection"));
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 
@@ -5066,6 +5596,7 @@ function renderHeadToHead(){
     '<p>' + leader + '</p>';
   var dA = diaryFor(A.id), dB = diaryFor(B.id);
   var jA = diaryJanFor(A.id), jB = diaryJanFor(B.id);
+  var fA = diaryFebFor(A.id), fB = diaryFebFor(B.id);
   function cell(e){
     if(!e) return '<span class="muted">not yet</span>';
     return starsText(e.stars || 0) + (e.note ? '<br><span class="small">&ldquo;' + esc(e.note) + '&rdquo;</span>' : '');
@@ -5081,6 +5612,11 @@ function renderHeadToHead(){
     if(!eA && !eB) return;
     rows += '<tr><td>Jan ' + f.day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
   });
+  FEB_FILMS.forEach(function(f){
+    var eA = fA[f.day], eB = fB[f.day];
+    if(!eA && !eB) return;
+    rows += '<tr><td>Feb ' + f.day + '</td><td>' + esc(f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+  });
   if(!rows){ html += '<p class="muted">Nobody has checked in yet. The first check-in starts the race.</p>'; box.innerHTML = html; return; }
   html += '<div style="overflow-x:auto"><table><tr><th>Night</th><th>Film</th><th>' + esc(A.name) + '</th><th>' + esc(B.name) + '</th></tr>' + rows + '</table></div>';
   box.innerHTML = html;
@@ -5092,7 +5628,7 @@ function renderHeadToHead(){
    "playerId:day:kind" ("daniel:5:photo"); reads try the canonical key
    first, then the older one, so nothing saved before is lost. */
 function mediaStoreKey(pid, set, day, kind){ return pid + ":" + set + "-" + day + ":" + kind; }
-function mediaLegacyKey(pid, set, day, kind){ return pid + ":" + (set === "jan" ? "jan-" + day : day) + ":" + kind; }
+function mediaLegacyKey(pid, set, day, kind){ return pid + ":" + (set === "dec" ? day : set + "-" + day) + ":" + kind; }
 function idbGetMedia(pid, set, day, kind){
   return idbGet(mediaStoreKey(pid, set, day, kind)).then(function(blob){
     if(blob) return blob;
@@ -5128,19 +5664,21 @@ function renderDiary(){
   $("diaryTitle").textContent = p ? (p.name + "'s diary") : "Diary";
   var d = diaryFor(pid);
   var dj = diaryJanFor(pid);
+  var df = diaryFebFor(pid);
   var items = [];
   Object.keys(d).forEach(function(day){ items.push({ set:"dec", day:Number(day), e:d[day], date:"2026-12-" + String(day).padStart(2, "0") }); });
   Object.keys(dj).forEach(function(day){ items.push({ set:"jan", day:Number(day), e:dj[day], date:"2027-01-" + String(day).padStart(2, "0") }); });
+  Object.keys(df).forEach(function(day){ items.push({ set:"feb", day:Number(day), e:df[day], date:"2027-02-" + String(day).padStart(2, "0") }); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
   items = items.filter(diaryFilterMatches);
   var box = $("diaryList");
   if(!items.length){ box.innerHTML = '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
   var html = photoWallHtml(pid, items);
   items.forEach(function(it){
-    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var f = filmsFor(it.set)[it.day-1];
     var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
-    var label = (it.set === "jan" ? "Jan " : "Dec ") + it.day;
+    var label = (monthShort(it.set)) + it.day;
     html += '<div class="diary-entry">' +
       posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') +
       '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0) +
@@ -5171,17 +5709,11 @@ function openCheckin(set, day, mediaFocus){
   pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null;
   var pid = currentPlayerId();
   var f, entry, swapped, shown;
-  if(set === "jan"){
-    f = JAN_FILMS[day-1];
-    entry = diaryJanFor(pid)[day];
-    swapped = isJanSwapped(pid, day);
-  } else {
-    f = FILMS[day-1];
-    entry = diaryFor(pid)[day];
-    swapped = isSwapped(pid, day);
-  }
+  f = filmsFor(set)[day-1];
+  entry = diarySetFor(set, pid)[day];
+  swapped = swappedFor(set, pid, day);
   shown = swapped ? f.alt : f;
-  $("checkinTitle").textContent = (set === "jan" ? "Jan " : "Dec ") + day + ": " + shown.title + " (" + shown.year + ")";
+  $("checkinTitle").textContent = (monthShort(set)) + day + ": " + shown.title + " (" + shown.year + ")";
   var asName = $("checkinAsName");
   if(asName){ var cp0 = currentPlayer(); asName.textContent = cp0 ? cp0.name : ""; }
   $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
@@ -5342,12 +5874,12 @@ function drawOverlay(ctx, w, h, overlay, title, label){
 }
 function mediaOverlayTitle(){
   if(checkinDay == null) return "";
-  var f = checkinSet === "jan" ? JAN_FILMS[checkinDay-1] : FILMS[checkinDay-1];
+  var f = filmsFor(checkinSet)[checkinDay-1];
   if(!f) return "";
-  var swapped = checkinSet === "jan" ? isJanSwapped(currentPlayerId(), checkinDay) : isSwapped(currentPlayerId(), checkinDay);
+  var swapped = swappedFor(checkinSet, currentPlayerId(), checkinDay);
   return (swapped ? f.alt : f).title;
 }
-function mediaOverlayLabel(){ return checkinDay == null ? "" : ((checkinSet === "jan" ? "Jan " : "Dec ") + checkinDay); }
+function mediaOverlayLabel(){ return checkinDay == null ? "" : ((monthShort(checkinSet)) + checkinDay); }
 
 function fileToJpegBlob(file){
   return new Promise(function(res, rej){
@@ -5388,12 +5920,11 @@ function saveCheckin(){
   if(checkinDay == null) return;
   var pid = currentPlayerId();
   var savedSet = checkinSet, savedDay = checkinDay;
-  var isJan = checkinSet === "jan";
-  var f = isJan ? JAN_FILMS[checkinDay-1] : FILMS[checkinDay-1];
-  var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
+  var f = filmsFor(checkinSet)[checkinDay-1];
+  var d = diarySetFor(checkinSet, pid);
   var old = d[checkinDay] || {};
   var isNewCheckin = !old.ts;
-  var swapped = isJan ? isJanSwapped(pid, checkinDay) : isSwapped(pid, checkinDay);
+  var swapped = swappedFor(checkinSet, pid, checkinDay);
   var entry = {
     day: checkinDay,
     film: (swapped ? f.alt.title : f.title),
@@ -5416,7 +5947,7 @@ function saveCheckin(){
   if(pendingVideo) mediaBlobs.video = pendingVideo;
   Promise.all(jobs).then(function(){
     d[checkinDay] = entry;
-    if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
+    saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
@@ -5436,7 +5967,7 @@ function saveCheckin(){
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     d[checkinDay] = entry;
-    if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
+    saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
@@ -5455,10 +5986,10 @@ function exportDiary(){
   var players = allPlayers().filter(function(p){ return !p.imported; });
   var mine = currentPlayer();
   var outPlayers = players.map(function(p){
-    return { id: p.id, name: p.name, diary: diaryFor(p.id), janDiary: diaryJanFor(p.id) };
+    return { id: p.id, name: p.name, diary: diaryFor(p.id), janDiary: diaryJanFor(p.id), febDiary: diaryFebFor(p.id) };
   });
   var data = { app:"couch-dimension", version:2, exportedAt:new Date().toISOString(), players: outPlayers,
-    player:{ id:mine.id, name:mine.name }, diary: diaryFor(mine.id), janDiary: diaryJanFor(mine.id) };
+    player:{ id:mine.id, name:mine.name }, diary: diaryFor(mine.id), janDiary: diaryJanFor(mine.id), febDiary: diaryFebFor(mine.id) };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -5469,7 +6000,7 @@ function exportDiary(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
   toast("Exported the diary for " + outPlayers.length + " player" + (outPlayers.length === 1 ? "" : "s") + ".");
 }
-function mergeImportedPlayer(id, name, diary, janDiary){
+function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var imp = loadImported();
   imp[id] = { name:name, importedAt:new Date().toISOString() };
   saveImported(imp);
@@ -5495,7 +6026,18 @@ function mergeImportedPlayer(id, name, diary, janDiary){
     else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allJ[id][day] = e; updatedJ++; }
   });
   saveDiaryJanAll(allJ);
-  return { added: added + addedJ, updated: updated + updatedJ };
+  var allF = loadDiaryFebAll();
+  if(!allF[id]) allF[id] = {};
+  var addedF = 0, updatedF = 0;
+  Object.keys(febDiary || {}).forEach(function(day){
+    var e = febDiary[day];
+    if(!e || !e.day) return;
+    var old = allF[id][day];
+    if(!old){ allF[id][day] = e; addedF++; }
+    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allF[id][day] = e; updatedF++; }
+  });
+  saveDiaryFebAll(allF);
+  return { added: added + addedJ + addedF, updated: updated + updatedJ + updatedF };
 }
 function importDiaryFile(file){
   var r = new FileReader();
@@ -5507,12 +6049,12 @@ function importDiaryFile(file){
       if(Array.isArray(data.players)){
         data.players.forEach(function(pl){
           if(!pl || !pl.id) return;
-          var res = mergeImportedPlayer(pl.id, pl.name || "Imported player", pl.diary, pl.janDiary);
+          var res = mergeImportedPlayer(pl.id, pl.name || "Imported player", pl.diary, pl.janDiary, pl.febDiary);
           totalAdded += res.added; totalUpdated += res.updated; names.push(pl.name || "Imported player");
         });
       } else if(data.player && data.diary){
         var id = data.player.id || ("imported-" + String(data.player.name || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-"));
-        var res2 = mergeImportedPlayer(id, data.player.name || "Imported player", data.diary, data.janDiary);
+        var res2 = mergeImportedPlayer(id, data.player.name || "Imported player", data.diary, data.janDiary, data.febDiary);
         totalAdded += res2.added; totalUpdated += res2.updated; names.push(data.player.name || "Imported player");
       } else {
         throw new Error("not a Couch Dimension diary file");
@@ -5535,6 +6077,7 @@ function renderAll(){
   renderLeaderboard();
   renderCalendar();
   renderJanuary();
+  renderFebruary();
   renderMoodRow();
   applyMonthsMood();
   renderMonthStrip();
@@ -5645,18 +6188,11 @@ function bindGlobalClicks(e){
   }
   else {
     var pid = currentPlayerId();
-    var label = set === "jan" ? "Jan " : "Dec ";
-    if(set === "jan"){
-      setJanSwapped(pid, day, !isJanSwapped(pid, day));
-      if(diaryJanFor(pid)[day]) syncPush(pid, "jan", day);
-      renderAll();
-      toast(isJanSwapped(pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
-    } else {
-      setSwapped(pid, day, !isSwapped(pid, day));
-      if(diaryFor(pid)[day]) syncPush(pid, "dec", day);
-      renderAll();
-      toast(isSwapped(pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
-    }
+    var label = monthShort(set);
+    setSwappedFor(set, pid, day, !swappedFor(set, pid, day));
+    if(diarySetFor(set, pid)[day]) syncPush(pid, set, day);
+    renderAll();
+    toast(swappedFor(set, pid, day) ? "Swapped in the alternate for " + label + day + "." : "Back to the main film for " + label + day + ".");
   }
 }
 document.addEventListener("click", bindGlobalClicks);
@@ -5694,12 +6230,11 @@ $("checkinModal").addEventListener("click", function(e){ if(e.target === $("chec
 $("deleteCheckinBtn").addEventListener("click", function(){
   if(checkinDay == null) return;
   var pid = currentPlayerId();
-  var isJan = checkinSet === "jan";
-  var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
+  var d = diarySetFor(checkinSet, pid);
   delete d[checkinDay];
-  if(isJan) saveDiaryJanFor(pid, d); else saveDiaryFor(pid, d);
-  syncDelete(pid, isJan ? "jan" : "dec", checkinDay);
-  var setName = isJan ? "jan" : "dec";
+  saveDiarySetFor(checkinSet, pid, d);
+  syncDelete(pid, checkinSet, checkinDay);
+  var setName = checkinSet;
   idbDel(mediaStoreKey(pid, setName, checkinDay, "photo"));
   idbDel(mediaStoreKey(pid, setName, checkinDay, "video"));
   idbDel(mediaLegacyKey(pid, setName, checkinDay, "photo"));

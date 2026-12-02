@@ -725,4 +725,53 @@ This lands with the month-view work in Phase 7.
   quiet, a short toast instead of a storm or a wiggle.
 - Build: `build-v2p18.py`. Harness: `validate-v2.js` section 28.
 
+### Phase 19: February Romance lands
+
+- February is live: 28 romance films, one per night for February 2027,
+  in the same spirit as December and January (classics and surprises,
+  no December or January titles). Moonstruck (Feb 1) was already the
+  hub anchor, so it opens the month; Titanic lands on Valentine's Day
+  (Feb 14), Eternal Sunshine of the Spotless Mind on Mystery Night
+  (Feb 13), and the Before trilogy bookends the month (Before Sunrise
+  Feb 5, Before Sunset Feb 28, Before Midnight as the Feb 5 alternate).
+  Queer mains and alternates: Brokeback Mountain, Call Me by Your Name,
+  Portrait of a Lady on Fire, God's Own Country, plus Weekend, Maurice,
+  Disobedience, and Shelter as alternates, so the "something gay" mood
+  filter has February answers.
+- The month landing view and month pages work the way December and
+  January do: poster, swap, check in with proof, vibe line, Saturday
+  double-feature ribbons (Feb 6, 13, 20, 27), deep links #/feb-14 and
+  #/film/feb-14, Tonight rollover dec to jan to feb, catch-up shelf,
+  Diary, Scoreboard, badges, duels, and the Year view all read February.
+- Streaming is NOT invented: every February stream field says plainly
+  that streaming gets verified in January 2027 on JustWatch US, the
+  same way January mains shipped before Phase 15 verified them.
+  Stills also come with the January pass; February films use poster art
+  for now, and the film pages show the honest no-trailer note. The
+  Guess the Still intro now says the 62 frames are from the December
+  and January nights, because "one for every film" stopped being true
+  at 90 films.
+- The refactor: December and January were hardcoded as two-way branches
+  in dozens of places. February turns them into helpers keyed by the
+  set id (filmsFor, diarySetFor, saveDiarySetFor, monthShort,
+  monthLabel, monthYear, monthDate, monthDays, swappedFor,
+  setSwappedFor). New months land by adding data and a HUB entry, not
+  by adding branches. The build asserts no two-way branch survives
+  outside the helpers.
+- New storage keys, additive only, following the cd_diary / cd_diary_jan
+  pattern: cd_diary_feb and cd_swaps_feb. Export and import carry a
+  febDiary field; removing a player purges the February diary and
+  swaps too. No Firebase touch, no storage key renamed, no data
+  deleted, no new hosts.
+- Two real bugs fixed along the way: ratingFor read RATINGS.dec for any
+  set that was not January, so a February night would have shown a
+  December film's ratings; and the Now Playing showtime year rule
+  (January is 2027, everything else 2026) would have dated February
+  showtimes to 2026. The year rule is now December 2026, every other
+  month 2027, which covers the whole challenge year.
+- The daily Now Playing checker now reads 152 titles (FILMS, JAN_FILMS,
+  and FEB_FILMS), so a February film on a local screen shows up the
+  same way December and January films do.
+- Build: `build-v2p19.py`. Harness: `validate-v2.js` section 29.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
