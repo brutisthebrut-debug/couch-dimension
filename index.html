@@ -245,6 +245,16 @@ footer li{margin:4px 0}
 .night-picker button.done{background:var(--green);color:#fff}
 .night-picker button.today{border-color:var(--red);background:var(--yellow)}
 @media (prefers-reduced-motion: reduce){ .fx-bit.fx-fall{animation:none} }
+/* ---------- v2 phase 2: player toggle, who is checking in ---------- */
+.player-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:60;min-height:48px;border:3px solid var(--line);border-radius:14px;background:var(--yellow);box-shadow:3px 3px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;transform:rotate(2deg);font-family:inherit;color:var(--ink)}
+.player-toggle:active{transform:rotate(2deg) translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.player-toggle .pt-label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.player-toggle .pt-name{font-size:1.05rem;font-weight:800;line-height:1.1}
+.player-toggle.switch-spin{animation:pt-spin .5s ease}
+@keyframes pt-spin{0%{transform:rotate(2deg) scale(1)}40%{transform:rotate(182deg) scale(1.12)}100%{transform:rotate(362deg) scale(1)}}
+.checkin-as{font-size:1.1rem;font-weight:800;margin:6px 0 10px}
+.checkin-as .btn{margin-left:8px}
+@media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 </style>
 
@@ -255,6 +265,7 @@ footer li{margin:4px 0}
 <body>
 <div class="wrap">
 <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<button class="player-toggle" id="playerToggleBtn" aria-label="Switch player"><span class="pt-label">Playing as</span><span class="pt-name" id="playerToggleName"></span></button>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <nav class="drawer" id="drawer" aria-label="Menu">
   <h2>Couch Dimension</h2>
@@ -384,7 +395,7 @@ footer li{margin:4px 0}
 <section id="how-it-works">
   <h2>How this works</h2>
   <ul>
-    <li>Pick your profile in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
+    <li>Pick your profile with the name button at the top right, or in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
     <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big Add photo and Record video buttons on Tonight open the check-in with the camera ready.</li>
     <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
     <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
@@ -421,6 +432,7 @@ footer li{margin:4px 0}
 <div class="modal" id="checkinModal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
   <div class="sheet">
     <h2 id="checkinTitle">Check in</h2>
+    <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost small" id="switchPlayerCheckinBtn">Switch player</button></p>
     <p class="muted" id="checkinFilm"></p>
     <label>Your stars</label>
     <div class="stars" id="starRow"></div>
@@ -2110,6 +2122,50 @@ function renderProfiles(){
   $("currentPlayerNote").textContent = cp ? ("Checking in as " + cp.name + ".") : "";
 }
 
+/* ---------- player toggle: who is checking in, at a glance ----------
+   The drawer hides identity, so Tonight gets a fixed toggle, top right,
+   showing the current player's name. Every tap cycles to the next real
+   player (imported snapshots are view-only and never play). The check-in
+   sheet shows the same name at the top with its own switch, and both read
+   the same cd_current state, so they always agree. */
+function playablePlayers(){ return allPlayers().filter(function(p){ return !p.imported; }); }
+function renderPlayerToggle(){
+  var b = $("playerToggleBtn");
+  if(!b) return;
+  var p = currentPlayer();
+  var n = $("playerToggleName");
+  if(n) n.textContent = p ? p.name : "";
+  b.setAttribute("aria-label", p ? ("Switch player, now playing as " + p.name) : "Switch player");
+}
+function cyclePlayer(quiet){
+  var list = playablePlayers();
+  if(list.length < 2){ if(!quiet) toast("Only one player so far. Add another from the menu."); return null; }
+  var cur = currentPlayerId();
+  var i = 0;
+  list.forEach(function(p, idx){ if(p.id === cur) i = idx; });
+  var next = list[(i + 1) % list.length];
+  setCurrentPlayerId(next.id);
+  var b = $("playerToggleBtn");
+  if(b){
+    b.classList.remove("switch-spin");
+    void b.offsetWidth;
+    b.classList.add("switch-spin");
+    setTimeout(function(){ b.classList.remove("switch-spin"); }, 550);
+  }
+  renderAll();
+  if(!quiet){ toast("Playing as " + next.name + " now."); sfx("pop"); }
+  return next;
+}
+function switchPlayerInCheckin(){
+  var s = checkinSet, d = checkinDay;
+  if(d == null) return;
+  var next = cyclePlayer(true);
+  if(!next) return;
+  closeCheckin();
+  openCheckin(s, d);
+  toast("Checking in as " + next.name + ".");
+}
+
 /* ---------- render: tonight ---------- */
 function tonightSet(){
   var n = new Date();
@@ -2420,6 +2476,8 @@ function openCheckin(set, day, mediaFocus){
   }
   shown = swapped ? f.alt : f;
   $("checkinTitle").textContent = (set === "jan" ? "Jan " : "Dec ") + day + ": " + shown.title + " (" + shown.year + ")";
+  var asName = $("checkinAsName");
+  if(asName){ var cp0 = currentPlayer(); asName.textContent = cp0 ? cp0.name : ""; }
   $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
   checkinStars = entry ? (entry.stars || 0) : 0;
   renderStars();
@@ -2640,6 +2698,7 @@ function importDiaryFile(file){
 /* ---------- render all ---------- */
 function renderAll(){
   renderProfiles();
+  renderPlayerToggle();
   renderTonight();
   renderLeaderboard();
   renderCalendar();
@@ -2830,6 +2889,8 @@ window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); sy
 window.addEventListener("hashchange", function(){ if(applyNightHash()){ showScreen("tonight"); renderTonight(); } });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
 $("burgerBtn").addEventListener("click", toggleDrawer);
+$("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
+$("switchPlayerCheckinBtn").addEventListener("click", switchPlayerInCheckin);
 $("drawerBackdrop").addEventListener("click", closeDrawer);
 $("drawerCloseBtn").addEventListener("click", closeDrawer);
 var drawerEl = $("drawer");

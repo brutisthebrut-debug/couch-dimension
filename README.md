@@ -326,5 +326,14 @@ that backup after every phase.
 - Build: `build-v2p2.py`. Harness: `validate-v2.js` sections 9 and 10
   (snack rain, deep links, year hub). `validate-memphis.js` sections
   4 to 8 were rewritten for the retired concession stand.
+- Player toggle (Phase 2 fix): the drawer hides identity, so Tonight
+  has a fixed name button at the top right, "Playing as" plus the
+  current player's name, big enough to read at a glance. Every tap
+  switches to the next player with a Memphis spin. The check-in sheet
+  opens showing "Checking in as [Name]" at the top, with a Switch
+  player control right there, and both read the same current-player
+  state so they always agree. The per-player checkmarks on the night
+  view still name who watched the main or the alternate. Build:
+  `build-v2p2-toggle.py`. Harness: `validate-v2.js` section 11.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
