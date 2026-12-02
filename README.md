@@ -33,7 +33,7 @@ indicators, and the page never scrolls sideways at 390px wide.
   switches months in one tap; tapping a future month opens its landing view instead of switching. A See the whole year switch under the hub opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme, watched nights glowing, tonight ringed, dim squares still ahead. Tap any live night to jump straight to its film page; future months show dim squares and say when their list lands. Zoom in from the mosaic to a month, then to a night, with a pin marking where you are tonight. A catch-up shelf lists nights that slipped by, with no judgment, one tap to check in late. Couch sounds play a little ambience per month, fireplace crackle for December, bleak rain for January, crickets for July. Every month has its own landing view: tap any hub card and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The palette went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings so the text stays readable. Open Graph tags, a manifest, and a theme color are in the page head. Each live month is a 31-card grid with
   posters, ratings, checkmarks, and check-in, with a row of day
   buttons above it that jumps straight to any night.
-- **Now Playing Locally.** A daily check of Austin theater listings against every film on the list, mains and alternates alike. Tonight shows a compact card with each matched film, its next showtime, the theater, and a ticket link, ordered by soonest showtime, plus a line saying when it was last checked and a note to confirm on the theater page. A film on a local screen also gets a See it on the big screen line on Tonight and on its film page; a film with no screening shows nothing. The check covers the five Alamo Drafthouse Austin houses through their public schedule feed and the AFS Cinema screenings page. Violet Crown listings cannot be read automatically yet, so they are not in the check. The check runs as a scheduled job, not in the page, and the baked data on the page refreshes on the next push when a new match appears. Push alerts for local screenings wire up in Phase 16, once the sender exists.
+- **Now Playing Locally.** A daily check of Austin theater listings against every film on the list, mains and alternates alike. Tonight shows a compact card with each matched film, its next showtime, the theater, and a ticket link, ordered by soonest showtime, plus a line saying when it was last checked and a note to confirm on the theater page. A film on a local screen also gets a See it on the big screen line on Tonight and on its film page; a film with no screening shows nothing. The check covers the five Alamo Drafthouse Austin houses through their public schedule feed and the AFS Cinema screenings page. Violet Crown listings cannot be read automatically yet, so they are not in the check. The check runs as a scheduled job, not in the page, and the baked data on the page refreshes on the next push when a new match appears. Alerts for local screenings wire up once the Phase 16 sender is deployed. The function code is written (functions/ in the build folder); the deploy is still open.
 - **Tonight, direct links.** Every night has a link (`#/dec-5`,
   `#/jan-12`). Opening one jumps straight to that night, beating
   today's date. A Share this night button on Tonight and on every
@@ -56,16 +56,21 @@ indicators, and the page never scrolls sideways at 390px wide.
 - **Reactions.** On each check-in, tap a quick emoji reaction: heart, laugh,
   wow, applause. One reaction per player per check-in; tapping a different
   one replaces it, tapping the same one removes it. Reactions sync live
-  with the check-in. A `duels` collection holds one document per Saturday
-  duel night, id `{set}__{day}`, with each player's star guess before they
+  with the check-in. A `pushTokens` collection holds one document per registered device token (doc id is the token, fields playerId, token, active, updatedAt); the Phase 16 sender reads it, the page writes it on opt-in and marks it inactive on opt-out. A `duels` collection holds one document per Saturday duel night, id `{set}__{day}`, with each player's star guess before they
   watch; guesses sync live like check-ins, and the closest guess wins.
-  Push notifications are per-device opt-in through Firebase Cloud
-  Messaging: each player allows them on their own device, a VAPID key
-  from the Firebase console is needed before anything can register, and
-  true server-side push while the site is fully closed needs a Cloud
-  Function, which is not built. While the site is open, the other
-  player's check-in shows a local notification on this device if opted
-  in.
+  Check-in alerts are per-device opt-in: each player allows them on
+  their own device. While the site is open, the other player's
+  check-in shows a local notification on this device if opted in;
+  that is all alerts do today. A notification while the site is fully
+  closed needs two steps that are still open: a VAPID key from the
+  Firebase console (Daniel's step, needed before any device can
+  register) and the sender deploy. The sender is written as Cloud
+  Functions in `functions/` in the build folder (one watches
+  check-ins, one watches local-screening alerts) and verified
+  against local fixtures, but it is not deployed, so nothing arrives
+  while the site is closed. Opting in registers this device's token
+  in a new `pushTokens` collection in Firestore (one document per
+  token, marked inactive on opt-out); nothing else is stored there.
 - **Save and Share.** Every photo and video reaction has a Save button (a
   download link to the synced Storage file, or the local copy if it has not
   synced yet) and a Share button (your phone's share sheet, with the media
@@ -294,6 +299,13 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   `now-playing-log.md`; Violet Crown is recorded as unavailable, never
   guessed). `build-v2p14.py` (bakes the checker output into the page
   as `NOW_PLAYING` and adds the Now Playing Locally surface).
+  `build-v2p15.py` (bakes the verified January main streaming homes
+  into the film data and fixes the Tonight stream line). `build-v2p16.py`
+  (the push sender phase: token registration, the Alerts rename, the
+  service worker tap handling). `functions/` (the Cloud Function sender
+  source: `index.js`, `package.json`, `test-local.js`, `README.md`),
+  plus `firebase.json` and `.firebaserc` at the build folder root for
+  the deploy.
 
 ## Version 2 (December 2026, twelve phases, Daniel approved all of it)
 
@@ -647,5 +659,43 @@ This lands with the month-view work in Phase 7.
   pages already rendered the line for any film with a stream string,
   so they pick January up with no change.
 - Build: `build-v2p15.py`. Harness: `validate-v2.js` section 25.
+
+### Phase 16: the push sender (built, not deployed)
+
+- Investigation outcome: neither a deployed Cloud Function nor a
+  scheduled FCM sender can be built and verified from here. The
+  Firebase CLI is not installed and there is no logged-in Firebase
+  session, so (a) fails on auth, not on billing (Blaze is active).
+  A scheduled sender fails safely too: FCM needs a server credential
+  (a service account key or the legacy server key), and creating or
+  storing one is out of bounds. No credential was created, and
+  nothing was deployed in this phase.
+- What shipped: the sender code, written and verified offline
+  (`functions/index.js`: `notifyCheckin` on `checkins/{docId}` and
+  `notifyNowPlaying` on `nowPlayingAlerts/{alertId}`, the Phase 14
+  gate; `functions/test-local.js`, 13 fixture checks, all pass;
+  `functions/README.md`; `firebase.json` and `.firebaserc` at the
+  build folder root). Token registration in the page, additive only:
+  opting in saves this device's FCM token to a new `pushTokens`
+  collection (one document per token, marked inactive on opt-out);
+  the old code called `getToken` and threw the token away. The
+  service worker now passes the message data through and a tap on a
+  notification focuses or opens the site. `pushNotifyOther()` is
+  untouched as the open-app path.
+- The honest rename: the toggle, its status line, its toasts, the
+  About section, and this README now say "Alerts" and promise only
+  the local notification while the site is open. The old "Push"
+  wording implied closed-app push would work once the VAPID key
+  landed; it would not, because without a deployed sender nothing
+  arrives while the site is closed, VAPID key or no VAPID key.
+- Still blocked, in order: (1) the VAPID key in the Firebase console
+  (Daniel's step), pasted into `FCM_VAPID_KEY` in `index.html`;
+  (2) the deploy, from the build folder: `npm install --prefix
+  functions`, `firebase login`, `firebase deploy --only functions`;
+  (3) the end-to-end test on a real device, app closed, which is
+  impossible until (1) and (2) are done. The Now Playing Locally
+  alerts additionally need the checker to write `nowPlayingAlerts`
+  documents to Firestore; it writes `now-playing.json` only today.
+- Build: `build-v2p16.py`. Harness: `validate-v2.js` section 26.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

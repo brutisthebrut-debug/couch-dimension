@@ -514,7 +514,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <div class="flex">
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
-    <button class="btn ghost small" id="pushBtn">Push off</button>
+    <button class="btn ghost small" id="pushBtn">Alerts off</button>
   </div>
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
@@ -718,9 +718,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Stills and trailers</h3>
   <p>Film pages show a still when one is verified and an official trailer when one exists, studio or distributor only, tap to play. Films with no official trailer say so plainly instead of showing a fan upload.</p>
   <h3>Now Playing Locally</h3>
-  <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Push alerts for local screenings need the Phase 16 sender, which is not built yet.</p>
-  <h3>Push notifications</h3>
-  <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
+  <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Alerts for local screenings need the Phase 16 sender deployed. The sender code is written (functions/ in the build folder) and the deploy is still open.</p>
+  <h3>Check-in alerts</h3>
+  <p>Check-in alerts are per device and opt-in: tap Alerts in the menu on each device you want pinged. While this site is open, the other player's check-in shows a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so alerts cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs the sender deployed: the Cloud Function code is written and ready (functions/ in the build folder), it watches check-ins and sends through Firebase Cloud Messaging, but it is not deployed yet, so nothing arrives while the site is closed.</p>
   <h3>Watched early and watched late</h3>
   <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
   <h3>Diary filter</h3>
@@ -2426,12 +2426,16 @@ function diaryFilterMatches(it){
   return true;
 }
 
-/* ---------- v2 phase 6: push notifications ----------
-   Infrastructure only, plus a local notification when the other player's
-   check-in arrives while this site is open. The VAPID key is a Firebase
-   console step Daniel does once; until it is set, everything here is a
-   no-op with an honest message. A notification while the site is fully
-   closed needs a Cloud Function, which is not built in this phase. */
+/* ---------- v2 phase 6: push notifications, renamed phase 16 ----------
+   Check-in alerts, local only for now: a notification when the other
+   player's check-in arrives while this site is open, plus the opt-in
+   toggle. The VAPID key is a Firebase console step Daniel does once;
+   until it is set, nothing here registers and the toggle says so
+   honestly. Phase 16 adds token registration (pushTokens collection,
+   additive, one document per device token) and the sender code lives
+   in functions/ in the build folder, not deployed yet, so a
+   notification while the site is fully closed cannot arrive until
+   the VAPID key is set and the sender is deployed. */
 var pushRegistration = null;
 var pushMessaging = null;
 function pushSupported(){
@@ -2443,15 +2447,15 @@ function pushSupported(){
 }
 function pushOptedIn(){ return lsGet("cd_push_optin", false) === true; }
 function pushStatusText(){
-  if(!FCM_VAPID_KEY) return "Push is not set up yet. The VAPID key step in the Firebase console is still open.";
-  if(!pushSupported()) return "Push is not available in this browser.";
-  if(typeof Notification !== "undefined" && Notification.permission === "denied") return "Push is blocked for this site. Allow notifications in your browser settings to turn it on.";
-  if(pushOptedIn()) return "Push is on for this device. You will get a ping when the other player checks in.";
-  return "Push is off for this device. Tap to turn it on.";
+  if(!FCM_VAPID_KEY) return "Alerts are not set up yet. The VAPID key step in the Firebase console is still open.";
+  if(!pushSupported()) return "Alerts are not available in this browser.";
+  if(typeof Notification !== "undefined" && Notification.permission === "denied") return "Alerts are blocked for this site. Allow notifications in your browser settings to turn them on.";
+  if(pushOptedIn()) return "Alerts are on for this device. While this site is open, you get a ping when the other player checks in. Closed-app alerts still need the sender deployed.";
+  return "Alerts are off for this device. Tap to turn them on.";
 }
 function renderPushToggle(){
   var b = $("pushBtn");
-  if(b) b.textContent = pushOptedIn() ? "Push on" : "Push off";
+  if(b) b.textContent = pushOptedIn() ? "Alerts on" : "Alerts off";
   var n = $("pushNote");
   if(n) n.textContent = pushStatusText();
 }
@@ -2464,7 +2468,7 @@ function pushInit(){
     navigator.serviceWorker.register("firebase-messaging-sw.js").then(function(reg){
       pushRegistration = reg;
       if(pushOptedIn() && Notification.permission === "granted"){
-        pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).then(function(){ }).catch(function(){});
+        pushRegisterToken();
       }
       if(pushMessaging.onMessage){
         pushMessaging.onMessage(function(payload){
@@ -2477,22 +2481,21 @@ function pushInit(){
   } catch(e){}
 }
 function pushToggle(){
-  if(!FCM_VAPID_KEY){ toast("Push is not set up yet. The VAPID key step in the Firebase console is still open."); return; }
-  if(!pushSupported()){ toast("Push is not available in this browser."); return; }
-  if(typeof Notification !== "undefined" && Notification.permission === "denied"){ toast("Push is blocked for this site. Allow notifications in your browser settings to turn it on."); return; }
+  if(!FCM_VAPID_KEY){ toast("Alerts are not set up yet. The VAPID key step in the Firebase console is still open."); return; }
+  if(!pushSupported()){ toast("Alerts are not available in this browser."); return; }
+  if(typeof Notification !== "undefined" && Notification.permission === "denied"){ toast("Alerts are blocked for this site. Allow notifications in your browser settings to turn them on."); return; }
   if(pushOptedIn()){
     lsSet("cd_push_optin", false);
     renderPushToggle();
-    toast("Push is off for this device.");
+    toast("Alerts are off for this device.");
+    pushDeactivateToken();
     return;
   }
   function enable(){
     lsSet("cd_push_optin", true);
     renderPushToggle();
-    toast("Push is on for this device.");
-    if(pushMessaging && pushRegistration){
-      pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).catch(function(){});
-    }
+    toast("Alerts are on for this device.");
+    pushRegisterToken();
   }
   if(typeof Notification !== "undefined" && Notification.permission === "default"){
     try {
@@ -2500,7 +2503,7 @@ function pushToggle(){
       if(p && p.then){
         p.then(function(res){
           if(res === "granted") enable();
-          else { renderPushToggle(); toast("Push stays off. You can turn it on later from the menu."); }
+          else { renderPushToggle(); toast("Alerts stay off. You can turn them on later from the menu."); }
         });
       } else if(Notification.permission === "granted") enable();
       return;
@@ -2513,6 +2516,44 @@ function pushNotifyOther(title, body){
   try {
     if(pushRegistration && pushRegistration.showNotification){ pushRegistration.showNotification(title, { body: body }); }
     else if(typeof Notification !== "undefined" && Notification.permission === "granted"){ new Notification(title, { body: body }); }
+  } catch(e){}
+}
+
+/* ---------- v2 phase 16: token registration ----------
+   The sender (functions/index.js) can only reach devices whose
+   tokens are in the pushTokens collection. Registering is additive:
+   one document per device token, doc id is the token itself, fields
+   playerId, token, active, updatedAt. Opting out marks the token
+   inactive instead of deleting it. Nothing here runs until the
+   VAPID key is set, so with the key empty this whole path is inert.
+   A failed save is silent: the next opt-in or page load retries. */
+var pushToken = null;
+function pushSaveToken(token){
+  if(!token || typeof token !== "string") return Promise.resolve(false);
+  pushToken = token;
+  if(!syncDb || !syncDb.collection) return Promise.resolve(false);
+  try {
+    return syncDb.collection("pushTokens").doc(token).set({
+      playerId: currentPlayerId(),
+      token: token,
+      active: true,
+      updatedAt: new Date().toISOString()
+    }, { merge: true }).then(function(){ return true; }).catch(function(){ return false; });
+  } catch(e){ return Promise.resolve(false); }
+}
+function pushRegisterToken(){
+  if(!pushMessaging || !FCM_VAPID_KEY) return;
+  try {
+    pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).then(function(t){ pushSaveToken(t); }).catch(function(){});
+  } catch(e){}
+}
+function pushDeactivateToken(){
+  if(!pushMessaging || !FCM_VAPID_KEY) return;
+  try {
+    pushMessaging.getToken({ vapidKey: FCM_VAPID_KEY }).then(function(t){
+      if(!t || !syncDb || !syncDb.collection) return;
+      syncDb.collection("pushTokens").doc(t).set({ active: false, updatedAt: new Date().toISOString() }, { merge: true }).catch(function(){});
+    }).catch(function(){});
   } catch(e){}
 }
 
