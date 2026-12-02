@@ -258,6 +258,29 @@ footer li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
+/* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ----------
+   The pin rides on tonight's square. The month zoom is bigger night
+   cards with titles. The shelf is a dashed, gentle box. The zoom move
+   is a quick scale and fade, instant under reduced motion. */
+.year-cells .ycell{position:relative}
+.ycell.pin::after{content:"📍";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;pointer-events:none}
+.year-month-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.year-zoom{background:var(--m-bg);border:3px solid var(--m-acc);border-radius:14px;padding:10px}
+.zoom-head h3{margin:6px 0 2px}
+.zoom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.zoom-night{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.zoom-night b{font-size:1rem}
+.zoom-night span{font-size:.85rem}
+.zoom-night.watched{box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
+.zoom-night.dim{opacity:.75}
+.zoom-night.today{outline:3px solid var(--ink);outline-offset:2px}
+.zoom-sub{font-size:.75rem;font-weight:700}
+.catchup{margin-top:20px;border:3px dashed var(--ink);border-radius:14px;padding:12px;background:#fff}
+.catchup-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.year-view-anim{animation:yearZoom .25s ease-out}
+@keyframes yearZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.year-view-anim{animation:none}}
+
 /* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
    One small square per night, colored by its month theme. Watched nights
    glow, tonight is ringed, nights still ahead are dim. Squares are light
@@ -636,6 +659,8 @@ footer li{margin:4px 0}
   <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, like a cinema pre-show. Tap to start, tap to skip, and it ends back on Tonight. Nights with no official trailer are skipped, never faked. Guess the still lives on the game screen: one frame, four film titles, wrong guesses just show the answer. No score, no shame. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
   <h3>The Year view</h3>
   <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme. Watched nights glow, tonight is ringed, dim squares are still ahead. Tap any live night to jump to its film page; future months show dim squares and say when their list lands.</p>
+  <h3>The zoom, the pin, the shelf, and couch sounds</h3>
+  <p>Zoom in on any month in the Year view to see its nights bigger, then tap a night to jump to its film page, then zoom back out to the whole year. A pin marks where you are tonight. The catch-up shelf at the bottom of the Year view lists nights that slipped by, with no judgment, and one tap jumps to a night so you can check in late. Couch sounds play a little ambience for the month you are looking at, fireplace crackle for December, bleak rain for January, crickets for July, and a playful sound for every other month, all made with the same synthesized audio as the other sounds, no files. The toggle sits next to the month toy button and it respects the global mute.</p>
   <h3>Push notifications</h3>
   <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
   <h3>Watched early and watched late</h3>
@@ -2552,8 +2577,10 @@ var audioCtx = null;
 function muted(){ return lsGet("cd_muted", false) === true; }
 function setMuted(m){
   lsSet("cd_muted", !!m);
+  if(m){ stopAmbience(); }
   var b = $("muteBtn");
   if(b) b.textContent = m ? "Sound off" : "Sound on";
+  renderAmbienceBtn();
 }
 function sfx(kind){
   if(muted()) return;
@@ -2680,6 +2707,7 @@ function showMonth(m){
   currentMonth = m;
   applyMonthTheme(m);
   renderMonthToy();
+  if(ambienceOn()) startAmbience(m);
   var d = $("decemberSection"), j = $("januarySection");
   if(d) d.classList.toggle("hidden", m !== "dec");
   if(j) j.classList.toggle("hidden", m !== "jan");
@@ -2750,7 +2778,8 @@ function renderMonthToy(){
   if(!box) return;
   var t = MONTH_TOYS[currentMonth] || MONTH_TOYS.dec;
   var m = monthById(currentMonth);
-  box.innerHTML = '<button type="button" class="btn ghost small" data-month-toy>' + esc(t.label) + '</button> <span class="muted small">A little ' + esc(m ? m.theme : "") + ' mischief.</span>';
+  box.innerHTML = '<button type="button" class="btn ghost small" data-month-toy>' + esc(t.label) + '</button> <span class="muted small">A little ' + esc(m ? m.theme : "") + ' mischief.</span> <button type="button" class="btn ghost small" id="ambienceBtn" data-ambience></button>';
+  renderAmbienceBtn();
 }
 function monthToy(){
   var t = MONTH_TOYS[currentMonth] || MONTH_TOYS.dec;
@@ -2990,6 +3019,216 @@ function playTrailer(set, day){
 }
 var trailerAuto = null;
 
+/* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ----------
+   The zoom is year to month to night as one move: the mosaic, a month
+   zoomed bigger, then a film page. The pin marks tonight. The catch-up
+   shelf lists past nights the current player has not checked in yet, no
+   shaming, one tap to check in late. Couch sounds are WebAudio ambience
+   per month, same synthesized-audio pattern as the existing effects, no
+   files. New local key cd_ambience, on or off. */
+var AMBIENCE = {
+  dec: { name: "Fireplace crackle", icon: "🔥", kind: "fire" },
+  jan: { name: "Bleak rain", icon: "🌧️", kind: "rain" },
+  feb: { name: "Heartbeat", icon: "💗", kind: "heart" },
+  mar: { name: "Cursed wind", icon: "🌬️", kind: "wind" },
+  apr: { name: "Trickster coins", icon: "🪙", kind: "coins" },
+  may: { name: "Dream pads", icon: "🫧", kind: "pads" },
+  jun: { name: "Rainbow arpeggio", icon: "🌈", kind: "arp" },
+  jul: { name: "Crickets", icon: "🦗", kind: "crickets" },
+  aug: { name: "Last waves", icon: "🌊", kind: "waves" },
+  sep: { name: "Detention clock", icon: "⏰", kind: "ticks" },
+  oct: { name: "Spooky drone", icon: "🎃", kind: "drone" },
+  nov: { name: "Warm hum", icon: "🏠", kind: "hum" }
+};
+function ambienceFor(month){ return AMBIENCE[month] || AMBIENCE.dec; }
+var ambienceNodes = null;
+var ambienceMonth = null;
+function ambienceOn(){ return lsGet("cd_ambience", false) === true; }
+function ambTone(freq, dur, type, vol, when){
+  if(!audioCtx) return;
+  var t = (when == null ? audioCtx.currentTime : when);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function startAmbience(month){
+  if(muted()){ stopAmbience(); toast("Turn sound on first, then the couch can hum."); return false; }
+  stopAmbience();
+  try {
+    var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
+    if(!AC) return false;
+    if(!audioCtx) audioCtx = new AC();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var a = ambienceFor(month);
+    var g = audioCtx.createGain();
+    g.gain.value = 0.0001;
+    g.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + 1.5);
+    g.connect(audioCtx.destination);
+    var nodes = { gain: g, timer: null, src: null, filter: null, lfo: null, oscs: [] };
+    if(a.kind === "rain" || a.kind === "waves" || a.kind === "fire" || a.kind === "wind" || a.kind === "hum"){
+      var len = audioCtx.sampleRate * 2;
+      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      var d = buf.getChannelData(0);
+      for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      var src = audioCtx.createBufferSource();
+      src.buffer = buf; src.loop = true;
+      var flt = audioCtx.createBiquadFilter();
+      if(a.kind === "rain"){ flt.type = "lowpass"; flt.frequency.value = 900; }
+      else if(a.kind === "waves"){ flt.type = "lowpass"; flt.frequency.value = 500; }
+      else if(a.kind === "fire"){ flt.type = "bandpass"; flt.frequency.value = 1200; flt.Q.value = 0.8; }
+      else if(a.kind === "wind"){ flt.type = "bandpass"; flt.frequency.value = 400; flt.Q.value = 2; }
+      else { flt.type = "lowpass"; flt.frequency.value = 300; }
+      src.connect(flt); flt.connect(g); src.start();
+      nodes.src = src; nodes.filter = flt;
+      if(a.kind === "waves" || a.kind === "wind"){
+        var lfo = audioCtx.createOscillator();
+        lfo.frequency.value = a.kind === "waves" ? 0.08 : 0.05;
+        var lg = audioCtx.createGain(); lg.gain.value = 0.05;
+        lfo.connect(lg); lg.connect(g.gain); lfo.start();
+        nodes.lfo = lfo;
+      }
+      if(a.kind === "fire"){
+        nodes.timer = setInterval(function(){
+          if(!audioCtx) return;
+          ambTone(1800 + Math.random() * 1200, 0.05, "square", 0.04 + Math.random() * 0.05);
+        }, 260);
+      }
+    } else if(a.kind === "drone" || a.kind === "pads"){
+      var freqs = a.kind === "drone" ? [55, 55.5, 110] : [261.6, 329.6, 392.0];
+      freqs.forEach(function(fr){
+        var o = audioCtx.createOscillator(), og = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = fr;
+        og.gain.value = 0.0001;
+        og.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 2);
+        o.connect(og); og.connect(g); o.start();
+        nodes.oscs.push(o);
+      });
+    } else {
+      var step = 0;
+      var arpNotes = [523.3, 659.3, 784.0, 1046.5];
+      var chimeNotes = [523.3, 587.3, 659.3, 784.0, 880.0];
+      nodes.timer = setInterval(function(){
+        if(!audioCtx) return;
+        if(a.kind === "crickets"){
+          if(Math.random() < 0.4){ ambTone(4200, 0.04, "sine", 0.03); ambTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.07); ambTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.14); }
+        } else if(a.kind === "heart"){
+          ambTone(55, 0.12, "sine", 0.25); ambTone(50, 0.12, "sine", 0.2, audioCtx.currentTime + 0.18);
+        } else if(a.kind === "coins"){
+          if(Math.random() < 0.4){ ambTone(1568, 0.15, "triangle", 0.06); ambTone(2093, 0.2, "triangle", 0.05, audioCtx.currentTime + 0.08); }
+        } else if(a.kind === "chimes"){
+          ambTone(chimeNotes[Math.floor(Math.random() * chimeNotes.length)], 0.9, "sine", 0.05);
+        } else if(a.kind === "arp"){
+          ambTone(arpNotes[step % arpNotes.length], 0.3, "triangle", 0.06); step++;
+        } else if(a.kind === "ticks"){
+          ambTone(1200, 0.03, "square", 0.03);
+        }
+      }, a.kind === "crickets" ? 300 : (a.kind === "heart" ? 900 : (a.kind === "coins" ? 700 : (a.kind === "chimes" ? 1400 : (a.kind === "arp" ? 450 : 1000)))));
+    }
+    ambienceNodes = nodes; ambienceMonth = month;
+    lsSet("cd_ambience", true);
+    return true;
+  } catch(e){ return false; }
+}
+function stopAmbience(){
+  if(ambienceNodes){
+    try {
+      if(ambienceNodes.timer) clearInterval(ambienceNodes.timer);
+      if(ambienceNodes.lfo) ambienceNodes.lfo.stop();
+      if(ambienceNodes.src) ambienceNodes.src.stop();
+      ambienceNodes.oscs.forEach(function(o){ try { o.stop(); } catch(e){} });
+      if(audioCtx) ambienceNodes.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+    } catch(e){}
+    ambienceNodes = null;
+  }
+  ambienceMonth = null;
+  lsSet("cd_ambience", false);
+}
+function toggleAmbience(){
+  if(ambienceOn()){ stopAmbience(); }
+  else { startAmbience(currentMonth); }
+  renderAmbienceBtn();
+}
+function renderAmbienceBtn(){
+  var b = $("ambienceBtn");
+  if(!b) return;
+  var a = ambienceFor(currentMonth);
+  b.textContent = ambienceOn() ? ("Stop the " + a.name.toLowerCase()) : (a.icon + " " + a.name);
+}
+/* ---------- the zoom: year to month to night as one move ---------- */
+var yearZoomMonth = null;
+function zoomMonth(id){
+  yearZoomMonth = id;
+  renderYearView();
+  var view = $("yearView");
+  if(view){ view.classList.remove("year-view-anim"); void view.offsetWidth; view.classList.add("year-view-anim"); }
+}
+function zoomOut(){
+  yearZoomMonth = null;
+  renderYearView();
+  var view = $("yearView");
+  if(view){ view.classList.remove("year-view-anim"); void view.offsetWidth; view.classList.add("year-view-anim"); }
+}
+function yearZoomHtml(id){
+  var m = monthById(id);
+  if(!m) return "";
+  var today = yearToday();
+  var html = '<div class="year-zoom theme-' + m.id + '"><div class="zoom-head"><button type="button" class="btn ghost small" data-year-zoom-out>&#9664; Back to the whole year</button><h3>' + esc(m.label) + ' &middot; ' + esc(m.theme) + '</h3>' +
+    (m.live ? '<p class="muted small">' + m.days + ' nights, one a night. Tap a night to jump to its film page.</p>' : '<p class="muted small">The full daily list lands in ' + esc(m.lands) + ', with streaming verified the month before. No films invented yet.</p>') + '</div><div class="zoom-grid">';
+  for(var d = 1; d <= m.days; d++){
+    var cls = "zoom-night";
+    var sub = "";
+    if(m.live){
+      var f = m.id === "jan" ? JAN_FILMS[d-1] : FILMS[d-1];
+      var watched = yearWatched(m.id, d);
+      if(watched){ cls += " watched"; sub = "Watched"; }
+      else cls += " dim";
+      if(today && today.set === m.id && today.day === d){ cls += " today pin"; sub = "Tonight"; }
+      html += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(m.label + " " + d + ": " + (f ? f.title : "")) + '"><b>' + d + '</b><span>' + esc(f ? f.title : "") + '</span>' + (sub ? '<span class="zoom-sub">' + esc(sub) + '</span>' : '') + '</button>';
+    } else {
+      cls += " soon";
+      html += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(m.label + " " + d + ": lands in " + m.lands) + '"><b>' + d + '</b><span>lands in ' + esc(m.lands) + '</span></button>';
+    }
+  }
+  return html + '</div></div>';
+}
+/* ---------- gentle catch-up shelf: past nights not checked in yet ---------- */
+function missedNights(pid){
+  var out = [];
+  var now = new Date();
+  var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  function past(set, day){
+    var d = set === "jan" ? new Date(2027, 0, day) : new Date(2026, 11, day);
+    return d < t;
+  }
+  ["dec", "jan"].forEach(function(set){
+    var films = set === "jan" ? JAN_FILMS : FILMS;
+    var diary = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+    films.forEach(function(f){
+      if(past(set, f.day) && !diary[f.day]) out.push({set:set, day:f.day, title:f.title});
+    });
+  });
+  return out;
+}
+function catchUpHtml(){
+  var pid = currentPlayerId();
+  var missed = missedNights(pid);
+  var html = '<div class="catchup"><h3>Catch-up shelf</h3>';
+  if(!missed.length){
+    html += '<p class="muted small">All caught up. Nothing slipped by.</p></div>';
+    return html;
+  }
+  html += '<p class="muted small">Nights that slipped by. No rush, no judgment. Tap one to check in late.</p><div class="catchup-list">';
+  missed.forEach(function(n){
+    html += '<button type="button" class="btn ghost small" data-jump-night="' + n.set + '-' + n.day + '">' + (n.set === "jan" ? "Jan " : "Dec ") + n.day + ': ' + esc(n.title) + '</button>';
+  });
+  return html + '</div></div>';
+}
+
 /* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
    One square per night, colored by its month theme, on the Months screen
    under a "See the whole year" switch. Watched means any non-imported
@@ -3022,7 +3261,12 @@ function yearCellAction(set, day){
 function yearViewHtml(){
   var today = yearToday();
   var watched = couchNights("dec") + couchNights("jan");
-  var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p></div></div>' +
+  var hereLine = "";
+  if(today){
+    var tf = today.set === "jan" ? JAN_FILMS[today.day-1] : FILMS[today.day-1];
+    hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (today.set === "jan" ? "Jan " : "Dec ") + today.day + (tf ? ', ' + esc(tf.title) : '') + '.</p>';
+  }
+  var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + '</div></div>' +
     '<p class="muted small">One square per night, colored by its month. Glowing squares are watched. The ringed square is tonight. Dim squares are still ahead, or still to come.</p>' +
     '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>';
   HUB.forEach(function(m){
@@ -3035,27 +3279,28 @@ function yearViewHtml(){
         label = m.label + " " + d + ": " + (f ? f.title : "");
         if(yearWatched(m.id, d)) cls += " watched";
         else cls += " dim";
-        if(today && today.set === m.id && today.day === d){ cls += " today"; label += " (tonight)"; }
+        if(today && today.set === m.id && today.day === d){ cls += " today pin"; label += " (tonight)"; }
       } else {
         cls += " soon";
         label = m.label + " " + d + ": lands in " + m.lands;
       }
       cells += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(label) + '">' + d + '</button>';
     }
-    html += '<div class="year-month theme-' + m.id + '"><h3>' + esc(m.label) + '</h3><p class="muted small" style="margin:0">' + esc(m.theme) + (m.live ? '' : ' &middot; daily list lands in ' + esc(m.lands)) + '</p><div class="year-cells">' + cells + '</div></div>';
+    html += '<div class="year-month theme-' + m.id + '"><div class="year-month-head"><h3>' + esc(m.label) + '</h3><button type="button" class="btn ghost small" data-year-zoom="' + m.id + '">Zoom in</button></div><p class="muted small" style="margin:0">' + esc(m.theme) + (m.live ? '' : ' &middot; daily list lands in ' + esc(m.lands)) + '</p><div class="year-cells">' + cells + '</div></div>';
   });
-  return html;
+  return html + catchUpHtml();
 }
 function renderYearView(){
   var box = $("yearView");
   if(!box) return;
-  box.innerHTML = yearViewHtml();
+  box.innerHTML = yearZoomMonth ? yearZoomHtml(yearZoomMonth) : yearViewHtml();
 }
 var yearViewOpen = false;
 function toggleYearView(){
   var hub = $("yearHub"), view = $("yearView"), btn = $("yearViewBtn");
   if(!hub || !view) return;
   yearViewOpen = !yearViewOpen;
+  if(yearViewOpen) yearZoomMonth = null;
   if(yearViewOpen){ renderYearView(); }
   hub.classList.toggle("hidden", yearViewOpen);
   view.classList.toggle("hidden", !yearViewOpen);
@@ -4903,7 +5148,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -4970,6 +5215,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
+  if(t.hasAttribute("data-year-zoom")){ zoomMonth(t.getAttribute("data-year-zoom")); return; }
+  if(t.hasAttribute("data-year-zoom-out")){ zoomOut(); return; }
+  if(t.hasAttribute("data-ambience")){ toggleAmbience(); return; }
   if(t.hasAttribute("data-year-toggle")){ toggleYearView(); return; }
   if(t.hasAttribute("data-year-cell")){ var yc = t.getAttribute("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
   if(t.hasAttribute("data-step")){ stepNight(Number(t.getAttribute("data-step"))); return; }
