@@ -280,6 +280,34 @@ footer li{margin:4px 0}
 .lightbox.hidden{display:none}
 .lightbox img{max-width:100%;max-height:78vh;border:3px solid #fff;border-radius:12px}
 .lightbox p{color:#fff;font-weight:700;text-align:center}
+/* ---------- v2 phase 5: badges, titles, couch, trivia, mystery, duels, share cards, double features, snackdex, awards ---------- */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.badge-pill{border:3px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.92rem;box-shadow:2px 2px 0 var(--line)}
+.rank-tag{border:2px solid var(--line);background:var(--yellow);border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:900;white-space:nowrap}
+.board-player{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff;box-shadow:3px 3px 0 var(--line)}
+.board-player h3{margin:0 0 4px}
+.couch-wrap{border:3px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 60%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.couch-wrap h3{margin:0 0 6px;color:#141414}
+.couch-row{font-size:2rem;line-height:1.4;letter-spacing:2px}
+.couch-locked{opacity:.35}
+.trivia-card{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#e8fbff;box-shadow:3px 3px 0 var(--line)}
+.trivia-card h3{margin:0 0 6px}
+.mystery-card{border:4px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;background:repeating-linear-gradient(45deg,#141414 0 14px,#2a1a3a 14px 28px);color:#ffe600;cursor:pointer;box-shadow:4px 4px 0 var(--line);min-height:44px}
+.mystery-card.small{padding:14px 8px}
+.mystery-q{font-size:4rem;font-weight:900;line-height:1}
+.mystery-card.small .mystery-q{font-size:2.4rem}
+.duel-panel{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
+.duel-panel h3{margin:0 0 6px}
+.duel-panel .btn.on{background:var(--yellow)}
+.df-line{font-weight:800;color:var(--red);margin:8px 0 0}
+.badge.df{background:var(--red);color:#fff}
+.snackdex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:10px 0}
+.snackdex-item{border:3px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff;box-shadow:3px 3px 0 var(--line)}
+.snackdex-item.locked{opacity:.4}
+.snackdex-item .s-ico{font-size:2rem;display:block}
+.awards-card{border:3px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.awards-card h3{margin:0 0 8px}
+.awards-card p{margin:6px 0}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -348,6 +376,7 @@ footer li{margin:4px 0}
   <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
   <div class="hub-grid" id="yearHub"></div>
   <div id="wrapUp"></div>
+  <div id="awardsCard"></div>
 </section>
 <div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
 <div class="month-nav">
@@ -395,6 +424,10 @@ footer li{margin:4px 0}
   </div>
   <div id="headToHead"></div>
 </section>
+<section>
+  <h2>Badges, titles, and the Couch</h2>
+  <div id="boardExtras"></div>
+</section>
 </div>
 
 <div class="screen" id="screen-game">
@@ -417,6 +450,11 @@ footer li{margin:4px 0}
     <input type="file" id="importFile" accept=".json,application/json" class="hidden">
   </div>
   <p class="muted small" id="importStatus"></p>
+</section>
+<section>
+  <h2>Snackdex</h2>
+  <p class="muted small">Every snack that rains gets collected here. Pure collection joy, no points attached. Golden stars rain on a 7-night streak, mystery masks on a Mystery reveal.</p>
+  <div id="snackdexBox"></div>
 </section>
 <section id="how-it-works">
   <h2>How this works</h2>
@@ -448,6 +486,12 @@ footer li{margin:4px 0}
   <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list.</p>
   <h3>Wrap-up and the Wheel</h3>
   <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide.</p>
+  <h3>Badges, titles, and the Couch</h3>
+  <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
+  <h3>Trivia, Mystery night, duels, and double features</h3>
+  <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar still lists the film, so do not peek if you want the surprise. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
+  <h3>Share cards and awards</h3>
+  <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Deleting and removing players</h3>
   <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
   <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
@@ -1325,6 +1369,523 @@ function spinWheel(){
   confetti();
 }
 
+/* ---------- v2 phase 5: dates, Saturdays, Mystery night ----------
+   nightDate gives the real calendar date of a night. Saturdays are duel
+   nights and double-feature nights. The 13th is Mystery Movie Night. */
+function nightDate(set, day){ return set === "jan" ? new Date(2027, 0, day) : new Date(2026, 11, day); }
+function nightDateISO(set, day){
+  var d = nightDate(set, day);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function isSaturdayNight(set, day){ return nightDate(set, day).getDay() === 6; }
+function isDuelNight(set, day){ return isSaturdayNight(set, day); }
+function isMysteryNight(set, day){ return day === 13; }
+function entryIsOnTime(e, set, day){
+  if(!e || !e.ts) return false;
+  var t = new Date(e.ts);
+  var iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  return iso === nightDateISO(set, day);
+}
+function entryIsOffSchedule(e, set, day){ return !!e && !!e.ts && !entryIsOnTime(e, set, day); }
+function mysteryKey(set, day){ return set + "-" + day; }
+function mysteryRevealed(set, day){
+  var m = lsGet("cd_mystery", {}) || {};
+  return !!m[mysteryKey(set, day)];
+}
+function revealMystery(set, day){
+  var m = lsGet("cd_mystery", {}) || {};
+  if(m[mysteryKey(set, day)]) return;
+  m[mysteryKey(set, day)] = true;
+  lsSet("cd_mystery", m);
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  snackRainRare("mystery", 5);
+  toast("The mystery is: " + f.title + " (" + f.year + ").");
+  sfx("sparkle");
+  renderTonight(); renderCalendar(); renderJanuary();
+}
+function mysteryPosterHtml(set, day, f, swapped){
+  if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
+    return '<div class="mystery-card" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p><p class="muted small">The poster is hidden until you tap it. Tap to reveal tonight&rsquo;s film.</p></div>';
+  }
+  return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
+    '<div class="flip-inner">' +
+    '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
+    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, true) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p></div>' +
+    '</div></div>' +
+    '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>';
+}
+
+/* ---------- v2 phase 5: badges and titles ----------
+   Badges are computed from the diary, never stored, never bought, and
+   they never punish. Titles grow with nights watched. */
+var BADGES = [
+  { id:"swap", icon:"\ud83d\udd04", label:"Swapper", desc:"Swapped in an alternate." },
+  { id:"muppet", icon:"\ud83d\udc38", label:"Muppet rule", desc:"Watched a film off schedule." },
+  { id:"week", icon:"\ud83d\udd25", label:"Perfect week", desc:"Seven nights in a row." },
+  { id:"fivestar", icon:"\u2b50", label:"Five star giver", desc:"Gave a film five stars." },
+  { id:"owl", icon:"\ud83e\udd89", label:"Night owl", desc:"Checked in after 11 PM." },
+  { id:"photo", icon:"\ud83d\udcf7", label:"Photo proof", desc:"Posted a photo reaction." },
+  { id:"video", icon:"\ud83c\udfa5", label:"Video proof", desc:"Posted a video reaction." }
+];
+function badgeById(id){
+  var found = null;
+  BADGES.forEach(function(b){ if(b.id === id) found = b; });
+  return found || { id:id, icon:"\u2b50", label:id, desc:"" };
+}
+function hasAnySwap(pid){
+  var s = loadSwaps()[pid] || {};
+  var sj = loadSwapsJan()[pid] || {};
+  var found = false;
+  Object.keys(s).forEach(function(k){ if(s[k]) found = true; });
+  Object.keys(sj).forEach(function(k){ if(sj[k]) found = true; });
+  return found;
+}
+function badgesFor(pid){
+  var out = [];
+  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  var all = [];
+  Object.keys(d).forEach(function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
+  Object.keys(dj).forEach(function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
+  var swapped = all.some(function(it){ return it.e.swapped; }) || hasAnySwap(pid);
+  if(swapped) out.push("swap");
+  if(all.some(function(it){ return entryIsOffSchedule(it.e, it.set, it.day); })) out.push("muppet");
+  if(playerStats(pid).streak >= 7) out.push("week");
+  if(all.some(function(it){ return it.e.stars === 5; })) out.push("fivestar");
+  if(all.some(function(it){
+    if(!it.e.ts) return false;
+    var h = new Date(it.e.ts).getHours();
+    return h >= 23 || h < 2;
+  })) out.push("owl");
+  if(all.some(function(it){ return it.e.photo || it.e.photoUrl; })) out.push("photo");
+  if(all.some(function(it){ return it.e.video || it.e.videoUrl; })) out.push("video");
+  return out;
+}
+function titleFor(pid){
+  var n = playerStats(pid).nights;
+  if(n >= 31) return "Couch Legend";
+  if(n >= 21) return "Couch Royalty";
+  if(n >= 14) return "Couch Devotee";
+  if(n >= 7) return "Couch Loyalist";
+  if(n >= 3) return "Couch Regular";
+  return "Couch Potato";
+}
+
+/* ---------- v2 phase 5: the Couch ----------
+   One shared couch per month. Every night watched by anyone adds to it.
+   It fills with pillows, a blanket, popcorn, and cats, and by the end of
+   the month the couch is full. */
+var COUCH_ITEMS = [
+  { n:1, icon:"\ud83d\udfe6", label:"a pillow" },
+  { n:3, icon:"\ud83d\udfe7", label:"a blanket" },
+  { n:5, icon:"\ud83c\udf7f", label:"a popcorn bowl" },
+  { n:8, icon:"\u2615", label:"a mug" },
+  { n:12, icon:"\ud83d\udc31", label:"a cat" },
+  { n:16, icon:"\ud83d\udcfa", label:"a remote" },
+  { n:20, icon:"\u2728", label:"string lights" },
+  { n:25, icon:"\ud83d\udc08", label:"a second cat" },
+  { n:31, icon:"\ud83d\udecb", label:"the couch is full" }
+];
+function couchNights(set){
+  var seen = {};
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    Object.keys(d).forEach(function(day){ seen[day] = 1; });
+  });
+  return Object.keys(seen).length;
+}
+function couchHtml(){
+  var set = tonightSet().set;
+  var label = set === "jan" ? "January 2027" : "December 2026";
+  var n = couchNights(set);
+  var earned = COUCH_ITEMS.filter(function(it){ return n >= it.n; });
+  var next = null;
+  COUCH_ITEMS.forEach(function(it){ if(!next && n < it.n) next = it; });
+  var row = earned.map(function(it){ return it.icon; }).join("");
+  var locked = COUCH_ITEMS.filter(function(it){ return n < it.n; }).map(function(){ return '<span class="couch-locked">○</span>'; }).join("");
+  return '<div class="couch-wrap"><h3>The Couch, ' + esc(label) + '</h3>' +
+    '<div class="couch-row" aria-hidden="true">\ud83d\udecb ' + row + locked + '</div>' +
+    '<p><b>' + n + ' of 31 nights</b> watched by someone on this couch.</p>' +
+    (next ? '<p class="muted small">Next: ' + esc(next.label) + ' at ' + next.n + ' nights.</p>' : '<p><b>The couch is full.</b> Everybody in. Popcorn is on the floor and nobody cares.</p>') +
+    '</div>';
+}
+
+/* ---------- v2 phase 5: trivia ----------
+   One card per film, unlocked by checking in. Assembled only from facts
+   already in the file: the year, the ratings snapshot, the verified note,
+   and the alternate. Nothing invented. */
+function triviaFor(set, day){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  if(!f) return "";
+  var r = ratingFor(set, day);
+  var age = (set === "jan" ? 2027 : 2026) - f.year;
+  var lines = [];
+  lines.push("Made in " + f.year + ", " + age + " years ago.");
+  if(f.note) lines.push(f.note);
+  else if(r) lines.push("Letterboxd gives it " + r.lb + " out of 5.");
+  if(f.alt) lines.push("The alternate is " + f.alt.title + " (" + f.alt.year + ").");
+  return lines.join(" ");
+}
+function triviaHtml(set, day){
+  var pid = currentPlayerId();
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  if(!d[day]) return "";
+  var t = triviaFor(set, day);
+  if(!t) return "";
+  return '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(t) + '</p></div>';
+}
+
+/* ---------- v2 phase 5: Prediction Duel ----------
+   Saturdays are duel nights. Before you watch, guess the stars you will
+   give. Closest guess wins. Predictions sync live in a Firestore
+   collection "duels", doc id set__day, one field per player, with the
+   same offline queue as check-ins. */
+var duelsMap = {};
+function duelKey(set, day){ return set + "__" + day; }
+function syncApplyDuels(docs){
+  var next = {};
+  docs.forEach(function(doc){
+    var d = doc.data() || {};
+    var preds = {};
+    Object.keys(d).forEach(function(pid){
+      if(d[pid] && typeof d[pid].stars === "number") preds[pid] = d[pid];
+    });
+    next[doc.id] = preds;
+  });
+  var changed = JSON.stringify(next) !== JSON.stringify(duelsMap);
+  duelsMap = next;
+  if(changed) renderAll();
+}
+function syncSubscribeDuels(){
+  if(!syncDb) return;
+  try { syncDb.collection("duels").onSnapshot(function(snap){ syncApplyDuels(snap.docs); }, function(){}); } catch(e){}
+}
+function syncPushDuel(pid, set, day, stars){
+  var key = duelKey(set, day);
+  var patch = {};
+  patch[pid] = { stars: stars, ts: new Date().toISOString() };
+  if(!syncDb){
+    syncQueueRemove(pid, set, day, "duel");
+    syncQueueAdd(pid, set, day, "duel", null, { stars: stars });
+    return Promise.resolve("queued");
+  }
+  return syncDb.collection("duels").doc(key).set(patch, { merge: true }).then(function(){ return "ok"; }).catch(function(){
+    syncQueueRemove(pid, set, day, "duel");
+    syncQueueAdd(pid, set, day, "duel", null, { stars: stars });
+    return "queued";
+  });
+}
+function syncFlushDuel(item){
+  if(!syncDb) return;
+  var patch = {};
+  patch[item.pid] = { stars: item.stars, ts: new Date().toISOString() };
+  syncDb.collection("duels").doc(duelKey(item.set, item.day)).set(patch, { merge: true }).then(function(){
+    syncQueueRemove(item.pid, item.set, item.day, "duel");
+  }).catch(function(){});
+}
+function predictDuel(set, day, stars){
+  var pid = currentPlayerId();
+  var key = duelKey(set, day);
+  if(!duelsMap[key]) duelsMap[key] = {};
+  duelsMap[key][pid] = { stars: stars, ts: new Date().toISOString() };
+  renderAll();
+  syncPushDuel(pid, set, day, stars);
+}
+function duelResult(set, day){
+  var preds = duelsMap[duelKey(set, day)] || {};
+  var resolved = [];
+  playablePlayers().forEach(function(p){
+    var pr = preds[p.id];
+    if(!pr) return;
+    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    var e = d[day];
+    if(!e || !e.stars) return;
+    resolved.push({ pid: p.id, name: p.name, pred: pr.stars, actual: e.stars, diff: Math.abs(pr.stars - e.stars) });
+  });
+  if(resolved.length < 2) return null;
+  var best = Math.min.apply(null, resolved.map(function(r){ return r.diff; }));
+  var winners = resolved.filter(function(r){ return r.diff === best; });
+  var parts = resolved.map(function(r){ return r.name + " guessed " + r.pred + ", gave " + r.actual + " (off by " + r.diff + ")"; }).join("; ");
+  var text = parts + ". " + (winners.length > 1 ? "A tie." : winners[0].name + " wins the duel.");
+  return { resolved: resolved, winner: winners.length > 1 ? null : winners[0].pid, text: text };
+}
+function duelWins(pid){
+  var wins = 0;
+  ["dec", "jan"].forEach(function(set){
+    var films = set === "jan" ? JAN_FILMS : FILMS;
+    films.forEach(function(f){
+      if(!isDuelNight(set, f.day)) return;
+      var r = duelResult(set, f.day);
+      if(r && r.winner === pid) wins++;
+    });
+  });
+  return wins;
+}
+function duelHtml(set, day){
+  if(!isDuelNight(set, day)) return "";
+  var preds = duelsMap[duelKey(set, day)] || {};
+  var me = currentPlayerId();
+  var html = '<div class="duel-panel"><h3>&#9876; Duel night</h3><p class="muted small">Saturday duel: guess the stars you will give, before you watch. Closest guess wins.</p>';
+  var res = duelResult(set, day);
+  if(res){
+    html += '<p>' + esc(res.text) + '</p>';
+  } else {
+    html += '<div class="actions">' + [1, 2, 3, 4, 5].map(function(n){
+      var on = preds[me] && preds[me].stars === n;
+      return '<button class="btn small' + (on ? ' on' : '') + '" data-duel-pick="' + n + '" data-duel-set="' + set + '" data-duel-day="' + day + '">' + n + ' star' + (n > 1 ? 's' : '') + '</button>';
+    }).join("") + '</div>';
+    Object.keys(preds).forEach(function(pid){
+      if(pid === me) return;
+      var p = playerById(pid);
+      html += '<p class="muted small">' + esc(p ? p.name : pid) + ' guessed ' + preds[pid].stars + '.</p>';
+    });
+    if(preds[me]) html += '<p class="muted small">You guessed ' + preds[me].stars + '. Tap another number to change it.</p>';
+  }
+  return html + '</div>';
+}
+
+/* ---------- v2 phase 5: share cards ----------
+   A canvas-drawn Memphis card for a check-in: film, stars, one-liner,
+   night, player, title. No poster image (CORS), shapes and text only.
+   Same share/download pattern as the wrap-up. */
+function wrapCanvasText(ctx, text, maxWidth){
+  var words = String(text || "").split(/\s+/);
+  var lines = [], line = "";
+  words.forEach(function(w){
+    var test = line ? line + " " + w : w;
+    if(ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = w; }
+    else line = test;
+  });
+  if(line) lines.push(line);
+  return lines;
+}
+function shareCheckinCard(set, day, pid){
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var e = d[day];
+  if(!e){ toast("Check in first, then share the card."); return; }
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  var shown = e.swapped ? f.alt : f;
+  var p = playerById(pid);
+  var label = (set === "jan" ? "Jan " : "Dec ") + day;
+  var canvas = null;
+  try { canvas = document.createElement("canvas"); } catch(err){}
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  if(!ctx){ toast("Sharing the card is not available in this browser."); return; }
+  canvas.width = 1080; canvas.height = 1080;
+  ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = "#ffe600"; ctx.fillRect(60, 60, 960, 960);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900);
+  ctx.fillStyle = "#141414"; ctx.textAlign = "center";
+  ctx.font = "900 52px sans-serif";
+  ctx.fillText("COUCH DIMENSION", 540, 170);
+  ctx.fillStyle = "#e10600"; ctx.font = "900 44px sans-serif";
+  ctx.fillText(label + "  -  " + (p ? p.name : ""), 540, 240);
+  ctx.fillStyle = "#141414";
+  var titleLines = wrapCanvasText(ctx, shown.title + " (" + shown.year + ")", 800);
+  ctx.font = "900 64px sans-serif";
+  var y = 340;
+  titleLines.slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 76; });
+  ctx.font = "700 72px sans-serif";
+  ctx.fillStyle = "#0057ff";
+  ctx.fillText(starsText(e.stars || 0), 540, y + 30);
+  y += 130;
+  if(e.note){
+    ctx.fillStyle = "#141414"; ctx.font = "italic 700 44px sans-serif";
+    wrapCanvasText(ctx, "\u201c" + e.note + "\u201d", 800).slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 56; });
+  }
+  ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
+  ctx.fillText("One movie a night, all year.", 540, 940);
+  if(p){ ctx.fillStyle = "#0057ff"; ctx.fillText(titleFor(pid), 540, 1000); }
+  function done(blob){
+    if(!blob){ toast("The card image could not be made in this browser."); return; }
+    var file = null;
+    try { if(typeof File !== "undefined") file = new File([blob], "couch-dimension-card.png", { type: "image/png" }); } catch(err){}
+    if(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { navigator.share({ files: [file], title: "Couch Dimension card" }).then(function(){ toast("Shared the card."); }).catch(function(){}); return; } catch(err){}
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "couch-dimension-card.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast("Card image saved. Share it wherever you like.");
+  }
+  if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+  else { toast("The card image could not be made in this browser."); }
+}
+
+/* ---------- v2 phase 5: Snackdex ----------
+   Every snack that rains gets logged to a local-only collection. Golden
+   stars rain on a 7-night streak, mystery masks on a Mystery reveal. */
+var SNACKDEX_TYPES = [
+  { id:"popcorn", icon:"\ud83c\udf7f", label:"Popcorn" },
+  { id:"candy", icon:"\ud83c\udf6c", label:"Candy" },
+  { id:"drink", icon:"\ud83e\udd64", label:"A drink" },
+  { id:"reel", icon:"\ud83c\udfac", label:"Film reel" },
+  { id:"star", icon:"\u2b50", label:"Star" },
+  { id:"golden", icon:"\ud83c\udf1f", label:"Golden star", rare:true },
+  { id:"mystery", icon:"\ud83c\udfad", label:"Mystery mask", rare:true }
+];
+var SNACK_BIT_TYPES = ["popcorn", "candy", "drink", "reel", "star"];
+function snackdexGet(){ return lsGet("cd_snackdex", {}) || {}; }
+function logSnackdex(type){
+  try {
+    var m = snackdexGet();
+    m[type] = (m[type] || 0) + 1;
+    lsSet("cd_snackdex", m);
+  } catch(err){}
+}
+function snackRainRare(type, n){
+  var found = null;
+  SNACKDEX_TYPES.forEach(function(t){ if(t.id === type) found = t; });
+  if(!found) return;
+  for(var i = 0; i < n; i++) logSnackdex(type);
+  if(!motionOK()) return;
+  try {
+    var box = $("fx");
+    if(!box || !document.createElement) return;
+    for(var j = 0; j < n; j++){
+      var b = document.createElement("span");
+      b.className = "fx-bit fx-fall";
+      b.textContent = found.icon;
+      if(b.style.setProperty){
+        b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
+        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
+        b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+      }
+      box.appendChild(b);
+    }
+    setTimeout(function(){ box.innerHTML = ""; }, 4200);
+  } catch(err){}
+}
+function snackdexHtml(){
+  var m = snackdexGet();
+  var html = '<div class="snackdex-grid">';
+  SNACKDEX_TYPES.forEach(function(t){
+    var c = m[t.id] || 0;
+    html += '<div class="snackdex-item' + (c ? '' : ' locked') + '"><span class="s-ico" aria-hidden="true">' + t.icon + '</span><b>' + esc(t.label) + '</b><br><span class="muted small">' + (c ? c + ' rained' : 'Not found yet') + (t.rare ? ' (rare)' : '') + '</span></div>';
+  });
+  return html + '</div>';
+}
+function renderSnackdex(){
+  var el = $("snackdexBox");
+  if(el) el.innerHTML = snackdexHtml();
+}
+
+/* ---------- v2 phase 5: season finale awards ----------
+   Honest, computed leaders for the current month: best reaction (most
+   quick reactions on one check-in), boldest take (lowest stars), most
+   on-time (most check-ins on the actual night), best one-liner (the note
+   on the highest-starred night). */
+function reactionCountOf(e){ return Object.keys((e && e.reactions) || {}).length; }
+function monthComplete(set){
+  var n = new Date();
+  if(set === "dec") return n >= new Date(2027, 0, 1);
+  return n >= new Date(2027, 1, 1);
+}
+function awardsFor(set){
+  var players = allPlayers().filter(function(p){ return !p.imported; });
+  var entries = [];
+  players.forEach(function(p){
+    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    Object.keys(d).forEach(function(day){
+      entries.push({ pid: p.id, name: p.name, set: set, day: Number(day), e: d[day] });
+    });
+  });
+  if(!entries.length) return null;
+  var bestReaction = null, boldest = null, bestLine = null;
+  entries.forEach(function(it){
+    if(!bestReaction || reactionCountOf(it.e) > reactionCountOf(bestReaction.e) ||
+      (reactionCountOf(it.e) === reactionCountOf(bestReaction.e) && (it.e.ts || "") < (bestReaction.e.ts || ""))) bestReaction = it;
+    if(it.e.stars && (!boldest || it.e.stars < boldest.e.stars ||
+      (it.e.stars === boldest.e.stars && (it.e.ts || "") < (boldest.e.ts || "")))) boldest = it;
+    if(it.e.note && (!bestLine || (it.e.stars || 0) > (bestLine.e.stars || 0) ||
+      ((it.e.stars || 0) === (bestLine.e.stars || 0) && reactionCountOf(it.e) > reactionCountOf(bestLine.e)))) bestLine = it;
+  });
+  var onTime = {};
+  entries.forEach(function(it){ if(entryIsOnTime(it.e, set, it.day)) onTime[it.pid] = (onTime[it.pid] || 0) + 1; });
+  var mostOnTime = null;
+  Object.keys(onTime).forEach(function(pid){
+    if(!mostOnTime || onTime[pid] > mostOnTime.count) mostOnTime = { pid: pid, count: onTime[pid] };
+  });
+  return { bestReaction: bestReaction, boldest: boldest, mostOnTime: mostOnTime, bestLine: bestLine };
+}
+function awardsHtml(){
+  var set = tonightSet().set;
+  var a = awardsFor(set);
+  var label = set === "jan" ? "January 2027" : "December 2026";
+  var html = '<div class="awards-card"><h3>' + esc(label) + ' season finale awards' + (monthComplete(set) ? '' : ' so far') + '</h3>';
+  if(!a) return html + '<p class="muted">No check-ins yet this month. The awards need a night or two.</p></div>';
+  function filmName(it){
+    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    return f ? f.title : "";
+  }
+  function nightLabel(it){ return (it.set === "jan" ? "Jan " : "Dec ") + it.day; }
+  if(a.bestReaction && reactionCountOf(a.bestReaction.e) > 0){
+    html += '<p><b>Best reaction:</b> ' + esc(a.bestReaction.name) + ' on ' + esc(filmName(a.bestReaction)) + ' (' + nightLabel(a.bestReaction) + '), ' + reactionCountOf(a.bestReaction.e) + ' reaction' + (reactionCountOf(a.bestReaction.e) > 1 ? 's' : '') + '.</p>';
+  } else {
+    html += '<p><b>Best reaction:</b> <span class="muted">No reactions yet. Tap a heart on the other player&rsquo;s check-in.</span></p>';
+  }
+  if(a.boldest){
+    html += '<p><b>Boldest take:</b> ' + esc(a.boldest.name) + ' gave ' + esc(filmName(a.boldest)) + ' (' + nightLabel(a.boldest) + ') ' + starsText(a.boldest.e.stars || 0) + '.</p>';
+  }
+  if(a.mostOnTime){
+    var p = playerById(a.mostOnTime.pid);
+    html += '<p><b>Most on-time:</b> ' + esc(p ? p.name : a.mostOnTime.pid) + ', ' + a.mostOnTime.count + ' night' + (a.mostOnTime.count > 1 ? 's' : '') + ' watched on the actual night.</p>';
+  }
+  if(a.bestLine){
+    html += '<p><b>Best one-liner:</b> &ldquo;' + esc(a.bestLine.e.note) + '&rdquo; (' + esc(a.bestLine.name) + ', ' + esc(filmName(a.bestLine)) + ').</p>';
+  }
+  return html + '</div>';
+}
+function renderAwards(){
+  var el = $("awardsCard");
+  if(el) el.innerHTML = awardsHtml();
+}
+
+/* ---------- v2 phase 5: board extras (badges, titles, couch, duels) ---------- */
+function boardExtrasHtml(){
+  var html = "";
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var s = playerStats(p.id);
+    var b = badgesFor(p.id);
+    html += '<div class="board-player"><h3>' + esc(p.name) + ' <span class="rank-tag">' + esc(titleFor(p.id)) + '</span></h3>' +
+      '<p class="muted small">' + s.nights + ' nights, ' + s.points + ' points</p>' +
+      (b.length
+        ? '<div class="badge-row">' + b.map(function(id){
+            var bd = badgeById(id);
+            return '<span class="badge-pill" title="' + esc(bd.desc) + '">' + bd.icon + ' ' + esc(bd.label) + '</span>';
+          }).join("") + '</div>'
+        : '<p class="muted small">No badges yet. Swap a film, stay up late, take a photo.</p>') +
+      '</div>';
+  });
+  html += couchHtml();
+  var wins = [];
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var w = duelWins(p.id);
+    if(w) wins.push(esc(p.name) + ' ' + w);
+  });
+  if(wins.length) html += '<p><b>Duel wins:</b> ' + wins.join(', ') + '.</p>';
+  return html;
+}
+function renderBoardExtras(){
+  var el = $("boardExtras");
+  if(el) el.innerHTML = boardExtrasHtml();
+}
+
+/* ---------- v2 phase 5: both watched tonight ----------
+   Fires once, when a fresh check-in lands on a night the other player
+   already checked in on. Never for your own check-in, never on load. */
+function bothWatchedTonight(set, day, pid){
+  return allPlayers().some(function(p){
+    if(p.id === pid || p.imported) return false;
+    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    return !!d[day];
+  });
+}
+
 /* ---------- per-player checkmarks for a night ---------- */
 function checkmarksHtml(set, day){
   var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
@@ -1388,6 +1949,7 @@ function snackRain(n){
       var b = document.createElement("span");
       b.className = "fx-bit fx-fall";
       b.textContent = SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length];
+      logSnackdex(SNACK_BIT_TYPES[i % SNACK_BIT_TYPES.length]);
       if(b.style.setProperty){
         b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
@@ -1995,6 +2557,7 @@ function syncFlushPending(){
     if(item.op === "remove-player"){ syncDeletePlayer(item.pid); return; }
     if(item.op === "add-player"){ return; }
     if(item.op === "comment"){ syncFlushComment(item); return; }
+    if(item.op === "duel"){ syncFlushDuel(item); return; }
     if(item.op === "media") return;
     var d = item.set === "jan" ? diaryJanFor(item.pid) : diaryFor(item.pid);
     if(d[item.day]) syncPush(item.pid, item.set, item.day);
@@ -2212,6 +2775,7 @@ function syncSubscribe(){
     syncDb.collection("players").onSnapshot(function(snap){ syncApplyPlayers(snap.docs); }, function(){});
     syncSubscribeComments();
     try { syncSubscribePresence(); } catch(e){}
+    try { syncSubscribeDuels(); } catch(e){}
   } catch(e){
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
@@ -2527,6 +3091,7 @@ function renderTonight(){
   if(oldInput) draft = oldInput.value;
   var st = playerStats(pid).streak;
   var showHint = !lsGet("cd_hint_seen", false) && !entry;
+  var mysteryHidden = isMysteryNight(v.set, v.day) && !mysteryRevealed(v.set, v.day);
   var html = '<div class="night-view">' +
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
@@ -2535,24 +3100,22 @@ function renderTonight(){
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
     '<div class="memphis-zig" aria-hidden="true"></div>' +
-    '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
-    '<div class="flip-inner">' +
-    '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
-    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, true) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p></div>' +
-    '</div></div>' +
-    '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>' +
-    '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
+    mysteryPosterHtml(v.set, v.day, f, swapped) +
+    (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
-    ratingsHtml(v.set, v.day) +
+    (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
-    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>' +
+    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>')) +
+    (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
+    duelHtml(v.set, v.day) +
+    triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button></div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-    '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>' +
+    (mysteryHidden ? '' : '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
     (isToday ? '' : '<button class="btn ghost" data-back-tonight>Back to tonight</button>') + '</div>' +
     '<div class="media-cta"><button type="button" class="btn pink media-big" data-media-photo="' + v.day + '" data-set="' + v.set + '">&#128247; Add photo</button>' +
     '<button type="button" class="btn blue media-big" data-media-video="' + v.day + '" data-set="' + v.set + '">&#127909; Record video</button></div></div>' +
@@ -2581,7 +3144,7 @@ function renderLeaderboard(){
   if(leaderId) lsSet("cd_last_leader", leaderId);
   var html = '<thead><tr><th>Player</th><th>Nights</th><th>Points</th><th>Avg stars</th><th>Streak</th></tr></thead><tbody>';
   rows.forEach(function(r, i){
-    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player">' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + '</td>' +
+    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player">' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + ' <span class="rank-tag">' + esc(titleFor(r.p.id)) + '</span></td>' +
       '<td data-label="Nights">' + r.s.nights + '</td><td data-label="Points">' + r.s.points + '</td>' +
       '<td data-label="Avg stars">' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starsText(Math.round(r.s.avg)) : 'n/a') + '</td>' +
       '<td data-label="Streak">' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
@@ -2604,6 +3167,7 @@ function renderCalendar(){
     html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '">' +
       posterHtml(shown.title, shown.year, false) +
       '<div class="day" style="margin-top:8px">Dec ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
+      (isSaturdayNight("dec", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("dec", f.day) +
       vibeHtml("dec", f.day) +
@@ -2635,6 +3199,7 @@ function renderJanuary(){
     html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '">' +
       posterHtml(shown.title, shown.year, false) +
       '<div class="day" style="margin-top:8px">Jan ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
+      (isSaturdayNight("jan", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("jan", f.day) +
       vibeHtml("jan", f.day) +
@@ -2766,6 +3331,7 @@ function renderDiary(){
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
+      '<div class="actions"><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button></div>' +
       reactionsHtml(pid, it.set, it.day, it.e) +
       '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
@@ -2781,6 +3347,7 @@ var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 
 function openCheckin(set, day, mediaFocus){
+  if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
   checkinSet = set;
   checkinDay = day;
   pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null;
@@ -3002,10 +3569,12 @@ function stopRecording(silent){
 function saveCheckin(){
   if(checkinDay == null) return;
   var pid = currentPlayerId();
+  var savedSet = checkinSet, savedDay = checkinDay;
   var isJan = checkinSet === "jan";
   var f = isJan ? JAN_FILMS[checkinDay-1] : FILMS[checkinDay-1];
   var d = isJan ? diaryJanFor(pid) : diaryFor(pid);
   var old = d[checkinDay] || {};
+  var isNewCheckin = !old.ts;
   var swapped = isJan ? isJanSwapped(pid, checkinDay) : isSwapped(pid, checkinDay);
   var entry = {
     day: checkinDay,
@@ -3035,11 +3604,15 @@ function saveCheckin(){
     closeCheckin();
     renderAll();
     var st = playerStats(pid).streak;
+    var bothWatched = isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid);
     if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); sfx("fanfare"); }
+    else if(bothWatched){ toast("Checked in: " + entry.film + " (10 pts). Both of you watched tonight."); }
     else { toast("Checked in: " + entry.film + " (10 pts)"); }
     sfx("chime");
     confetti();
     snackRain(st === 7 ? 24 : 12);
+    if(st === 7) snackRainRare("golden", 3);
+    if(bothWatched){ confetti(); sfx("fanfare"); }
     buzz(15);
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
@@ -3051,6 +3624,7 @@ function saveCheckin(){
     renderAll();
     confetti();
     snackRain(12);
+    if(isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid)){ confetti(); sfx("fanfare"); }
   });
 }
 
@@ -3146,11 +3720,14 @@ function renderAll(){
   renderHub();
   renderWrapUp();
   renderHeadToHead();
+  renderBoardExtras();
+  renderSnackdex();
+  renderAwards();
   renderDiary();
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -3186,6 +3763,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-snack-attack")){ snackRain(16); return; }
+  if(t.hasAttribute("data-mystery-reveal")){ revealMystery(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1)); return; }
+  if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
+  if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
   if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }
   if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
@@ -3207,7 +3787,10 @@ function bindGlobalClicks(e){
   }
   var set = t.getAttribute("data-set") || "dec";
   var day = Number(t.getAttribute("data-checkin") || t.getAttribute("data-swap"));
-  if(t.hasAttribute("data-checkin")){ openCheckin(set, day); }
+  if(t.hasAttribute("data-checkin")){
+    if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
+    openCheckin(set, day);
+  }
   else {
     var pid = currentPlayerId();
     var label = set === "jan" ? "Jan " : "Dec ";
