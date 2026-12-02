@@ -581,7 +581,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 </section>
 <section id="januarySection" class="hidden">
   <h2>January nights: Bleak and Weird</h2>
-  <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming is not listed for January nights on this page.</p>
+  <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming was checked Dec 2, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="night-picker" id="pickerJan"></div>
   <div class="grid" id="januaryGrid"></div>
 </section>
@@ -691,7 +691,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Ratings</h3>
   <p>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</p>
   <h3>Streaming</h3>
-  <p>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January streaming is not listed on this page.</p>
+  <p>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. Catalogs rotate, so re-check close to Jan 1.</p>
   <h3>Posters</h3>
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
@@ -878,6 +878,7 @@ var JAN_FILMS = [
     "title": "The Thing",
     "year": 1982,
     "genre": "Horror",
+    "stream": "Prime Video, AMC+",
     "alt": {
       "title": "The Shining",
       "year": 1980,
@@ -894,6 +895,7 @@ var JAN_FILMS = [
     "trailerChannel": "Amazon MGM Studios",
     "trailerName": "Fargo (1996) | Official Trailer | MGM Studios",
     "genre": "Crime",
+    "stream": "MGM+, fuboTV, Peacock, Philo; free with ads on Tubi, The Roku Channel; free on Hoopla, Kanopy",
     "alt": {
       "title": "A Simple Plan",
       "year": 1998,
@@ -910,6 +912,7 @@ var JAN_FILMS = [
     "trailerChannel": "Warner Bros. Entertainment",
     "trailerName": "The Shining | 4K Trailer | Warner Bros. Entertainment",
     "genre": "Horror",
+    "stream": "HBO Max, AMC+ (listings conflict, verify on the night)",
     "alt": {
       "title": "The Others",
       "year": 2001,
@@ -926,6 +929,7 @@ var JAN_FILMS = [
     "trailerChannel": "RoadsideFlix",
     "trailerName": "WINTER'S BONE - Official US Theatrical Trailer in HD",
     "genre": "Drama",
+    "stream": "Prime Video, Lionsgate+ Amazon Channel; free with ads on Tubi, Plex; free on Kanopy",
     "alt": {
       "title": "Frozen River",
       "year": 2008,
@@ -942,6 +946,7 @@ var JAN_FILMS = [
     "trailerChannel": "Magnolia Pictures & Magnet Releasing",
     "trailerName": "Let the Right One In Official HD Trailer",
     "genre": "Horror Romance",
+    "stream": "Prime Video, fuboTV, Peacock; free with ads on Philo, The Roku Channel, Fandango at Home Free, YouTube Free, Xumo Play, Tubi; free on Kanopy, Hoopla",
     "alt": {
       "title": "A Girl Walks Home Alone at Night",
       "year": 2014,
@@ -958,6 +963,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "The Witch | Official Trailer HD | A24",
     "genre": "Folk Horror",
+    "stream": "HBO Max (from Dec 2, 2026)",
     "alt": {
       "title": "Hagazussa",
       "year": 2017,
@@ -972,6 +978,7 @@ var JAN_FILMS = [
     "title": "The Ice Storm",
     "year": 1997,
     "genre": "Drama",
+    "stream": "No subscription home; rent or buy on Prime Video, Apple TV, Google Play, Fandango at Home",
     "alt": {
       "title": "The Sweet Hereafter",
       "year": 1997,
@@ -988,6 +995,7 @@ var JAN_FILMS = [
     "trailerChannel": "Metrograph",
     "trailerName": "Metrograph Pictures presents POSSESSION [4K Restoration, Official Trailer]",
     "genre": "Horror",
+    "stream": "Philo, AMC+, Criterion Channel, Shudder, Kino Film Collection; free on Kanopy, Hoopla",
     "alt": {
       "title": "Repulsion",
       "year": 1965,
@@ -1004,6 +1012,7 @@ var JAN_FILMS = [
     "trailerChannel": "CRITERION",
     "trailerName": "Eraserhead - Trailer",
     "genre": "Surreal Horror",
+    "stream": "HBO Max, Criterion Channel, fuboTV; free with ads on Tubi, Plex, Fandango at Home Free, YouTube Free",
     "alt": {
       "title": "Tetsuo: The Iron Man",
       "year": 1989,
@@ -1020,6 +1029,7 @@ var JAN_FILMS = [
     "trailerChannel": "BFI",
     "trailerName": "Persona (1966) | 60th anniversary trailer | In cinemas 11 December | BFI",
     "genre": "Drama",
+    "stream": "HBO Max, Criterion Channel",
     "alt": {
       "title": "3 Women",
       "year": 1977,
@@ -1036,6 +1046,7 @@ var JAN_FILMS = [
     "trailerChannel": "Film at Lincoln Center",
     "trailerName": "Stalker | Trailer | New Release",
     "genre": "Sci-Fi Drama",
+    "stream": "HBO Max, Criterion Channel; free on YouTube (Mosfilm official channel)",
     "alt": {
       "title": "Solaris",
       "year": 1972,
@@ -1052,6 +1063,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "Under The Skin | Official Trailer HD | A24",
     "genre": "Sci-Fi Horror",
+    "stream": "No subscription home; free with ads on Tubi, Pluto TV, The Roku Channel, Plex, Fandango at Home Free, Xumo Play, JustWatch TV Free",
     "alt": {
       "title": "High Life",
       "year": 2018,
@@ -1065,6 +1077,7 @@ var JAN_FILMS = [
     "title": "Enemy",
     "year": 2013,
     "genre": "Thriller",
+    "stream": "HBO Max (arrived Nov 1, 2026); free with ads on Tubi",
     "alt": {
       "title": "The Double",
       "year": 2013,
@@ -1081,6 +1094,7 @@ var JAN_FILMS = [
     "trailerChannel": "Pinnacle Films",
     "trailerName": "Coherence Official Trailer",
     "genre": "Sci-Fi Thriller",
+    "stream": "Prime Video, Peacock, Philo; free with ads on Tubi, Plex, Pluto TV; free on Kanopy, Hoopla",
     "alt": {
       "title": "Triangle",
       "year": 2009,
@@ -1097,6 +1111,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "The Killing of a Sacred Deer | Official Trailer HD | A24",
     "genre": "Thriller",
+    "stream": "HBO Max",
     "alt": {
       "title": "Dogtooth",
       "year": 2009,
@@ -1113,6 +1128,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "The Lobster | Official Trailer HD | A24",
     "genre": "Dark Comedy",
+    "stream": "HBO Max",
     "alt": {
       "title": "Sorry to Bother You",
       "year": 2018,
@@ -1129,6 +1145,7 @@ var JAN_FILMS = [
     "trailerChannel": "Paramount Pictures",
     "trailerName": "mother! movie (2017) - official trailer - paramount pictures",
     "genre": "Horror",
+    "stream": "Disney+, fuboTV, MGM+, Philo; free on Hoopla",
     "alt": {
       "title": "Rosemary's Baby",
       "year": 1968,
@@ -1145,6 +1162,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "It Comes At Night | Official Trailer 2 HD | A24",
     "genre": "Horror",
+    "stream": "HBO Max; free on Hoopla",
     "alt": {
       "title": "Green Room",
       "year": 2015,
@@ -1161,6 +1179,7 @@ var JAN_FILMS = [
     "trailerChannel": "Paramount Pictures",
     "trailerName": "Annihilation (2018) - Official Trailer - Paramount Pictures",
     "genre": "Sci-Fi Horror",
+    "stream": "fuboTV, MGM+, Philo",
     "alt": {
       "title": "Arrival",
       "year": 2016,
@@ -1178,6 +1197,7 @@ var JAN_FILMS = [
     "trailerChannel": "Sony Pictures Classics",
     "trailerName": "Synecdoche, New York | Official Trailer (2008)",
     "genre": "Drama",
+    "stream": "No subscription home; free with ads on The Roku Channel, Fawesome; rent $3.99 on Prime Video, Apple TV",
     "alt": {
       "title": "Being John Malkovich",
       "year": 1999,
@@ -1194,6 +1214,7 @@ var JAN_FILMS = [
     "trailerChannel": "Netflix",
     "trailerName": "i'm thinking of ending things | a film by Charlie Kaufman | Official Trailer | Netflix",
     "genre": "Drama Horror",
+    "stream": "Netflix (Netflix Original, exclusive; no rent or buy)",
     "alt": {
       "title": "Mulholland Drive",
       "year": 2001,
@@ -1210,6 +1231,7 @@ var JAN_FILMS = [
     "trailerChannel": "SearchlightPictures",
     "trailerName": "THE BANSHEES OF INISHERIN | Official Trailer | Searchlight Pictures",
     "genre": "Drama Comedy",
+    "stream": "Disney+, Hulu, fuboTV, YouTube TV, FXNow",
     "alt": {
       "title": "In Bruges",
       "year": 2008,
@@ -1226,6 +1248,7 @@ var JAN_FILMS = [
     "trailerChannel": "ScreamFactoryTV",
     "trailerName": "Ravenous (1999) - Official Trailer",
     "genre": "Western Horror",
+    "stream": "Prime Video; free on Hoopla",
     "alt": {
       "title": "Bone Tomahawk",
       "year": 2015,
@@ -1242,6 +1265,7 @@ var JAN_FILMS = [
     "trailerChannel": "NEON",
     "trailerName": "BORDER - Official Trailer - In Theaters 10.26",
     "genre": "Fantasy Drama",
+    "stream": "No subscription home; free with ads on Tubi, Plex, Fandango at Home Free; free on Kanopy",
     "alt": {
       "title": "Thelma",
       "year": 2017,
@@ -1256,6 +1280,7 @@ var JAN_FILMS = [
     "title": "Wind River",
     "year": 2017,
     "genre": "Crime Thriller",
+    "stream": "Netflix; free with ads on Plex",
     "alt": {
       "title": "Hell or High Water",
       "year": 2016,
@@ -1272,6 +1297,7 @@ var JAN_FILMS = [
     "trailerChannel": "Warner Bros.",
     "trailerName": "Prisoners - Official Trailer 2 [HD]",
     "genre": "Thriller",
+    "stream": "HBO Max (from Dec 1, 2026), Apple TV",
     "alt": {
       "title": "Zodiac",
       "year": 2007,
@@ -1288,6 +1314,7 @@ var JAN_FILMS = [
     "trailerChannel": "20th Century Studios",
     "trailerName": "The Revenant | Official Trailer [HD] | 20th Century FOX",
     "genre": "Western Survival",
+    "stream": "HBO Max; rent $3.99 on Amazon, Apple TV, Fandango at Home",
     "alt": {
       "title": "The Grey",
       "year": 2011,
@@ -1304,6 +1331,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "The Lighthouse | Official Trailer HD | A24",
     "genre": "Horror",
+    "stream": "HBO Max",
     "alt": {
       "title": "The Wailing",
       "year": 2016,
@@ -1320,6 +1348,7 @@ var JAN_FILMS = [
     "trailerChannel": "NEON",
     "trailerName": "TITANE - Official Trailer",
     "genre": "Body Horror",
+    "stream": "No subscription home; free with ads on Tubi; free on Kanopy",
     "alt": {
       "title": "Raw",
       "year": 2016,
@@ -1333,6 +1362,7 @@ var JAN_FILMS = [
     "title": "Melancholia",
     "year": 2011,
     "genre": "Drama",
+    "stream": "fuboTV, Criterion Channel, Peacock; free with ads on Tubi, The Roku Channel, Fandango at Home Free, Philo; free on Kanopy",
     "alt": {
       "title": "Another Round",
       "year": 2020,
@@ -1349,6 +1379,7 @@ var JAN_FILMS = [
     "trailerChannel": "A24",
     "trailerName": "A Ghost Story | Official Trailer HD | A24",
     "genre": "Drama",
+    "stream": "Prime Video, JustWatch TV Plus; free with ads on The Roku Channel, Fandango at Home Free, YouTube Free, Plex, Xumo Play, Tubi; free on Kanopy, Hoopla",
     "alt": {
       "title": "The Green Knight",
       "year": 2021,
@@ -4448,7 +4479,7 @@ function renderTonight(){
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
-    (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
+    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>' + nowPlayingFilmLine(v.set, v.day, swapped))) +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
@@ -4537,7 +4568,7 @@ function renderFilm(set, day){
     (swapped ? '<span class="badge swap">Swapped in: the alternate</span>' : '') +
     ratingsHtml(set, day) +
     vibeHtml(set, day) +
-    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '<p class="stream"><b>Stream:</b> Streaming is not listed for January nights on this page.</p>') +
+    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '') +
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
     nowPlayingFilmLine(set, day, swapped) +
     trailerBoxHtml(f) +
@@ -4685,6 +4716,8 @@ function renderJanuary(){
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("jan", f.day) +
       vibeHtml("jan", f.day) +
+      (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
       '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
       checkmarksHtml("jan", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +

@@ -213,7 +213,7 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   Elf has conflicting listings, so check it in the app on Dec 5. A Christmas
   Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no
   US subscription home: free on Hoopla with a library card, or $3.99 to rent.
-  January main-film streaming is not listed on this page. The alternates
+  January main-film streaming was verified live on JustWatch US on Dec 2, 2026; re-check close to Jan 1, since catalogs rotate. The alternates
   for all 62 nights were verified on JustWatch US on Dec 2, 2026, and each
   alternate shows its streaming home on the page; the full record is in
   `streaming-verified.md` in the build folder.
@@ -625,5 +625,27 @@ This lands with the month-view work in Phase 7.
   VAPID key and the sender do not exist yet, so this phase builds no
   sender, no Cloud Function, and no notification code.
 - Build: `build-v2p14.py`. Harness: `validate-v2.js` section 24.
+
+### Phase 15: January mains streaming verification
+
+- All 31 January main films verified on JustWatch US on Dec 2, 2026
+  and baked into the film data as a `stream` string each, in the same
+  style as the December mains. Five have no subscription home and say
+  so honestly with the free or rent fallback (The Ice Storm, Under
+  the Skin, Synecdoche, New York, Border, Titane); no January main
+  is without any legal US home. The Shining has conflicting listings
+  and says so in its stream string. Two titles changed homes right
+  before the check (The Witch to HBO Max on Dec 2, Prisoners to HBO
+  Max on Dec 1) and two left a home just before it (Under the Skin
+  left Netflix Oct 31, Annihilation is no longer listed on Paramount+).
+  The full record, conflicts included, is in `streaming-verified.md`
+  in the build folder. Streaming homes rotate, so re-check close to
+  Jan 1; Dec 2 data is a snapshot, not a promise.
+- Tonight fix: the stream line was gated to December only, so January
+  nights showed no where-to-watch line at all. It now renders whenever
+  the night's film has a stream string, December or January. Film
+  pages already rendered the line for any film with a stream string,
+  so they pick January up with no change.
+- Build: `build-v2p15.py`. Harness: `validate-v2.js` section 25.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
