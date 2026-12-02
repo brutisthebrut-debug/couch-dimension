@@ -33,6 +33,7 @@ indicators, and the page never scrolls sideways at 390px wide.
   switches months in one tap; tapping a future month opens its landing view instead of switching. A See the whole year switch under the hub opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme, watched nights glowing, tonight ringed, dim squares still ahead. Tap any live night to jump straight to its film page; future months show dim squares and say when their list lands. Zoom in from the mosaic to a month, then to a night, with a pin marking where you are tonight. A catch-up shelf lists nights that slipped by, with no judgment, one tap to check in late. Couch sounds play a little ambience per month, fireplace crackle for December, bleak rain for January, crickets for July. Every month has its own landing view: tap any hub card and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The palette went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings so the text stays readable. Open Graph tags, a manifest, and a theme color are in the page head. Each live month is a 31-card grid with
   posters, ratings, checkmarks, and check-in, with a row of day
   buttons above it that jumps straight to any night.
+- **Now Playing Locally.** A daily check of Austin theater listings against every film on the list, mains and alternates alike. Tonight shows a compact card with each matched film, its next showtime, the theater, and a ticket link, ordered by soonest showtime, plus a line saying when it was last checked and a note to confirm on the theater page. A film on a local screen also gets a See it on the big screen line on Tonight and on its film page; a film with no screening shows nothing. The check covers the five Alamo Drafthouse Austin houses through their public schedule feed and the AFS Cinema screenings page. Violet Crown listings cannot be read automatically yet, so they are not in the check. The check runs as a scheduled job, not in the page, and the baked data on the page refreshes on the next push when a new match appears. Push alerts for local screenings wire up in Phase 16, once the sender exists.
 - **Tonight, direct links.** Every night has a link (`#/dec-5`,
   `#/jan-12`). Opening one jumps straight to that night, beating
   today's date. A Share this night button on Tonight and on every
@@ -286,6 +287,13 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   alternate stream display) and `build-v2p6-stream.py` (bakes the
   verified Dec 2, 2026 alternate streaming homes into the film data),
   `validate-v2.js` (DOM-stubbed smoke test for the whole v2 build).
+  `check-now-playing.py` (the daily Now Playing Locally checker, stdlib
+  only: reads the 124 titles from the film data, fetches the five Alamo
+  Drafthouse Austin schedule feeds and the AFS Cinema screenings page,
+  writes `now-playing.json`, and appends a dated line to
+  `now-playing-log.md`; Violet Crown is recorded as unavailable, never
+  guessed). `build-v2p14.py` (bakes the checker output into the page
+  as `NOW_PLAYING` and adds the Now Playing Locally surface).
 
 ## Version 2 (December 2026, twelve phases, Daniel approved all of it)
 
@@ -591,5 +599,31 @@ This lands with the month-view work in Phase 7.
   and films with no still keep the plain card. A still that fails to
   load falls back to the plain card, never a broken one.
 - Build: `build-v2p10.py`. Harness: `validate-v2.js` section 20.
+
+### Phase 14: Now Playing Locally
+
+- A daily checker (`check-now-playing.py`, stdlib only) reads the 124
+  titles from the film data, fetches the five Alamo Drafthouse Austin
+  schedule feeds (public JSON, no auth) and the AFS Cinema screenings
+  page, and writes `now-playing.json` plus a dated line in
+  `now-playing-log.md`. Only ONSALE sessions on or after today count.
+  Violet Crown is recorded as unavailable: its listings are a JS app
+  on an undocumented GraphQL endpoint and no queries are guessed.
+- The page bakes the checker output in as `NOW_PLAYING` and shows it
+  on Tonight (a compact card, soonest showtime first, with a checked
+  date line and a note to confirm on the theater page) and as a See
+  it on the big screen line on Tonight and on a film page when that
+  film is playing. A film with no screening shows nothing. If nothing
+  matches at all, the card says so plainly.
+- The Dec 2, 2026 check found 8 matches across 7 titles: Elf, National
+  Lampoon's Christmas Vacation, Batman Returns, The Holiday, Eyes
+  Wide Shut, When Harry Met Sally..., and The Shining (twice, as the
+  Jan 1 alternate and the Jan 3 main). AFS had 41 entries and zero
+  matches. Elf and Christmas Vacation screenings are Movie Party
+  screenings and say so.
+- The push alert (film, theater, showtime) waits for Phase 16: the
+  VAPID key and the sender do not exist yet, so this phase builds no
+  sender, no Cloud Function, and no notification code.
+- Build: `build-v2p14.py`. Harness: `validate-v2.js` section 24.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

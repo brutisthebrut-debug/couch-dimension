@@ -264,6 +264,16 @@ footer li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
+/* ---------- v2 phase 14: Now Playing Locally ----------
+   A compact card on Tonight listing matched films with their next
+   showtime, theater, and ticket link, plus one bold line on Tonight
+   and on a film page when that film is on a local screen. */
+.now-playing{border:4px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 rgba(36,19,53,.9)}
+.now-playing h3{margin:0 0 6px;font-size:1.2rem}
+.now-playing ul{margin:6px 0 4px;padding-left:20px}
+.now-playing li{margin:6px 0;line-height:1.45}
+.now-playing-line{border:3px solid var(--line);border-radius:12px;background:#fff9ec;padding:8px 12px;margin:10px 0;font-weight:700}
+
 /* ---------- v2 phase 13: brighter candy palette, readable text, month landing views ----------
    The palette went candy and Nickelodeon bright. The Memphis shapes
    stay loud, but text always sits on a solid backing now: the header
@@ -707,6 +717,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>Every month has its own landing view now. Tap any month card on the year hub and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The colors went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings now, so the text stays readable, comments included.</p>
   <h3>Stills and trailers</h3>
   <p>Film pages show a still when one is verified and an official trailer when one exists, studio or distributor only, tap to play. Films with no official trailer say so plainly instead of showing a fan upload.</p>
+  <h3>Now Playing Locally</h3>
+  <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Push alerts for local screenings need the Phase 16 sender, which is not built yet.</p>
   <h3>Push notifications</h3>
   <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
   <h3>Watched early and watched late</h3>
@@ -1503,6 +1515,14 @@ var HUB = [
 ];
 
 var RATINGS = {"dec":[{"day":1,"imdb":8.6,"lb":4.4,"meta":89,"rt":94,"rta":95},{"day":2,"imdb":8.2,"lb":4.1,"meta":72,"rt":94,"rta":94},{"day":3,"imdb":7.8,"lb":4.0,"meta":64,"rt":79,"rta":86},{"day":4,"imdb":7.3,"lb":3.6,"meta":70,"rt":87,"rta":78},{"day":5,"imdb":7.1,"lb":3.4,"meta":66,"rt":85,"rta":79},{"day":6,"imdb":8.2,"lb":4.2,"meta":65,"rt":95,"rta":96},{"day":7,"imdb":7.9,"lb":3.6,"meta":77,"rt":87,"rta":89},{"day":8,"imdb":7.1,"lb":3.8,"meta":65,"rt":74,"rta":76},{"day":9,"imdb":7.5,"lb":3.5,"meta":55,"rt":65,"rta":72},{"day":10,"imdb":7.9,"lb":4.0,"meta":82,"rt":95,"rta":91},{"day":11,"imdb":7.5,"lb":3.5,"meta":49,"rt":72,"rta":86},{"day":12,"imdb":7.3,"lb":4.0,"meta":94,"rt":94,"rta":75},{"day":13,"imdb":7.8,"lb":3.9,"meta":63,"rt":66,"rta":80},{"day":14,"imdb":6.2,"lb":2.9,"meta":49,"rt":66,"rta":52},{"day":15,"imdb":7.8,"lb":3.9,"meta":74,"rt":93,"rta":91},{"day":16,"imdb":6.9,"lb":3.3,"meta":38,"rt":75,"rta":71},{"day":17,"imdb":8.0,"lb":4.2,"meta":96,"rt":99,"rta":91},{"day":18,"imdb":7.1,"lb":3.8,"meta":68,"rt":82,"rta":73},{"day":19,"imdb":6.6,"lb":3.1,"meta":69,"rt":82,"rta":72},{"day":20,"imdb":7.0,"lb":3.6,"meta":52,"rt":51,"rta":80},{"day":21,"imdb":7.8,"lb":4.3,"meta":75,"rt":92,"rta":91},{"day":22,"imdb":7.6,"lb":3.7,"meta":56,"rt":76,"rta":89},{"day":23,"imdb":7.9,"lb":3.8,"meta":88,"rt":96,"rta":87},{"day":24,"imdb":8.1,"lb":3.8,"meta":null,"rt":91,"rta":89},{"day":25,"imdb":6.6,"lb":3.3,"meta":57,"rt":74,"rta":66},{"day":26,"imdb":7.1,"lb":3.9,"meta":86,"rt":96,"rta":76},{"day":27,"imdb":6.7,"lb":3.0,"meta":55,"rt":74,"rta":88},{"day":28,"imdb":7.5,"lb":3.6,"meta":69,"rt":86,"rta":85},{"day":29,"imdb":6.2,"lb":2.8,"meta":49,"rt":70,"rta":66},{"day":30,"imdb":7.5,"lb":4.0,"meta":69,"rt":79,"rta":74},{"day":31,"imdb":7.7,"lb":4.1,"meta":76,"rt":90,"rta":89}],"jan":[{"day":1,"imdb":8.2,"lb":4.4,"meta":57,"rt":82,"rta":92},{"day":2,"imdb":8.1,"lb":4.2,"meta":85,"rt":94,"rta":93},{"day":3,"imdb":8.4,"lb":4.3,"meta":66,"rt":83,"rta":93},{"day":4,"imdb":7.1,"lb":3.8,"meta":90,"rt":94,"rta":76},{"day":5,"imdb":7.9,"lb":4.2,"meta":82,"rt":98,"rta":90},{"day":6,"imdb":7.0,"lb":3.9,"meta":83,"rt":91,"rta":72},{"day":7,"imdb":7.3,"lb":3.8,"meta":72,"rt":85,"rta":79},{"day":8,"imdb":7.3,"lb":4.1,"meta":75,"rt":85,"rta":82},{"day":9,"imdb":7.3,"lb":4.0,"meta":null,"rt":89,"rta":83},{"day":10,"imdb":8.1,"lb":4.4,"meta":86,"rt":91,"rta":93},{"day":11,"imdb":8.0,"lb":4.4,"meta":null,"rt":100,"rta":92},{"day":12,"imdb":6.3,"lb":3.8,"meta":78,"rt":84,"rta":55},{"day":13,"imdb":6.9,"lb":3.7,"meta":61,"rt":71,"rta":64},{"day":14,"imdb":7.2,"lb":3.7,"meta":65,"rt":89,"rta":81},{"day":15,"imdb":7.0,"lb":3.8,"meta":77,"rt":79,"rta":63},{"day":16,"imdb":7.1,"lb":3.9,"meta":82,"rt":87,"rta":66},{"day":17,"imdb":6.6,"lb":3.5,"meta":75,"rt":68,"rta":51},{"day":18,"imdb":6.2,"lb":3.3,"meta":78,"rt":88,"rta":44},{"day":19,"imdb":6.8,"lb":3.8,"meta":79,"rt":88,"rta":66},{"day":20,"imdb":7.5,"lb":4.1,"meta":67,"rt":69,"rta":69},{"day":21,"imdb":6.6,"lb":3.6,"meta":78,"rt":82,"rta":50},{"day":22,"imdb":7.5,"lb":4.0,"meta":87,"rt":96,"rta":75},{"day":23,"imdb":6.9,"lb":3.6,"meta":46,"rt":52,"rta":77},{"day":24,"imdb":7.0,"lb":3.7,"meta":75,"rt":97,"rta":77},{"day":25,"imdb":7.7,"lb":4.0,"meta":73,"rt":87,"rta":90},{"day":26,"imdb":8.1,"lb":4.2,"meta":70,"rt":81,"rta":87},{"day":27,"imdb":8.0,"lb":3.9,"meta":76,"rt":78,"rta":84},{"day":28,"imdb":7.4,"lb":4.1,"meta":83,"rt":90,"rta":67},{"day":29,"imdb":6.5,"lb":3.6,"meta":75,"rt":86,"rta":64},{"day":30,"imdb":7.1,"lb":3.9,"meta":80,"rt":80,"rta":67},{"day":31,"imdb":6.8,"lb":3.9,"meta":84,"rt":91,"rta":65}]};
+/* ---------- v2 phase 14: Now Playing Locally ----------
+   Baked output of the daily checker (check-now-playing.py,
+   now-playing.json). The page never fetches a theater feed.
+   NOW_PLAYING_CHECKED is a baked literal, never computed
+   from Date.now(), because the harnesses pin Date to Dec 1,
+   2026. */
+var NOW_PLAYING = {"checkedAt": "2026-12-02T09:39:32-06:00", "checkedDate": "2026-12-02", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 7, 7:00 PM", "Dec 9, 3:30 PM", "Dec 9, 7:00 PM", "Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 2, 7:30 PM", "Dec 6, 1:00 PM", "Dec 6, 7:30 PM", "Dec 8, 4:10 PM", "Dec 9, 1:20 PM", "Dec 9, 7:00 PM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 2, 7:30 PM", "Dec 5, 2:00 PM", "Dec 6, 3:30 PM", "Dec 8, 3:30 PM", "Dec 12, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 2, 7:00 PM", "Dec 7, 7:00 PM", "Dec 8, 7:15 PM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 4, 11:30 AM", "Dec 6, 11:30 AM", "Dec 9, 12:40 PM", "Dec 9, 7:00 PM", "Dec 13, 12:00 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 6, 2:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 4, 2:40 PM", "Dec 8, 7:00 PM", "Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 9, 7:30 PM", "Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 7, 7:00 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Batman Returns", "month": "dec", "day": 18, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 3, 9:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 2, 10:05 PM"], "note": null}]}, {"title": "The Holiday", "month": "dec", "day": 20, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 11, 1:00 PM", "Dec 12, 12:20 PM", "Dec 13, 12:20 PM", "Dec 14, 3:30 PM", "Dec 15, 2:40 PM", "Dec 16, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 11, 12:30 PM", "Dec 12, 1:00 PM", "Dec 13, 12:30 PM", "Dec 14, 12:00 PM", "Dec 15, 12:00 PM", "Dec 16, 3:00 PM"], "note": null}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 12:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 12, 10:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}], "totalMatches": 8};
+var NOW_PLAYING_CHECKED = "Dec 2";
 </script>
 <script>
 
@@ -4429,11 +4449,12 @@ function renderTonight(){
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
-    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>')) +
+    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>' + nowPlayingFilmLine(v.set, v.day, swapped))) +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
+    nowPlayingSectionHtml() +
     '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost small" data-trailer-btn="' + v.set + '-' + v.day + '">&#9654; Watch the trailer</button>' : '') + '<button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button><button class="btn ghost small" data-reel-start>&#127916; Coming attractions</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
@@ -4518,6 +4539,7 @@ function renderFilm(set, day){
     vibeHtml(set, day) +
     (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '<p class="stream"><b>Stream:</b> Streaming is not listed for January nights on this page.</p>') +
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
+    nowPlayingFilmLine(set, day, swapped) +
     trailerBoxHtml(f) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
@@ -4675,6 +4697,79 @@ function renderJanuary(){
   });
   $("januaryGrid").innerHTML = html;
 }
+/* ---------- v2 phase 14: Now Playing Locally ----------
+   Helpers over the baked NOW_PLAYING data. Times are baked strings
+   like "Dec 2, 7:00 PM"; Dec dates are 2026 and Jan dates are 2027.
+   AFS entries carry a date range and no times, so their range start
+   is the sort key. The Shining is both the Jan 1 alternate and the
+   Jan 3 main, so the Tonight card dedupes by title and keeps the
+   soonest showtime. */
+function nowPlayingMatch(set, day, alt){
+  if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return null;
+  for(var i = 0; i < NOW_PLAYING.matches.length; i++){
+    var m = NOW_PLAYING.matches[i];
+    if(m.month === set && m.day === day && m.kind === (alt ? "alt" : "main")) return m;
+  }
+  return null;
+}
+function nowPlayingTimeKey(s){
+  var m = (s || "").match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(?:, (\d{1,2}):(\d{2}) (AM|PM))?/);
+  if(!m) return null;
+  var mon = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11}[m[1]];
+  var yr = (mon === 0) ? 2027 : 2026;
+  var hh = m[3] ? Number(m[3]) : 12, mm = m[4] ? Number(m[4]) : 0;
+  if(m[5] === "PM" && hh < 12) hh += 12;
+  if(m[5] === "AM" && hh === 12) hh = 0;
+  return new Date(yr, mon, Number(m[2]), hh, mm).getTime();
+}
+function nowPlayingNext(m){
+  var best = null;
+  (m.screenings || []).forEach(function(s){
+    (s.times || []).forEach(function(t){
+      var k = nowPlayingTimeKey(t);
+      if(k !== null && (!best || k < best.key)) best = {key:k, text:t, theater:s.theater, url:s.url, note:s.note || null, range:false};
+    });
+    if((s.times || []).length === 0 && s.dates){
+      var k2 = nowPlayingTimeKey(s.dates);
+      if(k2 !== null && (!best || k2 < best.key)) best = {key:k2, text:s.dates, theater:s.theater, url:s.url, note:s.note || null, range:true};
+    }
+  });
+  return best;
+}
+function nowPlayingLinkText(theater){
+  return theater === "AFS Cinema" ? "Screenings" : "Tickets";
+}
+function nowPlayingFilmLine(set, day, swapped){
+  var m = nowPlayingMatch(set, day, swapped);
+  if(!m) return "";
+  var n = nowPlayingNext(m);
+  if(!n) return "";
+  return '<p class="now-playing-line">&#127916; See it on the big screen: ' + esc(n.text) + ' at ' + esc(n.theater) + (n.note ? ' (' + esc(n.note) + ')' : '') + ' <a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + nowPlayingLinkText(n.theater) + '</a></p>';
+}
+function nowPlayingSectionHtml(){
+  if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return "";
+  var head = '<div class="now-playing"><h3>&#127916; Now playing locally</h3>';
+  if(NOW_PLAYING.matches.length === 0){
+    return head + '<p>Nothing from the list is on a local screen right now. Checked ' + esc(NOW_PLAYING_CHECKED) + '.</p></div>';
+  }
+  var byTitle = {};
+  NOW_PLAYING.matches.forEach(function(m){
+    var n = nowPlayingNext(m);
+    if(!n) return;
+    var cur = byTitle[m.title];
+    if(!cur || n.key < cur.next.key) byTitle[m.title] = {match:m, next:n};
+  });
+  var rows = Object.keys(byTitle).map(function(t){ return byTitle[t]; });
+  rows.sort(function(a, b){ return a.next.key - b.next.key; });
+  var out = head + '<ul>';
+  rows.forEach(function(r){
+    var label = (r.match.month === "jan" ? "Jan " : "Dec ") + r.match.day;
+    out += '<li><b>' + esc(r.match.title) + '</b> (' + label + (r.match.kind === "alt" ? ', alternate' : '') + '): ' + esc(r.next.text) + ' at ' + esc(r.next.theater) + (r.next.note ? ' (' + esc(r.next.note) + ')' : '') + ' <a href="' + esc(r.next.url) + '" target="_blank" rel="noopener">' + nowPlayingLinkText(r.next.theater) + '</a></li>';
+  });
+  out += '</ul><p class="muted small">Checked ' + esc(NOW_PLAYING_CHECKED) + '. Listings change, so check the theater page before you go.</p></div>';
+  return out;
+}
+
 /* ---------- v2 phase 13: month landing views ----------
    Every month gets a landing view with its theme front and center,
    reachable by tapping its hub card. Live months show progress and a
