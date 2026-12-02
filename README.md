@@ -31,7 +31,7 @@ indicators, and the page never scrolls sideways at 390px wide.
   the month before with streaming verified the month before. Below the
   hub, a month strip with all twelve months plus prev/next buttons
   switches months in one tap; tapping a future month says when it
-  lands instead of switching. Each live month is a 31-card grid with
+  lands instead of switching. A See the whole year switch under the hub opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme, watched nights glowing, tonight ringed, dim squares still ahead. Tap any live night to jump straight to its film page; future months show dim squares and say when their list lands. Each live month is a 31-card grid with
   posters, ratings, checkmarks, and check-in, with a row of day
   buttons above it that jumps straight to any night.
 - **Tonight, direct links.** Every night has a link (`#/dec-5`,

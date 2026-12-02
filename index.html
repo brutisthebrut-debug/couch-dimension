@@ -258,6 +258,25 @@ footer li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
+/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
+   One small square per night, colored by its month theme. Watched nights
+   glow, tonight is ringed, nights still ahead are dim. Squares are light
+   on purpose: day numbers only, never posters, so 365 of them stay fast. */
+.year-toggle-row{margin-top:12px}
+#yearView{margin-top:12px}
+.year-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.year-legend{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+.legend-item{display:flex;gap:6px;align-items:center;font-size:.85rem}
+.legend-dot{display:inline-block;width:18px;min-height:18px;aspect-ratio:auto}
+.year-month{margin-top:16px;border:3px solid var(--ink);border-radius:14px;padding:10px;background:var(--m-bg);border-color:var(--m-acc)}
+.year-month h3{margin:0 0 2px}
+.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px;margin-top:8px}
+.ycell{aspect-ratio:1/1;min-height:30px;border:2px solid var(--ink);border-radius:8px;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0}
+.ycell.dim{opacity:.28}
+.ycell.watched{opacity:1;box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
+.ycell.today{outline:3px solid var(--ink);outline-offset:2px}
+.ycell.soon{opacity:.28}
+
 /* ---------- v2 phase 10: coming attractions reel, guess the still ----------
    The reel sheet is a touch wider than the check-in sheet so the 16:9
    trailer has room. The guess game reuses the film-still figure. */
@@ -465,6 +484,8 @@ footer li{margin:4px 0}
   <h2>The year ahead</h2>
   <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
   <div class="hub-grid" id="yearHub"></div>
+  <div class="actions year-toggle-row"><button class="btn" id="yearViewBtn" data-year-toggle>See the whole year</button></div>
+  <div id="yearView" class="hidden"></div>
   <div id="wrapUp"></div>
   <div id="awardsCard"></div>
   <div id="rewindStrip"></div>
@@ -613,6 +634,8 @@ footer li{margin:4px 0}
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Coming attractions, Guess the still, and share cards</h3>
   <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, like a cinema pre-show. Tap to start, tap to skip, and it ends back on Tonight. Nights with no official trailer are skipped, never faked. Guess the still lives on the game screen: one frame, four film titles, wrong guesses just show the answer. No score, no shame. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
+  <h3>The Year view</h3>
+  <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme. Watched nights glow, tonight is ringed, dim squares are still ahead. Tap any live night to jump to its film page; future months show dim squares and say when their list lands.</p>
   <h3>Push notifications</h3>
   <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
   <h3>Watched early and watched late</h3>
@@ -2967,6 +2990,79 @@ function playTrailer(set, day){
 }
 var trailerAuto = null;
 
+/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
+   One square per night, colored by its month theme, on the Months screen
+   under a "See the whole year" switch. Watched means any non-imported
+   player checked in, the shared couch reading, the same as couchNights.
+   Tonight's night is ringed. Nights still ahead are dim. Future months
+   show dim squares in their theme color with a plain lands-in note, no
+   films invented. Tap a live night to jump to its film page; tap a future
+   night and it says when that month lands, the same message showMonth
+   gives. Cells are day numbers only, never posters, so 365 stay fast. */
+function yearWatched(set, day){
+  var hit = false;
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var d = set === "jan" ? diaryJanFor(p.id) : diaryFor(p.id);
+    if(d[day]) hit = true;
+  });
+  return hit;
+}
+function yearToday(){
+  var n = new Date();
+  if(n.getFullYear() === 2026 && n.getMonth() === 11) return {set:"dec", day:n.getDate()};
+  if(n.getFullYear() === 2027 && n.getMonth() === 0) return {set:"jan", day:n.getDate()};
+  return null;
+}
+function yearCellAction(set, day){
+  var m = monthById(set);
+  if(m && m.live) return {type:"film"};
+  return {type:"soon", msg:(m ? m.label : set) + " lands in " + (m ? m.lands : "") + ". Theme: " + (m ? m.theme : "") + "."};
+}
+function yearViewHtml(){
+  var today = yearToday();
+  var watched = couchNights("dec") + couchNights("jan");
+  var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p></div></div>' +
+    '<p class="muted small">One square per night, colored by its month. Glowing squares are watched. The ringed square is tonight. Dim squares are still ahead, or still to come.</p>' +
+    '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>';
+  HUB.forEach(function(m){
+    var cells = "";
+    for(var d = 1; d <= m.days; d++){
+      var cls = "ycell";
+      var label;
+      if(m.live){
+        var f = m.id === "jan" ? JAN_FILMS[d-1] : FILMS[d-1];
+        label = m.label + " " + d + ": " + (f ? f.title : "");
+        if(yearWatched(m.id, d)) cls += " watched";
+        else cls += " dim";
+        if(today && today.set === m.id && today.day === d){ cls += " today"; label += " (tonight)"; }
+      } else {
+        cls += " soon";
+        label = m.label + " " + d + ": lands in " + m.lands;
+      }
+      cells += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(label) + '">' + d + '</button>';
+    }
+    html += '<div class="year-month theme-' + m.id + '"><h3>' + esc(m.label) + '</h3><p class="muted small" style="margin:0">' + esc(m.theme) + (m.live ? '' : ' &middot; daily list lands in ' + esc(m.lands)) + '</p><div class="year-cells">' + cells + '</div></div>';
+  });
+  return html;
+}
+function renderYearView(){
+  var box = $("yearView");
+  if(!box) return;
+  box.innerHTML = yearViewHtml();
+}
+var yearViewOpen = false;
+function toggleYearView(){
+  var hub = $("yearHub"), view = $("yearView"), btn = $("yearViewBtn");
+  if(!hub || !view) return;
+  yearViewOpen = !yearViewOpen;
+  if(yearViewOpen){ renderYearView(); }
+  hub.classList.toggle("hidden", yearViewOpen);
+  view.classList.toggle("hidden", !yearViewOpen);
+  if(btn) btn.textContent = yearViewOpen ? "Back to the months" : "See the whole year";
+  if(yearViewOpen && view.scrollIntoView) view.scrollIntoView();
+}
+
 /* ---------- v2 phase 10: coming attractions reel, guess the still ----------
    The reel plays the week's trailers back to back, tap to start, tap to
    skip, and ends by landing on Tonight. The week is tonight plus the
@@ -4297,6 +4393,7 @@ function renderHub(){
       '</div>';
   });
   $("yearHub").innerHTML = html;
+  if(yearViewOpen) renderYearView();
 }
 
 /* ---------- render: head to head ---------- */
@@ -4806,7 +4903,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -4873,6 +4970,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
+  if(t.hasAttribute("data-year-toggle")){ toggleYearView(); return; }
+  if(t.hasAttribute("data-year-cell")){ var yc = t.getAttribute("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
   if(t.hasAttribute("data-step")){ stepNight(Number(t.getAttribute("data-step"))); return; }
   if(t.hasAttribute("data-flip") || t.hasAttribute("data-flip-card")){ flipPoster(); return; }
   if(t.hasAttribute("data-back-tonight")){ var tn = tonightSet(); viewSet = tn.set; viewDay = tn.day; syncNightHash(); renderTonight(); return; }
