@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
   radial-gradient(circle at 78% 88%, rgba(255,230,0,.35) 0 60px, transparent 61px),
   repeating-linear-gradient(45deg, rgba(36,19,53,.03) 0 14px, transparent 14px 28px)}
 a{color:var(--purple)}
-.wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(124px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
+.wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
 h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
@@ -103,7 +103,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.88rem}
 footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
@@ -158,7 +158,7 @@ footer li{margin:4px 0}
 .media-section .media-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .media-section .media-big{flex:1}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.night-view .tonight-cta{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.night-view .tonight-cta{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .night-nav .btn{min-width:44px;min-height:44px}
 .marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:var(--red);text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
 .bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
@@ -195,6 +195,45 @@ footer li{margin:4px 0}
 .deco-tri{position:absolute;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid var(--red)}
 .deco-tri.t1{left:6%;top:22%;transform:rotate(-18deg)}
 .deco-tri.t2{right:6%;top:30%;border-bottom-color:var(--blue);transform:rotate(14deg)}
+/* ---------- v2 phase 1: hamburger drawer + mobile first ---------- */
+.burger{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:60;width:48px;height:48px;border:3px solid var(--line);border-radius:12px;background:var(--pink);box-shadow:3px 3px 0 var(--line),0 0 14px rgba(255,10,138,.55);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:rotate(-2deg)}
+.burger span{display:block;width:24px;height:4px;background:#fff;border-radius:2px}
+.burger:active{transform:rotate(-2deg) translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:70;display:none}
+.drawer-backdrop.open{display:block}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;border-right:4px solid var(--line);z-index:71;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));box-shadow:8px 0 0 rgba(225,6,0,.35)}
+.drawer.open{transform:translateX(0)}
+.drawer h2{margin:0}
+.drawer-zig{height:10px;margin:10px 0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--yellow) 10px 20px,var(--blue) 20px 30px);clip-path:polygon(0 50%,5% 0,10% 50%,15% 0,20% 50%,25% 0,30% 50%,35% 0,40% 50%,45% 0,50% 50%,55% 0,60% 50%,65% 0,70% 50%,75% 0,80% 50%,85% 0,90% 50%,95% 0,100% 50%,100% 100%,0 100%)}
+.drawer-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:3px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font-size:1.05rem;font-weight:800;cursor:pointer;min-height:52px;margin:8px 0;box-shadow:3px 3px 0 var(--line);font-family:inherit;color:var(--ink)}
+.drawer-row:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.drawer-row .d-ico{font-size:1.3rem;line-height:1}
+.drawer-row .d-shape{margin-left:auto;width:18px;height:18px;border:3px solid var(--line);border-radius:50%;flex:none}
+.drawer-dot{margin-left:auto;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--line);display:none;flex:none}
+.drawer-dot.show{display:block}
+.drawer-badge{margin-left:auto;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.85rem;font-weight:800;display:none;flex:none}
+.drawer-badge.show{display:inline-block}
+.drawer-sec{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.drawer .versus{flex-direction:column;align-items:stretch;margin:4px 0}
+.drawer .vs{display:none}
+.drawer .player-wrap{width:100%}
+.drawer .player-chip{flex:1}
+.drawer .flex{margin-top:10px}
+.tabs{display:none}
+@media (max-width:700px){ header{padding-top:56px} }
+@media (max-width:600px){
+  section{padding:14px}
+  .sheet{padding:16px}
+  .modal{padding:8px 8px calc(16px + env(safe-area-inset-bottom))}
+  .bulb-strip{max-width:280px}
+  #leaderboardTable thead{display:none}
+  #leaderboardTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;border-bottom:2px solid #ead9ff;padding:8px 0}
+  #leaderboardTable td{border-bottom:0;padding:4px 6px}
+  #leaderboardTable td::before{content:attr(data-label);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  #leaderboardTable td:first-child{grid-column:1 / -1;font-size:1.05rem}
+  #leaderboardTable td:first-child::before{display:none}
+}
+@media (prefers-reduced-motion: reduce){ .drawer{transition:none} }
 /* ---------- concessions: snack picker on Tonight ---------- */
 .snack-row{margin:12px 0 4px}
 .snack-label{font-weight:800;margin:0 0 6px}
@@ -213,6 +252,28 @@ footer li{margin:4px 0}
 </head>
 <body>
 <div class="wrap">
+<button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <h2>Couch Dimension</h2>
+  <div class="drawer-zig" aria-hidden="true"></div>
+  <p class="muted small">One movie a night. All year. Two people, one couch, zero excuses.</p>
+  <button class="drawer-row" data-screen="tonight"><span class="d-ico" aria-hidden="true">★</span>Tonight<span class="drawer-dot" id="dotTonight"></span><span class="d-shape" style="background:var(--red)"></span></button>
+  <button class="drawer-row" data-screen="months"><span class="d-ico" aria-hidden="true">▦</span>Months<span class="d-shape" style="background:var(--blue)"></span></button>
+  <button class="drawer-row" data-screen="diary"><span class="d-ico" aria-hidden="true">✎</span>Diary<span class="drawer-dot" id="dotDiary"></span><span class="d-shape" style="background:var(--pink)"></span></button>
+  <button class="drawer-row" data-screen="board"><span class="d-ico" aria-hidden="true">♛</span>Scoreboard<span class="drawer-badge" id="dotBoard"></span><span class="d-shape" style="background:var(--yellow)"></span></button>
+  <button class="drawer-row" data-screen="game"><span class="d-ico" aria-hidden="true">✦</span>The Game<span class="d-shape" style="background:var(--purple)"></span></button>
+  <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
+  <p class="drawer-sec">Players</p>
+  <div class="versus" id="versus"></div>
+  <div class="flex">
+    <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
+    <button class="btn ghost small" id="muteBtn">Sound on</button>
+  </div>
+  <p class="muted small" id="currentPlayerNote"></p>
+  <p class="muted small">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
+  <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
+</nav>
 <header>
   <span class="deco-star s1" aria-hidden="true">★</span>
   <span class="deco-star s2" aria-hidden="true">✦</span>
@@ -226,13 +287,6 @@ footer li{margin:4px 0}
   <div class="zigzag" aria-hidden="true"></div>
   <div class="memphis-strip" aria-hidden="true"></div>
   <p class="sub">One movie a night. All year. Two people, one couch, zero excuses.</p>
-  <div class="versus" id="versus"></div>
-  <div class="flex" style="justify-content:center">
-    <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
-    <span class="muted small" id="currentPlayerNote"></span>
-    <button class="btn ghost small" id="muteBtn">Sound on</button>
-  </div>
-  <p class="muted small" style="text-align:center;margin:6px 0 0">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
 </header>
 
 <nav class="tabs" id="screenNav" aria-label="Sections">
@@ -325,7 +379,7 @@ footer li{margin:4px 0}
 <section id="how-it-works">
   <h2>How this works</h2>
   <ul>
-    <li>Pick your profile at the top. Your check-ins sync live, so the other player sees them as you save them.</li>
+    <li>Pick your profile in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
     <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big Add photo and Record video buttons on Tonight open the check-in with the camera ready.</li>
     <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
     <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
@@ -1210,6 +1264,10 @@ function showScreen(name){
   for(var i = 0; i < screens.length; i++){ screens[i].classList.toggle("active", screens[i].id === "screen-" + name); }
   var tabs = document.querySelectorAll("#screenNav [data-screen]");
   for(var j = 0; j < tabs.length; j++){ tabs[j].classList.toggle("active", tabs[j].getAttribute("data-screen") === name); }
+  if(name === "diary") lsSet("cd_dot_diary", false);
+  if(name === "board") lsSet("cd_dot_board", 0);
+  closeDrawer();
+  updateDrawerDots();
 }
 var currentMonth = "dec";
 function showMonth(m){
@@ -1219,6 +1277,44 @@ function showMonth(m){
   if(j) j.classList.toggle("hidden", m !== "jan");
   var btns = document.querySelectorAll("[data-month]");
   for(var i = 0; i < btns.length; i++){ btns[i].classList.toggle("active", btns[i].getAttribute("data-month") === m); }
+}
+
+/* ---------- hamburger drawer (left) ----------
+   Dots: Tonight shows while tonight has no check-in from the current
+   player. Diary shows when the other player checks in, and clears when
+   the Diary screen opens. Scoreboard shows the point margin when the
+   lead changes hands, and clears when the Scoreboard opens. */
+var drawerOpenState = false;
+function openDrawer(){
+  var dr = $("drawer"), bd = $("drawerBackdrop"), bg = $("burgerBtn");
+  if(dr) dr.classList.add("open");
+  if(bd) bd.classList.add("open");
+  if(bg) bg.setAttribute("aria-expanded", "true");
+  drawerOpenState = true;
+  updateDrawerDots();
+}
+function closeDrawer(){
+  var dr = $("drawer"), bd = $("drawerBackdrop"), bg = $("burgerBtn");
+  if(dr) dr.classList.remove("open");
+  if(bd) bd.classList.remove("open");
+  if(bg) bg.setAttribute("aria-expanded", "false");
+  drawerOpenState = false;
+}
+function toggleDrawer(){ if(drawerOpenState) closeDrawer(); else openDrawer(); }
+function updateDrawerDots(){
+  var t = tonightSet();
+  var pid = currentPlayerId();
+  var d = t.set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var dotT = $("dotTonight");
+  if(dotT) dotT.classList.toggle("show", !d[t.day]);
+  var dotD = $("dotDiary");
+  if(dotD) dotD.classList.toggle("show", lsGet("cd_dot_diary", false) === true);
+  var badge = $("dotBoard");
+  if(badge){
+    var m = lsGet("cd_dot_board", 0) || 0;
+    badge.textContent = m > 0 ? ("+" + m) : "";
+    badge.classList.toggle("show", m > 0);
+  }
 }
 
 /* ---------- tonight view: swipe nights, flip poster to swap ---------- */
@@ -1558,6 +1654,7 @@ function syncApplyCheckins(docs){
       if(wasSettled && c.playerId !== currentPlayerId()){
         var pp = playerById(c.playerId);
         liveNote = (pp ? pp.name : c.playerId) + " just checked in to " + (c.title || "tonight's film");
+        lsSet("cd_dot_diary", true);
       }
     }
     else if(new Date(c.ts || 0) > new Date(local.ts || 0)){
@@ -2055,14 +2152,23 @@ function renderLeaderboard(){
     var s = playerStats(p.id);
     return { p:p, s:s };
   }).sort(function(a,b){ return (b.s.points - a.s.points) || (b.s.nights - a.s.nights); });
-  var html = '<tr><th>Player</th><th>Nights</th><th>Points</th><th>Avg stars</th><th>Streak</th></tr>';
+  var leaderId = (rows.length && rows[0].s.nights > 0) ? rows[0].p.id : "";
+  var prevLeader = lsGet("cd_last_leader", "");
+  if(leaderId && prevLeader && prevLeader !== leaderId){
+    var secondPts = rows.length > 1 ? rows[1].s.points : 0;
+    lsSet("cd_dot_board", rows[0].s.points - secondPts);
+  } else if(leaderId && !prevLeader){
+    lsSet("cd_dot_board", 0);
+  }
+  if(leaderId) lsSet("cd_last_leader", leaderId);
+  var html = '<thead><tr><th>Player</th><th>Nights</th><th>Points</th><th>Avg stars</th><th>Streak</th></tr></thead><tbody>';
   rows.forEach(function(r, i){
-    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td>' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + '</td>' +
-      '<td>' + r.s.nights + '</td><td>' + r.s.points + '</td>' +
-      '<td>' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starsText(Math.round(r.s.avg)) : 'n/a') + '</td>' +
-      '<td>' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
+    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player">' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + '</td>' +
+      '<td data-label="Nights">' + r.s.nights + '</td><td data-label="Points">' + r.s.points + '</td>' +
+      '<td data-label="Avg stars">' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starsText(Math.round(r.s.avg)) : 'n/a') + '</td>' +
+      '<td data-label="Streak">' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
   });
-  $("leaderboardTable").innerHTML = html;
+  $("leaderboardTable").innerHTML = html + '</tbody>';
 }
 
 /* ---------- render: December calendar ---------- */
@@ -2497,9 +2603,10 @@ function renderAll(){
   renderHub();
   renderHeadToHead();
   renderDiary();
+  updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack],[data-modal-snack]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack],[data-modal-snack],[data-goto-about]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2529,6 +2636,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-modal-snack")){ toggleModalSnack(t.getAttribute("data-modal-snack")); return; }
   if(t.hasAttribute("data-snack")){ pickSnack(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-snack")); return; }
+  if(t.hasAttribute("data-goto-about")){ showScreen("game"); var ab = $("about"); if(ab && ab.scrollIntoView) ab.scrollIntoView(); return; }
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
@@ -2659,7 +2767,7 @@ $("diaryViewer").addEventListener("change", renderDiary);
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCheckin(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -2671,6 +2779,22 @@ renderAll();
 syncInit();
 window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
+$("burgerBtn").addEventListener("click", toggleDrawer);
+$("drawerBackdrop").addEventListener("click", closeDrawer);
+$("drawerCloseBtn").addEventListener("click", closeDrawer);
+var drawerEl = $("drawer");
+if(drawerEl){
+  var drawerTouchX = null;
+  drawerEl.addEventListener("touchstart", function(e){ if(e.changedTouches && e.changedTouches[0]) drawerTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  drawerEl.addEventListener("touchend", function(e){
+    if(drawerTouchX == null) return;
+    var x = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : drawerTouchX;
+    var dx = x - drawerTouchX;
+    drawerTouchX = null;
+    if(dx < -50) closeDrawer();
+  }, { passive: true });
+}
+$("noteInput").addEventListener("focus", function(){ var n = $("noteInput"); if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" }); });
 setMuted(muted());
 showMonth("dec");
 showScreen("tonight");

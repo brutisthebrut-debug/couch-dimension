@@ -238,4 +238,40 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   Racer styling, concessions picker and Easter eggs),
   `validate-memphis.js` (DOM-stubbed smoke test for the Memphis revision).
 
+## Version 2 (December 2026, four phases, Daniel approved all of it)
+
+Data safety, every phase: the file holds code only. All progress lives in
+the cloud (Firestore check-ins, players, comments; Storage photos and
+videos). A phase never touches the Firebase project, collections, bucket,
+config, rules, storage keys, export v2, import, or the offline queue, and
+never deletes a check-in, player, comment, photo, or video. A fresh
+backup of index.html and README.md is taken before Phase 1
+(`index-pre-v2-backup.html`, `README-pre-v2-backup.md` in
+`~/workspace/christmas-movies/`), and every phase starts from the previous
+phase's verified file. Films and ratings are verified byte-identical to
+that backup after every phase.
+
+### Phase 1: mobile-first pass and left hamburger drawer (live)
+
+- The bottom tab bar is gone. One pink Memphis hamburger button, top
+  left, opens a drawer from the left with the five screens (Tonight,
+  Months, Diary, Scoreboard, The Game), About, and the Players section
+  (switch player, add a player, remove a player with the same confirm,
+  sound on/off). The drawer closes when you pick a screen, tap outside
+  it, swipe it shut, or press Escape.
+- Dots tell you where to go: Tonight shows a dot while tonight has no
+  check-in from the current player; Diary shows a dot when the other
+  player checks in; Scoreboard shows a badge with the point margin when
+  the lead changes hands. A dot clears when you open its screen.
+- Mobile fixes: the header is slimmer on phones (the burger needs the
+  room), the page no longer reserves space for the tab bar, the sticky
+  check-in button and the toast sit just above the safe area, the
+  leaderboard table stacks into labeled cards under 600px, the check-in
+  sheet fits small screens, and the note field scrolls into view above
+  the keyboard. The drawer has no slide animation under reduced motion.
+- Build: `build-v2p1.py`. Harness: `validate-v2.js` (grows one section
+  per phase; the shared guards at the end run every phase).
+  `validate-polish.js` section 7 now checks the drawer instead of the
+  tab bar, because the tab bar is gone by design.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
