@@ -574,4 +574,25 @@ This lands with the month-view work in Phase 7.
   `/tmp/trailers-all.json` (recreate if /tmp is wiped). Harness:
   `validate-v2.js` section 19.
 
+### Phase 10: coming attractions reel, guess the still, share cards on the still
+
+- Coming attractions reel: a pre-show mode on Tonight that plays the
+  trailers for the next seven nights (tonight plus six, across the Dec
+  to Jan boundary) back to back, like a cinema pre-show. Tap to start,
+  never auto-play, tap to skip to the next trailer, ends by landing on
+  Tonight. Nights with no official trailer are skipped, never faked.
+- Guess the still: one frame, name the film. Four choices per round,
+  drawn from the films already in the data. Wrong guesses just show
+  the answer with a laugh, never punishing, never a score that shames.
+  No score is kept anywhere. Uses the Phase 9 stills, so only 4 films
+  have a frame so far; the game says so plainly and rounds repeat
+  those four until the TMDB key lands. Lives on the game screen.
+- Share cards use the film still as the background: the check-in card
+  draws the film's still behind the Memphis frame (cover fit, white
+  wash, then the same yellow and white frame and text) when the
+  checked-in film is the main film and has a still. Swapped check-ins
+  and films with no still keep the plain card. A still that fails to
+  load falls back to the plain card, never a broken one.
+- Build: `build-v2p10.py`. Harness: `validate-v2.js` section 20.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

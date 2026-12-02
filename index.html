@@ -258,6 +258,13 @@ footer li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
+/* ---------- v2 phase 10: coming attractions reel, guess the still ----------
+   The reel sheet is a touch wider than the check-in sheet so the 16:9
+   trailer has room. The guess game reuses the film-still figure. */
+.reel-sheet{max-width:680px}
+.reel-sheet .trailer-frame{margin-top:10px}
+#guessBox .film-still img{max-width:100%}
+
 /* ---------- v2 phase 9: hero stills and trailer facades ----------
    The still sits under the poster on the film page. The trailer facade
    reuses the poster as its art (no new image host) with a play button
@@ -563,6 +570,11 @@ footer li{margin:4px 0}
   <p class="muted small">Every snack that rains gets collected here. Pure collection joy, no points attached. Golden stars rain on a 7-night streak, mystery masks on a Mystery reveal.</p>
   <div id="snackdexBox"></div>
 </section>
+<section>
+  <h2>Guess the still</h2>
+  <p class="muted small">One frame, name the film. Wrong guesses just show the answer. No score, no shame, just a good eye.</p>
+  <div id="guessBox"></div>
+</section>
 <section id="how-it-works">
   <h2>How this works</h2>
   <ul>
@@ -599,6 +611,8 @@ footer li{margin:4px 0}
   <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar still lists the film, so do not peek if you want the surprise. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
+  <h3>Coming attractions, Guess the still, and share cards</h3>
+  <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, like a cinema pre-show. Tap to start, tap to skip, and it ends back on Tonight. Nights with no official trailer are skipped, never faked. Guess the still lives on the game screen: one frame, four film titles, wrong guesses just show the answer. No score, no shame. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
   <h3>Push notifications</h3>
   <p>Push is per device and opt-in: tap Push in the menu on each device you want pinged. When the other player checks in while this site is open, you get a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so push cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs a small server step (a Cloud Function that watches check-ins and sends through Firebase Cloud Messaging); that step is not built yet.</p>
   <h3>Watched early and watched late</h3>
@@ -697,6 +711,12 @@ footer li{margin:4px 0}
       <button class="btn" id="premiereGoBtn">Start the month</button>
       <button class="btn ghost" id="premiereLaterBtn">Later</button>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="reelModal" role="dialog" aria-modal="true" aria-labelledby="reelTitle">
+  <div class="sheet reel-sheet">
+    <div id="reelBox"></div>
   </div>
 </div>
 
@@ -1969,6 +1989,13 @@ function wrapCanvasText(ctx, text, maxWidth){
   if(line) lines.push(line);
   return lines;
 }
+function shareStillFor(set, day, pid){
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var e = d[day];
+  if(!e || e.swapped) return null;
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  return (f && f.still) ? f.still : null;
+}
 function shareCheckinCard(set, day, pid){
   var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
   var e = d[day];
@@ -1982,30 +2009,7 @@ function shareCheckinCard(set, day, pid){
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
   if(!ctx){ toast("Sharing the card is not available in this browser."); return; }
   canvas.width = 1080; canvas.height = 1080;
-  ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, 1080, 1080);
-  ctx.fillStyle = "#ffe600"; ctx.fillRect(60, 60, 960, 960);
-  ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900);
-  ctx.fillStyle = "#141414"; ctx.textAlign = "center";
-  ctx.font = "900 52px sans-serif";
-  ctx.fillText("COUCH DIMENSION", 540, 170);
-  ctx.fillStyle = "#e10600"; ctx.font = "900 44px sans-serif";
-  ctx.fillText(label + "  -  " + (p ? p.name : ""), 540, 240);
-  ctx.fillStyle = "#141414";
-  var titleLines = wrapCanvasText(ctx, shown.title + " (" + shown.year + ")", 800);
-  ctx.font = "900 64px sans-serif";
-  var y = 340;
-  titleLines.slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 76; });
-  ctx.font = "700 72px sans-serif";
-  ctx.fillStyle = "#0057ff";
-  ctx.fillText(starsText(e.stars || 0), 540, y + 30);
-  y += 130;
-  if(e.note){
-    ctx.fillStyle = "#141414"; ctx.font = "italic 700 44px sans-serif";
-    wrapCanvasText(ctx, "\u201c" + e.note + "\u201d", 800).slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 56; });
-  }
-  ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
-  ctx.fillText("One movie a night, all year.", 540, 940);
-  if(p){ ctx.fillStyle = "#0057ff"; ctx.fillText(titleFor(pid), 540, 1000); }
+  var stillUrl = shareStillFor(set, day, pid);
   function done(blob){
     if(!blob){ toast("The card image could not be made in this browser."); return; }
     var file = null;
@@ -2020,8 +2024,58 @@ function shareCheckinCard(set, day, pid){
     setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
     toast("Card image saved. Share it wherever you like.");
   }
-  if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
-  else { toast("The card image could not be made in this browser."); }
+  function drawCard(stillImg){
+    if(stillImg){
+      try {
+        var s = Math.max(1080 / stillImg.width, 1080 / stillImg.height);
+        var w = stillImg.width * s, h = stillImg.height * s;
+        ctx.drawImage(stillImg, (1080 - w) / 2, (1080 - h) / 2, w, h);
+      } catch(err){ stillImg = null; }
+    }
+    if(stillImg){
+      ctx.fillStyle = "rgba(255,255,255,0.45)"; ctx.fillRect(0, 0, 1080, 1080);
+      ctx.globalAlpha = 0.85; ctx.fillStyle = "#ffe600"; ctx.fillRect(60, 60, 960, 960); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.92; ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900); ctx.globalAlpha = 1;
+    } else {
+      ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, 1080, 1080);
+      ctx.fillStyle = "#ffe600"; ctx.fillRect(60, 60, 960, 960);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900);
+    }
+    ctx.fillStyle = "#141414"; ctx.textAlign = "center";
+    ctx.font = "900 52px sans-serif";
+    ctx.fillText("COUCH DIMENSION", 540, 170);
+    ctx.fillStyle = "#e10600"; ctx.font = "900 44px sans-serif";
+    ctx.fillText(label + "  -  " + (p ? p.name : ""), 540, 240);
+    ctx.fillStyle = "#141414";
+    var titleLines = wrapCanvasText(ctx, shown.title + " (" + shown.year + ")", 800);
+    ctx.font = "900 64px sans-serif";
+    var y = 340;
+    titleLines.slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 76; });
+    ctx.font = "700 72px sans-serif";
+    ctx.fillStyle = "#0057ff";
+    ctx.fillText(starsText(e.stars || 0), 540, y + 30);
+    y += 130;
+    if(e.note){
+      ctx.fillStyle = "#141414"; ctx.font = "italic 700 44px sans-serif";
+      wrapCanvasText(ctx, "\u201c" + e.note + "\u201d", 800).slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, y); y += 56; });
+    }
+    ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
+    ctx.fillText("One movie a night, all year.", 540, 940);
+    if(p){ ctx.fillStyle = "#0057ff"; ctx.fillText(titleFor(pid), 540, 1000); }
+    if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+    else { toast("The card image could not be made in this browser."); }
+  }
+  if(stillUrl && typeof Image !== "undefined"){
+    var drawn = false;
+    var img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function(){ if(!drawn){ drawn = true; drawCard(img); } };
+    img.onerror = function(){ if(!drawn){ drawn = true; drawCard(null); } };
+    try { img.src = stillUrl; } catch(err){ drawCard(null); return; }
+    setTimeout(function(){ if(!drawn){ drawn = true; drawCard(null); } }, 4000);
+  } else {
+    drawCard(null);
+  }
 }
 
 /* ---------- v2 phase 5: Snackdex ----------
@@ -2912,6 +2966,130 @@ function playTrailer(set, day){
   return true;
 }
 var trailerAuto = null;
+
+/* ---------- v2 phase 10: coming attractions reel, guess the still ----------
+   The reel plays the week's trailers back to back, tap to start, tap to
+   skip, and ends by landing on Tonight. The week is tonight plus the
+   next six nights, across the Dec to Jan boundary; nights with no
+   official trailer are skipped, never faked. reelNights takes the
+   start night as arguments so the harness can pin the week; reelStart
+   calls it from tonight. Guess the still uses the Phase 9 stills: one
+   frame, four film titles, wrong guesses just show the answer. No
+   score anywhere, because a score would punish. Only 4 films have a
+   verified still so far, so rounds repeat those four frames until the
+   TMDB key lands; the game says so plainly. */
+var reelList = [], reelIdx = 0;
+function reelNights(fromSet, fromDay){
+  var list = [];
+  var set = fromSet, day = fromDay;
+  for(var i = 0; i < 7; i++){
+    var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+    if(f && f.trailer) list.push({ set: set, day: day });
+    if(set === "dec" && day === 31){ set = "jan"; day = 1; }
+    else if(set === "jan" && day === 31){ break; }
+    else { day++; }
+  }
+  return list;
+}
+function reelStart(){
+  var t = tonightSet();
+  reelList = reelNights(t.set, t.day);
+  if(!reelList.length){ toast("No trailers this week. The week has no official trailer to show."); return; }
+  reelIdx = 0;
+  renderReel();
+  var m = $("reelModal");
+  if(m && m.classList) m.classList.add("open");
+}
+function renderReel(){
+  var box = $("reelBox");
+  if(!box) return;
+  var item = reelList[reelIdx];
+  if(!item){ reelEnd(); return; }
+  var f = item.set === "jan" ? JAN_FILMS[item.day-1] : FILMS[item.day-1];
+  var last = reelIdx === reelList.length - 1;
+  box.innerHTML = '<h2>Coming attractions</h2>' +
+    '<p class="muted">Trailer ' + (reelIdx + 1) + ' of ' + reelList.length + ' this week. Tap to watch, tap to skip.</p>' +
+    '<p class="hero-title" style="font-size:1.2rem">' + esc(f.title) + ' (' + f.year + ')</p>' +
+    '<p class="muted small">' + (item.set === "jan" ? "Jan " : "Dec ") + item.day + ' &middot; Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</p>' +
+    '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + f.trailer + '?autoplay=1&rel=0" title="Official trailer for ' + esc(f.title) + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
+    '<div class="actions" style="margin-top:12px"><button class="btn" data-reel-skip>' + (last ? 'That is the week' : 'Skip to the next trailer') + '</button><button class="btn ghost" data-reel-end>Back to Tonight</button></div>';
+}
+function reelSkip(){
+  reelIdx++;
+  if(reelIdx >= reelList.length){ reelEnd(); return; }
+  renderReel();
+}
+function reelEnd(){
+  var m = $("reelModal");
+  if(m && m.classList) m.classList.remove("open");
+  reelList = []; reelIdx = 0;
+  showScreen("tonight");
+  renderTonight();
+}
+var guessRound = null, guessResult = null;
+function stillFilms(){
+  var out = [];
+  FILMS.forEach(function(f){ if(f.still) out.push({ set:"dec", day:f.day }); });
+  JAN_FILMS.forEach(function(f){ if(f.still) out.push({ set:"jan", day:f.day }); });
+  return out;
+}
+function guessNewRound(){
+  var stills = stillFilms();
+  if(!stills.length) return null;
+  var pick = stills[Math.floor(Math.random() * stills.length)];
+  var f = pick.set === "jan" ? JAN_FILMS[pick.day-1] : FILMS[pick.day-1];
+  var all = FILMS.concat(JAN_FILMS);
+  var distract = [];
+  while(distract.length < 3){
+    var c = all[Math.floor(Math.random() * all.length)];
+    if(c.title !== f.title && distract.indexOf(c.title) < 0) distract.push(c.title);
+  }
+  var choices = distract.concat([f.title]);
+  for(var i = choices.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = choices[i]; choices[i] = choices[j]; choices[j] = tmp;
+  }
+  guessRound = { set: pick.set, day: pick.day, title: f.title, year: f.year, still: f.still, choices: choices };
+  guessResult = null;
+  return guessRound;
+}
+function guessHtml(r){
+  if(!r) return '<p class="muted">No stills yet. The frames land when the TMDB key does.</p>';
+  var html = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="Name this film from one frame" loading="lazy"></figure>' +
+    '<p><b>One frame. Name the film.</b></p><div class="actions" style="flex-direction:column;align-items:stretch">';
+  r.choices.forEach(function(c){
+    html += '<button type="button" class="btn ghost" data-guess-pick="' + esc(c) + '">' + esc(c) + '</button>';
+  });
+  return html + '</div>';
+}
+function guessPick(title){
+  if(!guessRound) return null;
+  var right = title === guessRound.title;
+  guessResult = { title: title, right: right };
+  if(right){ emojiBurst(filmEmojis(guessRound.set, guessRound.day, false)); sfx("sparkle"); }
+  renderGuess();
+  return right;
+}
+function renderGuess(){
+  var box = $("guessBox");
+  if(!box) return;
+  var stills = stillFilms();
+  if(!stills.length){ box.innerHTML = '<p class="muted">No stills yet. The frames land when the TMDB key does.</p>'; return; }
+  if(!guessRound){
+    box.innerHTML = '<p>' + stills.length + ' frame' + (stills.length === 1 ? '' : 's') + ' so far, more coming when the TMDB key lands. One frame, four titles, no score, no shame.</p><div class="actions"><button type="button" class="btn" data-guess-start>Start a round</button></div>';
+    return;
+  }
+  if(guessResult){
+    var r = guessRound;
+    box.innerHTML = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="A still from ' + esc(r.title) + '" loading="lazy"></figure>' +
+      (guessResult.right
+        ? '<p><b>You got it.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Sharp eye.</p>'
+        : '<p><b>Close.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Good guess though.</p>') +
+      '<div class="actions"><button type="button" class="btn" data-guess-again>Another round</button><button type="button" class="btn ghost small" data-film="' + r.set + '-' + r.day + '">Film page</button></div>';
+    return;
+  }
+  box.innerHTML = guessHtml(guessRound);
+}
 
 /* ---------- hamburger drawer (left) ----------
    Dots: Tonight shows while tonight has no check-in from the current
@@ -3866,7 +4044,7 @@ function renderTonight(){
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost small" data-trailer-btn="' + v.set + '-' + v.day + '">&#9654; Watch the trailer</button>' : '') + '<button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost small" data-trailer-btn="' + v.set + '-' + v.day + '">&#9654; Watch the trailer</button>' : '') + '<button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button><button class="btn ghost small" data-reel-start>&#127916; Coming attractions</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
@@ -4620,6 +4798,7 @@ function renderAll(){
   renderHeadToHead();
   renderBoardExtras();
   renderSnackdex();
+  renderGuess();
   renderAwards();
   renderDiary();
   renderRewindStrips();
@@ -4627,7 +4806,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -4679,6 +4858,12 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-trailer-play")){ playTrailer(filmSet, filmDay); return; }
   if(t.hasAttribute("data-trailer-btn")){ var tb = t.getAttribute("data-trailer-btn").split("-"); trailerAuto = { set: tb[0], day: Number(tb[1]) }; openFilm(tb[0], Number(tb[1])); return; }
+  if(t.hasAttribute("data-reel-start")){ reelStart(); return; }
+  if(t.hasAttribute("data-reel-skip")){ reelSkip(); return; }
+  if(t.hasAttribute("data-reel-end")){ reelEnd(); return; }
+  if(t.hasAttribute("data-guess-start")){ guessNewRound(); renderGuess(); return; }
+  if(t.hasAttribute("data-guess-again")){ guessNewRound(); renderGuess(); return; }
+  if(t.hasAttribute("data-guess-pick")){ guessPick(t.getAttribute("data-guess-pick") || ""); return; }
   if(t.hasAttribute("data-channel-surf")){ channelSurf(); return; }
   if(t.hasAttribute("data-mood")){ setMonthsMood(t.getAttribute("data-mood") || ""); return; }
   if(t.hasAttribute("data-rewind-go")){ rewindGo(t.getAttribute("data-rewind-go") || "Hub"); return; }
