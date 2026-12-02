@@ -481,4 +481,36 @@ This lands with the month-view work in Phase 7.
   `validate-v2.js` section 16, plus a check that all 62 alternates
   carry a stream string.
 
+### Phase 7: per-movie pages, emoji sets, month themes (live)
+
+- Per-movie detail pages: every one of the 62 films has its own view
+  in the same file. Big poster, ratings, commentary (note plus vibe
+  line), the alternate with its own emoji set and stream, the trivia
+  card, and that film's diary entries for both players (checkmarks
+  plus reactions). Deep links `#/film/dec-5` and `#/film/jan-12`
+  point at them; the back button returns to where you came from.
+  Film page buttons sit on Tonight, every calendar card, every Diary
+  entry, and every live hub card.
+- Emoji sets: 3 to 5 emojis per film, 2 to 3 per alternate, in the
+  film data, each set fitted to its film. They rain through the #fx
+  layer on film page open and on check-in, burst on poster tap and
+  on flip. Reduced motion respected.
+- Dumb features: every film page has one tappable trick tied to its
+  genre (lights out for horror, sing along for musicals, boom for
+  action, beam me up for sci-fi, kiss for romance, laugh track for
+  comedy, shhh for crime and thrillers, yeehaw for westerns, sparkle
+  for animated and fantasy, grown-ups only for erotic drama, tissues
+  for drama). Every month page has a month toy button that does one
+  goofy thing for the current month.
+- Month themes: every month view gets its own visual theme matching
+  its month theme, under the brand rule above. June is Pride Month
+  now (theme and anchor changed, Moonlight 2016, poster HEAD-checked
+  200 on Dec 2, 2026). October goes dark with fog and bats, animated
+  unless motion is reduced. Hub cards carry their theme class too.
+  Themes activate on the months screen as each month goes live.
+- Parked, not built: the poster at the very top of Tonight with no
+  scroll. Daniel asked for everything else first; it is recorded in
+  the plan file and stays parked until he says so.
+- Build: `build-v2p7.py`. Harness: `validate-v2.js` section 17.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
