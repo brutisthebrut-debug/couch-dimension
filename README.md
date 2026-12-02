@@ -7,12 +7,12 @@ Live: https://brutisthebrut-debug.github.io/couch-dimension/
 
 ## What is on the page
 
-Screens, not one long scroll. A fixed tab bar sits at the bottom of the
-screen, within thumb reach, with five destinations: Tonight, Months,
-Diary, Scoreboard, The Game. Buttons, tabs, chips, and check-in controls
-are at least 44px tall, text stays readable at phone width, safe-area
-insets keep content clear of notches and home indicators, and the page
-never scrolls sideways at 390px wide.
+Screens, not one long scroll. A pink Memphis hamburger button, top left,
+opens a drawer with the five destinations: Tonight, Months, Diary,
+Scoreboard, The Game, plus About and the Players section. Buttons, chips,
+and check-in controls are at least 44px tall, text stays readable at
+phone width, safe-area insets keep content clear of notches and home
+indicators, and the page never scrolls sideways at 390px wide.
 
 - **Tonight.** Opens on tonight's film automatically: Dec 1 shows Dec 1,
   January dates show the January film, other dates show the year hub. Swipe
@@ -21,12 +21,25 @@ never scrolls sideways at 390px wide.
   player's name a checkmark shows whether they watched the main film or the
   alternate. Tap the alternate to flip the poster over with a 3D flip: the
   flip is the swap, and swapping still counts as the night.
-- **Months.** A month switcher: December 2026 and January 2027 live, each a
-  31-card grid with posters, ratings, checkmarks, and check-in. Below the
-  grids, the year hub: one poster-forward card per month, every month a
-  daily run like December (however many days are in the month, that is how
-  many movies you watch that month). February through November land the
-  month before, with streaming verified the month before.
+- **Months.** The year hub sits on top: one poster-forward card per
+  month, all twelve months of 2027, each with its theme. December
+  (Christmas) and January (Bleak and Weird) are live; the other months
+  carry weird themes (Cursed Objects, Liars Cheats and Humbugs, Dream
+  Logic, Hot Sweaty and Slightly Doomed, Shark Week But Make It Cinema,
+  The Last Summer Ever, Detention Forever, Found Family But Make It
+  Weird) as labels only, with no film lists invented, and each lands
+  the month before with streaming verified the month before. Below the
+  hub, a month strip with all twelve months plus prev/next buttons
+  switches months in one tap; tapping a future month says when it
+  lands instead of switching. Each live month is a 31-card grid with
+  posters, ratings, checkmarks, and check-in, with a row of day
+  buttons above it that jumps straight to any night.
+- **Tonight, direct links.** Every night has a link (`#/dec-5`,
+  `#/jan-12`). Opening one jumps straight to that night, beating
+  today's date. A Share this night button on Tonight and on every
+  calendar card copies the night's link, so one player can send the
+  other straight to the film. The back button works: it returns to
+  the night you came from.
 - **Diary.** Every check-in, stars, notes, and photo/video reactions, with
   quick emoji reactions on each one.
 - **Scoreboard.** Leaderboard (nights, points, average stars, streak; 10
@@ -70,13 +83,15 @@ never scrolls sideways at 390px wide.
   Add photo and Record video, open the check-in sheet with the media
   section at the top and highlighted, so the upload controls are
   impossible to miss.
-- **Concessions.** On Tonight, a small concessions row lets each player
-  pick their snack for the night: popcorn, candy, or a drink. The pick
-  saves with the check-in as a `snack` field, syncs live, shows next to
-  your checkmark, and rides along in the diary export. You can change it
-  before you check in; once checked in it sticks, and Edit check-in can
-  change it. Tapping the popcorn sets off a tiny popcorn burst, and
-  tapping the drink three times earns a refill.
+- **Snack rain.** The concession stand is gone. Nobody picks a snack
+  any more, and new check-ins carry no snack field. Instead, snacks
+  rain from the sky: popcorn, candy, drink, film reel, and star emojis
+  fall through the screen when anyone checks in (bigger on a 7-night
+  streak) and on demand from a Snack attack button on Tonight. It is
+  joy only, no data and no points; the count lives in this browser
+  only. Old check-ins that already had a snack keep showing their
+  snack pill next to the checkmark and in the Diary, and editing one
+  keeps its snack.
 - **Sparkle.** When the other player checks in, a small toast says so
   ("Keller just checked in to Die Hard") and fades on its own. A flame
   shows your current streak on Tonight and on the Scoreboard, and seven
@@ -108,9 +123,8 @@ Stalker) the card says "No score". Nothing else is invented.
 
 ## Check-in
 
-Stars, one line (140 characters max), a snack pick (popcorn, candy, or a
-drink, from the concessions row on Tonight or in the check-in sheet), and
-a photo or video reaction if you want the proof to stick. The media section inside the check-in sheet is
+Stars, one line (140 characters max), and a photo or video reaction if
+you want the proof to stick. The media section inside the check-in sheet is
 big and visual: a large Add photo button and a large Record video button
 with camera icons, a clear label, and a preview area. Photo and video
 reactions upload to Firebase Storage (`reactions/{playerId}/{set}/{day}/{tsMillis}.jpg` for photos,
@@ -119,7 +133,8 @@ reactions upload to Firebase Storage (`reactions/{playerId}/{set}/{day}/{tsMilli
 device. A copy also stays in this browser (IndexedDB) as the offline
 fallback, and a failed upload is queued and retried when you are back
 online. Reactions are not included in the diary export file, which
-carries stars, notes, timestamps, swaps, and snack picks.
+carries stars, notes, timestamps, and swaps; older check-ins keep their
+snack field in the export, new ones have none.
 
 ## What was cut
 
@@ -140,7 +155,8 @@ page loads the Firebase app, Firestore, and Storage compat libraries
 (v10) from Google's CDN. One document per check-in in the `checkins`
 collection, id `{playerId}__{set}__{day}` (set is `dec`, `jan`, or a month
 id), fields playerId, set, day, title, year, stars, note, swapped, ts,
-photoUrl, videoUrl, snack. A `players` collection holds one document per player
+photoUrl, videoUrl (and snack on older check-ins only, from the retired
+concession stand). A `players` collection holds one document per player
 id with a name. A `comments` collection holds one document per comment,
 fields playerId, set, day, text, ts; live listeners show both players'
 comments as they post. Quick reactions live on the check-in document as
@@ -236,7 +252,11 @@ keeps only a one-line credit. The notes below are the same ones on the page.
   roster sync fixes), `validate-sparkle.js` (DOM-stubbed smoke test for the
   sparkle layer), `build-memphis.py` (footer to About, Memphis and Speed
   Racer styling, concessions picker and Easter eggs),
-  `validate-memphis.js` (DOM-stubbed smoke test for the Memphis revision).
+  `validate-memphis.js` (DOM-stubbed smoke test for the Memphis revision;
+  its concessions sections were rewritten in v2 phase 2, when the
+  concession stand was retired: they now assert no picker anywhere, no
+  snack field on new check-ins, old snack fields still syncing and
+  rendering, and snack rain firing and respecting reduced motion).
 
 ## Version 2 (December 2026, four phases, Daniel approved all of it)
 
@@ -273,5 +293,38 @@ that backup after every phase.
   per phase; the shared guards at the end run every phase).
   `validate-polish.js` section 7 now checks the drawer instead of the
   tab bar, because the tab bar is gone by design.
+
+### Phase 2: snack rain, deep links, night picker, year hub (live)
+
+- The concession stand is gone. No snack picker on Tonight or in the
+  check-in sheet, and new check-ins carry no snack field. Old
+  check-ins keep theirs: the pill still renders next to the checkmark
+  and in the Diary, the field still syncs down from the cloud, and
+  editing an old check-in keeps its snack.
+- Snack rain replaces it: popcorn, candy, drink, film reel, and star
+  emojis fall from the sky when anyone checks in (bigger on a
+  7-night streak) and on demand from a Snack attack button on Tonight.
+  Joy only, no data and no points; the count lives in this browser
+  only, per month. Reduced motion skips the fall with a short note.
+- Deep links: every night has a link (`#/dec-5`, `#/jan-12`). Opening
+  one jumps straight to that night, beating today's date. Share this
+  night buttons on Tonight and on every calendar card copy the link.
+  In-app moves keep the address bar current, and the back button
+  returns to the night you came from.
+- Night picker: a row of day buttons above each month grid jumps
+  straight to any night, with done nights and tonight marked.
+- Year hub rebuilt: it sits at the top of the Months screen, all
+  twelve months poster-forward. February keeps Romance, October keeps
+  the horror marathon. The other months carry weird themes (Cursed
+  Objects, Liars Cheats and Humbugs, Dream Logic, Hot Sweaty and
+  Slightly Doomed, Shark Week But Make It Cinema, The Last Summer
+  Ever, Detention Forever, Found Family But Make It Weird) as labels
+  only, with no film lists or streaming invented, and each lands the
+  month before. A month strip with all twelve months plus prev/next
+  buttons switches months in one tap; tapping a future month says
+  when it lands instead of switching.
+- Build: `build-v2p2.py`. Harness: `validate-v2.js` sections 9 and 10
+  (snack rain, deep links, year hub). `validate-memphis.js` sections
+  4 to 8 were rewritten for the retired concession stand.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

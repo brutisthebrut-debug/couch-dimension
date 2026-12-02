@@ -137,9 +137,6 @@ footer li{margin:4px 0}
 .flip-back{position:absolute;inset:0;transform:rotateY(180deg)}
 .flip-cap{text-align:center;font-weight:800;margin:8px 0 0}
 .flip-hint{text-align:center}
-.month-switch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 2px}
-.month-switch button{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 18px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px}
-.month-switch button.active{background:var(--blue);color:#fff}
 .reactions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .react-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.95rem;cursor:pointer;font-weight:700;min-height:44px}
 .react-btn.on{background:var(--yellow)}
@@ -234,15 +231,20 @@ footer li{margin:4px 0}
   #leaderboardTable td:first-child::before{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .drawer{transition:none} }
-/* ---------- concessions: snack picker on Tonight ---------- */
-.snack-row{margin:12px 0 4px}
-.snack-label{font-weight:800;margin:0 0 6px}
-.snack-btns{display:flex;gap:8px;flex-wrap:wrap}
-.snack-btn{border:3px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:1rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px}
-.snack-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.snack-btn.on{background:var(--red);color:#fff}
-.snack-btn:disabled{opacity:.6;cursor:default}
-.snack-btn.on:disabled{opacity:1}
+/* ---------- v2 phase 2: snack rain, month strip, night picker ---------- */
+.fx-bit.fx-fall{width:auto;height:auto;background:transparent;font-size:1.6rem;line-height:1;left:var(--x,50%);top:-8%;animation:fx-fall 2.8s ease-in forwards}
+@keyframes fx-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(112vh) rotate(var(--rot,200deg));opacity:.85}}
+.month-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.month-strip::-webkit-scrollbar{display:none}
+.month-strip button{flex:none;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px;font-family:inherit}
+.month-strip button.active{background:var(--blue);color:#fff}
+.month-strip button.soon{opacity:.75}
+.month-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px}
+.night-picker{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.night-picker button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:40px;min-height:40px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
+.night-picker button.done{background:var(--green);color:#fff}
+.night-picker button.today{border-color:var(--red);background:var(--yellow)}
+@media (prefers-reduced-motion: reduce){ .fx-bit.fx-fall{animation:none} }
 .fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 </style>
 
@@ -305,24 +307,27 @@ footer li{margin:4px 0}
 </div>
 
 <div class="screen" id="screen-months">
-<div class="month-switch" role="group" aria-label="Month">
-  <button data-month="dec" class="active">December 2026</button>
-  <button data-month="jan">January 2027</button>
+<section id="yearSection">
+  <h2>The year ahead</h2>
+  <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
+  <div class="hub-grid" id="yearHub"></div>
+</section>
+<div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
+<div class="month-nav">
+  <button class="btn ghost small" data-month-step="-1" aria-label="Previous month">&#9664; Prev month</button>
+  <button class="btn ghost small" data-month-step="1" aria-label="Next month">Next month &#9654;</button>
 </div>
 <section id="decemberSection">
   <h2>The 31 nights</h2>
   <p class="muted">Tap a night to check in. Streaming was checked Nov 30, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
+  <div class="night-picker" id="pickerDec"></div>
   <div class="grid" id="calendarGrid"></div>
 </section>
 <section id="januarySection" class="hidden">
   <h2>January nights: Bleak and Weird</h2>
   <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming is not listed for January nights on this page.</p>
+  <div class="night-picker" id="pickerJan"></div>
   <div class="grid" id="januaryGrid"></div>
-</section>
-<section id="yearSection">
-  <h2>The year ahead</h2>
-  <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
-  <div class="hub-grid" id="yearHub"></div>
 </section>
 </div>
 
@@ -421,9 +426,6 @@ footer li{margin:4px 0}
     <div class="stars" id="starRow"></div>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
-    <label>Concessions</label>
-    <div class="snack-btns" id="modalSnackRow"></div>
-    <p class="muted small">Pick your snack for the night. It saves with your check-in.</p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
@@ -960,15 +962,15 @@ var HUB = [
   { id:"dec", label:"December 2026", theme:"Christmas", days:31, anchor:{title:"It's a Wonderful Life", year:1946}, live:true, link:"#decemberSection" },
   { id:"jan", label:"January 2027", theme:"Bleak and Weird", days:31, anchor:{title:"The Thing", year:1982}, live:true, link:"#januarySection" },
   { id:"feb", label:"February 2027", theme:"Romance", days:28, anchor:{title:"Moonstruck", year:1987}, live:false, lands:"January 2027" },
-  { id:"mar", label:"March 2027", theme:"Heist and caper", days:31, anchor:{title:"Ocean's Eleven", year:2001}, live:false, lands:"February 2027" },
-  { id:"apr", label:"April 2027", theme:"April Fools comedy", days:30, anchor:{title:"Groundhog Day", year:1993}, live:false, lands:"March 2027" },
-  { id:"may", label:"May 2027", theme:"Space and wonder", days:31, anchor:{title:"Star Wars", year:1977}, live:false, lands:"April 2027" },
-  { id:"jun", label:"June 2027", theme:"Road trip", days:30, anchor:{title:"Thelma & Louise", year:1991}, live:false, lands:"May 2027" },
-  { id:"jul", label:"July 2027", theme:"Summer action", days:31, anchor:{title:"Jaws", year:1975}, live:false, lands:"June 2027" },
-  { id:"aug", label:"August 2027", theme:"Endless summer", days:31, anchor:{title:"Stand by Me", year:1986}, live:false, lands:"July 2027" },
-  { id:"sep", label:"September 2027", theme:"Back to school", days:30, anchor:{title:"Dead Poets Society", year:1989}, live:false, lands:"August 2027" },
+  { id:"mar", label:"March 2027", theme:"Cursed Objects", days:31, anchor:{title:"Gremlins", year:1984}, live:false, lands:"February 2027" },
+  { id:"apr", label:"April 2027", theme:"Liars, Cheats, and Humbugs", days:30, anchor:{title:"Scrooged", year:1988}, live:false, lands:"March 2027" },
+  { id:"may", label:"May 2027", theme:"Dream Logic", days:31, anchor:{title:"Edward Scissorhands", year:1990}, live:false, lands:"April 2027" },
+  { id:"jun", label:"June 2027", theme:"Hot, Sweaty, and Slightly Doomed", days:30, anchor:{title:"Thelma & Louise", year:1991}, live:false, lands:"May 2027" },
+  { id:"jul", label:"July 2027", theme:"Shark Week, But Make It Cinema", days:31, anchor:{title:"Jaws", year:1975}, live:false, lands:"June 2027" },
+  { id:"aug", label:"August 2027", theme:"The Last Summer Ever", days:31, anchor:{title:"Stand by Me", year:1986}, live:false, lands:"July 2027" },
+  { id:"sep", label:"September 2027", theme:"Detention Forever", days:30, anchor:{title:"Dead Poets Society", year:1989}, live:false, lands:"August 2027" },
   { id:"oct", label:"October 2027", theme:"Horror marathon", days:31, anchor:{title:"Halloween", year:1978}, live:false, lands:"September 2027" },
-  { id:"nov", label:"November 2027", theme:"Found family", days:30, anchor:{title:"Planes, Trains and Automobiles", year:1987}, live:false, lands:"October 2027" }
+  { id:"nov", label:"November 2027", theme:"Found Family, But Make It Weird", days:30, anchor:{title:"Tokyo Godfathers", year:2003}, live:false, lands:"October 2027" }
 ];
 
 var RATINGS = {"dec":[{"day":1,"imdb":8.6,"lb":4.4,"meta":89,"rt":94,"rta":95},{"day":2,"imdb":8.2,"lb":4.1,"meta":72,"rt":94,"rta":94},{"day":3,"imdb":7.8,"lb":4.0,"meta":64,"rt":79,"rta":86},{"day":4,"imdb":7.3,"lb":3.6,"meta":70,"rt":87,"rta":78},{"day":5,"imdb":7.1,"lb":3.4,"meta":66,"rt":85,"rta":79},{"day":6,"imdb":8.2,"lb":4.2,"meta":65,"rt":95,"rta":96},{"day":7,"imdb":7.9,"lb":3.6,"meta":77,"rt":87,"rta":89},{"day":8,"imdb":7.1,"lb":3.8,"meta":65,"rt":74,"rta":76},{"day":9,"imdb":7.5,"lb":3.5,"meta":55,"rt":65,"rta":72},{"day":10,"imdb":7.9,"lb":4.0,"meta":82,"rt":95,"rta":91},{"day":11,"imdb":7.5,"lb":3.5,"meta":49,"rt":72,"rta":86},{"day":12,"imdb":7.3,"lb":4.0,"meta":94,"rt":94,"rta":75},{"day":13,"imdb":7.8,"lb":3.9,"meta":63,"rt":66,"rta":80},{"day":14,"imdb":6.2,"lb":2.9,"meta":49,"rt":66,"rta":52},{"day":15,"imdb":7.8,"lb":3.9,"meta":74,"rt":93,"rta":91},{"day":16,"imdb":6.9,"lb":3.3,"meta":38,"rt":75,"rta":71},{"day":17,"imdb":8.0,"lb":4.2,"meta":96,"rt":99,"rta":91},{"day":18,"imdb":7.1,"lb":3.8,"meta":68,"rt":82,"rta":73},{"day":19,"imdb":6.6,"lb":3.1,"meta":69,"rt":82,"rta":72},{"day":20,"imdb":7.0,"lb":3.6,"meta":52,"rt":51,"rta":80},{"day":21,"imdb":7.8,"lb":4.3,"meta":75,"rt":92,"rta":91},{"day":22,"imdb":7.6,"lb":3.7,"meta":56,"rt":76,"rta":89},{"day":23,"imdb":7.9,"lb":3.8,"meta":88,"rt":96,"rta":87},{"day":24,"imdb":8.1,"lb":3.8,"meta":null,"rt":91,"rta":89},{"day":25,"imdb":6.6,"lb":3.3,"meta":57,"rt":74,"rta":66},{"day":26,"imdb":7.1,"lb":3.9,"meta":86,"rt":96,"rta":76},{"day":27,"imdb":6.7,"lb":3.0,"meta":55,"rt":74,"rta":88},{"day":28,"imdb":7.5,"lb":3.6,"meta":69,"rt":86,"rta":85},{"day":29,"imdb":6.2,"lb":2.8,"meta":49,"rt":70,"rta":66},{"day":30,"imdb":7.5,"lb":4.0,"meta":69,"rt":79,"rta":74},{"day":31,"imdb":7.7,"lb":4.1,"meta":76,"rt":90,"rta":89}],"jan":[{"day":1,"imdb":8.2,"lb":4.4,"meta":57,"rt":82,"rta":92},{"day":2,"imdb":8.1,"lb":4.2,"meta":85,"rt":94,"rta":93},{"day":3,"imdb":8.4,"lb":4.3,"meta":66,"rt":83,"rta":93},{"day":4,"imdb":7.1,"lb":3.8,"meta":90,"rt":94,"rta":76},{"day":5,"imdb":7.9,"lb":4.2,"meta":82,"rt":98,"rta":90},{"day":6,"imdb":7.0,"lb":3.9,"meta":83,"rt":91,"rta":72},{"day":7,"imdb":7.3,"lb":3.8,"meta":72,"rt":85,"rta":79},{"day":8,"imdb":7.3,"lb":4.1,"meta":75,"rt":85,"rta":82},{"day":9,"imdb":7.3,"lb":4.0,"meta":null,"rt":89,"rta":83},{"day":10,"imdb":8.1,"lb":4.4,"meta":86,"rt":91,"rta":93},{"day":11,"imdb":8.0,"lb":4.4,"meta":null,"rt":100,"rta":92},{"day":12,"imdb":6.3,"lb":3.8,"meta":78,"rt":84,"rta":55},{"day":13,"imdb":6.9,"lb":3.7,"meta":61,"rt":71,"rta":64},{"day":14,"imdb":7.2,"lb":3.7,"meta":65,"rt":89,"rta":81},{"day":15,"imdb":7.0,"lb":3.8,"meta":77,"rt":79,"rta":63},{"day":16,"imdb":7.1,"lb":3.9,"meta":82,"rt":87,"rta":66},{"day":17,"imdb":6.6,"lb":3.5,"meta":75,"rt":68,"rta":51},{"day":18,"imdb":6.2,"lb":3.3,"meta":78,"rt":88,"rta":44},{"day":19,"imdb":6.8,"lb":3.8,"meta":79,"rt":88,"rta":66},{"day":20,"imdb":7.5,"lb":4.1,"meta":67,"rt":69,"rta":69},{"day":21,"imdb":6.6,"lb":3.6,"meta":78,"rt":82,"rta":50},{"day":22,"imdb":7.5,"lb":4.0,"meta":87,"rt":96,"rta":75},{"day":23,"imdb":6.9,"lb":3.6,"meta":46,"rt":52,"rta":77},{"day":24,"imdb":7.0,"lb":3.7,"meta":75,"rt":97,"rta":77},{"day":25,"imdb":7.7,"lb":4.0,"meta":73,"rt":87,"rta":90},{"day":26,"imdb":8.1,"lb":4.2,"meta":70,"rt":81,"rta":87},{"day":27,"imdb":8.0,"lb":3.9,"meta":76,"rt":78,"rta":84},{"day":28,"imdb":7.4,"lb":4.1,"meta":83,"rt":90,"rta":67},{"day":29,"imdb":6.5,"lb":3.6,"meta":75,"rt":86,"rta":64},{"day":30,"imdb":7.1,"lb":3.9,"meta":80,"rt":80,"rta":67},{"day":31,"imdb":6.8,"lb":3.9,"meta":84,"rt":91,"rta":65}]};
@@ -1020,98 +1022,59 @@ function checkmarksHtml(set, day){
   return html + '</div>';
 }
 
-/* ---------- concessions: popcorn, candy, or a drink for the night ----------
-   The pick lives on the check-in document as a "snack" field and syncs
-   live like the rest of the check-in. Before a check-in it is a draft
-   (this session only); saving the check-in writes it onto the entry, and
-   after that the Tonight row shows it locked. Edit the check-in to
-   change it. */
+/* ---------- snack rain: popcorn, candy, drinks, and film reels fall
+   from the sky ----------
+   The concession stand is gone. Nobody picks a snack any more, and new
+   check-ins carry no snack field. Old check-ins keep theirs: snackPill
+   still renders them next to checkmarks and in the Diary, and editing an
+   old check-in keeps its snack. Snack rain is joy only, no data: it falls
+   on check-in (bigger on a 7-night streak) and on demand from the Snack
+   attack button. The count lives in localStorage only, per month. */
 var SNACKS = {
   popcorn: { label: "Popcorn", icon: "\ud83c\udf7f" },
   candy: { label: "Candy", icon: "\ud83c\udf6c" },
   drink: { label: "A drink", icon: "\ud83e\udd64" }
 };
-var snackDraft = {};
-var drinkTaps = {};
-function snackKey(pid, set, day){ return pid + ":" + set + "-" + day; }
-function snackFor(pid, set, day){
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
-  var e = d[day];
-  if(e && e.snack) return e.snack;
-  return snackDraft[snackKey(pid, set, day)] || "";
-}
 function snackPill(snack){
   var s = SNACKS[snack];
   if(!s) return "";
   return '<span class="pill">' + s.icon + ' ' + s.label + '</span>';
 }
-function snackButtonsHtml(set, day){
-  var pid = currentPlayerId();
-  var cur = snackFor(pid, set, day);
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
-  var locked = !!d[day];
-  var html = '<div class="snack-btns">';
-  ["popcorn", "candy", "drink"].forEach(function(k){
-    html += '<button type="button" class="snack-btn' + (cur === k ? ' on' : '') + '" data-snack="' + k + '" data-set="' + set + '" data-day="' + day + '" aria-label="' + SNACKS[k].label + '"' + (locked ? ' disabled' : '') + '>' + SNACKS[k].icon + ' ' + SNACKS[k].label + '</button>';
-  });
-  return html + '</div>';
+var SNACK_RAIN_BITS = ["\ud83c\udf7f", "\ud83c\udf6c", "\ud83e\udd64", "\ud83c\udfac", "\u2b50"];
+function snackRainCountKey(){
+  var n = new Date();
+  return "cd_snack_rain_" + n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0");
 }
-function popcornBurst(){
-  if(!motionOK()) return;
+function snackRainCount(){
+  var total = lsGet("cd_snack_rain", 0) || 0;
+  var month = lsGet(snackRainCountKey(), 0) || 0;
+  return { total: total, month: month };
+}
+function snackRain(n){
+  var count = n || 12;
+  try {
+    lsSet("cd_snack_rain", (lsGet("cd_snack_rain", 0) || 0) + count);
+    var mk = snackRainCountKey();
+    lsSet(mk, (lsGet(mk, 0) || 0) + count);
+  } catch(e){}
+  if(!motionOK()){ toast("Snacks rained. Motion is reduced on this device, so they fell quietly."); return; }
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
-    for(var i = 0; i < 10; i++){
+    for(var i = 0; i < count; i++){
       var b = document.createElement("span");
-      b.className = "fx-bit fx-pop";
-      b.textContent = "\ud83c\udf7f";
-      var ang = (Math.PI * 2 * i) / 10 + Math.random() * 0.5;
-      var dist = 60 + Math.random() * 100;
+      b.className = "fx-bit fx-fall";
+      b.textContent = SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length];
       if(b.style.setProperty){
-        b.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
-        b.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 50) + "px");
+        b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
+        b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       }
       box.appendChild(b);
     }
-    setTimeout(function(){ box.innerHTML = ""; }, 1100);
+    setTimeout(function(){ box.innerHTML = ""; }, 4200);
   } catch(e){}
-}
-function pickSnack(set, day, snack){
-  var pid = currentPlayerId();
-  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
-  if(d[day]){
-    toast("Your snack is set with this check-in. Open Edit check-in to change it.");
-    return;
-  }
-  var k = snackKey(pid, set, day);
-  if(snack === "drink"){
-    drinkTaps[k] = (drinkTaps[k] || 0) + 1;
-    if(drinkTaps[k] >= 3){ drinkTaps[k] = 0; toast("Refill! The drink is bottomless here."); }
-  }
-  if(snackDraft[k] === snack) delete snackDraft[k];
-  else {
-    snackDraft[k] = snack;
-    if(snack === "popcorn") popcornBurst();
-  }
-  sfx("pop");
   buzz(12);
-  renderTonight();
-}
-function toggleModalSnack(k){
-  checkinSnack = (checkinSnack === k) ? "" : k;
-  if(!checkinSnack) delete snackDraft[snackKey(currentPlayerId(), checkinSet, checkinDay)];
-  if(k === "popcorn" && checkinSnack) popcornBurst();
-  renderModalSnacks();
-}
-function renderModalSnacks(){
-  var row = $("modalSnackRow");
-  if(!row) return;
-  var html = "";
-  ["popcorn", "candy", "drink"].forEach(function(k){
-    html += '<button type="button" class="snack-btn' + (checkinSnack === k ? ' on' : '') + '" data-modal-snack="' + k + '" aria-label="' + SNACKS[k].label + '">' + SNACKS[k].icon + ' ' + SNACKS[k].label + '</button>';
-  });
-  row.innerHTML = html;
 }
 
 /* ---------- Save and Share for photo and video reactions ---------- */
@@ -1270,13 +1233,49 @@ function showScreen(name){
   updateDrawerDots();
 }
 var currentMonth = "dec";
+var LIVE_MONTHS = ["dec", "jan"];
+function monthById(id){ var found = null; HUB.forEach(function(m){ if(m.id === id) found = m; }); return found; }
 function showMonth(m){
+  var hub = monthById(m);
+  if(hub && !hub.live){ toast(hub.label + " lands in " + hub.lands + ". Theme: " + hub.theme + "."); return; }
+  if(LIVE_MONTHS.indexOf(m) < 0) return;
   currentMonth = m;
   var d = $("decemberSection"), j = $("januarySection");
   if(d) d.classList.toggle("hidden", m !== "dec");
   if(j) j.classList.toggle("hidden", m !== "jan");
-  var btns = document.querySelectorAll("[data-month]");
-  for(var i = 0; i < btns.length; i++){ btns[i].classList.toggle("active", btns[i].getAttribute("data-month") === m); }
+  renderMonthStrip();
+  renderNightPickers();
+}
+function monthStep(dir){
+  var i = LIVE_MONTHS.indexOf(currentMonth);
+  var n = LIVE_MONTHS[(i + dir + LIVE_MONTHS.length) % LIVE_MONTHS.length];
+  showMonth(n);
+}
+function renderMonthStrip(){
+  var strip = $("monthStrip");
+  if(!strip) return;
+  var html = "";
+  HUB.forEach(function(m){
+    html += '<button type="button" data-month="' + m.id + '" class="' + (m.live ? (m.id === currentMonth ? "active" : "") : "soon") + '"' + (m.live ? "" : ' aria-label="' + esc(m.label) + ', lands in ' + esc(m.lands) + '"') + '>' + esc(m.label.replace(" 2026", "").replace(" 2027", "")) + (m.live ? "" : " &#9734;") + '</button>';
+  });
+  strip.innerHTML = html;
+}
+function renderNightPickers(){
+  var pid = currentPlayerId();
+  var t = tonightSet();
+  function pickerHtml(set, films, diary){
+    var html = "";
+    films.forEach(function(f){
+      var entry = diary[f.day];
+      var isTonight = (t.set === set && f.day === t.day);
+      html += '<button type="button" data-jump-night="' + set + '-' + f.day + '" class="' + (entry ? "done" : "") + (isTonight ? " today" : "") + '" aria-label="' + esc(f.title) + '">' + f.day + '</button>';
+    });
+    return html;
+  }
+  var pd = $("pickerDec");
+  if(pd) pd.innerHTML = pickerHtml("dec", FILMS, diaryFor(pid));
+  var pj = $("pickerJan");
+  if(pj) pj.innerHTML = pickerHtml("jan", JAN_FILMS, diaryJanFor(pid));
 }
 
 /* ---------- hamburger drawer (left) ----------
@@ -1333,6 +1332,7 @@ function stepNight(dir){
     if(v.set === "dec"){ viewSet = "jan"; viewDay = 1; }
     else { return; }
   } else { viewDay = d; }
+  syncNightHash();
   sfx("pop");
   renderTonight();
 }
@@ -1356,6 +1356,49 @@ function flipPoster(){
     }
     renderTonight();
   }, 450);
+}
+
+/* ---------- deep links: #/dec-5, #/jan-12 ----------
+   A link to a night wins over today's date. Opening one jumps straight
+   to that night. In-app moves keep the address bar current with
+   replaceState, so the back button still takes you where you came from. */
+function nightHash(set, day){ return "#/" + set + "-" + day; }
+function nightLink(set, day){
+  try {
+    if(typeof location !== "undefined" && location.href) return location.href.split("#")[0] + nightHash(set, day);
+  } catch(e){}
+  return nightHash(set, day);
+}
+function applyNightHash(){
+  try {
+    var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+    var m = h.match(/^#\/(dec|jan)-(\d+)$/);
+    if(m){
+      var d = Number(m[2]);
+      if(d >= 1 && d <= 31){ viewSet = m[1]; viewDay = d; return true; }
+    }
+  } catch(e){}
+  return false;
+}
+function syncNightHash(){
+  try {
+    var v = viewNight();
+    if(typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", nightHash(v.set, v.day));
+  } catch(e){}
+}
+function goNight(set, day){
+  viewSet = set; viewDay = day;
+  syncNightHash();
+  showScreen("tonight");
+  renderTonight();
+}
+function shareNight(set, day){
+  var link = nightLink(set, day);
+  if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ toast("Night link copied. Send it to the other player."); }).catch(function(){ toast(link); });
+    return;
+  }
+  toast(link);
 }
 
 /* ---------- comments: one thread per night, Firestore "comments" ---------- */
@@ -1534,14 +1577,15 @@ function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
 /* ---------- live sync: Firestore diary sync + Storage media sync ----------
-   Diary entries, stars, notes, and snack picks sync live so both players see
+   Diary entries, stars, and notes sync live so both players see
    each other on any device. Photo and video reactions upload to Firebase Storage and
    their download URLs land on the check-in document as photoUrl/videoUrl,
    so both players see the same reactions on any device. Data model: a
    "checkins" collection, one document per check-in, id
    "{playerId}__{set}__{day}" (set is "dec", "jan", or a month id), fields
    playerId, set, day, title, year, stars, note, swapped, ts, photoUrl,
-   videoUrl, snack. Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
+   videoUrl (and snack on older check-ins only, from the retired
+   concession stand). Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
    for photos and ".webm" for videos. A "players" collection holds one doc
    per player id with a name field. Writes and uploads that fail (offline)
    are queued in localStorage and retried on load and on the browser online
@@ -2131,7 +2175,7 @@ function renderTonight(){
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>' +
     checkmarksHtml(v.set, v.day) +
-    '<div class="snack-row"><p class="snack-label">Concessions</p>' + snackButtonsHtml(v.set, v.day) + (entry ? '<p class="muted small">Snack set with your check-in. Edit the check-in to change it.</p>' : '<p class="muted small">Pick your snack for the night.</p>') + '</div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button></div>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>' +
@@ -2195,7 +2239,8 @@ function renderCalendar(){
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="dec">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn ghost small" data-swap="' + f.day + '" data-set="dec">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button></div>' +
+      '<button class="btn ghost small" data-swap="' + f.day + '" data-set="dec">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
+      '<button class="btn ghost small" data-share-night="dec" data-day="' + f.day + '">Share</button></div>' +
       '</div>';
   });
   $("calendarGrid").innerHTML = html;
@@ -2222,7 +2267,8 @@ function renderJanuary(){
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="jan">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn ghost small" data-swap="' + f.day + '" data-set="jan">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button></div>' +
+      '<button class="btn ghost small" data-swap="' + f.day + '" data-set="jan">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
+      '<button class="btn ghost small" data-share-night="jan" data-day="' + f.day + '">Share</button></div>' +
       '</div>';
   });
   $("januaryGrid").innerHTML = html;
@@ -2354,7 +2400,7 @@ function renderDiary(){
 }
 
 /* ---------- check-in modal ---------- */
-var checkinSet = "dec", checkinDay = null, checkinStars = 0, checkinSnack = "", pendingPhoto = null, pendingVideo = null;
+var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 
 function openCheckin(set, day, mediaFocus){
@@ -2376,9 +2422,7 @@ function openCheckin(set, day, mediaFocus){
   $("checkinTitle").textContent = (set === "jan" ? "Jan " : "Dec ") + day + ": " + shown.title + " (" + shown.year + ")";
   $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
   checkinStars = entry ? (entry.stars || 0) : 0;
-  checkinSnack = entry ? (entry.snack || "") : (snackDraft[snackKey(pid, set, day)] || "");
   renderStars();
-  renderModalSnacks();
   $("noteInput").value = entry ? (entry.note || "") : "";
   $("photoInput").value = "";
   $("photoPreview").innerHTML = entry && entry.photo ? '<p class="muted small">A photo reaction is already saved for this night. Uploading a new one replaces it.</p>' : "";
@@ -2479,9 +2523,7 @@ function saveCheckin(){
   };
   if(old.photoUrl) entry.photoUrl = old.photoUrl;
   if(old.videoUrl) entry.videoUrl = old.videoUrl;
-  var finalSnack = checkinSnack || snackDraft[snackKey(pid, checkinSet, checkinDay)] || "";
-  if(finalSnack) entry.snack = finalSnack;
-  delete snackDraft[snackKey(pid, checkinSet, checkinDay)];
+  if(old.snack) entry.snack = old.snack;
   var mkey = checkinSet + "-" + checkinDay;
   var jobs = [];
   if(pendingPhoto) jobs.push(idbPut(mediaStoreKey(pid, checkinSet, checkinDay, "photo"), pendingPhoto));
@@ -2501,6 +2543,7 @@ function saveCheckin(){
     else { toast("Checked in: " + entry.film + " (10 pts)"); }
     sfx("chime");
     confetti();
+    snackRain(st === 7 ? 24 : 12);
     buzz(15);
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
@@ -2511,6 +2554,7 @@ function saveCheckin(){
     closeCheckin();
     renderAll();
     confetti();
+    snackRain(12);
   });
 }
 
@@ -2600,13 +2644,15 @@ function renderAll(){
   renderLeaderboard();
   renderCalendar();
   renderJanuary();
+  renderMonthStrip();
+  renderNightPickers();
   renderHub();
   renderHeadToHead();
   renderDiary();
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack],[data-modal-snack],[data-goto-about]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-month-step],[data-jump-night],[data-goto-about]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2634,15 +2680,17 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
-  if(t.hasAttribute("data-modal-snack")){ toggleModalSnack(t.getAttribute("data-modal-snack")); return; }
-  if(t.hasAttribute("data-snack")){ pickSnack(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-snack")); return; }
+  if(t.hasAttribute("data-snack-attack")){ snackRain(16); return; }
+  if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
+  if(t.hasAttribute("data-month-step")){ monthStep(Number(t.getAttribute("data-month-step"))); return; }
+  if(t.hasAttribute("data-jump-night")){ var j = (t.getAttribute("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
   if(t.hasAttribute("data-goto-about")){ showScreen("game"); var ab = $("about"); if(ab && ab.scrollIntoView) ab.scrollIntoView(); return; }
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
   if(t.hasAttribute("data-hub-month")){ showScreen("months"); showMonth(t.getAttribute("data-hub-month")); return; }
   if(t.hasAttribute("data-step")){ stepNight(Number(t.getAttribute("data-step"))); return; }
   if(t.hasAttribute("data-flip") || t.hasAttribute("data-flip-card")){ flipPoster(); return; }
-  if(t.hasAttribute("data-back-tonight")){ var tn = tonightSet(); viewSet = tn.set; viewDay = tn.day; renderTonight(); return; }
+  if(t.hasAttribute("data-back-tonight")){ var tn = tonightSet(); viewSet = tn.set; viewDay = tn.day; syncNightHash(); renderTonight(); return; }
   if(t.hasAttribute("data-comment-post")){ postComment(); return; }
   if(t.hasAttribute("data-react")){
     toggleReaction(t.getAttribute("data-react-owner"), t.getAttribute("data-react-set"), Number(t.getAttribute("data-react-day")), t.getAttribute("data-react"));
@@ -2774,10 +2822,12 @@ document.addEventListener("keydown", function(e){
   if(e.key === "ArrowRight") stepNight(1);
 });
 
+applyNightHash();
 loadPlayers();
 renderAll();
 syncInit();
 window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
+window.addEventListener("hashchange", function(){ if(applyNightHash()){ showScreen("tonight"); renderTonight(); } });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
 $("burgerBtn").addEventListener("click", toggleDrawer);
 $("drawerBackdrop").addEventListener("click", closeDrawer);
