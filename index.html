@@ -180,6 +180,7 @@ footer li{margin:4px 0}
   .media-section.flash{animation:none}
   .hint-pulse{animation:none}
   .fx-bit{animation:none}
+  .presence-dot{animation:none}
 }
 /* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
@@ -260,6 +261,25 @@ footer li{margin:4px 0}
 .filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
 .filter-btn.on{background:var(--pink);color:#fff}
+/* ---------- v2 phase 4: bigger poster, vibe line, snack counter, photo wall, wrap-up, presence, wheel, lightbox ---------- */
+.night-view .hero-title{font-size:1.9rem;font-weight:900;color:var(--red);text-shadow:0 0 14px rgba(225,6,0,.55)}
+.flip{max-width:400px}
+.flip .poster{box-shadow:8px 8px 0 var(--line),0 0 34px rgba(0,87,255,.55),0 0 22px rgba(255,10,138,.4)}
+.vibe-line{font-weight:800;font-size:1.02rem;margin:8px 0 0;color:var(--purple)}
+.photo-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:10px 0}
+.wall-item{border:3px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#ffe9f6;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px}
+.wall-item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.wall-item:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.wrap-card{background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);border:3px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:4px 4px 0 rgba(36,19,53,.85);color:#141414}
+.wrap-card h3{margin:0 0 8px;color:#141414}
+.wrap-card p{margin:6px 0;font-weight:700}
+.wrap-card .btn{background:#fff}
+.presence-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#39ff6a;border:2px solid var(--line);box-shadow:0 0 8px rgba(57,255,106,.9);animation:presence-pulse 1.6s ease-in-out infinite;vertical-align:middle}
+@keyframes presence-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.lightbox{position:fixed;inset:0;background:rgba(20,20,20,.92);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lightbox.hidden{display:none}
+.lightbox img{max-width:100%;max-height:78vh;border:3px solid #fff;border-radius:12px}
+.lightbox p{color:#fff;font-weight:700;text-align:center}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -283,6 +303,7 @@ footer li{margin:4px 0}
   <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
   <p class="drawer-sec">Players</p>
   <div class="versus" id="versus"></div>
+  <p class="muted small" id="presenceLine"></p>
   <div class="flex">
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
@@ -326,6 +347,7 @@ footer li{margin:4px 0}
   <h2>The year ahead</h2>
   <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December and January are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
   <div class="hub-grid" id="yearHub"></div>
+  <div id="wrapUp"></div>
 </section>
 <div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
 <div class="month-nav">
@@ -422,6 +444,10 @@ footer li{margin:4px 0}
   <h3>Recording</h3>
   <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
     <p>Pick a filter and a frame before you shoot and the saved photo or video keeps it. On an older browser the preview shows the effect but the saved file comes out plain, and the sheet says so.</p>
+  <h3>Presence</h3>
+  <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list.</p>
+  <h3>Wrap-up and the Wheel</h3>
+  <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide.</p>
   <h3>Deleting and removing players</h3>
   <p>Deleting a check-in removes the diary entry and the local media. The cloud copies of a photo or video stay in Storage.</p>
   <p>Tap the × next to a player to remove them. That removes them from the game and deletes their check-ins, comments, and reactions everywhere. Their photos and videos stay in cloud storage.</p>
@@ -496,6 +522,7 @@ footer li{margin:4px 0}
   </div>
 </div>
 
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo reaction enlarged"><img id="lightboxImg" alt="Photo reaction enlarged"><p id="lightboxCap"></p><button class="btn" id="lightboxClose">Close</button></div>
 <div id="fx" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
@@ -1039,6 +1066,265 @@ function ratingsHtml(set, day){
     '<span class="rate"><b>Metacritic</b> ' + meta + '</span></div>';
 }
 
+/* ---------- v2 phase 4: tonight's vibe line ----------
+   One sentence under each film, derived from the genre already in the
+   film data. No new data, no invented facts. */
+var VIBES = [
+  ["romantic comedy", "Sweet, funny, and easy to love."],
+  ["horror comedy", "Funny until it is not, then funny again."],
+  ["action horror comedy", "Violent, ridiculous, and weirdly joyful."],
+  ["drama comedy", "Funny and sad in the same breath."],
+  ["dark comedy", "Funny in a way that feels a little wrong."],
+  ["body horror", "Weird in a way you feel in your skin."],
+  ["family musical", "Sing along. Everyone else will."],
+  ["animated musical", "Songs you will hum all week."],
+  ["classic drama", "A classic that earns every tear."],
+  ["family comedy", "The whole couch will laugh at this one."],
+  ["family fantasy", "Magic that still works on grown-ups."],
+  ["gothic fantasy", "Beautiful, strange, and a little bit sad."],
+  ["romance drama", "Slow, beautiful, and quietly devastating."],
+  ["romance", "Bring someone you like."],
+  ["indie drama", "Small, honest, and it stays with you."],
+  ["erotic drama", "Not a family night. Very much a grown-ups night."],
+  ["animated drama", "Quiet, lovely, and made for grown-ups too."],
+  ["animated", "Made for kids, better for grown-ups."],
+  ["musical", "Big songs, bigger feelings."],
+  ["superhero", "Big, dark, and gloriously over the top."],
+  ["horror", "Best watched with the lights low."],
+  ["comedy", "Pure comfort, big laughs."],
+  ["action", "Loud, fast, and impossible to look away from."],
+  ["crime", "Cold, tense, and darkly funny."],
+  ["thriller", "Tense from the first minute."],
+  ["drama", "Slow, honest, and it stays with you."],
+  ["sci-fi", "Strange in the best way."],
+  ["western", "Dusty, tense, and wide open."],
+  ["folk", "Old stories, told the scary way."],
+  ["fantasy", "Strange and wonderful in equal measure."],
+  ["surreal", "Dream logic, all the way down."]
+];
+function vibeFor(set, day){
+  var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
+  if(!f) return "";
+  var g = String(f.genre || "").toLowerCase();
+  for(var i = 0; i < VIBES.length; i++){ if(g.indexOf(VIBES[i][0]) >= 0) return VIBES[i][1]; }
+  return "One for the couch.";
+}
+function vibeHtml(set, day){
+  var v = vibeFor(set, day);
+  return v ? '<p class="vibe-line">' + esc(v) + '</p>' : "";
+}
+
+/* ---------- v2 phase 4: snack counter (local only) ---------- */
+function snackCountText(){
+  var c = snackRainCount();
+  return c.month + " snacks rained this month, " + c.total + " all time.";
+}
+function refreshSnackCount(){
+  var el = $("snackCountLine");
+  if(el) el.textContent = snackCountText();
+}
+
+/* ---------- v2 phase 4: Diary photo wall ---------- */
+function photoWallHtml(pid, items){
+  var photos = [];
+  items.forEach(function(it){ if(it.e.photo || it.e.photoUrl) photos.push(it); });
+  if(!photos.length) return "";
+  var html = '<h3>Photo wall</h3><p class="muted small">Every photo reaction, tap one to see it big.</p><div class="photo-wall">';
+  photos.forEach(function(it){
+    var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
+    var shown = it.e.swapped ? f.alt : f;
+    var cap = (it.set === "jan" ? "Jan " : "Dec ") + it.day + ": " + shown.title;
+    if(it.e.photoUrl){
+      html += '<button type="button" class="wall-item" data-wall-photo="' + esc(it.e.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(it.e.photoUrl) + '" alt="Photo reaction, ' + esc(cap) + '"></button>';
+    } else {
+      html += '<button type="button" class="wall-item" data-wall-slot="' + esc(pid) + ':' + it.set + '-' + it.day + ':photo" data-wall-cap="' + esc(cap) + '"></button>';
+    }
+  });
+  return html + '</div>';
+}
+function hydrateWallSlots(container){
+  if(!container || !container.querySelectorAll) return;
+  var slots = container.querySelectorAll("[data-wall-slot]");
+  for(var i = 0; i < slots.length; i++){
+    (function(slot){
+      var parts = (slot.getAttribute("data-wall-slot") || "").split(":");
+      if(parts.length < 3) return;
+      var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
+      var set = sd[0], day = Number(sd[1]);
+      idbGetMedia(pid, set, day, kind).then(function(blob){
+        if(!blob) return;
+        var url = URL.createObjectURL(blob);
+        var img = document.createElement("img");
+        img.src = url;
+        img.alt = "Photo reaction";
+        slot.innerHTML = "";
+        slot.appendChild(img);
+      });
+    })(slots[i]);
+  }
+}
+function openLightbox(src, cap){
+  var lb = $("lightbox");
+  if(!lb || !src) return;
+  var img = $("lightboxImg");
+  if(img) img.src = src;
+  var c = $("lightboxCap");
+  if(c) c.textContent = cap || "";
+  lb.classList.remove("hidden");
+}
+function closeLightbox(){
+  var lb = $("lightbox");
+  if(lb) lb.classList.add("hidden");
+}
+
+/* ---------- v2 phase 4: monthly wrap-up card ---------- */
+function wrapUpStats(pid, set){
+  var d = set === "jan" ? diaryJanFor(pid) : diaryFor(pid);
+  var days = Object.keys(d).map(Number).sort(function(a, b){ return a - b; });
+  var starSum = 0, starCount = 0, best = null;
+  days.forEach(function(day){
+    var e = d[day];
+    if(e.stars){
+      starSum += e.stars; starCount++;
+      if(!best || e.stars > best.stars) best = { day: day, stars: e.stars, film: e.film || "" };
+    }
+  });
+  return { set: set, nights: days.length, total: 31, avg: starCount ? starSum / starCount : 0, starCount: starCount, best: best };
+}
+function wrapUpHtml(){
+  var t = tonightSet();
+  var pid = currentPlayerId();
+  var p = currentPlayer();
+  var s = wrapUpStats(pid, t.set);
+  var label = t.set === "jan" ? "January 2027" : "December 2026";
+  var html = '<div class="wrap-card"><h3>' + esc(label) + ' wrap-up' + (p ? ' for ' + esc(p.name) : '') + '</h3>';
+  if(!s.nights){
+    return html + '<p class="muted">No nights yet this month. Watch tonight to start the wrap-up.</p></div>';
+  }
+  html += '<p><b>' + s.nights + ' of ' + s.total + ' nights</b> checked in.</p>' +
+    '<p>Average stars: <b>' + (s.starCount ? s.avg.toFixed(1) : 'no ratings yet') + '</b></p>' +
+    (s.best
+      ? '<p>Best night so far: <b>' + esc(s.best.film) + '</b> (' + (t.set === "jan" ? "Jan " : "Dec ") + s.best.day + '), ' + starsText(s.best.stars) + '</p>'
+      : '<p>No stars given yet. Stars make the wrap-up.</p>') +
+    '<div class="actions"><button class="btn small" data-wrap-share>Share this wrap-up</button></div></div>';
+  return html;
+}
+function renderWrapUp(){
+  var el = $("wrapUp");
+  if(el) el.innerHTML = wrapUpHtml();
+}
+function shareWrapUp(){
+  var t = tonightSet();
+  var s = wrapUpStats(currentPlayerId(), t.set);
+  var p = currentPlayer();
+  var label = t.set === "jan" ? "January 2027" : "December 2026";
+  var canvas = null;
+  try { canvas = document.createElement("canvas"); } catch(e){}
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  if(!ctx){ toast("Sharing the wrap-up image is not available in this browser."); return; }
+  canvas.width = 1080; canvas.height = 1080;
+  ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, 1080, 1080);
+  ctx.fillStyle = "#ffe600"; ctx.fillRect(60, 60, 960, 960);
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900);
+  ctx.fillStyle = "#141414"; ctx.textAlign = "center";
+  ctx.font = "900 64px sans-serif";
+  ctx.fillText("COUCH DIMENSION", 540, 200);
+  ctx.fillStyle = "#e10600"; ctx.font = "900 72px sans-serif";
+  ctx.fillText(label, 540, 300);
+  ctx.fillStyle = "#141414"; ctx.font = "700 56px sans-serif";
+  ctx.fillText(s.nights + " of " + s.total + " nights", 540, 420);
+  ctx.fillText("Average stars: " + (s.starCount ? s.avg.toFixed(1) : "no ratings yet"), 540, 500);
+  if(s.best){ ctx.font = "700 44px sans-serif"; ctx.fillText("Best night: " + s.best.film, 540, 580); }
+  if(p){ ctx.font = "700 44px sans-serif"; ctx.fillStyle = "#0057ff"; ctx.fillText("for " + p.name, 540, 680); }
+  ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
+  ctx.fillText("One movie a night, all year.", 540, 940);
+  function done(blob){
+    if(!blob){ toast("The wrap-up image could not be made in this browser."); return; }
+    var file = null;
+    try { if(typeof File !== "undefined") file = new File([blob], "couch-dimension-wrap-up.png", { type: "image/png" }); } catch(e){}
+    if(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })){
+      try { navigator.share({ files: [file], title: "Couch Dimension wrap-up" }).then(function(){ toast("Shared the wrap-up."); }).catch(function(){}); return; } catch(e){}
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "couch-dimension-wrap-up.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+    toast("Wrap-up image saved. Share it wherever you like.");
+  }
+  if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+  else { toast("The wrap-up image could not be made in this browser."); }
+}
+
+/* ---------- v2 phase 4: presence dot ----------
+   A heartbeat in Firestore, collection "presence", one doc per player
+   with a name and a timestamp. A green dot says the other player has
+   the site open right now. It never says what they are doing. Stale
+   entries (older than 90 seconds) simply stop showing. */
+var presenceMap = {};
+function presenceIsHere(pid){
+  var ts = presenceMap[pid];
+  return !!ts && (Date.now() - ts) < 90000;
+}
+function presenceLater(){
+  if(typeof setTimeout !== "function") return;
+  try {
+    var h = setTimeout(presenceBeat, 45000);
+    if(h && h.unref) h.unref();
+  } catch(e){}
+}
+function presenceBeat(){
+  if(!syncDb) return;
+  try {
+    var pid = currentPlayerId();
+    var p = playerById(pid);
+    if(p && !p.imported){
+      syncDb.collection("presence").doc(pid).set({ name: p.name, ts: Date.now() }, { merge: true }).catch(function(){});
+    }
+  } catch(e){}
+  presenceLater();
+}
+function syncApplyPresence(docs){
+  var next = {};
+  docs.forEach(function(doc){
+    var d = doc.data();
+    if(d && d.ts) next[doc.id] = d.ts;
+  });
+  presenceMap = next;
+  renderProfiles();
+  updatePresenceLine();
+}
+function updatePresenceLine(){
+  var el = $("presenceLine");
+  if(!el) return;
+  var others = allPlayers().filter(function(p){ return p.id !== currentPlayerId() && !p.imported && presenceIsHere(p.id); });
+  el.textContent = others.length ? others.map(function(p){ return p.name; }).join(" and ") + (others.length > 1 ? " are" : " is") + " here now." : "";
+}
+function syncSubscribePresence(){
+  if(!syncDb) return;
+  try {
+    syncDb.collection("presence").onSnapshot(function(snap){ syncApplyPresence(snap.docs); }, function(){});
+    presenceBeat();
+  } catch(e){}
+}
+
+/* ---------- v2 phase 4: the Wheel ---------- */
+function spinWheel(){
+  var pid = currentPlayerId();
+  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  var open = [];
+  FILMS.forEach(function(f){ if(!d[f.day]) open.push({ set: "dec", day: f.day }); });
+  JAN_FILMS.forEach(function(f){ if(!dj[f.day]) open.push({ set: "jan", day: f.day }); });
+  if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
+  var pick = open[Math.floor(Math.random() * open.length)];
+  var f = pick.set === "jan" ? JAN_FILMS[pick.day-1] : FILMS[pick.day-1];
+  var label = (pick.set === "jan" ? "Jan " : "Dec ") + pick.day;
+  goNight(pick.set, pick.day);
+  toast("The Wheel says: " + label + ", " + f.title + ".");
+  sfx("sparkle");
+  confetti();
+}
+
 /* ---------- per-player checkmarks for a night ---------- */
 function checkmarksHtml(set, day){
   var f = set === "jan" ? JAN_FILMS[day-1] : FILMS[day-1];
@@ -1053,6 +1339,8 @@ function checkmarksHtml(set, day){
       html += '<div><span class="no">&#9675;</span> ' + esc(p.name) + ' has not checked in yet</div>';
     }
   });
+  var here = allPlayers().filter(function(p){ return p.id !== currentPlayerId() && !p.imported && presenceIsHere(p.id); });
+  if(here.length) html += '<div><span class="presence-dot"></span> ' + esc(here.map(function(p){ return p.name; }).join(" and ")) + (here.length > 1 ? " are" : " is") + ' here now</div>';
   return html + '</div>';
 }
 
@@ -1091,6 +1379,7 @@ function snackRain(n){
     var mk = snackRainCountKey();
     lsSet(mk, (lsGet(mk, 0) || 0) + count);
   } catch(e){}
+  sfx("snackpop");
   if(!motionOK()){ toast("Snacks rained. Motion is reduced on this device, so they fell quietly."); return; }
   try {
     var box = $("fx");
@@ -1108,6 +1397,7 @@ function snackRain(n){
     }
     setTimeout(function(){ box.innerHTML = ""; }, 4200);
   } catch(e){}
+  refreshSnackCount();
   buzz(12);
 }
 
@@ -1215,6 +1505,8 @@ function sfx(kind){
     if(kind === "pop"){ tone(520, t, 0.08, "triangle", 0.18); tone(780, t + 0.05, 0.08, "triangle", 0.12); }
     else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); tone(1760, t + 0.32, 0.2, "sine", 0.1); tone(2093, t + 0.42, 0.3, "sine", 0.08); }
     else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
+    else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
+    else if(kind === "snackpop"){ tone(980, t, 0.07, "triangle", 0.14); tone(1240, t + 0.06, 0.08, "triangle", 0.1); }
   } catch(e){}
 }
 
@@ -1919,6 +2211,7 @@ function syncSubscribe(){
     });
     syncDb.collection("players").onSnapshot(function(snap){ syncApplyPlayers(snap.docs); }, function(){});
     syncSubscribeComments();
+    try { syncSubscribePresence(); } catch(e){}
   } catch(e){
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
@@ -2128,7 +2421,7 @@ function renderProfiles(){
   wrap.innerHTML = allPlayers().map(function(p, i){
     var s = playerStats(p.id);
     var html = '<span class="player-wrap"><button class="player-chip' + (p.id===cur ? ' active' : '') + (p.imported ? ' imported' : '') + '" data-player="' + esc(p.id) + '">' + esc(p.name) +
-      '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span></button>' +
+      '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span>' + (presenceIsHere(p.id) && p.id !== cur ? ' <span class="presence-dot" title="Here now"></span>' : '') + '</button>' +
       '<button type="button" class="player-remove" data-remove-player="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">&#215;</button></span>';
     if(i < allPlayers().length - 1) html += '<span class="vs">VS</span>';
     return html;
@@ -2142,6 +2435,7 @@ function renderProfiles(){
   });
   var cp = currentPlayer();
   $("currentPlayerNote").textContent = cp ? ("Checking in as " + cp.name + ".") : "";
+  updatePresenceLine();
 }
 
 /* ---------- player toggle: who is checking in, at a glance ----------
@@ -2250,10 +2544,12 @@ function renderTonight(){
     '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
     ratingsHtml(v.set, v.day) +
+    vibeHtml(v.set, v.day) +
     (v.set === "dec" ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
     '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + '</p>' +
     checkmarksHtml(v.set, v.day) +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button></div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button></div>' +
+    '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>' +
@@ -2310,6 +2606,7 @@ function renderCalendar(){
       '<div class="day" style="margin-top:8px">Dec ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("dec", f.day) +
+      vibeHtml("dec", f.day) +
       '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' +
       (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
       '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')</div>' +
@@ -2340,6 +2637,7 @@ function renderJanuary(){
       '<div class="day" style="margin-top:8px">Jan ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
       ratingsHtml("jan", f.day) +
+      vibeHtml("jan", f.day) +
       '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')</div>' +
       checkmarksHtml("jan", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
@@ -2455,7 +2753,7 @@ function renderDiary(){
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
   var box = $("diaryList");
   if(!items.length){ box.innerHTML = '<p class="muted">No check-ins yet. Watch tonight&rsquo;s film and check in.</p>'; return; }
-  var html = "";
+  var html = photoWallHtml(pid, items);
   items.forEach(function(it){
     var f = it.set === "jan" ? JAN_FILMS[it.day-1] : FILMS[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
@@ -2475,6 +2773,7 @@ function renderDiary(){
   });
   box.innerHTML = html;
   hydrateMediaSlots(box);
+  hydrateWallSlots(box);
 }
 
 /* ---------- check-in modal ---------- */
@@ -2736,7 +3035,7 @@ function saveCheckin(){
     closeCheckin();
     renderAll();
     var st = playerStats(pid).streak;
-    if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); }
+    if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); sfx("fanfare"); }
     else { toast("Checked in: " + entry.film + " (10 pts)"); }
     sfx("chime");
     confetti();
@@ -2845,12 +3144,13 @@ function renderAll(){
   renderMonthStrip();
   renderNightPickers();
   renderHub();
+  renderWrapUp();
   renderHeadToHead();
   renderDiary();
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -2875,10 +3175,19 @@ function bindGlobalClicks(e){
     return;
   }
   if(t.hasAttribute("data-remove-player")){ removePlayer(t.getAttribute("data-remove-player")); return; }
+  if(t.hasAttribute("data-wall-photo")){ openLightbox(t.getAttribute("data-wall-photo") || "", t.getAttribute("data-wall-cap") || ""); return; }
+  if(t.hasAttribute("data-wall-slot")){
+    var wimg = t.querySelector ? t.querySelector("img") : null;
+    if(wimg && wimg.src) openLightbox(wimg.src, t.getAttribute("data-wall-cap") || "");
+    else toast("That photo is still loading. Try again in a moment.");
+    return;
+  }
   if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-snack-attack")){ snackRain(16); return; }
+  if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
+  if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }
   if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
   if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
@@ -3050,7 +3359,7 @@ $("diaryViewer").addEventListener("change", renderDiary);
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -3068,6 +3377,8 @@ $("burgerBtn").addEventListener("click", toggleDrawer);
 $("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
 $("switchPlayerCheckinBtn").addEventListener("click", switchPlayerInCheckin);
 $("drawerBackdrop").addEventListener("click", closeDrawer);
+$("lightboxClose").addEventListener("click", closeLightbox);
+$("lightbox").addEventListener("click", function(e){ if(e.target === $("lightbox")) closeLightbox(); });
 $("drawerCloseBtn").addEventListener("click", closeDrawer);
 var drawerEl = $("drawer");
 if(drawerEl){
