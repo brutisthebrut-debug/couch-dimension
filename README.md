@@ -830,4 +830,39 @@ This lands with the month-view work in Phase 7.
 - Build: `build-v2p20.py`. Harness: `validate-v2.js` section 30.
   Rules: `firestore.rules`, `storage.rules`. Test: `test-rules.js`.
 
+### Phase 21: Tonight feels alive
+
+- Tonight feels alive before you tap anything: a couch pet, a fake
+  weather line, a daily fortune, couch wisdom, a growing streak
+  flame, a popcorn kernel, a hidden squeaky cushion, a birthday
+  party, and the month ring and couch fill right on Tonight.
+- The couch pet is a teddy named Couchie. It naps when tonight is
+  unwatched and is awake and bobbing once you check in. It bounces
+  when a check-in lands. It never scolds.
+- The weather line is a fake forecast for the night's film: "Tonight:
+  100 percent chance of Die Hard." On a Mystery night it says 100
+  percent chance of mystery.
+- The daily fortune is a goofy one-line movie horoscope, the same all
+  day, a new one tomorrow. Couch wisdom is a random line picked once
+  per page load.
+- The streak flame grows at 7, 14, and 21 nights: bigger flame, more
+  flames, and a funnier line at each step. The 7-night check in the
+  sparkle harness still sees "7 night streak" and the flame.
+- The popcorn kernel sits on Tonight as a corn kernel until you check
+  in, then it pops into popcorn. Tapping it before check-in just says
+  to wait; tapping it after rains a little popcorn.
+- The hidden cushion is an orange square in the pet row. Tap it and
+  it squeaks (a new WebAudio squeak under the same mute toggle) and
+  wiggles.
+- Birthday mode: on June 24 (Keller) or July 29 (Daniel) Tonight
+  shows a birthday banner and throws confetti and cake emojis once
+  per page load. Both dates are facts Daniel already shared.
+- The month ring: Day X of 31 for the night's month, next to the Day
+  X of 365 ring. The couch fill line: the shared couch percentage
+  for the night's month, from the same count the Couch section uses.
+- Everything new is local and read-only: no new storage keys, no new
+  Firebase writes, no data touched. Every new animation is disabled
+  under prefers-reduced-motion.
+- Build: `build-v2p21.py`. Harness: `validate-v2.js` section 31.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

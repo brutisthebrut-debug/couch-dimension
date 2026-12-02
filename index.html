@@ -175,6 +175,27 @@ footer li{margin:4px 0}
 .ring-fg{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(225,6,0,.7))}
 .progress-text{font-weight:800;margin:0}
 .streak-line{font-weight:800;margin:8px 0 0;font-size:1rem}
+.progress-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.pet-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 4px;flex-wrap:wrap}
+.couch-pet{font-size:2.2rem;line-height:1}
+.couch-pet.awake{animation:pet-bob 1.6s ease-in-out infinite}
+.couch-pet.napping{opacity:.75;filter:grayscale(.4)}
+.couch-pet.bounce{animation:pet-bounce .7s ease}
+@keyframes pet-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pet-bounce{0%{transform:scale(1)}30%{transform:scale(1.25) translateY(-10px)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+.pet-say{font-weight:700;font-size:.9rem;margin:0}
+.kernel{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
+.kernel.pop{animation:kernel-pop .6s ease}
+@keyframes kernel-pop{0%{transform:scale(.6)}50%{transform:scale(1.5) rotate(12deg)}100%{transform:scale(1)}}
+.cushion{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
+.cushion.squeak{animation:icon-wiggle .6s ease-in-out}
+.flame-7{font-size:1.25rem}
+.flame-14{font-size:1.5rem}
+.flame-21{font-size:1.8rem}
+.weather-line{font-weight:800;text-align:center;margin:8px 0 0}
+.couch-says{text-align:center;margin:6px 0 0}
+.couch-says p{margin:2px 0}
+.birthday-banner{text-align:center;font-weight:900;background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);color:#141414;border:3px solid var(--line);border-radius:16px;padding:10px;margin:0 0 10px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .first-hint{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .hint-pulse{animation:hint-pulse 1.2s ease-in-out infinite}
 @keyframes hint-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(255,10,138,.4)}50%{box-shadow:3px 3px 0 var(--line),0 0 26px rgba(255,10,138,.9)}}
@@ -187,6 +208,10 @@ footer li{margin:4px 0}
   .hint-pulse{animation:none}
   .fx-bit{animation:none}
   .presence-dot{animation:none}
+  .couch-pet.awake{animation:none}
+  .couch-pet.bounce{animation:none}
+  .kernel.pop{animation:none}
+  .cushion.squeak{animation:none}
 }
 /* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
@@ -3340,6 +3365,7 @@ function sfx(kind){
     else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
     else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
     else if(kind === "snackpop"){ tone(980, t, 0.07, "triangle", 0.14); tone(1240, t + 0.06, 0.08, "triangle", 0.1); }
+    else if(kind === "squeak"){ tone(1150, t, 0.09, "sine", 0.2); tone(1500, t + 0.08, 0.09, "sine", 0.18); tone(1150, t + 0.16, 0.08, "sine", 0.15); }
   } catch(e){}
 }
 
@@ -5241,6 +5267,125 @@ function progressRingHtml(){
   var off = circ * (1 - n / 365);
   return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
 }
+
+/* ---------- Phase 21: Tonight feels alive ----------
+   Fun 4 couch pet, Fun 5 weather, Fun 6 fortune, Fun 26 wisdom,
+   Fun 8 kernel, Fun 7 growing flame, Fun 20 birthday mode, Fun 21
+   cushion squeak, Enh 10 month ring, Enh 11 couch fill. All of it
+   lives on Tonight, all of it is local and read-only: no new storage
+   keys, no new Firebase writes, no data touched. Fortune is seeded
+   by the date, so it is the same all day and changes tomorrow.
+   Wisdom is picked once per page load, so it does not flicker every
+   time Tonight re-renders. */
+var FORTUNES = [
+  "The couch says: watch the weird one.",
+  "The couch says: tonight, the popcorn is on your side.",
+  "The couch says: a plot twist is coming. Probably not yours.",
+  "The couch says: rewatch the one you quote in the shower.",
+  "The couch says: the villain did nothing wrong. Discuss.",
+  "The couch says: pause for snacks. The movie will wait.",
+  "The couch says: tonight is a subtitles night. Trust it.",
+  "The couch says: the second act is where the magic hides.",
+  "The couch says: someone is about to monologue. Let them.",
+  "The couch says: the couch has seen this one before. It still cries."
+];
+var WISDOMS = [
+  "Couch wisdom: the best seat is the one you are already in.",
+  "Couch wisdom: a movie night is just a dinner party that never has to end.",
+  "Couch wisdom: the remote is never lost. It is under you.",
+  "Couch wisdom: blankets are a love language.",
+  "Couch wisdom: every film is better with someone to whisper to.",
+  "Couch wisdom: the credits are not the end. The talking is.",
+  "Couch wisdom: a bad movie with a good friend beats a great movie alone.",
+  "Couch wisdom: snacks first, plot second.",
+  "Couch wisdom: the couch remembers every movie. So do you.",
+  "Couch wisdom: one more episode is a promise, not a plan."
+];
+var wisdomToday = null;
+function fortuneFor(d){
+  var seed = d.getFullYear() * 1000 + (d.getMonth() + 1) * 50 + d.getDate();
+  return FORTUNES[seed % FORTUNES.length];
+}
+function wisdomPick(){
+  if(!wisdomToday) wisdomToday = WISDOMS[Math.floor(Math.random() * WISDOMS.length)];
+  return wisdomToday;
+}
+function weatherLineHtml(set, day, shown, mysteryHidden){
+  if(mysteryHidden) return '<p class="weather-line">Tonight: 100 percent chance of mystery.</p>';
+  return '<p class="weather-line">Tonight: 100 percent chance of ' + esc(shown.title) + '.</p>';
+}
+function monthRingHtml(set, day){
+  var days = monthDays(set);
+  var circ = 2 * Math.PI * 19;
+  var off = circ * (1 - day / days);
+  return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+}
+function monthRingText(set, day){
+  return monthShort(set).trim() + " " + day + " of " + monthDays(set);
+}
+function couchFillLine(set){
+  var n = couchNights(set);
+  var days = monthDays(set);
+  var pct = days ? Math.round(n / days * 100) : 0;
+  return '<p class="muted small">The couch is ' + pct + '% full: ' + n + ' of ' + days + ' nights watched by someone.</p>';
+}
+function streakLineHtml(st){
+  if(st <= 0) return "";
+  var cls = st >= 21 ? " flame-21" : (st >= 14 ? " flame-14" : (st >= 7 ? " flame-7" : ""));
+  var flames = st >= 21 ? "&#128293;&#128293;&#128293;" : (st >= 14 ? "&#128293;&#128293;" : "&#128293;");
+  var note = st >= 21 ? " Three weeks. The flame is basically a roommate now." : (st >= 14 ? " Two weeks. The flame has a personality now." : (st >= 7 ? " A full week. The flame is getting ideas." : ""));
+  return '<p class="streak-line' + cls + '">' + flames + ' ' + st + ' night streak.' + note + '</p>';
+}
+/* Birthdays are facts Daniel already shared: Keller June 24, Daniel
+   July 29. On either day Tonight throws a mini party, once per load. */
+var BIRTHDAYS = { "6-24": "Keller", "7-29": "Daniel" };
+function birthdayToday(d){
+  var key = (d.getMonth() + 1) + "-" + d.getDate();
+  return BIRTHDAYS[key] || null;
+}
+var birthdayPartyDone = false;
+function birthdayBannerHtml(d){
+  var who = birthdayToday(d);
+  if(!who) return "";
+  return '<p class="birthday-banner">&#127874; Happy birthday, ' + esc(who) + '! The couch throws a party.</p>';
+}
+function petRowHtml(pid, set, day){
+  var entry = diarySetFor(set, pid)[day];
+  var pet = entry
+    ? '<span class="couch-pet awake" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span><p class="pet-say">Couchie is awake and ready for the movie.</p>'
+    : '<span class="couch-pet napping" role="img" aria-label="Couchie, napping">\uD83E\uDDF8</span><p class="pet-say">Couchie is napping. No rush.</p>';
+  var kernel = entry
+    ? '<button type="button" class="kernel" data-kernel aria-label="The kernel popped into popcorn">\uD83C\uDF7F</button>'
+    : '<button type="button" class="kernel" data-kernel aria-label="A popcorn kernel, waiting to pop">\uD83C\uDF3D</button>';
+  var cushion = '<button type="button" class="cushion" data-cushion aria-label="A hidden cushion. Tap it." title="A cushion">\uD83D\uDDE7</button>';
+  return '<div class="pet-row">' + pet + kernel + cushion + '</div>';
+}
+function petBounce(){
+  try {
+    var pet = document.querySelector(".couch-pet");
+    if(pet && motionOK()){ pet.classList.remove("bounce"); void pet.offsetWidth; pet.classList.add("bounce"); }
+  } catch(e){}
+}
+function kernelPop(){
+  try {
+    var k = document.querySelector(".kernel");
+    if(k && motionOK()){ k.classList.remove("pop"); void k.offsetWidth; k.classList.add("pop"); }
+  } catch(e){}
+}
+function kernelTap(){
+  var v = viewNight();
+  var entry = diarySetFor(v.set, currentPlayerId())[v.day];
+  if(entry){ snackRain(4); sfx("snackpop"); }
+  else toast("Patience. The kernel pops when you check in.");
+}
+function cushionSqueak(el){
+  sfx("squeak");
+  buzz(10);
+  try {
+    if(el && el.classList && motionOK()){ el.classList.remove("squeak"); void el.offsetWidth; el.classList.add("squeak"); }
+  } catch(e){}
+}
+
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -5260,16 +5405,18 @@ function renderTonight(){
   var st = playerStats(pid).streak;
   var showHint = !lsGet("cd_hint_seen", false) && !entry;
   var mysteryHidden = isMysteryNight(v.set, v.day) && !mysteryRevealed(v.set, v.day);
-  var html = '<div class="night-view">' +
+  var html = '<div class="night-view">' + birthdayBannerHtml(n) +
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
-    '<div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
+    '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
+    '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
     '<div class="memphis-zig" aria-hidden="true"></div>' +
     mysteryPosterHtml(v.set, v.day, f, swapped) +
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
+    weatherLineHtml(v.set, v.day, shown, mysteryHidden) +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
@@ -5280,6 +5427,7 @@ function renderTonight(){
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
     nowPlayingSectionHtml() +
+    petRowHtml(pid, v.set, v.day) +
     '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
     '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
     '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
@@ -5289,7 +5437,9 @@ function renderTonight(){
     '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
     '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
-    (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
+    streakLineHtml(st) +
+    couchFillLine(v.set) +
+    '<div class="couch-says"><p class="muted small">' + esc(fortuneFor(n)) + '</p><p class="muted small">' + esc(wisdomPick()) + '</p></div>' +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn icon-btn icon-btn-big' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '" data-delight>&#9989;</button>' +
     (mysteryHidden ? '' : '<button class="btn ghost icon-btn" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '" data-delight>&#128260;</button>') +
     (isToday ? '' : '<button class="btn ghost icon-btn" data-back-tonight aria-label="Back to tonight" data-delight>&#11013;</button>') + '</div>' +
@@ -5299,6 +5449,12 @@ function renderTonight(){
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
     '</div>';
   $("tonight").innerHTML = html;
+  if(birthdayToday(n) && !birthdayPartyDone){
+    birthdayPartyDone = true;
+    confetti();
+    emojiStorm("\uD83C\uDF82\uD83C\uDF89\uD83E\uDD73\uD83C\uDF88", 12);
+    sfx("fanfare");
+  }
   var newInput = $("commentInput");
   if(newInput && draft) newInput.value = draft;
   hydrateMediaSlots($("tonight"));
@@ -6095,6 +6251,8 @@ function saveCheckin(){
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
+    petBounce();
+    kernelPop();
     var st = playerStats(pid).streak;
     var bothWatched = isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid);
     if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); sfx("fanfare"); }
@@ -6115,6 +6273,8 @@ function saveCheckin(){
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
     renderAll();
+    petBounce();
+    kernelPop();
     confetti();
     snackRain(12);
     emojiBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
@@ -6240,7 +6400,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -6275,6 +6435,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
+  if(t.hasAttribute("data-kernel")){ kernelTap(); return; }
+  if(t.hasAttribute("data-cushion")){ cushionSqueak(t); return; }
   if(t.hasAttribute("data-snack-rain")){ snackRainRare(t.getAttribute("data-snack-rain") || "popcorn", 12); return; }
   if(t.hasAttribute("data-mystery")){ mysteryTap(); return; }
   if(t.hasAttribute("data-mystery-reveal")){ revealMystery(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1)); return; }
