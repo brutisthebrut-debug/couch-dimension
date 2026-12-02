@@ -104,7 +104,7 @@ label{display:block;font-weight:700;margin:12px 0 4px}
 .pill{display:inline-block;background:var(--yellow);border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;margin:2px 4px 2px 0;font-weight:700}
 .diary-entry{border-top:2px solid #ead9ff;padding:12px 0}
 .diary-entry:first-child{border-top:0}
-.diary-entry img,.diary-entry video{max-width:220px}
+.diary-entry img,.diary-entry video{max-width:100%;height:auto;display:block}
 footer{margin-top:24px;color:var(--muted);font-size:.88rem}
 footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -486,6 +486,24 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 @keyframes fogdrift{0%{background-position:0% 0}100%{background-position:200% 0}}
 @keyframes batbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion: reduce){.oct-fog,.oct-bats{animation:none}}
+/* ---------- v2 phase 18: icon-first Tonight, concession shelf, reaction frames ---------- */
+.icon-btn{min-width:56px;min-height:56px;font-size:1.5rem;line-height:1;padding:8px 10px}
+.icon-btn.small{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
+.icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
+.icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
+@keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+.concession-shelf{display:flex;gap:8px;border:3px solid var(--line);border-radius:16px;padding:10px;margin:12px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.snack-tile{flex:1 1 0;min-width:0;min-height:56px;font-size:1.6rem;line-height:1;background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:2px 2px 0 var(--line);padding:6px 2px}
+.snack-tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.snack-tile.mystery{background:var(--purple);color:#fff}
+@media (max-width:400px){ .concession-shelf{flex-wrap:wrap} .snack-tile{flex:1 1 30%} }
+.reaction-frame{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#ffe9f6;margin:8px 0;max-width:100%}
+.reaction-frame img,.reaction-frame video{width:100%;height:auto;display:block}
+.reaction-frame video{background:#000}
+.diary-entry .reaction-frame,.comment .reaction-frame{max-width:320px}
+.comment img,.comment video{max-width:100%;height:auto;display:block}
+#photoPreview img{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:12px}
+#recPreview,#recPlayback{width:100%;max-width:100%;height:auto;border:3px solid var(--line);border-radius:12px}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -675,7 +693,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h2>How this works</h2>
   <ul>
     <li>Pick your profile with the name button at the top right, or in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
-    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big Add photo and Record video buttons on Tonight open the check-in with the camera ready.</li>
+    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big photo and video icons on Tonight open the check-in with the camera ready.</li>
     <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
     <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
     <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
@@ -750,7 +768,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 <div class="modal" id="checkinModal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
   <div class="sheet">
     <h2 id="checkinTitle">Check in</h2>
-    <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost small" id="switchPlayerCheckinBtn">Switch player</button></p>
+    <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost icon-btn small" id="switchPlayerCheckinBtn" aria-label="Switch player" data-delight>&#128256;</button></p>
     <p class="muted" id="checkinFilm"></p>
     <label>Your stars</label>
     <div class="stars" id="starRow"></div>
@@ -760,10 +778,10 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
     <div class="media-row">
-      <label class="btn pink media-big" for="photoInput" style="cursor:pointer;text-align:center">&#128247; Add photo</label>
+      <label class="btn pink media-big icon-btn" for="photoInput" style="cursor:pointer;text-align:center" aria-label="Add photo" data-delight>&#128247;</label>
       <input type="file" id="photoInput" accept="image/*" class="file-hidden">
-      <button type="button" class="btn blue media-big" id="recStartBtn">&#127909; Record video</button>
-      <button type="button" class="btn ghost media-big hidden" id="recStopBtn">Stop (30 sec max)</button>
+      <button type="button" class="btn blue media-big icon-btn" id="recStartBtn" aria-label="Record video" data-delight>&#127909;</button>
+      <button type="button" class="btn ghost media-big icon-btn hidden" id="recStopBtn" aria-label="Stop recording">&#9199;</button>
     </div>
     <label style="margin-top:12px">Make it goofy</label>
     <p class="muted small">Pick a filter and a frame. The preview shows what you get, and the saved photo or video keeps it.</p>
@@ -790,9 +808,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
     </div>
     <p class="muted small" id="checkinMeta"></p>
     <div class="flex" style="margin-top:14px">
-      <button class="btn" id="saveCheckinBtn">Save check-in</button>
-      <button class="btn ghost" id="cancelCheckinBtn">Cancel</button>
-      <button class="btn ghost small hidden" id="deleteCheckinBtn">Delete this check-in</button>
+      <button class="btn icon-btn icon-btn-big" id="saveCheckinBtn" aria-label="Save check-in" data-delight>&#9989;</button>
+      <button class="btn ghost icon-btn" id="cancelCheckinBtn" aria-label="Cancel">&#10006;</button>
+      <button class="btn ghost icon-btn small hidden" id="deleteCheckinBtn" aria-label="Delete this check-in">&#128465;</button>
     </div>
   </div>
 </div>
@@ -2664,6 +2682,64 @@ function snackRain(n){
   } catch(e){}
   refreshSnackCount();
   buzz(12);
+}
+
+/* ---------- v2 phase 18: icon-first Tonight, concession shelf, mystery ----------
+   The concession shelf is a rectangle of snack icons on Tonight. Touch
+   one and that snack rains down through the existing fx layer. The
+   mystery tile cycles through five delights, a different one every tap.
+   Icon buttons across Tonight and the check-in sheet do their job and
+   also fire a small random delight, so the site feels like a toy.
+   Reduced motion keeps every delight quiet: storms and wiggles become
+   a short toast instead. No new data, no new hosts, no new keys. */
+var MYSTERY_QUIPS = [
+  "The couch says: watch the weird one.",
+  "The couch says: the popcorn knows.",
+  "The couch says: five stars, no notes.",
+  "The couch says: the alternate is jealous.",
+  "The couch says: tonight is a blanket night.",
+  "The couch says: pause for snacks, always."
+];
+var mysteryStep = 0;
+function mysteryTap(){
+  var step = mysteryStep % 5;
+  mysteryStep++;
+  if(step === 0){
+    if(!motionOK()){ toast("The mystery icon rained emojis quietly."); return; }
+    var em = "";
+    try { em = filmEmojis(viewSet, viewDay, false) || ""; } catch(err){}
+    emojiStorm(em || "\uD83C\uDF7F\uD83C\uDF6C\uD83E\uDD64\uD83C\uDFAC\u2b50", 14);
+    sfx("sparkle");
+    buzz(12);
+  } else if(step === 1){
+    sfx(["pop", "chime", "sparkle"][Math.floor(Math.random() * 3)]);
+    toast("The mystery icon made a noise. Nobody knows why.");
+    buzz(12);
+  } else if(step === 2){
+    toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
+  } else if(step === 3){
+    snackRain(12);
+  } else {
+    if(!motionOK()){ toast("The mystery icon wiggled quietly."); return; }
+    var shelf = null;
+    try { shelf = document.querySelector(".concession-shelf"); } catch(err){}
+    if(shelf && shelf.classList){ shelf.classList.add("wiggle"); setTimeout(function(){ shelf.classList.remove("wiggle"); }, 700); }
+    buzz(12);
+  }
+}
+function delight(el){
+  if(!motionOK()){
+    toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
+    return;
+  }
+  var pick = Math.floor(Math.random() * 4);
+  if(pick === 0){ snackRain(4); }
+  else if(pick === 1){ emojiBurst(["\uD83C\uDF7F", "\uD83C\uDF6C", "\uD83E\uDD64", "\uD83C\uDFAC", "\u2b50"][Math.floor(Math.random() * 5)]); }
+  else if(pick === 2){
+    if(el && el.classList){ el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650); }
+  } else {
+    toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
+  }
 }
 
 /* ---------- Save and Share for photo and video reactions ---------- */
@@ -4558,14 +4634,21 @@ function renderTonight(){
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
     nowPlayingSectionHtml() +
-    '<div class="actions" style="margin-top:10px"><button class="btn ghost small" data-snack-attack>&#127871; Snack attack</button><button class="btn ghost small" data-share-night="' + v.set + '" data-day="' + v.day + '">Share this night</button><button class="btn ghost small" data-film="' + v.set + '-' + v.day + '">Film page</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost small" data-trailer-btn="' + v.set + '-' + v.day + '">&#9654; Watch the trailer</button>' : '') + '<button class="btn ghost small" data-wheel>&#127919; Spin the Wheel</button><button class="btn ghost small" data-reel-start>&#127916; Coming attractions</button>' + (entry ? '<button class="btn ghost small" data-share-card="' + v.set + '" data-day="' + v.day + '">Share card</button>' : '') + '</div>' +
+    '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
+    '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="drink" aria-label="Rain a drink" title="Drink">\uD83E\uDD64</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="reel" aria-label="Rain film reels" title="Film reel">\uD83C\uDFAC</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="star" aria-label="Rain stars" title="Star">\u2b50</button>' +
+    '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     (st > 0 ? '<p class="streak-line">&#128293; ' + st + ' night streak</p>' : '') +
-    '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost small" data-dismiss-hint>Got it</button></div>' : '') + '<div class="actions"><button class="btn' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-    (mysteryHidden ? '' : '<button class="btn ghost" data-flip>Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
-    (isToday ? '' : '<button class="btn ghost" data-back-tonight>Back to tonight</button>') + '</div>' +
-    '<div class="media-cta"><button type="button" class="btn pink media-big" data-media-photo="' + v.day + '" data-set="' + v.set + '">&#128247; Add photo</button>' +
-    '<button type="button" class="btn blue media-big" data-media-video="' + v.day + '" data-set="' + v.set + '">&#127909; Record video</button></div></div>' +
+    '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn icon-btn icon-btn-big' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '" data-delight>&#9989;</button>' +
+    (mysteryHidden ? '' : '<button class="btn ghost icon-btn" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '" data-delight>&#128260;</button>') +
+    (isToday ? '' : '<button class="btn ghost icon-btn" data-back-tonight aria-label="Back to tonight" data-delight>&#11013;</button>') + '</div>' +
+    '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247;</button>' +
+    '<button type="button" class="btn blue media-big icon-btn" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909;</button></div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
     '</div>';
@@ -5024,13 +5107,13 @@ function mediaUrlFallback(el, pid, set, day, kind){
   });
 }
 function photoSlotHtml(e, pid, set, day){
-  if(e.photoUrl) return '<img src="' + esc(e.photoUrl) + '" alt="Photo reaction" onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'photo\')">' + mediaActionsHtml(e.photoUrl, pid, set, day, "photo");
-  if(e.photo) return '<div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':photo"></div>';
+  if(e.photoUrl) return '<div class="reaction-frame"><img src="' + esc(e.photoUrl) + '" alt="Photo reaction" onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'photo\')"></div>' + mediaActionsHtml(e.photoUrl, pid, set, day, "photo");
+  if(e.photo) return '<div class="reaction-frame"><div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':photo"></div></div>';
   return "";
 }
 function videoSlotHtml(e, pid, set, day){
-  if(e.videoUrl) return '<video src="' + esc(e.videoUrl) + '" controls playsinline onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'video\')"></video>' + mediaActionsHtml(e.videoUrl, pid, set, day, "video");
-  if(e.video) return '<div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':video"></div>';
+  if(e.videoUrl) return '<div class="reaction-frame"><video src="' + esc(e.videoUrl) + '" controls playsinline onerror="mediaUrlFallback(this, \'' + esc(pid) + '\', \'' + esc(set) + '\', ' + day + ', \'video\')"></video></div>' + mediaActionsHtml(e.videoUrl, pid, set, day, "video");
+  if(e.video) return '<div class="reaction-frame"><div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':video"></div></div>';
   return "";
 }
 function renderDiary(){
@@ -5471,7 +5554,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-attack],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -5506,7 +5589,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
-  if(t.hasAttribute("data-snack-attack")){ snackRain(16); return; }
+  if(t.hasAttribute("data-snack-rain")){ snackRainRare(t.getAttribute("data-snack-rain") || "popcorn", 12); return; }
+  if(t.hasAttribute("data-mystery")){ mysteryTap(); return; }
   if(t.hasAttribute("data-mystery-reveal")){ revealMystery(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1)); return; }
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
@@ -5576,6 +5660,11 @@ function bindGlobalClicks(e){
   }
 }
 document.addEventListener("click", bindGlobalClicks);
+document.addEventListener("click", function(e){
+  if(!e || !e.target || !e.target.closest) return;
+  var b = e.target.closest(".icon-btn[data-delight]");
+  if(b) delight(b);
+});
 $("addPlayerBtn").addEventListener("click", function(){
   var name = prompt("Player name?");
   if(!name) return;

@@ -93,16 +93,16 @@ indicators, and the page never scrolls sideways at 390px wide.
   check-in is deleted.
 - **Tonight, up front.** Tonight is full-screen-first: the big poster,
   the film, the ratings, the checkmarks, and a sticky check-in button
-  that stays put while you scroll. Under the poster, two big buttons,
-  Add photo and Record video, open the check-in sheet with the media
-  section at the top and highlighted, so the upload controls are
-  impossible to miss.
+  that stays put while you scroll. Under the poster, two big icons, a camera and a video camera,
+  open the check-in sheet with the media section at the top and
+  highlighted, so the upload controls are impossible to miss.
 - **Snack rain.** The concession stand is gone. Nobody picks a snack
   any more, and new check-ins carry no snack field. Instead, snacks
   rain from the sky: popcorn, candy, drink, film reel, and star emojis
   fall through the screen when anyone checks in (bigger on a 7-night
-  streak) and on demand from a Snack attack button on Tonight. It is
-  joy only, no data and no points; the count lives in this browser
+  streak) and on demand from the snack shelf on Tonight: tap a
+  snack icon and that snack rains down. It is joy only, no data and
+  no points; the count lives in this browser
   only. Old check-ins that already had a snack keep showing their
   snack pill next to the checkmark and in the Diary, and editing one
   keeps its snack.
@@ -367,8 +367,9 @@ This lands with the month-view work in Phase 7.
   editing an old check-in keeps its snack.
 - Snack rain replaces it: popcorn, candy, drink, film reel, and star
   emojis fall from the sky when anyone checks in (bigger on a
-  7-night streak) and on demand from a Snack attack button on Tonight.
-  Joy only, no data and no points; the count lives in this browser
+  7-night streak) and on demand from the snack shelf on Tonight:
+  tap a snack icon and that snack rains down. Joy only, no data and
+  no points; the count lives in this browser
   only, per month. Reduced motion skips the fall with a short note.
 - Deep links: every night has a link (`#/dec-5`, `#/jan-12`). Opening
   one jumps straight to that night, beating today's date. Share this
@@ -698,5 +699,30 @@ This lands with the month-view work in Phase 7.
   alerts additionally need the checker to write `nowPlayingAlerts`
   documents to Firestore; it writes `now-playing.json` only today.
 - Build: `build-v2p16.py`. Harness: `validate-v2.js` section 26.
+
+### Phase 18: icon-first Tonight
+
+- The concession shelf replaces the Snack attack button for good: a
+  rectangular strip on Tonight with five snack icons (popcorn, candy,
+  drink, film reel, star) plus a mystery tile. Touch a snack icon and
+  that snack rains down; touch the mystery tile and something
+  different happens every tap: an emoji storm, a sound, a quote, a
+  snack rain, or a wiggle. No button, no words, just a toy shelf.
+- Word buttons on Tonight and in the check-in sheet are chunky icons
+  now: check-in, flip, share, film page, trailer, Wheel, coming
+  attractions, share card, photo, video, save, cancel, delete, and
+  switch player all read as icons with an aria-label for screen
+  readers. Each one also fires a small random delight when tapped, a
+  tiny snack rain, an emoji pop, a wiggle, or a couch quip. The
+  filter and overlay pickers keep their word labels because the words
+  are the choices (Noir, Technicolor, Clapperboard). Film page and
+  month landing word buttons stay until their screens get their own
+  icon pass.
+- Reaction photos and videos finally have a real frame: every reaction
+  in the Diary and on film pages sits inside a bordered frame that
+  cannot be broken out of on mobile, and the check-in sheet previews
+  are contained the same way. Reduced motion keeps every new delight
+  quiet, a short toast instead of a storm or a wiggle.
+- Build: `build-v2p18.py`. Harness: `validate-v2.js` section 28.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
