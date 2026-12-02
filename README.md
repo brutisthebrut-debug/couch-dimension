@@ -565,14 +565,15 @@ This lands with the month-view work in Phase 7.
 
 - Hero stills: one still per film on the film page, under the poster,
   lazy-loaded, with a poster fallback (if the still fails to load the
-  still block removes itself). Source is Wikimedia Commons public
-  domain trailer frames, HEAD-checked at build time. Only 4 of 62 films
-  have a verified still so far: It is a Wonderful Life, Miracle on
-  34th Street (1947), The Shop Around the Corner, White Christmas.
-  TMDB backdrops are BLOCKED: TMDB returns 403 to direct requests and
-  no API key exists on file. A free TMDB account (about 2 minutes) is
-  the unblocker; until then the other 58 films show no still block.
-  No still URL was invented.
+  still block removes itself). Four films keep verified Wikimedia
+  Commons public domain trailer frames: It is a Wonderful Life,
+  Miracle on 34th Street (1947), The Shop Around the Corner, White
+  Christmas. The other 58 films carry TMDB backdrops (w1280), pulled
+  Dec 2, 2026 with Daniel's free TMDB key and HEAD-checked 200 before
+  they were baked in. Every film on the list now has a verified still.
+  No still URL was invented. Phase 17 added the 58 TMDB backdrops.
+  Build: `build-v2p17.py`. Data: `tmdb-stills.json`. Harness:
+  `validate-v2.js` section 27.
 - Trailers: the official YouTube trailer per film, verified by hand on
   the studio or distributor channel, then re-verified at build time
   through YouTube oEmbed (a bad ID returns Bad Request; a good one
@@ -584,7 +585,7 @@ This lands with the month-view work in Phase 7.
   trailer get an honest note, never a fan upload or a re-upload.
   Alternates carry no trailer in this phase.
 - Hosts from this phase on: wikimedia, gstatic, image.tmdb.org
-  (reserved for a future TMDB key; no TMDB URLs are baked in yet),
+  (TMDB backdrops live since Phase 17),
   youtube-nocookie.com (embed only), www.justwatch.com (link host
   only, never image/font/script).
 - Build: `build-v2p9.py`. Data: `/tmp/phase9-stills.json` and
@@ -601,9 +602,9 @@ This lands with the month-view work in Phase 7.
 - Guess the still: one frame, name the film. Four choices per round,
   drawn from the films already in the data. Wrong guesses just show
   the answer with a laugh, never punishing, never a score that shames.
-  No score is kept anywhere. Uses the Phase 9 stills, so only 4 films
-  have a frame so far; the game says so plainly and rounds repeat
-  those four until the TMDB key lands. Lives on the game screen.
+  No score is kept anywhere. Uses the Phase 9 stills; since Phase 17
+  every film has a frame, so rounds draw from all 62. Lives on the
+  game screen.
 - Share cards use the film still as the background: the check-in card
   draws the film's still behind the Memphis frame (cover fit, white
   wash, then the same yellow and white frame and text) when the
