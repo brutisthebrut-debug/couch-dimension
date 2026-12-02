@@ -1,0 +1,9 @@
+{
+  "name": "Couch Dimension: The December Movie Challenge",
+  "short_name": "Couch Dimension",
+  "description": "Daniel vs Keller. 31 Christmas movies, one a night, all December. Watch it, prove it, earn the points.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fff3a6",
+  "theme_color": "#ff0080"
+}

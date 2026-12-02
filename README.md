@@ -25,13 +25,12 @@ indicators, and the page never scrolls sideways at 390px wide.
   month, all twelve months of 2027, each with its theme. December
   (Christmas) and January (Bleak and Weird) are live; the other months
   carry weird themes (Cursed Objects, Liars Cheats and Humbugs, Dream
-  Logic, Hot Sweaty and Slightly Doomed, Shark Week But Make It Cinema,
+  Logic, Pride Month, Shark Week But Make It Cinema,
   The Last Summer Ever, Detention Forever, Found Family But Make It
   Weird) as labels only, with no film lists invented, and each lands
   the month before with streaming verified the month before. Below the
   hub, a month strip with all twelve months plus prev/next buttons
-  switches months in one tap; tapping a future month says when it
-  lands instead of switching. A See the whole year switch under the hub opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme, watched nights glowing, tonight ringed, dim squares still ahead. Tap any live night to jump straight to its film page; future months show dim squares and say when their list lands. Zoom in from the mosaic to a month, then to a night, with a pin marking where you are tonight. A catch-up shelf lists nights that slipped by, with no judgment, one tap to check in late. Couch sounds play a little ambience per month, fireplace crackle for December, bleak rain for January, crickets for July. Each live month is a 31-card grid with
+  switches months in one tap; tapping a future month opens its landing view instead of switching. A See the whole year switch under the hub opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme, watched nights glowing, tonight ringed, dim squares still ahead. Tap any live night to jump straight to its film page; future months show dim squares and say when their list lands. Zoom in from the mosaic to a month, then to a night, with a pin marking where you are tonight. A catch-up shelf lists nights that slipped by, with no judgment, one tap to check in late. Couch sounds play a little ambience per month, fireplace crackle for December, bleak rain for January, crickets for July. Every month has its own landing view: tap any hub card and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The palette went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings so the text stays readable. Open Graph tags, a manifest, and a theme color are in the page head. Each live month is a 31-card grid with
   posters, ratings, checkmarks, and check-in, with a row of day
   buttons above it that jumps straight to any night.
 - **Tonight, direct links.** Every night has a link (`#/dec-5`,
@@ -361,13 +360,11 @@ This lands with the month-view work in Phase 7.
 - Year hub rebuilt: it sits at the top of the Months screen, all
   twelve months poster-forward. February keeps Romance, October keeps
   the horror marathon. The other months carry weird themes (Cursed
-  Objects, Liars Cheats and Humbugs, Dream Logic, Hot Sweaty and
-  Slightly Doomed, Shark Week But Make It Cinema, The Last Summer
+  Objects, Liars Cheats and Humbugs, Dream Logic, Pride Month, Shark Week But Make It Cinema, The Last Summer
   Ever, Detention Forever, Found Family But Make It Weird) as labels
   only, with no film lists or streaming invented, and each lands the
   month before. A month strip with all twelve months plus prev/next
-  buttons switches months in one tap; tapping a future month says
-  when it lands instead of switching.
+  buttons switches months in one tap; tapping a future month opens its landing view instead of switching.
 - Build: `build-v2p2.py`. Harness: `validate-v2.js` sections 9 and 10
   (snack rain, deep links, year hub). `validate-memphis.js` sections
   4 to 8 were rewritten for the retired concession stand.
