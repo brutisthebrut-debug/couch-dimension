@@ -241,6 +241,7 @@ footer li{margin:4px 0}
   .env-flap{transition:none}
   .credits-roll{animation:none}
   .slot-spin .flip-inner{animation:none}
+  #filmView.jumpscare{animation:none}
 }
 /* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
@@ -508,6 +509,15 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 #filmView.lights-out .hero-title{color:#ffe600}
 #filmView.lights-out .muted{color:#c9a8e8}
 #filmView.lights-out .stream b,#filmView.lights-out .alt b{color:#ff9ff3}
+.bingo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bingo-cell{background:#fff;border:3px solid var(--line);border-radius:10px;padding:10px 6px;min-height:64px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.bingo-cell.marked{background:var(--green);color:#141414}
+.bingo-cell.free{background:var(--yellow)}
+#filmView.jumpscare{animation:jumpscare-flash .6s ease}
+@keyframes jumpscare-flash{0%{background:#000}30%{background:#e10600}60%{background:#000}100%{background:transparent}}
+.cry-btn.on{background:var(--blue);color:#fff}
+.night-notes{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#e8f6ff;box-shadow:3px 3px 0 var(--line)}
+.note-line{font-weight:700}
 /* Month themes: one visual world per month, same loud Memphis language.
    --m-bg tints the months screen, --m-acc is the accent. The hub cards
    carry the same theme classes, so the year ahead shows every theme. */
@@ -785,6 +795,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar hides the film now, so the surprise stays secret until you reveal it on Tonight. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>The check-in ceremony</h3>
   <p>Checking in is a little ceremony now. After you check in, the end credits roll, naming both players as cast and crew, and the film&rsquo;s famous line shows as the quote of the night. The soundboard on Tonight plays an air horn, a sad trombone, or a record scratch. Swap in the alternate and it gets a grumpy face and a one-liner. Once a month you can spend a do-over token to re-roll a night to the alternate, and once a month a streak repair keeps the flame alive when life happened, with an honest label that says so. The 13th is a black envelope on Tonight: tap it to open it and reveal the film. The Confessional in the check-in sheet records a 60-second vertical hot take with the Memphis frame burned in; it saves as your video reaction and you post it yourself.</p>
+  <h3>Film pages get deeper</h3>
+  <p>Every film page is a little world now. Movie bingo: a card of nine tropes for the film, tap a square when it happens, no score, and the middle square is free because you showed up. After the sad ones there is a "Did you cry?" toggle, just for you, on this device only. Every genre gets a second toy: horror gets a jump scare, romance gets a hearts burst, and the rest get their own second trick. The Couch selfie button opens the camera with the night's poster as a frame, using the same capture path as the other reactions. "Watch the alternate tonight" swaps the film in and jumps straight to Tonight. Stump the other player sends them a trivia question about the film as a local notification while the site is open, and shows it to you as a toast. Night notes are one shared line per film: either of you can write it, and the page shows who wrote it last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Coming attractions, Guess the still, and share cards</h3>
@@ -866,6 +878,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
       <button type="button" class="filter-btn" data-overlay="clapper">Clapperboard</button>
       <button type="button" class="filter-btn" data-overlay="strip">Film strip</button>
       <button type="button" class="filter-btn" data-overlay="marquee">Marquee</button>
+      <button type="button" class="filter-btn" data-overlay="selfie">Couch Selfie</button>
     </div>
     <p class="muted small" id="filterNote"></p>
     <div id="photoPreview"></div>
@@ -3462,6 +3475,7 @@ function sfx(kind){
     else if(kind === "snackpop"){ tone(980, t, 0.07, "triangle", 0.14); tone(1240, t + 0.06, 0.08, "triangle", 0.1); }
     else if(kind === "squeak"){ tone(1150, t, 0.09, "sine", 0.2); tone(1500, t + 0.08, 0.09, "sine", 0.18); tone(1150, t + 0.16, 0.08, "sine", 0.15); }
     else if(kind === "airhorn"){ tone(220, t, 0.6, "sawtooth", 0.2); tone(277, t, 0.6, "sawtooth", 0.15); tone(330, t, 0.6, "sawtooth", 0.12); }
+    else if(kind === "scream"){ tone(1400, t, 0.15, "sawtooth", 0.16); tone(1100, t + 0.12, 0.15, "sawtooth", 0.16); tone(800, t + 0.24, 0.25, "sawtooth", 0.16); }
     else if(kind === "trombone"){ tone(233, t, 0.25, "sawtooth", 0.16); tone(220, t + 0.25, 0.25, "sawtooth", 0.16); tone(208, t + 0.5, 0.25, "sawtooth", 0.16); tone(185, t + 0.75, 0.7, "sawtooth", 0.16); }
     else if(kind === "scratch"){
       try {
@@ -4838,6 +4852,7 @@ function syncFlushPending(){
     if(item.op === "add-player"){ return; }
     if(item.op === "comment"){ syncFlushComment(item); return; }
     if(item.op === "duel"){ syncFlushDuel(item); return; }
+    if(item.op === "note"){ syncFlushNote(item); return; }
     if(item.op === "media") return;
     var d = diarySetFor(item.set, item.pid);
     if(d[item.day]) syncPush(item.pid, item.set, item.day);
@@ -5072,6 +5087,7 @@ function syncSubscribe(){
     syncSubscribeComments();
     try { syncSubscribePresence(); } catch(e){}
     try { syncSubscribeDuels(); } catch(e){}
+    try { syncSubscribeNightNotes(); } catch(e){}
   } catch(e){
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
@@ -5751,6 +5767,250 @@ function startConfessional(){
   if(b && b.click) b.click();
 }
 
+
+/* ---------- v2 phase 23: film pages get deeper ----------
+   Fun 12 couch selfie frame, Fun 16 movie bingo, Fun 17 "Did you
+   cry?" toggle, Fun 27 more genre toys, Enh 14 film page one-tap
+   swap, Enh 24 Stump Keller, Enh 25 night notes. Fun 15 snack
+   pairing is NOT here: it needs Daniel's 62 picks, so nothing
+   about it is invented or shown. Bingo marks and the cry toggle
+   are local only, stored in cd_bingo and cd_cry, one entry per
+   player per film. Night notes are shared: one line per film in a
+   new Firestore collection "nightNotes", doc id set__day, the same
+   pattern comments and duels already set, with the same offline
+   queue (op "note"). A note never deletes anything and never
+   touches a check-in. Every toy respects the Mystery Night secret:
+   renderFilm already guards hidden 13ths before any of this runs,
+   so no bingo card, cry toggle, note, stump, or selfie can leak
+   the hidden film. */
+var BINGO_POOLS = {
+  horror: ["Someone says do not go in there", "The phone does not work", "A jump scare right after a calm moment", "Someone investigates a noise alone", "The lights go out", "Someone hides in a closet", "The killer is not dead yet", "A creepy doll or creepy kid", "Blood where it should not be"],
+  romance: ["A meet cute", "A big misunderstanding", "A grand gesture", "Someone runs to the airport", "A kiss in the rain or the snow", "The ex shows up", "A makeover moment", "Someone says I love you first", "A dance scene out of nowhere"],
+  comedy: ["A pratfall", "A misunderstanding snowballs", "Someone in a disguise", "A food fight or a messy meal", "The grump softens", "Someone gets locked out", "A pet steals the scene", "A toast goes wrong", "A musical number out of nowhere"],
+  drama: ["A quiet look says it all", "A family dinner blows up", "Someone leaves and comes back", "A letter or photo from the past", "Tears at the table", "A long walk to think", "Someone apologizes for real", "A secret comes out", "The last scene is a goodbye"],
+  action: ["An explosion", "A one-liner before the fight", "A chase scene", "The hero is outnumbered", "A car that should not start", "Someone says I am too old for this", "A daring escape", "The villain monologues", "A last second rescue"],
+  song: ["A song starts", "Someone dances", "A magical moment", "A talking animal or creature", "A big crowd scene", "Someone flies or floats", "A transformation", "A feast or a party", "A wish comes true"],
+  movie: ["A famous line", "A plot twist", "Someone eats on screen", "A phone call changes everything", "A door slams", "Someone laughs too hard", "A car ride with a talk", "A sunset or a sunrise", "The credits roll too soon"]
+};
+function bingoBucket(genre){
+  var g = (genre || "").toLowerCase();
+  if(g.indexOf("horror") >= 0) return "horror";
+  if(g.indexOf("roman") >= 0) return "romance";
+  if(g.indexOf("drama") >= 0) return "drama";
+  if(g.indexOf("comedy") >= 0) return "comedy";
+  if(g.indexOf("action") >= 0 || g.indexOf("superhero") >= 0) return "action";
+  if(g.indexOf("musical") >= 0 || g.indexOf("animated") >= 0 || g.indexOf("fantasy") >= 0 || g.indexOf("gothic") >= 0) return "song";
+  return "movie";
+}
+function bingoTropes(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f) return [];
+  var pool = BINGO_POOLS[bingoBucket(f.genre)] || BINGO_POOLS.movie;
+  var start = (day - 1) % pool.length;
+  var out = [];
+  for(var i = 0; i < 9; i++) out.push(pool[(start + i) % pool.length]);
+  out[4] = "FREE: You showed up";
+  return out;
+}
+function bingoKey(set, day){ return set + "-" + day; }
+function bingoMarks(pid, set, day){
+  var m = lsGet("cd_bingo", {}) || {};
+  var rec = (m[pid] || {})[bingoKey(set, day)];
+  return Array.isArray(rec) ? rec : [];
+}
+function bingoMarked(pid, set, day, idx){
+  if(idx === 4) return true;
+  return bingoMarks(pid, set, day).indexOf(idx) >= 0;
+}
+function toggleBingo(pid, set, day, idx){
+  if(idx === 4) return;
+  var m = lsGet("cd_bingo", {}) || {};
+  if(!m[pid]) m[pid] = {};
+  var k = bingoKey(set, day);
+  var marks = bingoMarks(pid, set, day);
+  var at = marks.indexOf(idx);
+  if(at >= 0) marks.splice(at, 1);
+  else marks.push(idx);
+  m[pid][k] = marks;
+  lsSet("cd_bingo", m);
+  buzz(8);
+}
+function bingoHtml(set, day){
+  var pid = currentPlayerId();
+  var tropes = bingoTropes(set, day);
+  if(!tropes.length) return "";
+  var html = '<div class="bingo-wrap"><h3>Movie bingo</h3><p class="muted small">Tap a square when it happens. No score, just the card.</p><div class="bingo-grid">';
+  tropes.forEach(function(tr, i){
+    var marked = bingoMarked(pid, set, day, i);
+    html += '<button type="button" class="bingo-cell' + (marked ? ' marked' : '') + (i === 4 ? ' free' : '') + '" data-bingo="' + i + '" aria-pressed="' + (marked ? 'true' : 'false') + '">' + esc(tr) + '</button>';
+  });
+  html += '</div></div>';
+  return html;
+}
+function isSadFilm(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f) return false;
+  var g = (f.genre || "").toLowerCase();
+  return g.indexOf("drama") >= 0 || g.indexOf("roman") >= 0;
+}
+function cryFor(pid, set, day){
+  var m = lsGet("cd_cry", {}) || {};
+  return !!((m[pid] || {})[bingoKey(set, day)]);
+}
+function toggleCry(pid, set, day){
+  var m = lsGet("cd_cry", {}) || {};
+  if(!m[pid]) m[pid] = {};
+  var k = bingoKey(set, day);
+  m[pid][k] = !cryFor(pid, set, day);
+  lsSet("cd_cry", m);
+  buzz(8);
+}
+function cryHtml(set, day){
+  if(!isSadFilm(set, day)) return "";
+  var pid = currentPlayerId();
+  var cried = cryFor(pid, set, day);
+  var html = '<div class="cry-wrap"><button type="button" class="btn ghost cry-btn' + (cried ? ' on' : '') + '" data-cry-toggle aria-pressed="' + (cried ? 'true' : 'false') + '">Did you cry? ' + (cried ? 'Yes. Obviously.' : 'Tap if you did.') + '</button>';
+  if(cried) html += '<p class="muted small">Tissues were harmed in the watching of this film.</p>';
+  html += '</div>';
+  return html;
+}
+function genreToy2For(genre){
+  var g = (genre || "").toLowerCase();
+  if(g.indexOf("horror") >= 0) return { key: "jumpscare", label: "Jump scare" };
+  if(g.indexOf("roman") >= 0) return { key: "hearts", label: "Hearts burst" };
+  if(g.indexOf("drama") >= 0) return { key: "hug", label: "Group hug" };
+  if(g.indexOf("comedy") >= 0) return { key: "gag", label: "One more gag" };
+  if(g.indexOf("action") >= 0 || g.indexOf("superhero") >= 0) return { key: "chase", label: "Chase scene" };
+  if(g.indexOf("musical") >= 0 || g.indexOf("animated") >= 0 || g.indexOf("fantasy") >= 0 || g.indexOf("gothic") >= 0) return { key: "encore", label: "Encore" };
+  return { key: "burst2", label: "One more burst" };
+}
+function filmToy2Effect(key, set, day){
+  if(key === "jumpscare"){
+    var fv = $("filmView");
+    if(fv && fv.classList && motionOK()){
+      fv.classList.add("jumpscare");
+      setTimeout(function(){ if(fv.classList) fv.classList.remove("jumpscare"); }, 650);
+    }
+    sfx("scream"); buzz(30); toast("Boo.");
+    return;
+  }
+  if(key === "hearts"){ emojiStorm("❤️💕💋💖", 20); sfx("chime"); return; }
+  if(key === "hug"){ emojiStorm("🤗💛🫂", 14); sfx("chime"); toast("Group hug."); return; }
+  if(key === "gag"){ emojiStorm("😂🤣😆", 14); sfx("pop"); return; }
+  if(key === "chase"){ confetti(); buzz(30); toast("Vroom."); return; }
+  if(key === "encore"){ emojiStorm("🎵🎶⭐🎤", 16); sfx("sparkle"); return; }
+  emojiBurst(filmEmojis(set, day, false));
+}
+function otherPlayerFor(pid){
+  var ps = playablePlayers().filter(function(p){ return p.id !== pid; });
+  return ps.length ? ps[0] : null;
+}
+function stumpQuestion(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  return "What year was " + f.title + " made?";
+}
+function stumpOther(set, day){
+  var other = otherPlayerFor(currentPlayerId());
+  if(!other){ toast("Add a second player to stump them."); return; }
+  var msg = "Stump " + other.name + ": " + stumpQuestion(set, day);
+  toast(msg);
+  pushNotifyOther("Couch Dimension", msg);
+}
+function filmWatchAlt(){
+  var fs = filmSet || "dec", fd = filmDay || 1;
+  var pid = currentPlayerId();
+  var wasSwapped = swappedFor(fs, pid, fd);
+  if(!wasSwapped){
+    setSwappedFor(fs, pid, fd, true);
+    if(diarySetFor(fs, pid)[fd]) syncPush(pid, fs, fd);
+  }
+  viewSet = fs; viewDay = fd; syncNightHash(); showScreen("tonight"); renderTonight();
+  toast(wasSwapped ? "Back to Tonight. The alternate is already in." : "The alternate is in for tonight.");
+}
+function startSelfie(){
+  setMediaOverlay("selfie");
+  mediaCta(filmSet || "dec", filmDay || 1, "photo");
+  toast("Couch selfie frame on. Smile.");
+}
+/* ---------- Enh 25: night notes, one shared line per film ----------
+   Firestore collection "nightNotes", doc id set__day, fields
+   playerId, set, day, text, ts. Either player can write the line;
+   the page shows who wrote it last. Same offline queue as
+   comments (op "note") and the same optimistic render. */
+var notesCache = {};
+function noteKey(set, day){ return set + "__" + day; }
+function syncApplyNightNotes(docs){
+  var changed = false;
+  docs.forEach(function(doc){
+    var c = doc.data();
+    if(!c || !c.playerId || (c.set !== "dec" && c.set !== "jan" && c.set !== "feb") || c.day == null) return;
+    var k = noteKey(c.set, c.day);
+    if(c.deleted){
+      if(notesCache[k]){ delete notesCache[k]; changed = true; }
+      return;
+    }
+    if(typeof c.text !== "string") return;
+    if(!playerById(c.playerId)) return;
+    var old = notesCache[k];
+    if(!old || old.text !== c.text || old.ts !== c.ts || old.playerId !== c.playerId || old.pending){
+      notesCache[k] = { playerId: c.playerId, set: c.set, day: c.day, text: c.text, ts: c.ts || "" };
+      changed = true;
+    }
+  });
+  if(changed) renderNightNotes();
+}
+function syncSubscribeNightNotes(){
+  if(!syncDb) return;
+  try { syncDb.collection("nightNotes").onSnapshot(function(snap){ syncApplyNightNotes(snap.docs); }, function(){}); } catch(e){}
+}
+function postNightNote(){
+  var input = $("nightNoteInput");
+  var text = input ? input.value.trim() : "";
+  if(!text) return;
+  if(text.length > 140) text = text.slice(0, 140);
+  var pid = currentPlayerId();
+  var set = filmSet || "dec", day = filmDay || 1;
+  var ts = new Date().toISOString();
+  var k = noteKey(set, day);
+  notesCache[k] = { playerId: pid, set: set, day: day, text: text, ts: ts, pending: true };
+  renderNightNotes();
+  var doc = { playerId: pid, set: set, day: day, text: text, ts: ts };
+  if(!syncDb){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); return; }
+  try {
+    syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); });
+  } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
+}
+function syncFlushNote(item){
+  if(!syncDb) return;
+  var doc = { playerId: item.pid, set: item.set, day: item.day, text: item.text, ts: item.ts };
+  syncDb.collection("nightNotes").doc(noteKey(item.set, item.day)).set(doc, { merge: true }).then(function(){
+    syncQueueRemove(item.pid, item.set, item.day, "note");
+  }).catch(function(){});
+}
+function nightNotesHtml(set, day){
+  var n = notesCache[noteKey(set, day)];
+  var html = '<div class="night-notes"><h3>Night notes</h3>';
+  if(n){
+    var p = playerById(n.playerId);
+    html += '<p class="note-line">&ldquo;' + esc(n.text) + '&rdquo; <span class="muted small">- ' + esc(p ? p.name : n.playerId) + (n.ts ? ' ' + esc(fmtDate(n.ts)) : '') + (n.pending ? ' <span class="pill">sending</span>' : '') + '</span></p>';
+  } else {
+    html += '<p class="muted small">No note yet. One shared line for this film, either of you can write it.</p>';
+  }
+  html += '<div class="flex"><input type="text" id="nightNoteInput" maxlength="140" placeholder="One line for this film (140 characters max)"><button class="btn small" data-note-save>Save note</button></div></div>';
+  return html;
+}
+function renderNightNotes(){
+  var box = $("filmNotes");
+  if(!box) return;
+  var draft = "";
+  var input = $("nightNoteInput");
+  if(input) draft = input.value;
+  box.innerHTML = nightNotesHtml(filmSet || "dec", filmDay || 1);
+  var input2 = $("nightNoteInput");
+  if(input2 && draft) input2.value = draft;
+}
+
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -5897,6 +6157,8 @@ function renderFilm(set, day){
   var swapped = swappedFor(set, pid, day);
   var shown = swapped ? f.alt : f;
   var toy = filmToyFor(f.genre);
+  var toy2 = genreToy2For(f.genre);
+  var other = otherPlayerFor(pid);
   var label = (monthShort(set)) + day;
   var html = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
     '<p class="day" style="margin-top:10px">' + label + ' &middot; ' + esc(f.genre) + '</p>' +
@@ -5916,13 +6178,24 @@ function renderFilm(set, day){
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
     '<div class="actions"><button class="btn ghost small" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div></div>' +
     '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(triviaFor(set, day)) + '</p></div>' +
+    bingoHtml(set, day) + cryHtml(set, day) +
+    '<div id="filmNotes">' + nightNotesHtml(set, day) + '</div>' +
     '<div class="actions" style="margin-top:12px"><button type="button" class="btn pink" data-film-toy="' + toy.key + '">' + esc(toy.label) + '</button>' +
+    '<button type="button" class="btn" data-film-toy2="' + toy2.key + '">' + esc(toy2.label) + '</button>' +
+    '<button type="button" class="btn" data-film-watch-alt>' + (swapped ? 'Back to Tonight' : 'Watch the alternate tonight') + '</button>' +
+    '<button type="button" class="btn ghost small" data-film-selfie>Couch selfie</button>' +
+    (other ? '<button type="button" class="btn ghost small" data-stump>Stump ' + esc(other.name) + '</button>' : '') +
     '<button class="btn" data-checkin="' + day + '" data-set="' + set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     '<button class="btn ghost small" data-share-night="' + set + '" data-day="' + day + '">Share this night</button>' +
     (entry ? '<button class="btn ghost small" data-share-card="' + set + '" data-day="' + day + '">Share card</button>' : '') + '</div>' +
     checkmarksHtml(set, day) +
     '<div id="filmReactions">' + nightReactionsHtml(set, day) + '</div>';
+  var noteDraft = "";
+  var oldNoteInput = $("nightNoteInput");
+  if(oldNoteInput) noteDraft = oldNoteInput.value;
   $("filmView").innerHTML = html;
+  var newNoteInput = $("nightNoteInput");
+  if(newNoteInput && noteDraft) newNoteInput.value = noteDraft;
   hydrateMediaSlots($("filmView"));
   if(trailerAuto && trailerAuto.set === set && trailerAuto.day === day){ trailerAuto = null; playTrailer(set, day); }
 }
@@ -6509,7 +6782,7 @@ var FILTERS = {
   vhs: { label: "VHS", css: "saturate(0.65) contrast(1.15) brightness(1.1) hue-rotate(-8deg)" },
   popcorn: { label: "Popcorn Glow", css: "saturate(1.35) brightness(1.12) sepia(0.22)" }
 };
-var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee" };
+var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee", selfie: "Couch Selfie Frame" };
 var mediaFilter = "", mediaOverlay = "";
 var pendingPhotoSrc = null;
 var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
@@ -6589,6 +6862,17 @@ function drawOverlay(ctx, w, h, overlay, title, label){
     ctx.fillText("NOW SHOWING", w / 2, mh / 2 + 1); ctx.textAlign = "left";
     var d;
     for(d = 0; d < w; d += 24){ ctx.beginPath(); ctx.arc(d + 12, mh - 4, 3, 0, 6.284); ctx.fill(); }
+  } else if(overlay === "selfie"){
+    var bw = Math.max(10, Math.round(w * 0.025));
+    ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, w, bw); ctx.fillRect(0, h - bw, w, bw); ctx.fillRect(0, 0, bw, h); ctx.fillRect(w - bw, 0, bw, h);
+    ctx.fillStyle = "#ffe600"; ctx.fillRect(bw, bw, w - 2 * bw, 3); ctx.fillRect(bw, h - bw - 3, w - 2 * bw, 3);
+    var sh = Math.max(30, Math.round(h * 0.1));
+    ctx.fillStyle = "#141414"; ctx.fillRect(0, h - sh, w, sh);
+    ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(sh * 0.38)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText((title || "").slice(0, 30), w / 2, h - sh / 2 - 6);
+    ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(sh * 0.26)) + "px system-ui, sans-serif";
+    ctx.fillText("COUCH DIMENSION" + (label ? "  " + label : ""), w / 2, h - sh / 2 + Math.max(10, Math.round(sh * 0.24)));
+    ctx.textAlign = "left";
   }
   ctx.restore();
 }
@@ -6824,7 +7108,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -6875,6 +7159,13 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
   if(t.hasAttribute("data-film-swap")){ filmSwap(); return; }
   if(t.hasAttribute("data-film-toy")){ filmToyEffect(t.getAttribute("data-film-toy") || "burst", filmSet, filmDay); return; }
+  if(t.hasAttribute("data-film-toy2")){ filmToy2Effect(t.getAttribute("data-film-toy2") || "burst2", filmSet, filmDay); return; }
+  if(t.hasAttribute("data-film-watch-alt")){ filmWatchAlt(); return; }
+  if(t.hasAttribute("data-film-selfie")){ startSelfie(); return; }
+  if(t.hasAttribute("data-stump")){ stumpOther(filmSet, filmDay); return; }
+  if(t.hasAttribute("data-bingo")){ toggleBingo(currentPlayerId(), filmSet, filmDay, Number(t.getAttribute("data-bingo") || 0)); renderFilm(filmSet, filmDay); return; }
+  if(t.hasAttribute("data-cry-toggle")){ toggleCry(currentPlayerId(), filmSet, filmDay); renderFilm(filmSet, filmDay); return; }
+  if(t.hasAttribute("data-note-save")){ postNightNote(); return; }
   if(t.hasAttribute("data-month-toy")){ monthToy(); return; }
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
   if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }

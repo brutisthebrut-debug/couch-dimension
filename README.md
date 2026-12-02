@@ -918,4 +918,64 @@ This lands with the month-view work in Phase 7.
   prefers-reduced-motion.
 - Build: `build-v2p22.py`. Harness: `validate-v2.js` section 32.
 
+### Phase 23: Film pages get deeper
+
+- Movie bingo: every film page gets a 3 by 3 card of tropes for
+  that film, drawn from a genre trope pool (horror, romance,
+  comedy, drama, action, musical, and a generic movie pool),
+  rotated by day so each film's card differs. Tap a square when
+  it happens, tap again to unmark. No score. The middle square
+  is free because you showed up. Marks are local only, stored
+  in cd_bingo, one entry per player per film.
+- "Did you cry?" toggle: on the sad ones (drama and romance
+  genres), a small optional toggle under the bingo card. Local
+  only, stored in cd_cry, one entry per player per film. Other
+  genres get no toggle.
+- More genre toys: every film page gets a second toy button
+  next to the first one. Horror gets a jump scare (a red flash
+  on the film page plus a scream sound), romance gets a hearts
+  burst, drama gets a group hug, comedy gets one more gag,
+  action gets a chase scene, musical and animated and fantasy
+  get an encore, everything else gets one more burst. The jump
+  scare flash is disabled under prefers-reduced-motion.
+- Couch selfie frame: a "Couch selfie" button on the film page
+  opens the check-in sheet with a new Couch Selfie overlay
+  selected, a hot pink frame with the film title and "COUCH
+  DIMENSION" burned into the bottom bar. It uses the existing
+  Phase 3 capture path, so the frame is baked into the saved
+  photo the same way the clapperboard, film strip, and marquee
+  frames are. The overlay is also pickable in the sheet.
+- Film page one-tap swap: "Watch the alternate tonight" swaps
+  the film in and jumps straight to Tonight for that night. If
+  the alternate is already in, the button reads "Back to
+  Tonight" and just jumps.
+- Stump Keller: a "Stump Keller" button (named for whichever
+  other player is on the couch) sends a trivia question about
+  the film, "What year was [title] made?", as a toast to the
+  sender and a local notification to the other player through
+  the existing pushNotifyOther path, which only fires when the
+  other player has alerts opted in. The question is built only
+  from the film's own year, nothing invented.
+- Night notes: one shared notebook line per film. Either player
+  can write it from the film page (140 characters max), and the
+  page shows who wrote it last and when. Stored in a new
+  Firestore collection "nightNotes", one document per film (doc
+  id set__day, fields playerId, set, day, text, ts), the same
+  pattern comments and duels already set, with the same offline
+  queue (op "note") and optimistic render. The Phase 20 rules
+  file was NOT touched in this phase, so the nightNotes write
+  shape still needs adding to firestore.rules when Daniel
+  pastes those rules into the console.
+- Fun 15 snack pairing is NOT in this phase: it needs Daniel's
+  62 snack picks, so no pairing is invented or shown. It stays
+  Needs Daniel in the tracker, and the About section says so.
+- Mystery Night secrecy holds: renderFilm already guards hidden
+  13ths before any of this runs, so no bingo card, cry toggle,
+  note, stump, selfie, or second toy can leak the hidden film.
+- Everything new is local except the night notes collection: no
+  data touched, no storage keys renamed, two new local keys
+  (cd_bingo, cd_cry). Every new animation is disabled under
+  prefers-reduced-motion.
+- Build: `build-v2p23.py`. Harness: `validate-v2.js` section 33.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
