@@ -1135,4 +1135,15 @@ Tonight is the screen that has to work on a bad night, so this phase makes it fa
 - Size warning (Eff 14): the build script warns when the assembled file crosses 550KB. The file is under the line today.
 - No new storage keys, no new Firebase writes, no film data changes in this phase. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 34: Health, honesty, and how to reach us (December 3, 2026)
+
+The site now says plainly how healthy it is, when it was last checked, and how to reach Daniel when it breaks, and it keeps a plain page standing by for the night the app itself fails to load.
+
+- Static fallback (Eff 21): tonight.html is a separate small static page, generated from the same film data at build time, never hand-written, so it always names the current night: tonight's film and where to watch. A hidden Mystery Night stays secret on it, no title and no stream line. A build date with no film says plainly the next month's list is not built yet and invents nothing. It has no script and no external host, and About links to it.
+- Health line (Eff 18): About shows one health line with a plain yes or no for each of rules pasted, budget alert set, and sender deployed. Honest today: all three are still No until Daniel does the console steps, so nothing here claims they are done.
+- Last verified line (Eff 15): About carries a last verified line naming the date the whole site was last checked end to end: Dec 3, 2026.
+- Report a bug (Eff 5): a button in About opens a pre-addressed email to Daniel, a plain mailto link, with the screen you are on and today's date filled in. The link refreshes on every screen change.
+- What is new (Enh 27): About gets a what is new section, updated per push, listing the last three changes in plain words.
+- No new storage keys, no new Firebase writes, no film data changes in this phase. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

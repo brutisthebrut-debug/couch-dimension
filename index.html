@@ -982,6 +982,21 @@ body.film-grain #filmGrain{display:block}
   <p><button class="btn small" id="orphanBtn">Check for orphaned files</button></p>
   <p class="muted small" id="orphanStatus">Orphaned files are photos and videos in cloud storage with no diary entry pointing at them, usually left over from a deleted check-in. This check only lists them, it deletes nothing.</p>
   <div id="orphanList"></div>
+<h3>What is new</h3>
+  <p class="muted small">The last three changes, in plain words.</p>
+  <ul id="whatsNewList">
+    <li>Health, honesty, and how to reach us: a plain tonight page if the app fails to load, one honest health line, a last verified date, and a report a bug button.</li>
+    <li>Tonight loads fast and offline: tonight's poster and still are cached for tonight only, and posters show a soft preview while the full image loads.</li>
+    <li>Reliability gates: the build now fails if Tonight or a film page overlaps at phone width, if a button has no label, or if an animation skips reduced motion.</li>
+  </ul>
+  <h3>Site health</h3>
+  <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
+  <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
+  <h3>Last verified</h3>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 3, 2026.</p>
+  <h3>Report a bug</h3>
+  <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%203%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </section>
 </div>
@@ -3895,7 +3910,41 @@ function showScreen(name){
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
   updateDrawerDots();
+  refreshBugReportLink();
 }
+
+/* ---------- v2 phase 34: report a bug (Eff 5) ----------
+   The Report a bug link in About is a plain mailto to Daniel, never
+   a form and never a fetch. The static href in the page is the
+   About fallback (screen Game (About), build date); this refreshes
+   it at runtime from the screen you are actually on and today's
+   Chicago date, so the email always says where you saw the bug and
+   when. showScreen() calls it on every screen change, and boot
+   calls it once. No new storage key, no Firebase write. */
+function screenDisplayName(name){
+  if(name === "tonight") return "Tonight";
+  if(name === "months") return "Months";
+  if(name === "diary") return "Diary";
+  if(name === "board") return "Scoreboard";
+  if(name === "game") return "Game (About)";
+  if(name === "film") return "Film page";
+  return name || "Tonight";
+}
+function bugDateStr(){
+  try { return new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric" }); }
+  catch(e){ var d = new Date(); return ["Jan ", "Feb ", "Mar ", "Apr ", "May ", "Jun ", "Jul ", "Aug ", "Sep ", "Oct ", "Nov ", "Dec "][d.getMonth()] + d.getDate() + ", " + d.getFullYear(); }
+}
+function bugReportMailto(screenName, dateStr){
+  return "mailto:brutisthebrut@gmail.com?subject=" + encodeURIComponent("Couch Dimension bug on " + screenName) + "&body=" + encodeURIComponent("Screen: " + screenName + "\nDate: " + dateStr + "\n\nWhat went wrong:\n");
+}
+function refreshBugReportLink(){
+  try {
+    var link = $("bugReportLink");
+    if(!link) return;
+    link.href = bugReportMailto(screenDisplayName(currentScreen), bugDateStr());
+  } catch(e){}
+}
+
 var currentMonth = "dec";
 var LIVE_MONTHS = ["dec", "jan", "feb"];
 function monthById(id){ var found = null; HUB.forEach(function(m){ if(m.id === id) found = m; }); return found; }
@@ -8786,6 +8835,7 @@ renderAll();
 premiereCheck();
 holidayEggs();
 if(routedFilm) openFilm(filmSet, filmDay);
+refreshBugReportLink();
 syncInit();
 window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
