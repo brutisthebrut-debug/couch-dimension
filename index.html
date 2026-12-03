@@ -489,6 +489,16 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .badge-pill{border:3px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.92rem;box-shadow:2px 2px 0 var(--line)}
 .rank-tag{border:2px solid var(--line);background:var(--yellow);border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:900;white-space:nowrap}
+.badge-progress-wrap{margin:8px 0}
+.badge-progress{margin:10px 0}
+.badge-progress .bp-label{font-weight:800;font-size:.92rem;margin:0}
+.bp-bar,.tp-bar{height:14px;border:2px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;margin:4px 0}
+.bp-fill,.tp-fill{display:block;height:100%;background:var(--pink);border-radius:999px}
+.badge-progress .bp-note,.title-progress .tp-note{font-size:.85rem;margin:0}
+.title-progress{margin:8px 0}
+.title-progress .tp-label{font-weight:800;font-size:.92rem;margin:0}
+.other-thought{border:3px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
+.tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .board-player{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff;box-shadow:3px 3px 0 var(--line)}
 .board-player h3{margin:0 0 4px}
 .couch-wrap{border:3px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 60%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
@@ -862,6 +872,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide. The Wheel dresses up for the month now, and the Game screen has a Spin for both that picks a night neither of you has watched.</p>
   <h3>Badges, titles, and the Couch</h3>
   <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
+  <h3>Scoreboard, badges, and titles</h3>
+  <p>On the Scoreboard, every badge you have not earned yet shows a progress bar with the next step, and your title shows how many nights and points stand between you and the next one, Couch Potato to Couch Legend. On Tonight, once the other player checks in, you see what they thought, their stars and their one-liner, and a ten-second summary you can copy straight into a text message.</p>
   <h3>Trivia, Mystery night, duels, and double features</h3>
   <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar hides the film now, so the surprise stays secret until you reveal it on Tonight. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>The check-in ceremony</h3>
@@ -2665,13 +2677,17 @@ function hasAnySwap(pid){
   Object.keys(sj).forEach(function(k){ if(sj[k]) found = true; });
   return found;
 }
-function badgesFor(pid){
-  var out = [];
+function diaryEntriesFor(pid){
   var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
   var all = [];
   Object.keys(d).forEach(function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
   Object.keys(dj).forEach(function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
   Object.keys(df).forEach(function(day){ all.push({ set:"feb", day:Number(day), e:df[day] }); });
+  return all;
+}
+function badgesFor(pid){
+  var out = [];
+  var all = diaryEntriesFor(pid);
   var swapped = all.some(function(it){ return it.e.swapped; }) || hasAnySwap(pid);
   if(swapped) out.push("swap");
   if(all.some(function(it){ return entryIsOffSchedule(it.e, it.set, it.day); })) out.push("muppet");
@@ -2686,14 +2702,36 @@ function badgesFor(pid){
   if(all.some(function(it){ return it.e.video || it.e.videoUrl; })) out.push("video");
   return out;
 }
+var TITLES = [
+  { n:0, name:"Couch Potato" },
+  { n:3, name:"Couch Regular" },
+  { n:7, name:"Couch Loyalist" },
+  { n:14, name:"Couch Devotee" },
+  { n:21, name:"Couch Royalty" },
+  { n:31, name:"Couch Legend" }
+];
 function titleFor(pid){
   var n = playerStats(pid).nights;
-  if(n >= 31) return "Couch Legend";
-  if(n >= 21) return "Couch Royalty";
-  if(n >= 14) return "Couch Devotee";
-  if(n >= 7) return "Couch Loyalist";
-  if(n >= 3) return "Couch Regular";
-  return "Couch Potato";
+  var name = "Couch Potato";
+  TITLES.forEach(function(t){ if(n >= t.n) name = t.name; });
+  return name;
+}
+function titleProgress(pid){
+  var n = playerStats(pid).nights;
+  var cur = TITLES[0], next = null;
+  TITLES.forEach(function(t){ if(n >= t.n) cur = t; else if(!next) next = t; });
+  if(!next) return { current: cur.name, next: null, nights: n, pct: 100, line: "Top title. Nothing above it." };
+  var pct = (n - cur.n) / (next.n - cur.n) * 100;
+  return { current: cur.name, next: next.name, nights: n, pct: pct,
+    line: (next.n - n) + " more night" + ((next.n - n) === 1 ? "" : "s") + " (" + ((next.n - n) * 10) + " points) to " + next.name + "." };
+}
+function titleProgressHtml(pid){
+  var tp = titleProgress(pid);
+  var ladder = TITLES.map(function(t){ return t.name === tp.current ? "<b>" + esc(t.name) + "</b>" : esc(t.name); }).join(" &middot; ");
+  return '<div class="title-progress"><p class="tp-label">' + esc(tp.current) + (tp.next ? ' &rarr; ' + esc(tp.next) : '') + '</p>' +
+    '<div class="tp-bar" role="progressbar" aria-valuenow="' + Math.round(tp.pct) + '" aria-valuemin="0" aria-valuemax="100" aria-label="Title progress"><span class="tp-fill" style="width:' + Math.round(tp.pct) + '%"></span></div>' +
+    '<p class="tp-note">' + esc(tp.line) + '</p>' +
+    '<p class="muted small">' + ladder + '</p></div>';
 }
 
 /* ---------- v2 phase 5: the Couch ----------
@@ -3116,12 +3154,14 @@ function boardExtrasHtml(){
     var b = badgesFor(p.id);
     html += '<div class="board-player"><h3>' + esc(p.name) + ' <span class="rank-tag">' + esc(titleFor(p.id)) + '</span></h3>' +
       '<p class="muted small">' + s.nights + ' nights, ' + s.points + ' points</p>' +
+      titleProgressHtml(p.id) +
       (b.length
         ? '<div class="badge-row">' + b.map(function(id){
             var bd = badgeById(id);
             return '<span class="badge-pill" title="' + esc(bd.desc) + '">' + bd.icon + ' ' + esc(bd.label) + '</span>';
           }).join("") + '</div>'
         : '<p class="muted small">No badges yet. Swap a film, stay up late, take a photo.</p>') +
+      badgeProgressHtml(p.id) +
       '</div>';
   });
   html += couchHtml();
@@ -6796,6 +6836,79 @@ function renderAltSpotlight(){
   if(!box) return;
   box.innerHTML = altSpotlightHtml();
 }
+// ---------------------------------------------------------------- Phase 27: Scoreboard, badges, and titles.
+// Enh 8 what the other player thought, Enh 12 badge progress bars,
+// Enh 13 title progress, Enh 20 Tonight in ten seconds. All computed
+// from the diary, never stored, no new storage keys, no new Firebase
+// writes. The Mystery Night stays secret: the thought line and the
+// summary never name a hidden 13th.
+function badgeProgress(pid){
+  var all = diaryEntriesFor(pid);
+  var streak = playerStats(pid).streak;
+  var has = function(fn){ return all.some(fn); };
+  var items = [
+    { id:"swap", done: has(function(it){ return it.e.swapped; }) || hasAnySwap(pid), pct: 0, line:"Swap in an alternate once." },
+    { id:"muppet", done: has(function(it){ return entryIsOffSchedule(it.e, it.set, it.day); }), pct: 0, line:"Watch a film off schedule." },
+    { id:"week", done: streak >= 7, pct: Math.min(streak, 7) / 7 * 100, line: streak + " of 7 nights in a row." },
+    { id:"fivestar", done: has(function(it){ return it.e.stars === 5; }), pct: 0, line:"Give a film five stars." },
+    { id:"owl", done: has(function(it){ if(!it.e.ts) return false; var h = new Date(it.e.ts).getHours(); return h >= 23 || h < 2; }), pct: 0, line:"Check in after 11 PM." },
+    { id:"photo", done: has(function(it){ return it.e.photo || it.e.photoUrl; }), pct: 0, line:"Post a photo reaction." },
+    { id:"video", done: has(function(it){ return it.e.video || it.e.videoUrl; }), pct: 0, line:"Post a video reaction." }
+  ];
+  items.forEach(function(it){ if(it.done) it.pct = 100; });
+  return items;
+}
+function badgeProgressHtml(pid){
+  var earned = badgesFor(pid);
+  var todo = badgeProgress(pid).filter(function(it){ return earned.indexOf(it.id) < 0; });
+  if(!todo.length) return '<p class="muted small">Every badge earned. The couch salutes you.</p>';
+  return '<div class="badge-progress-wrap">' + todo.map(function(it){
+    var bd = badgeById(it.id);
+    return '<div class="badge-progress"><p class="bp-label">' + bd.icon + ' ' + esc(bd.label) + '</p>' +
+      '<div class="bp-bar" role="progressbar" aria-valuenow="' + Math.round(it.pct) + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(bd.label) + ' progress"><span class="bp-fill" style="width:' + Math.round(it.pct) + '%"></span></div>' +
+      '<p class="bp-note">' + esc(it.line) + '</p></div>';
+  }).join("") + '</div>';
+}
+function otherThoughtHtml(set, day, pid){
+  var other = otherPlayerFor(pid);
+  if(!other) return "";
+  if(mysteryHiddenFor(set, day)) return "";
+  var e = diarySetFor(set, other.id)[day];
+  if(!e) return "";
+  return '<div class="other-thought"><p style="margin:0"><b>' + esc(other.name) + ' thought:</b> ' + starsText(e.stars || 0) + (e.note ? ' &ldquo;' + esc(e.note) + '&rdquo;' : '') + '</p></div>';
+}
+function tonightSummaryText(set, day, pid){
+  var f = filmsFor(set)[day - 1];
+  if(!f) return "";
+  var label = monthShort(set) + day;
+  var parts = [];
+  if(mysteryHiddenFor(set, day)){
+    parts.push(label + ": Mystery Movie Night.");
+  } else {
+    var swapped = swappedFor(set, pid, day);
+    var shown = swapped ? f.alt : f;
+    parts.push(label + ": " + shown.title + " (" + shown.year + ")." + (shown.stream ? " Stream: " + shown.stream + "." : ""));
+  }
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var e = diarySetFor(set, p.id)[day];
+    parts.push(p.name + ": " + (e ? starsText(e.stars || 0) : "not yet") + ".");
+  });
+  return parts.join(" ");
+}
+function tonightSummaryHtml(set, day, pid){
+  return '<div class="tonight-summary theme-' + set + '"><p class="muted small" style="margin:0">Tonight in ten seconds</p>' +
+    '<p id="tonightSummaryText" style="margin:6px 0">' + esc(tonightSummaryText(set, day, pid)) + '</p>' +
+    '<div class="actions"><button type="button" class="btn ghost small" data-copy-summary="' + set + '" data-day="' + day + '">Copy for a text</button></div></div>';
+}
+function copyTonightSummary(set, day){
+  var txt = tonightSummaryText(set, day, currentPlayerId());
+  if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ toast("Tonight summary copied. Paste it in a text."); }).catch(function(){ toast(txt); });
+    return;
+  }
+  toast(txt);
+}
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -6840,6 +6953,8 @@ function renderTonight(){
     duelHtml(v.set, v.day) +
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
+    otherThoughtHtml(v.set, v.day, pid) +
+    tonightSummaryHtml(v.set, v.day, pid) +
     nowPlayingSectionHtml() +
     petRowHtml(pid, v.set, v.day) +
     '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
@@ -7917,7 +8032,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -7963,6 +8078,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-mystery-reveal")){ revealMysteryAnimated(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1), t); return; }
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-entry-link")){ copyEntryLink(t.getAttribute("data-entry-link") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-entry-pid") || currentPlayerId()); return; }
+  if(t.hasAttribute("data-copy-summary")){ copyTonightSummary(t.getAttribute("data-copy-summary") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-verdict-vote")){ voteVerdict(t.getAttribute("data-verdict-month") || "dec", t.getAttribute("data-verdict-vote") || ""); return; }
   if(t.hasAttribute("data-verdict-share")){ shareCheckinCard(t.getAttribute("data-verdict-share") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId(), t.getAttribute("data-verdict-month") || ""); return; }
   if(t.hasAttribute("data-verdict-month")){ verdictMonth = t.getAttribute("data-verdict-month") || "dec"; renderDiaryExtras(); return; }

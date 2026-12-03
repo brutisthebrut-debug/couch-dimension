@@ -1057,4 +1057,14 @@ The Year view is dots now, not squares with numbers, and it zooms in the same as
 - Eff 3 Year mosaic renders dots: the 365 cells are round dots with a white center, keeping the same classes, data-year-cell attributes, and aria-labels as the old squares. The zoomed month view still shows numbers and titles.
 - No new storage keys, no new Firebase writes, no film data changes in this phase.
 
+## Phase 27: Scoreboard, badges, and titles (December 2, 2026)
+
+You always know how close you are to the next badge and title, and what the other player thought. On Tonight, once the other player checks in, their stars and their one-liner show under the checkmarks. A ten-second summary sits on Tonight too, one line built for pasting into a text message, with a copy button.
+
+- Enh 8 What the other player thought: Tonight shows the other player's stars and their one-liner once they check in. Nothing shows before then, and a hidden Mystery Night never leaks its film.
+- Enh 12 badge progress bars: every badge you have not earned yet shows a progress bar on the Scoreboard with the next step. The perfect week bar fills with your current streak, the rest are one honest step away.
+- Enh 13 title progress: your title shows the nights and points to the next one, Couch Potato to Couch Legend, with the full ladder and your spot on it. At Couch Legend it says plainly there is nothing above it.
+- Enh 20 Tonight in ten seconds: one line with the night, the film, the stream, and both players' stars or not yet. The copy button puts it on the clipboard for a text message.
+- No new storage keys, no new Firebase writes, no film data changes in this phase. Badge and title progress are computed from the diary, never stored.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
