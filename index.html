@@ -177,6 +177,8 @@ footer li{margin:4px 0}
 .hub-month{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .hub-theme{font-size:1.15rem;font-weight:800;margin:2px 0}
 .diary-thumb{width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
+.diary-month-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.diary-month{margin:18px 0 4px}
 .ratings{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .rate{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
 .rate b{color:var(--purple)}
@@ -829,7 +831,7 @@ body.film-grain #filmGrain{display:block}
     <button class="btn ghost small" data-yearbook-open>Yearbook</button>
   </div>
   <div class="flex" style="margin-top:8px">
-    <input id="diarySearch" type="search" placeholder="Search a film title" aria-label="Search diary by film title">
+    <input id="diarySearch" type="search" placeholder="Search titles and notes" aria-label="Search diary by film title or note">
     <select id="diaryStars" aria-label="Filter diary by stars">
       <option value="0">Any stars</option>
       <option value="5">5 stars</option>
@@ -908,6 +910,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>The Diary, deeper:</b> any diary entry of yours has an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same save as the sheet, never a second write path, and you can never edit the other player's entry. Month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings. Diary search covers your note text and one-liners now, not just film titles. Every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, and a hidden Mystery Night shows no genre, because it shows no title either. Any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready; for a swapped night that is the film actually watched, the alternate, and its stream line is the one shown.</p>
   <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top of the check-in sheet, so rating takes one tap and no scroll, and the film's poster sits small at the top of the sheet, so you never rate the wrong night. Before you swap, a preview card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file; no alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking one, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight, with the alternate's name and stream line, not buried in a toast. Once you have rated a night, a row right under the stars lets you attach a photo to that check-in, so a late photo still lands on the right night through the same photo capture as before.</p>
   <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight itself, where it would point at the screen you are already on. It rides above the tab bar, so it never covers the tabs. The coming attractions reel has a Tonight only shortcut that jumps straight to tonight's trailer, and it only shows when tonight has a real official trailer. The trailer button on Tonight plays the trailer in a small inline player right there, through the same tap-to-play facade as the film page, so nothing auto-plays and a night with no trailer shows no player at all. Months pins a tonight at a glance card at the top with tonight's film, stream line, and both players' check-in state. The month landing shows a nights left card with how many nights are left and the next unwatched night, skipping hidden Mystery Nights, which it never names.</p>
   <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, so a stale showtime never shows. It writes the new matches into the site only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
@@ -1018,7 +1021,7 @@ body.film-grain #filmGrain{display:block}
   <h3>Watched early and watched late</h3>
   <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
   <h3>Diary filter</h3>
-  <p>On the Diary screen, search by film title or filter by stars. The player picker still switches whose diary you are reading. The month cards on the Months screen show how many nights are watched so far.</p>
+  <p>On the Diary screen, search by film title or note, or filter by stars. The player picker still switches whose diary you are reading. The month cards on the Months screen show how many nights are watched so far.</p>
   <h3>Film pages and emoji</h3>
   <p>Every film has its own page. Tap the Film page button on Tonight, on any calendar card, in the Diary, or on a live month card, or open a film link like #/film/dec-5, and you get the big poster, the ratings, the alternate with its own stream, the trivia, and that film's diary entries for both players. Each film has its own emoji set, 3 to 5 emojis that fit the film, and each alternate has its own smaller set. The emojis rain down when you open a film page, when you check in, when you flip the poster, and when you tap the poster on the film page. Every film page has one dumb trick tied to its genre: lights out for horror, sing along for musicals, a boom for action, and so on. Tap it and see.</p>
   <h3>Month themes</h3>
@@ -1035,9 +1038,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>The Diary, deeper: edit your stars and note right from a diary entry, tap a month name to jump to that month's entries, search finds words from your notes too, every entry shows its genre tag, and any entry has a watch it again shortcut to the film's page with the stream line ready.</li>
     <li>The check-in sheet, better: the five stars are big at the top so rating takes one tap, the film's poster sits at the top so you never rate the wrong night, swapping shows a preview card first, a swapped night says so plainly on Tonight, and you can attach a photo after you rate.</li>
     <li>Tonight, one tap away: a Tonight button follows you on every screen, the reel jumps straight to tonight's trailer, the trailer plays right on Tonight, Months pins tonight at a glance, and the month landing counts the nights left.</li>
-    <li>Now Playing stays fresh, pushes stay quiet: passed showtimes drop off the list, unchanged days never trigger a push, the build refuses if the film list changed outside a monthly build, and the drawer search finds months and screens too.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3419,7 +3422,9 @@ function scheduleLabel(e, set, day){
 
 /* ---------- v2 phase 6: diary filter ----------
    Search by film title (main or alternate) and filter by stars. The
-   player picker still decides whose diary is shown. */
+   player picker still decides whose diary is shown. Phase 39, Enh 10:
+   the search also covers the note text, so a word from a note or a
+   one-liner finds the night, not just the film title. */
 var diaryFilterText = "";
 var diaryFilterStars = 0;
 function diaryFilterMatches(it){
@@ -3428,7 +3433,7 @@ function diaryFilterMatches(it){
   if(diaryFilterText){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "")).toLowerCase();
+    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "") + " " + (it.e.note || "")).toLowerCase();
     if(hay.indexOf(diaryFilterText) === -1) return false;
   }
   return true;
@@ -7833,6 +7838,8 @@ function renderFilm(set, day){
   var entry = (diarySetFor(set, pid))[day];
   var swapped = swappedFor(set, pid, day);
   var shown = swapped ? f.alt : f;
+  var watchAgain39 = (watchAgainTarget && watchAgainTarget.set === set && watchAgainTarget.day === day);
+  if(watchAgain39) watchAgainTarget = null;
   var toy = filmToyFor(f.genre);
   var toy2 = genreToy2For(f.genre);
   var other = otherPlayerFor(pid);
@@ -7846,7 +7853,7 @@ function renderFilm(set, day){
     (swapped ? '<span class="badge swap">Swapped in: the alternate</span>' : '') +
     ratingsHtml(set, day) +
     vibeHtml(set, day) +
-    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '') +
+    (watchAgain39 && shown.stream ? '<p class="stream" id="watchAgainStream"><b>Stream:</b> ' + esc(shown.stream) + '</p>' : (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '')) +
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
     streamExtrasHtml(set, day) +
     nowPlayingFilmLine(set, day, swapped) +
@@ -7873,6 +7880,7 @@ function renderFilm(set, day){
   var oldNoteInput = $("nightNoteInput");
   if(oldNoteInput) noteDraft = oldNoteInput.value;
   $("filmView").innerHTML = html;
+  if(watchAgain39){ var waEl39 = $("watchAgainStream"); if(waEl39 && waEl39.scrollIntoView){ try { waEl39.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
   var newNoteInput = $("nightNoteInput");
   if(newNoteInput && noteDraft) newNoteInput.value = noteDraft;
   hydrateMediaSlots($("filmView"));
@@ -8396,6 +8404,59 @@ function videoSlotHtml(e, pid, set, day){
   if(e.video) return '<div class="reaction-frame"><div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':video"></div></div>';
   return "";
 }
+/* ---------- v2 phase 39: The Diary, deeper ----------
+   Enh 6 edit from the diary: the Edit check-in button on your own
+   diary entry opens the same check-in sheet, and saving runs the
+   same saveCheckin as the sheet, so the stars and note land through
+   the one write path, never a second one. The button only renders
+   on your own diary, and editDiaryCheckin refuses anyone else's
+   entry, so you can never edit the other player's check-in.
+   Enh 9 diary month jump: month headings group the entries, and
+   the jump row at the top taps straight to a month's heading.
+   Enh 10 diary search finds notes: the filter haystack includes
+   the note text (see diaryFilterMatches above).
+   Enh 26 genre tags in the diary: each entry shows the shown
+   film's genre from the film data already in the file, main or
+   alternate, never invented. A hidden Mystery Night shows no
+   genre, because it shows no title either.
+   Enh 29 watch it again: the shortcut jumps to the film's page,
+   and for a swapped night that is the film actually watched, the
+   alternate, which is already the hero on that page. The film page
+   then shows the watched film's stream line as the stream line,
+   with an anchor the page scrolls to, so the where-to-watch line
+   is ready instead of buried in the alternate block. */
+var watchAgainTarget = null;
+function diaryMonthLabel(set){
+  return set === "jan" ? "January 2027" : (set === "feb" ? "February 2027" : "December 2026");
+}
+function diaryMonthJumpHtml(items){
+  var seen = [], sets = [];
+  items.forEach(function(it){ if(seen.indexOf(it.set) < 0){ seen.push(it.set); sets.push(it.set); } });
+  if(sets.length < 2) return "";
+  return '<div class="diary-month-jump" role="group" aria-label="Jump to a month in the diary">' +
+    sets.map(function(s){ return '<button type="button" class="btn ghost small" data-diary-month="' + s + '">' + diaryMonthLabel(s) + '</button>'; }).join("") + '</div>';
+}
+function diaryJumpToMonth(set){
+  var el = null;
+  try { el = document.getElementById("diary-month-" + set); } catch(e){}
+  if(!el) return false;
+  if(el.scrollIntoView){ try { el.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "start" }); } catch(e){} return true; }
+  return false;
+}
+function editDiaryCheckin(set, day){
+  var viewer = null;
+  try { viewer = $("diaryViewer") ? $("diaryViewer").value : currentPlayerId(); } catch(e){}
+  if(viewer !== currentPlayerId()) return false;
+  if(!diarySetFor(set, currentPlayerId())[day]) return false;
+  openCheckin(set, day);
+  return true;
+}
+function watchItAgain(set, day){
+  if(mysteryHiddenFor(set, day)){ watchAgainTarget = null; openFilm(set, day); return false; }
+  watchAgainTarget = { set: set, day: day };
+  openFilm(set, day);
+  return true;
+}
 function renderDiary(){
   var viewer = $("diaryViewer");
   var players = allPlayers();
@@ -8419,16 +8480,19 @@ function renderDiary(){
   var box = $("diaryList");
   var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
   if(!items.length){ box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
-  var html = photoWallHtml(pid, items);
+  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, items);
+  var lastMonth39 = "";
   items.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
     var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
     var label = (monthShort(it.set)) + it.day;
     var hidden = mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId();
+    var genre39 = shown.genre || f.genre || "";
+    if(it.set !== lastMonth39){ html += '<h3 class="diary-month" id="diary-month-' + it.set + '">' + diaryMonthLabel(it.set) + '</h3>'; lastMonth39 = it.set; }
     html += '<div class="diary-entry" id="diary-entry-' + it.set + '-' + it.day + '">' +
       (hidden ? '<span class="mystery-q" aria-hidden="true">?</span>' : posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"')) +
-      (hidden ? '<b>' + label + ': Mystery Movie Night</b> ' : '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0)) +
+      (hidden ? '<b>' + label + ': Mystery Movie Night</b> ' : '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + (genre39 ? '<span class="pill genre-tag">' + esc(genre39) + '</span> ' : '') + starsText(it.e.stars || 0)) +
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
@@ -8436,7 +8500,7 @@ function renderDiary(){
       (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
-      (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn ghost small" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button></div>') +
+      (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn ghost small" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button>' + (pid === currentPlayerId() ? '<button class="btn ghost small" data-diary-edit="' + it.set + '-' + it.day + '">Edit check-in</button>' : '') + '<button class="btn ghost small" data-watch-again="' + it.set + '-' + it.day + '">Watch it again</button></div>') +
       reactionsHtml(pid, it.set, it.day, it.e) +
       '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
@@ -9105,7 +9169,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -9151,6 +9215,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-mystery-reveal")){ revealMysteryAnimated(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1), t); return; }
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-entry-link")){ copyEntryLink(t.getAttribute("data-entry-link") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-entry-pid") || currentPlayerId()); return; }
+  if(t.hasAttribute("data-diary-edit")){ var de39 = (t.getAttribute("data-diary-edit") || "dec-1").split("-"); editDiaryCheckin(de39[0], Number(de39[1])); return; }
+  if(t.hasAttribute("data-diary-month")){ diaryJumpToMonth(t.getAttribute("data-diary-month") || "dec"); return; }
+  if(t.hasAttribute("data-watch-again")){ var wa39 = (t.getAttribute("data-watch-again") || "dec-1").split("-"); watchItAgain(wa39[0], Number(wa39[1])); return; }
   if(t.hasAttribute("data-copy-summary")){ copyTonightSummary(t.getAttribute("data-copy-summary") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-conflict")){ toggleConflict(t.getAttribute("data-conflict") || ""); return; }
   if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }

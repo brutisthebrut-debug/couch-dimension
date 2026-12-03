@@ -1191,4 +1191,15 @@ The check-in sheet got better in five small ways: the stars are big at the top s
 - Attach a late photo (Enh 28): once a night is rated, a row right under the stars offers Add a photo to this check-in, so a late photo still lands on the right night. An already saved check-in with no photo says so plainly; one with a photo says a new one replaces it. The photo still goes through the existing reaction capture path and saves with the check-in, the same as before.
 - No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 39: The Diary, deeper (December 3, 2026)
+
+The Diary got deeper in five ways: you can edit your stars and note from a diary entry, tap a month name to jump to that month, search finds words from your notes, every entry shows its genre tag, and any entry has a watch it again shortcut to the film's page.
+
+- Edit from the diary (Enh 6): your own diary entries have an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same saveCheckin as the sheet, never a second write path. The button only renders on your own diary, and the edit refuses anyone else's entry, so you can never edit the other player's check-in.
+- Diary month jump (Enh 9): month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings (December 2026, January 2027, February 2027). The jump row only shows when the diary holds more than one month.
+- Diary search finds notes (Enh 10): diary search covers note text and one-liners, not just film titles. The search box says so now: Search titles and notes.
+- Genre tags in the diary (Enh 26): every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, never invented. A hidden Mystery Night shows no genre, because it shows no title either.
+- Watch it again (Enh 29): any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready. For a swapped night that is the film actually watched, the alternate, which is already the hero on that page, and its stream line is the one shown as the stream line, with the page scrolled to it. A hidden Mystery Night never gets the shortcut: it goes to Tonight to be revealed first, like every other hidden film link.
+- No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
