@@ -472,6 +472,23 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .last-spin{background:#eaf4ff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
 .stream-stale{background:#fff3cd;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
 .synced-tick{background:#e6ffe6}
+.second-showing-card{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#eaf4ff;box-shadow:3px 3px 0 var(--line)}
+.second-showing-card h3{margin:0 0 6px}
+.olympics-panel{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
+.olympics-panel h3{margin:0 0 6px}
+.olympics-tally{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff;box-shadow:3px 3px 0 var(--line)}
+.olympics-tally h3{margin:0 0 6px}
+.intermission-trivia{border-top:2px dashed #ffe600;padding-top:10px;margin-top:10px}
+.intermission-trivia .trivia-q{font-weight:700}
+.applause-card{text-align:center;padding:20px}
+.applause-btn{font-size:1.4rem;padding:16px 28px;min-height:64px}
+#checkinModal.second-mode #mediaSection{display:none}
+#checkinModal.second-mode #deleteCheckinBtn{display:none}
+#checkinModal.second-mode #latePhotoRow{display:none}
+#checkinModal.second-mode #clearDraftBtn{display:none}
+#checkinModal.second-mode #draftNote{display:none}
+#checkinModal.second-mode .rewatch-line{display:none}
+.credits-roll.done{animation:none;transform:none}
 .yhide{display:none}
 .btn.on{background:var(--yellow)}
 .year-filters{margin-top:10px}
@@ -927,6 +944,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in as the main film, so the night still counts once for points and streaks. One Saturday a month the duel becomes the Couch Olympics, a three-event games night with a combined tally on the Scoreboard that is computed from the games and never stored. The intermission card asks one trivia question from tonight's film and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</p>
   <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge on the Scoreboard to see what it is, how it was earned, and the date it was earned, read from the check-in that earned it. The Wheel shows what it picked last time and when, so a re-spin is a choice, not a mystery. A stream line more than 30 days old gets a check again nudge, computed from its checked date. A check-in that was queued offline gets a visible Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
   <p class="muted small"><b>Both on the couch:</b> when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. When the other player opens the site, a gentle toast says they are on the couch, once per page load, and never while sound is muted. On a film page with an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, never saying what they are doing or watching. The Scoreboard shows who leads this month, computed from that month's check-ins, next to the season totals. In the Year mosaic, nights you swapped glow orange, so swaps are visible at a glance.</p>
   <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card for the next night's film, with a tap to its page; a hidden Mystery Night stays secret there, showing only Mystery Movie Night, never the title. Once both players have checked in for a night, the film page shows both verdicts side by side, stars and one-liners, and shows nothing until both are in. The check-in sheet shows the other player's one-liner for that same night once they check in, so you can read it while writing yours. After you guess in Guess the Still, the still opens full screen in the lightbox, with a plain Close button and a button to open it again. Night notes show a 140-character counter that counts down as you type, so the cap never surprises you.</p>
@@ -1058,9 +1076,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Saturday double features: on Saturdays the alternate gets its own second showing check-in card, one Saturday a month the duel becomes the Couch Olympics with a combined tally on the Scoreboard, the intermission card asks one trivia question and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</li>
     <li>Scoreboard, badges, and the honest nudge: tap any badge to see what it is, how it was earned, and the date it was earned; the Wheel shows its last pick and when; a stream line more than 30 days old gets a check again nudge; an offline check-in gets a Synced tick once it lands; the 7 PM reminder fires again at 8 PM if tonight is still unwatched.</li>
     <li>Both on the couch: Tonight shows a both here badge when both players have the site open, a gentle toast says the other player is on the couch when they arrive, a film page with a trailer offers to watch it together, the Scoreboard shows who leads this month, and swapped nights glow orange in the Year mosaic.</li>
-    <li>Film pages, deeper: the film page shows tomorrow's film at the bottom with a tap to its page, both players' verdicts side by side once both have checked in, the other player's note in the check-in sheet once they check in, the still full screen after you guess, and a 140-character counter on night notes.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1099,7 +1117,7 @@ body.film-grain #filmGrain{display:block}
     <p class="muted small" id="otherNoteLine" hidden></p>
     <p class="muted small" id="draftNote" hidden></p>
     <button type="button" class="btn ghost small hidden" id="clearDraftBtn">Clear draft</button>
-    <p class="muted small"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
+    <p class="muted small rewatch-line"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
@@ -2875,6 +2893,7 @@ function spinWheel(){
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
   recordLastSpin(pick, false);
+  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "wheel", currentPlayerId(), true);
   var f = filmsFor(pick.set)[pick.day-1];
   var label = (monthShort(pick.set)) + pick.day;
   var costume = wheelCostumeFor(pick.set);
@@ -3226,6 +3245,7 @@ function duelWins(pid){
 }
 function duelHtml(set, day){
   if(!isDuelNight(set, day)) return "";
+  if(isOlympicsNight(set, day)) return olympicsHtml(set, day);
   var preds = duelsMap[duelKey(set, day)] || {};
   var me = currentPlayerId();
   var html = '<div class="duel-panel"><h3>&#9876; Duel night</h3><p class="muted small">Saturday duel: guess the stars you will give, before you watch. Closest guess wins.</p>';
@@ -3245,6 +3265,52 @@ function duelHtml(set, day){
     if(preds[me]) html += '<p class="muted small">You guessed ' + preds[me].stars + '. Tap another number to change it.</p>';
   }
   return html + '</div>';
+}
+
+/* ---------- v2 phase 43: Saturday double features, Fun 17 ----------
+   On Saturdays, Tonight offers the alternate as a second showing
+   with its own check-in card. The second check-in is a record on
+   the same diary entry (entry.second), saved through the same
+   saveCheckin and syncPush path as the main check-in, on the same
+   Firestore doc, never a second write shape. playerStats counts
+   diary entries, so the night still counts once for points and
+   streaks: the points and the streak come from the main check-in.
+   The second showing is the film not being watched as the main
+   one: the alternate on a normal night, the main film on a swapped
+   night. A hidden Mystery Night never gets a second showing card,
+   because the card would name the other film. */
+function secondFilmFor(set, day, pid){
+  var f = filmsFor(set)[day-1];
+  if(!f) return null;
+  return swappedFor(set, pid, day) ? f : f.alt;
+}
+function secondShowingHtml(set, day, pid){
+  if(!isSaturdayNight(set, day)) return "";
+  if(mysteryHiddenFor(set, day)) return "";
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  var entry = diarySetFor(set, pid)[day];
+  var second = secondFilmFor(set, day, pid);
+  if(!second) return "";
+  var stream = second.stream ? '<p class="muted small">Stream: ' + esc(second.stream) + '</p>' : '';
+  var html = '<div class="second-showing-card" id="secondShowingCard"><h3>&#127916; Second showing</h3><p><b>' + esc(second.title) + ' (' + second.year + ')</b></p>' + stream;
+  html += '<p class="muted small">The night counts once for points and the streak. The second showing is its own check-in, on the same night.</p>';
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var e = diarySetFor(set, p.id)[day];
+    var s = e && e.second;
+    if(s) html += '<p>' + esc(p.name) + ' checked in to the second showing: ' + starsText(s.stars || 0) + (s.note ? ' &ldquo;' + esc(s.note) + '&rdquo;' : '') + '</p>';
+    else html += '<p class="muted small">' + esc(p.name) + ' has not checked in to the second showing yet.</p>';
+  });
+  if(!entry) html += '<p class="muted small">Check in to the main film first, then the second showing is yours.</p>';
+  else if(entry.second) html += '<div class="actions"><button type="button" class="btn" data-second-checkin="' + day + '" data-set="' + set + '">Edit second showing</button></div>';
+  else html += '<div class="actions"><button type="button" class="btn" data-second-checkin="' + day + '" data-set="' + set + '">Check in to the second showing</button></div>';
+  return html + '</div>';
+}
+var checkinSecond = false;
+function openSecondCheckin(set, day){
+  checkinSecond = true;
+  openCheckin(set, day);
 }
 
 /* ---------- v2 phase 5: share cards ----------
@@ -3517,7 +3583,8 @@ function monthRaceHtml(set){
   return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p>' + esc(line) + '</p><p class="muted small">' + esc(tally) + '.</p></div>';
 }
 function boardExtrasHtml(){
-  var html = (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
+  var t43 = tonightSet();
+  var html = (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
   allPlayers().forEach(function(p){
     if(p.imported) return;
     var s = playerStats(p.id);
@@ -3587,7 +3654,7 @@ function diaryFilterMatches(it){
   if(diaryFilterText){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "") + " " + (it.e.note || "")).toLowerCase();
+    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "") + " " + (it.e.note || "") + " " + ((it.e.second && it.e.second.note) || "") + " " + ((it.e.second && it.e.second.film) || "")).toLowerCase();
     if(hay.indexOf(diaryFilterText) === -1) return false;
   }
   return true;
@@ -4028,6 +4095,26 @@ function sfx(kind){
     else if(kind === "airhorn"){ tone(220, t, 0.6, "sawtooth", 0.2); tone(277, t, 0.6, "sawtooth", 0.15); tone(330, t, 0.6, "sawtooth", 0.12); }
     else if(kind === "scream"){ tone(1400, t, 0.15, "sawtooth", 0.16); tone(1100, t + 0.12, 0.15, "sawtooth", 0.16); tone(800, t + 0.24, 0.25, "sawtooth", 0.16); }
     else if(kind === "trombone"){ tone(233, t, 0.25, "sawtooth", 0.16); tone(220, t + 0.25, 0.25, "sawtooth", 0.16); tone(208, t + 0.5, 0.25, "sawtooth", 0.16); tone(185, t + 0.75, 0.7, "sawtooth", 0.16); }
+    else if(kind === "applause"){
+      try {
+        var len = Math.floor(audioCtx.sampleRate * 0.05);
+        var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        var ch = buf.getChannelData(0);
+        for(var ci = 0; ci < len; ci++) ch[ci] = Math.random() * 2 - 1;
+        for(var cl = 0; cl < 14; cl++){
+          var src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          var g3 = audioCtx.createGain();
+          var start = t + cl * 0.09 + Math.random() * 0.04;
+          var vol = 0.22 * (1 - cl / 22);
+          g3.gain.setValueAtTime(0.0001, start);
+          g3.gain.exponentialRampToValueAtTime(Math.max(0.02, vol), start + 0.01);
+          g3.gain.exponentialRampToValueAtTime(0.0001, start + 0.06);
+          src.connect(g3); g3.connect(audioCtx.destination);
+          src.start(start); src.stop(start + 0.08);
+        }
+      } catch(e3){}
+    }
     else if(kind === "scratch"){
       try {
         var o = audioCtx.createOscillator(), g2 = audioCtx.createGain();
@@ -4981,6 +5068,7 @@ function guessPick(title){
   if(!guessRound) return null;
   var right = title === guessRound.title;
   guessResult = { title: title, right: right };
+  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "guess", currentPlayerId(), right);
   if(right){ emojiBurst(filmEmojis(guessRound.set, guessRound.day, false)); sfx("sparkle"); }
   renderGuess();
   /* Phase 40, Enh 14: after you guess, the still opens full
@@ -5582,6 +5670,7 @@ function syncCloudDoc(pid, set, day, e){
   if(e.videoUrl) doc.videoUrl = e.videoUrl;
   if(e.reactions) doc.reactions = e.reactions;
   if(e.rewatch) doc.rewatch = true;
+  if(e.second) doc.second = { film: e.second.film || "", stars: e.second.stars || 0, note: e.second.note || "", ts: e.second.ts || "" };
   if(e.snack) doc.snack = e.snack;
   return doc;
 }
@@ -5689,6 +5778,7 @@ function syncApplyCheckins(docs){
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
     var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", snack: c.snack || "", reactions: c.reactions || {}, rewatch: !!c.rewatch };
+    if(c.second) cloudEntry.second = { film: c.second.film || "", stars: c.second.stars || 0, note: c.second.note || "", ts: c.second.ts || "" };
     if(!local){
       store[c.playerId][c.day] = cloudEntry; changed = true;
       if(wasSettled && c.playerId !== currentPlayerId()){
@@ -5704,6 +5794,7 @@ function syncApplyCheckins(docs){
       if(!cloudEntry.videoUrl) cloudEntry.videoUrl = local.videoUrl || "";
       if(!cloudEntry.reactions || !Object.keys(cloudEntry.reactions).length) cloudEntry.reactions = local.reactions || {};
       if(!cloudEntry.snack && local.snack) cloudEntry.snack = local.snack;
+      if(!cloudEntry.second && local.second) cloudEntry.second = local.second;
       store[c.playerId][c.day] = cloudEntry;
       changed = true;
     }
@@ -5715,6 +5806,7 @@ function syncApplyCheckins(docs){
       if(c.videoUrl && local.videoUrl !== c.videoUrl){ local.videoUrl = c.videoUrl; changed = true; }
       if(c.snack && local.snack !== c.snack){ local.snack = c.snack; changed = true; }
       if(c.rewatch && !local.rewatch){ local.rewatch = true; changed = true; }
+      if(c.second && (!local.second || (c.second.ts || "") > (local.second.ts || ""))){ local.second = { film: c.second.film || "", stars: c.second.stars || 0, note: c.second.note || "", ts: c.second.ts || "" }; changed = true; }
       if(c.reactions){
         var lr = local.reactions || {};
         var rkeys = Object.keys(c.reactions);
@@ -6169,10 +6261,11 @@ function cyclePlayer(quiet){
 function switchPlayerInCheckin(){
   var s = checkinSet, d = checkinDay;
   if(d == null) return;
+  var wasSecond = checkinSecond;
   var next = cyclePlayer(true);
   if(!next) return;
   closeCheckin();
-  openCheckin(s, d);
+  if(wasSecond) openSecondCheckin(s, d); else openCheckin(s, d);
   toast("Checking in as " + next.name + ".");
 }
 
@@ -6528,15 +6621,52 @@ function showCredits(set, day, pid){
   var ov = $("creditsOverlay");
   var roll = $("creditsRoll");
   if(!ov || !roll) return;
+  roll.classList.remove("done");
   roll.innerHTML = creditsHtml(set, day, pid);
   ov.classList.remove("hidden");
+  var tap0 = null;
+  try { tap0 = document.querySelector(".credits-tap"); } catch(e0){}
+  if(tap0) tap0.textContent = "Tap anywhere to skip the credits.";
   sfx("fanfare");
   if(creditsTimer) clearTimeout(creditsTimer);
-  creditsTimer = setTimeout(function(){ hideCredits(); }, 9000);
+  creditsTimer = setTimeout(function(){ showApplause(set, day, pid); }, 9000);
+}
+function applauseHtml(set, day, pid){
+  var f = filmsFor(set)[day-1];
+  var entry = diarySetFor(set, pid)[day];
+  var shown = entry && entry.swapped ? f.alt : f;
+  var names = playablePlayers().map(function(p){ return p.name; });
+  return '<div class="applause-card" id="applauseCard"><h2>THE END</h2><p>' + esc(shown.title) + ' (' + shown.year + ') deserves a round.</p><div class="actions" style="justify-content:center"><button type="button" class="btn pink applause-btn" data-applause data-applause-set="' + set + '" data-applause-day="' + day + '" aria-label="Applaud the film">Applaud the film</button></div><p class="muted small">Tap to clap. Sound follows the mute switch, and nothing moves if motion is reduced.</p><p id="applauseLine">' + (names.length ? esc(names.join(" and ")) + ' are ready to clap.' : '') + '</p><div class="actions" style="justify-content:center"><button type="button" class="btn ghost" data-applause-close>Close</button></div></div>';
+}
+function showApplause(set, day, pid){
+  var ov = $("creditsOverlay");
+  var roll = $("creditsRoll");
+  if(!ov || !roll) return;
+  roll.classList.add("done");
+  roll.innerHTML = applauseHtml(set, day, pid);
+  ov.classList.remove("hidden");
+  var tap = null;
+  try { tap = document.querySelector(".credits-tap"); } catch(e){}
+  if(tap) tap.textContent = "Tap anywhere to close.";
+}
+function applauseNow(set, day){
+  sfx("applause");
+  buzz(20);
+  var line = $("applauseLine");
+  if(!line) return;
+  var names = playablePlayers().map(function(p){ return p.name; });
+  var f = filmsFor(set)[day-1];
+  var title = f ? f.title : "";
+  line.innerHTML = '<b>' + names.map(function(n){ return esc(n) + ' \uD83D\uDC4F\uD83D\uDC4F'; }).join(' &nbsp; ') + '</b><br>Both players are clapping for ' + esc(title) + '.';
 }
 function hideCredits(){
   var ov = $("creditsOverlay");
   if(ov) ov.classList.add("hidden");
+  var roll = $("creditsRoll");
+  if(roll && roll.classList) roll.classList.remove("done");
+  var tap = null;
+  try { tap = document.querySelector(".credits-tap"); } catch(e){}
+  if(tap) tap.textContent = "Tap anywhere to skip the credits.";
   if(creditsTimer){ clearTimeout(creditsTimer); creditsTimer = null; }
 }
 function playSoundboard(kind){
@@ -6876,6 +7006,7 @@ function spinWheelForTwo(){
   if(!open.length){ toast("You two watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
   recordLastSpin(pick, true);
+  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "wheel", currentPlayerId(), true);
   var f = filmsFor(pick.set)[pick.day-1];
   var label = (monthShort(pick.set)) + pick.day;
   var costume = wheelCostumeFor(pick.set);
@@ -6918,6 +7049,72 @@ function duelSeasonHtml(){
   return html;
 }
 function renderDuelSeason(){ var box = $("duelSeasonBox"); if(box) box.innerHTML = duelSeasonHtml(); }
+function lastSaturdayOfMonth(set){
+  var last = 0;
+  filmsFor(set).forEach(function(f){ if(isSaturdayNight(set, f.day)) last = f.day; });
+  return last;
+}
+function isOlympicsNight(set, day){ return isSaturdayNight(set, day) && day === lastSaturdayOfMonth(set); }
+var olympicsMarks = {};
+var olympicsNightCtx = null;
+function olympicsKey(set, day){ return set + "-" + day; }
+function olympicsMark(set, day, event, pid, right){
+  if(!isOlympicsNight(set, day)) return false;
+  var k = olympicsKey(set, day);
+  if(!olympicsMarks[k]) olympicsMarks[k] = {};
+  if(!olympicsMarks[k][event]) olympicsMarks[k][event] = {};
+  olympicsMarks[k][event][pid] = { right: !!right };
+  return true;
+}
+function olympicsTallyFor(set, day){
+  var marks = olympicsMarks[olympicsKey(set, day)] || {};
+  var out = {};
+  playablePlayers().forEach(function(p){
+    var g = marks.guess && marks.guess[p.id] && marks.guess[p.id].right ? 1 : 0;
+    var w = marks.wheel && marks.wheel[p.id] ? 1 : 0;
+    var t = marks.trivia && marks.trivia[p.id] && marks.trivia[p.id].right ? 1 : 0;
+    out[p.id] = { guess: g, wheel: w, trivia: t, total: g + w + t };
+  });
+  return out;
+}
+function olympicsTallyHtmlFor(set, day){
+  if(!isOlympicsNight(set, day)) return "";
+  var tally = olympicsTallyFor(set, day);
+  var label = (monthShort(set)) + day;
+  var played = Object.keys(tally).some(function(pid){ return tally[pid].total > 0; });
+  var html = '<div class="olympics-tally" id="olympicsTally"><h3>&#127942; Couch Olympics: ' + esc(label) + '</h3><p class="muted small">Three events, one point each: a right guess in Guess the Still, a spin of the Wheel, a right trivia answer.</p>';
+  if(!played) html += '<p class="muted small">No events played yet tonight. Play all three, then check the tally here.</p>';
+  else {
+    html += '<ul>';
+    playablePlayers().forEach(function(p){
+      var s = tally[p.id];
+      html += '<li>' + esc(p.name) + ': ' + s.total + ' point' + (s.total === 1 ? '' : 's') + ' (Guess ' + s.guess + ', Wheel ' + s.wheel + ', Trivia ' + s.trivia + ').</li>';
+    });
+    html += '</ul>';
+  }
+  return html + '<p class="muted small">Tonight only, while the page is open. The tally is computed from the games and never stored.</p></div>';
+}
+function olympicsHtml(set, day){
+  if(!isOlympicsNight(set, day)) return "";
+  var label = (monthShort(set)) + day;
+  return '<div class="olympics-panel" id="olympicsPanel"><h3>&#127942; Couch Olympics</h3><p class="muted small">One Saturday a month the duel becomes a three-event games night. Tonight, ' + esc(label) + ', play all three and the tally lands on the Scoreboard.</p>' +
+    '<p><b>Event 1: Guess the Still.</b> One frame, name the film.</p><div class="actions"><button type="button" class="btn" data-olympics-guess="' + day + '" data-set="' + set + '">Play Guess the Still</button></div>' +
+    '<p><b>Event 2: the Wheel.</b> Spin it and take what it gives you.</p><div class="actions"><button type="button" class="btn" data-olympics-wheel="' + day + '" data-set="' + set + '">Spin the Wheel</button></div>' +
+    '<p><b>Event 3: trivia.</b> One question from tonight\'s film.</p>' + intermissionTriviaHtml(set, day) +
+    '<p class="muted small">See the tally on the Scoreboard. It is computed from the games and never stored.</p></div>';
+}
+function playOlympicsGuess(set, day){
+  olympicsNightCtx = { set: set, day: day };
+  guessNewRound();
+  renderGuess();
+  showScreen("game");
+  var gb = $("guessBox");
+  if(gb && gb.scrollIntoView) gb.scrollIntoView();
+}
+function playOlympicsWheel(set, day){
+  olympicsNightCtx = { set: set, day: day };
+  spinWheel();
+}
 var DAILY_GAMES = [
   { key: "guess", label: "Guess the still", blurb: "One frame, name the film. Wrong guesses just show the answer." },
   { key: "wheel", label: "Spin the Wheel", blurb: "The Wheel picks a night you have not watched yet." },
@@ -6925,6 +7122,7 @@ var DAILY_GAMES = [
   { key: "bingo", label: "Movie bingo", blurb: "Tonight's bingo card. Tap a square when it happens." }
 ];
 function dailyGameFor(d, set, day){
+  if(set && day && isOlympicsNight(set, day)) return { key: "olympics", label: "Couch Olympics", blurb: "One Saturday a month the duel becomes three events: Guess the Still, the Wheel, and trivia. The tally lands on the Scoreboard." };
   if(set && day && isDuelNight(set, day)) return { key: "duel", label: "Duel night", blurb: "Saturday duel: guess the stars before you watch. Closest guess wins." };
   var start = new Date(d.getFullYear(), 0, 0);
   var dayNo = Math.floor((d - start) / 86400000);
@@ -6947,6 +7145,7 @@ function playDailyGame(key){
   var t = tonightSet();
   if(key === "guess"){ guessNewRound(); renderGuess(); showScreen("game"); var gb = $("guessBox"); if(gb && gb.scrollIntoView) gb.scrollIntoView(); return; }
   if(key === "wheel"){ spinWheel(); return; }
+  if(key === "olympics"){ showScreen("tonight"); renderTonight(); return; }
   if(key === "duel"){ showScreen("tonight"); renderTonight(); return; }
   openFilm(t.set, t.day);
 }
@@ -7819,7 +8018,7 @@ function intermissionHtml(set, day, pid, isToday){
   var body;
   if(!label) body = "<p>The next month's list lands soon. That is a wrap for tonight.</p>";
   else body = '<p>Next showing: <b>' + esc(label) + '</b> starts in <span class="intermission-count" id="intermissionCountdown">' + intermissionCountdownText(new Date()) + '</span></p>';
-  return '<div class="intermission-card" id="intermissionCard"><h3>INTERMISSION</h3><p>Let' + "'" + 's all go to the lobby.</p>' + body + '</div>';
+  return '<div class="intermission-card" id="intermissionCard"><h3>INTERMISSION</h3><p>Let' + "'" + 's all go to the lobby.</p>' + body + intermissionTriviaHtml(set, day) + snackSurpriseHtml() + '</div>';
 }
 function startIntermissionTicker(){
   stopIntermissionTicker();
@@ -7834,6 +8033,73 @@ function startIntermissionTicker(){
 function stopIntermissionTicker(){
   if(intermissionTimer && typeof clearInterval === "function"){ try { clearInterval(intermissionTimer); } catch(e){} }
   intermissionTimer = null;
+}
+function prevNight(set, day){
+  if(day > 1) return { set: set, day: day - 1 };
+  if(set === "jan") return { set: "dec", day: 31 };
+  if(set === "feb") return { set: "jan", day: 31 };
+  return null;
+}
+function triviaQuestionFor(set, day){
+  if(mysteryHiddenFor(set, day)) return null;
+  var f = filmsFor(set)[day-1];
+  if(!f) return null;
+  var shown = swappedFor(set, currentPlayerId(), day) ? f.alt : f;
+  var years = [shown.year, f.year];
+  if(f.alt && f.alt.year) years.push(f.alt.year);
+  var pv = prevNight(set, day);
+  if(pv){ var pf = filmsFor(pv.set)[pv.day-1]; if(pf) years.push(pf.year); }
+  var nx = nextNight(set, day);
+  if(nx){ var nf = filmsFor(nx.set)[nx.day-1]; if(nf) years.push(nf.year); }
+  var uniq = [];
+  years.forEach(function(y){ if(uniq.indexOf(y) < 0) uniq.push(y); });
+  var fill = [7, -7, 3, -3, 10, -10];
+  var fi = 0;
+  while(uniq.length < 4 && fi < fill.length){ var cand = shown.year + fill[fi]; if(uniq.indexOf(cand) < 0) uniq.push(cand); fi++; }
+  var rot = day % uniq.length;
+  var choices = uniq.slice(rot).concat(uniq.slice(0, rot));
+  return { question: "What year was " + shown.title + " made?", choices: choices, answer: shown.year };
+}
+var triviaAnswers = {};
+function triviaAnswerKey(set, day){ return set + "-" + day; }
+function answerTrivia(set, day, year){
+  var q = triviaQuestionFor(set, day);
+  if(!q) return null;
+  var right = Number(year) === q.answer;
+  triviaAnswers[triviaAnswerKey(set, day)] = { picked: Number(year), right: right };
+  olympicsMark(set, day, "trivia", currentPlayerId(), right);
+  renderTonight();
+  return right;
+}
+function intermissionTriviaHtml(set, day){
+  var q = triviaQuestionFor(set, day);
+  if(!q) return "";
+  var a = triviaAnswers[triviaAnswerKey(set, day)];
+  var html = '<div class="intermission-trivia"><p class="trivia-q">Intermission trivia: ' + esc(q.question) + '</p>';
+  if(a){
+    html += a.right
+      ? '<p>Right, it was ' + q.answer + '. No score, just for fun.</p>'
+      : '<p>Not quite, it was ' + q.answer + '. No score, just for fun.</p>';
+  } else {
+    html += '<div class="actions">' + q.choices.map(function(y){
+      return '<button type="button" class="btn small" data-trivia-pick="' + y + '" data-trivia-set="' + set + '" data-trivia-day="' + day + '">' + y + '</button>';
+    }).join("") + '</div><p class="muted small">Tap an answer. No score, just for fun.</p>';
+  }
+  return html + '</div>';
+}
+function snackSurpriseHtml(){
+  var logged = SNACKDEX_TYPES.filter(function(t){ return (snackdexGet()[t.id] || 0) > 0; });
+  if(!logged.length) return '<p class="muted small">Surprise snack: no snacks in the Snackdex yet. Rain some snacks first, then come back for a surprise.</p>';
+  return '<div class="actions" style="justify-content:center"><button type="button" class="btn" data-snack-surprise>Surprise snack</button></div><p class="muted small">One random snack from your Snackdex, while you wait for the next night.</p>';
+}
+function surpriseSnack(){
+  var m = snackdexGet();
+  var logged = SNACKDEX_TYPES.filter(function(t){ return (m[t.id] || 0) > 0; });
+  if(!logged.length){ toast("No snacks in the Snackdex yet. Rain some snacks first."); return null; }
+  var pick = logged[Math.floor(Math.random() * logged.length)];
+  snackRainRare(pick.id, 12);
+  toast("Surprise: a " + pick.label.toLowerCase() + " rain.");
+  return pick.id;
 }
 // ---------------------------------------------------------------- Phase 30: Fast and thumb-friendly.
 // Eff 4 preload only tonight's poster: posterHtml marks only the
@@ -7942,6 +8208,7 @@ function renderTonight(){
     (entry ? quoteCardHtml(v.set, v.day, swapped) : '') +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
+    secondShowingHtml(v.set, v.day, pid) +
     triviaHtml(v.set, v.day) +
     checkmarksHtml(v.set, v.day) +
     otherThoughtHtml(v.set, v.day, pid) +
@@ -8747,6 +9014,7 @@ function renderDiary(){
       (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
+      (it.e.second ? '<p class="muted small">Second showing: ' + esc(it.e.second.film || '') + ', ' + starsText(it.e.second.stars || 0) + (it.e.second.note ? ' &ldquo;' + esc(it.e.second.note) + '&rdquo;' : '') + '</p>' : '') +
       (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn ghost small" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button>' + (pid === currentPlayerId() ? '<button class="btn ghost small" data-diary-edit="' + it.set + '-' + it.day + '">Edit check-in</button>' : '') + '<button class="btn ghost small" data-watch-again="' + it.set + '-' + it.day + '">Watch it again</button></div>') +
       reactionsHtml(pid, it.set, it.day, it.e) +
       '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
@@ -8954,15 +9222,17 @@ function openCheckin(set, day, mediaFocus){
   entry = diarySetFor(set, pid)[day];
   swapped = swappedFor(set, pid, day);
   shown = swapped ? f.alt : f;
-  $("checkinTitle").textContent = (monthShort(set)) + day + ": " + shown.title + " (" + shown.year + ")";
+  if(checkinSecond){ var sf43 = secondFilmFor(set, day, pid); if(sf43) shown = sf43; }
+  $("checkinTitle").textContent = (checkinSecond ? "Second showing: " : "") + (monthShort(set)) + day + ": " + shown.title + " (" + shown.year + ")";
   var cp = $("checkinPoster");
   if(cp) cp.innerHTML = posterHtml(shown.title, shown.year, false);
   var asName = $("checkinAsName");
   if(asName){ var cp0 = currentPlayer(); asName.textContent = cp0 ? cp0.name : ""; }
-  $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
-  checkinStars = entry ? (entry.stars || 0) : 0;
+  if(checkinSecond) $("checkinFilm").textContent = "Second showing. The night's points and streak come from the main check-in; this one is just for the second film.";
+  else $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
+  checkinStars = checkinSecond ? ((entry && entry.second) ? (entry.second.stars || 0) : 0) : (entry ? (entry.stars || 0) : 0);
   renderStars();
-  $("noteInput").value = entry ? (entry.note || "") : "";
+  $("noteInput").value = checkinSecond ? ((entry && entry.second) ? (entry.second.note || "") : "") : (entry ? (entry.note || "") : "");
   /* Phase 40, Enh 23: read their note. The sheet shows the other
      player's one-liner for this same night once they have checked
      in, so you can read it while writing yours. Nothing shows
@@ -8971,11 +9241,12 @@ function openCheckin(set, day, mediaFocus){
   var otherEntry40 = other40 ? diarySetFor(set, other40.id)[day] : null;
   var onl40 = $("otherNoteLine");
   if(onl40){
-    if(otherEntry40 && otherEntry40.note){ onl40.hidden = false; onl40.textContent = (other40 ? other40.name : "The other player") + " wrote: \u201c" + otherEntry40.note + "\u201d"; }
+    var otherNote43 = otherEntry40 ? (checkinSecond ? ((otherEntry40.second || {}).note || "") : (otherEntry40.note || "")) : "";
+    if(otherNote43){ onl40.hidden = false; onl40.textContent = (other40 ? other40.name : "The other player") + " wrote: \u201c" + otherNote43 + "\u201d"; }
     else { onl40.hidden = true; onl40.textContent = ""; }
   }
   $("rewatchInput").checked = !!(entry && entry.rewatch);
-  var draft45 = loadSheetDraft(set, day, pid);
+  var draft45 = checkinSecond ? null : loadSheetDraft(set, day, pid);
   if(!entry && draft45){
     checkinStars = draft45.stars || 0;
     renderStars();
@@ -9000,9 +9271,11 @@ function openCheckin(set, day, mediaFocus){
   $("recStopBtn").classList.add("hidden");
   $("recStartBtn").classList.remove("hidden");
   $("recStatus").textContent = "Recorded in this browser. Nothing uploads anywhere.";
-  $("checkinMeta").textContent = entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.";
-  $("deleteCheckinBtn").classList.toggle("hidden", !entry);
+  $("checkinMeta").textContent = checkinSecond ? "Second showing for this night. Saving updates the second showing only." : (entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.");
+  $("deleteCheckinBtn").classList.toggle("hidden", !entry || checkinSecond);
   renderMediaPickers();
+  var modal43 = $("checkinModal");
+  if(modal43 && modal43.classList) modal43.classList.toggle("second-mode", !!checkinSecond);
   $("checkinModal").classList.add("open");
   focusCheckinSheet();
   if(mediaFocus){
@@ -9027,10 +9300,13 @@ function dismissHint(){
   if(h && h.remove) h.remove();
 }
 function closeCheckin(discardDraft){
-  if(discardDraft) clearSheetDraft(checkinSet, checkinDay, currentPlayerId());
-  else saveSheetDraft();
+  if(discardDraft && !checkinSecond) clearSheetDraft(checkinSet, checkinDay, currentPlayerId());
+  else if(!checkinSecond) saveSheetDraft();
   stopRecording(true);
   boothMode = false; boothShots = [];
+  var modal43 = $("checkinModal");
+  if(modal43 && modal43.classList) modal43.classList.remove("second-mode");
+  checkinSecond = false;
   $("checkinModal").classList.remove("open");
   checkinDay = null;
   returnSheetFocus();
@@ -9243,6 +9519,20 @@ function saveCheckin(){
   var old = d[checkinDay] || {};
   var isNewCheckin = !old.ts;
   var swapped = swappedFor(checkinSet, pid, checkinDay);
+  if(checkinSecond){
+    var entry43 = d[checkinDay];
+    if(!entry43){ toast("Check in to the main film first, then the second showing is yours."); closeCheckin(true); return; }
+    var secondFilm43 = secondFilmFor(checkinSet, checkinDay, pid);
+    entry43.second = { film: secondFilm43 ? secondFilm43.title : "", stars: checkinStars, note: $("noteInput").value.trim(), ts: (entry43.second && entry43.second.ts) || new Date().toISOString() };
+    d[checkinDay] = entry43;
+    saveDiarySetFor(checkinSet, pid, d);
+    syncPush(pid, checkinSet, checkinDay);
+    closeCheckin(true);
+    renderAll();
+    snackRain(12);
+    toast("Second showing checked in: " + entry43.second.film + ". The night still counts once.");
+    return;
+  }
   var entry = {
     day: checkinDay,
     film: (swapped ? f.alt.title : f.title),
@@ -9427,7 +9717,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -9500,6 +9790,13 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-year-filter")){ setYearFilter(t.getAttribute("data-year-filter") || "all"); return; }
   if(t.hasAttribute("data-cal-toggle")){ toggleCalGrid(); return; }
   if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
+  if(t.hasAttribute("data-second-checkin")){ openSecondCheckin(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-second-checkin"))); return; }
+  if(t.hasAttribute("data-trivia-pick")){ answerTrivia(t.getAttribute("data-trivia-set") || "dec", Number(t.getAttribute("data-trivia-day") || 1), Number(t.getAttribute("data-trivia-pick"))); return; }
+  if(t.hasAttribute("data-snack-surprise")){ surpriseSnack(); return; }
+  if(t.hasAttribute("data-applause")){ applauseNow(t.getAttribute("data-applause-set") || "dec", Number(t.getAttribute("data-applause-day") || 1)); return; }
+  if(t.hasAttribute("data-applause-close")){ hideCredits(); return; }
+  if(t.hasAttribute("data-olympics-guess")){ playOlympicsGuess(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-olympics-guess"))); return; }
+  if(t.hasAttribute("data-olympics-wheel")){ playOlympicsWheel(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-olympics-wheel"))); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
@@ -9717,7 +10014,7 @@ $("recStartBtn").addEventListener("click", function(){
 $("confessionalBtn").addEventListener("click", function(){
   startConfessional();
 });
-$("creditsOverlay").addEventListener("click", function(){ hideCredits(); });
+$("creditsOverlay").addEventListener("click", function(e){ if(e && e.target && e.target.closest && e.target.closest("[data-applause]")) return; hideCredits(); });
 $("recStopBtn").addEventListener("click", function(){
   stopRecording();
   $("recStartBtn").classList.remove("hidden");
