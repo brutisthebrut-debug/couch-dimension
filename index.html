@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#ff0080">
 <meta property="og:title" content="Couch Dimension: The December Movie Challenge">
 <meta property="og:description" content="Daniel vs Keller. 31 Christmas movies, one a night, all December. Watch it, prove it, earn the points.">
@@ -212,14 +212,14 @@ footer li{margin:4px 0}
 .revenge-line .grumpy{font-size:1.3rem}
 .do-over-badge{background:var(--green);color:#141414}
 .repair-line{text-align:center;margin:8px 0 0}
-.credits-overlay{position:fixed;inset:0;background:rgba(20,20,20,.96);color:#ffe600;z-index:9999;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.credits-overlay{position:fixed;inset:0;background:rgba(20,20,20,.96);color:#ffe600;z-index:9999;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .credits-overlay.hidden{display:none}
 .credits-roll{text-align:center;padding:0 20px;animation:credits-roll 9s linear forwards}
 .credits-roll h2{font-size:1.6rem;margin:0 0 12px}
 .credits-roll p{margin:6px 0;font-weight:700}
 .credits-roll .credit-role{color:#00e5ff;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
 @keyframes credits-roll{0%{transform:translateY(100vh)}100%{transform:translateY(-110%)}}
-.credits-tap{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#fff;opacity:.8}
+.credits-tap{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;opacity:.8}
 .slot-spin .flip-inner{animation:slot-shake .13s linear infinite}
 @keyframes slot-shake{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
 .first-hint{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -376,7 +376,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .year-zoom{background:var(--m-bg);border:3px solid var(--m-acc);border-radius:14px;padding:10px}
 .zoom-head h3{margin:6px 0 2px}
 .zoom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
-.zoom-night{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.zoom-night{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
 .zoom-night b{font-size:1rem}
 .zoom-night span{font-size:.85rem}
 .zoom-night.watched{box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
@@ -401,8 +401,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .legend-dot{display:inline-block;width:18px;min-height:18px;aspect-ratio:auto}
 .year-month{margin-top:16px;border:3px solid var(--ink);border-radius:14px;padding:10px;background:var(--m-bg);border-color:var(--m-acc)}
 .year-month h3{margin:0 0 2px}
-.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:6px;margin-top:8px}
-.ycell{aspect-ratio:1/1;min-height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px;margin-top:8px}
+.ycell{aspect-ratio:1/1;min-height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .ycell-dot{display:block;width:8px;height:8px;border-radius:50%;background:#fff}
 .ycell.dim{opacity:.28}
 .ycell.watched{opacity:1;box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
@@ -417,7 +417,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .cal-grid th,.cal-grid td{border:2px solid var(--line);padding:4px;text-align:center;vertical-align:top}
 .cal-grid th{font-size:.8rem}
 .cal-day.today{outline:3px solid var(--ink);outline-offset:-3px}
-.cal-cell{display:block;width:100%;background:none;border:0;padding:2px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.cal-cell{display:block;width:100%;background:none;border:0;padding:2px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;min-height:44px}
 .cal-cell b{font-size:.9rem}
 .cal-cell span{display:block;font-size:.75rem;line-height:1.2}
 .cal-thumb img{width:100%;height:auto;display:block;border-radius:6px}
@@ -483,7 +483,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .wrap-card .btn{background:#fff}
 .presence-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2bff5e;border:2px solid var(--line);box-shadow:0 0 8px rgba(43,255,94,.9);animation:presence-pulse 1.6s ease-in-out infinite;vertical-align:middle}
 @keyframes presence-pulse{0%,100%{opacity:1}50%{opacity:.45}}
-.lightbox{position:fixed;inset:0;background:rgba(20,20,20,.92);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:12px}
+.lightbox{position:fixed;inset:0;background:rgba(20,20,20,.92);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));gap:12px}
 .lightbox.hidden{display:none}
 .lightbox img{max-width:100%;max-height:78vh;border:3px solid #fff;border-radius:12px}
 .lightbox p{color:#fff;font-weight:700;text-align:center}
@@ -500,12 +500,17 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .title-progress{margin:8px 0}
 .title-progress .tp-label{font-weight:800;font-size:.92rem;margin:0}
 .other-thought{border:3px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
-.tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}
+/* Phase 30 Eff 13: one alignment system per screen. Tonight is centered; Months, Diary, Scoreboard, Game, and About are left-aligned. Centered exceptions are deliberate: hero art, banners, the year filter row, and the diary rewind strip. The fix this phase: Tonight's stream, alternate, note, double-feature, ratings, and summary lines were left-aligned while everything around them is centered, so they are centered now. The film page keeps its own left-aligned stream and alternate lines. */
+#screen-tonight .stream,#screen-tonight .alt,#screen-tonight .note,#screen-tonight .df-line{text-align:center}
+#screen-tonight .ratings{justify-content:center}
+#screen-tonight .hero-title{text-align:center}
 .stream-checked{font-size:.85rem;margin:2px 0 0}
 .leaving-flag{margin:4px 0;font-size:.9rem;font-weight:800}
 .conflict-box{margin:6px 0}
 .conflict-note{margin:6px 0;font-size:.92rem}
 .reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:60;border:3px solid var(--line);border-radius:14px;background:var(--yellow);padding:12px;box-shadow:4px 4px 0 var(--line)}
+.offline-banner{position:fixed;top:calc(0px + env(safe-area-inset-top, 0px));left:0;right:0;z-index:65;background:var(--yellow);border-bottom:3px solid var(--line);padding:10px 12px;text-align:center;font-weight:800}
 .intermission-card{border:3px solid var(--line);border-radius:14px;background:#141414;color:#ffe600;padding:16px;margin:12px 0;text-align:center;box-shadow:4px 4px 0 var(--line)}
 .intermission-card h3{margin:0 0 4px;font-size:1.5rem;letter-spacing:.12em;color:#ffe600}
 .intermission-card p{margin:6px 0;color:#fff}
@@ -610,6 +615,18 @@ body.film-grain #filmGrain{display:block}
 .snack-tile:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .snack-tile.mystery{background:var(--purple);color:#fff}
 @media (max-width:400px){ .concession-shelf{flex-wrap:wrap} .snack-tile{flex:1 1 30%} }
+@media (max-width:360px){
+  h1{font-size:2rem}
+  h2{font-size:1.2rem}
+  section{padding:12px}
+  .hero .poster-wrap{max-width:200px}
+  .tabs button{font-size:.68rem;min-height:52px}
+  .drawer{width:min(300px,92vw)}
+  .btn{padding:8px 12px}
+  .stars button{padding:4px 8px}
+  .month-strip button{padding:6px 10px}
+  .landing-theme{font-size:1.6rem}
+}
 .reaction-frame{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#ffe9f6;margin:8px 0;max-width:100%}
 .reaction-frame img,.reaction-frame video{width:100%;height:auto;display:block}
 .reaction-frame video{background:#000}
@@ -656,10 +673,12 @@ body.film-grain #filmGrain{display:block}
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
     <button class="btn ghost small" id="grainBtn">Film grain off</button>
+    <button class="btn ghost small" id="liteBtn">Lite mode off</button>
     <button class="btn ghost small" id="pushBtn">Alerts off</button>
   </div>
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
+  <p class="muted small" id="pendingSyncLine" hidden></p>
   <p class="muted small">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
   <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
 </nav>
@@ -886,6 +905,8 @@ body.film-grain #filmGrain{display:block}
   <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
   <h3>Sound and motion</h3>
   <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
+  <h3>Fast and thumb-friendly</h3>
+  <p>Only tonight's poster loads eagerly; every other poster and still waits until you scroll to it, so the page opens fast on a slow connection. Lite mode in the menu turns off emoji storms and sounds. When you are offline, a banner at the top says so plainly, and the menu shows how many check-ins are still waiting to sync. Posters and stills carry their size now, so the space they need is reserved before they load. On a small phone the layout tightens up at 360 pixels wide, every control is at least 44 pixels tall to tap, the check-in note field stays visible when the keyboard opens, and the notch and home indicator have room on every screen. The Year view dots are the one exception to the 44 pixel rule: 365 dots cannot be that big on a phone, so they are 28 pixels, and the zoomed month view you actually navigate with uses full-size night cards.</p>
   <h3>Posters</h3>
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
@@ -1052,6 +1073,7 @@ body.film-grain #filmGrain{display:block}
 
 <div class="toast" id="toast"></div>
 <div class="reminder-banner" id="reminderBanner" hidden></div>
+<div class="offline-banner" id="offlineBanner" hidden role="status">You are offline. Check-ins save on this device and will sync later.</div>
 <div id="filmGrain" aria-hidden="true"></div>
 
 <script>
@@ -2377,7 +2399,7 @@ function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
 function posterHtml(title, year, eager){
   var url = posterFor(title, year);
-  if(url) return '<img class="poster" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" loading="' + (eager ? "eager" : "lazy") + '">';
+  if(url) return '<img class="poster" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + '>';
   return '<div class="poster-fallback">' + esc(title) + '</div>';
 }
 
@@ -2698,7 +2720,7 @@ function mysteryPosterHtml(set, day, f, swapped){
   return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
     '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
-    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, true) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p>' + (f.alt.stream ? '<p class="flip-cap muted small">Stream: ' + esc(f.alt.stream) + '</p>' : '') + (f.alt.jw ? '<p class="flip-cap"><a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a></p>' : '') + '</div>' +
+    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, false) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p>' + (f.alt.stream ? '<p class="flip-cap muted small">Stream: ' + esc(f.alt.stream) + '</p>' : '') + (f.alt.jw ? '<p class="flip-cap"><a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a></p>' : '') + '</div>' +
     '</div></div>' +
     '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>';
 }
@@ -3627,7 +3649,7 @@ function setMuted(m){
   renderAmbienceBtn();
 }
 function sfx(kind){
-  if(muted()) return;
+  if(muted() || liteOn()) return;
   try {
     var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
     if(!AC) return;
@@ -3722,6 +3744,7 @@ function emojiParts(emojis){
   return parts;
 }
 function emojiStorm(emojis, n){
+  if(liteOn()) return;
   var parts = emojiParts(emojis);
   if(!parts.length) return;
   var count = n || 16;
@@ -4072,7 +4095,7 @@ function rewindGo(suffix){
    upload. Alternates carry no trailer in this phase. */
 function filmStillHtml(f){
   if(!f || !f.still) return "";
-  return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '" loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
+  return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
 }
 function trailerBoxHtml(f){
   if(!f) return "";
@@ -4485,7 +4508,7 @@ function guessNewRound(){
 }
 function guessHtml(r){
   if(!r) return '<p class="muted">No stills yet.</p>';
-  var html = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="Name this film from one frame" loading="lazy"></figure>' +
+  var html = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="Name this film from one frame"' + stillImgAttrs(r.still) + ' loading="lazy"></figure>' +
     '<p><b>One frame. Name the film.</b></p><div class="actions" style="flex-direction:column;align-items:stretch">';
   r.choices.forEach(function(c){
     html += '<button type="button" class="btn ghost" data-guess-pick="' + esc(c) + '">' + esc(c) + '</button>';
@@ -4511,7 +4534,7 @@ function renderGuess(){
   }
   if(guessResult){
     var r = guessRound;
-    box.innerHTML = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="A still from ' + esc(r.title) + '" loading="lazy"></figure>' +
+    box.innerHTML = '<figure class="film-still"><img src="' + esc(r.still) + '" alt="A still from ' + esc(r.title) + '"' + stillImgAttrs(r.still) + ' loading="lazy"></figure>' +
       (guessResult.right
         ? '<p><b>You got it.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Sharp eye.</p>'
         : '<p><b>Close.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Good guess though.</p>') +
@@ -4982,7 +5005,7 @@ function syncCloudDoc(pid, set, day, e){
   return doc;
 }
 function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
-function syncSavePending(q){ lsSet("cd_pending_sync", q); }
+function syncSavePending(q){ lsSet("cd_pending_sync", q); updatePendingSyncLine(); }
 function syncQueueAdd(pid, set, day, op, kinds, extra){
   var q = syncLoadPending();
   var found = false;
@@ -7158,6 +7181,58 @@ function stopIntermissionTicker(){
   if(intermissionTimer && typeof clearInterval === "function"){ try { clearInterval(intermissionTimer); } catch(e){} }
   intermissionTimer = null;
 }
+// ---------------------------------------------------------------- Phase 30: Fast and thumb-friendly.
+// Eff 4 preload only tonight's poster: posterHtml marks only the
+// eager poster fetchpriority high, and the flip-back alternate and
+// the film page hero are lazy now. Eff 5 Lite mode: one toggle that
+// turns off emoji storms and sounds for slow connections, stored
+// locally in cd_lite. Eff 6 offline banner. Eff 7 pending sync
+// count in the drawer. Eff 11 explicit width and height on posters
+// (500 by 750, the display box is 2 by 3 by CSS) and on TMDB
+// stills (1280 by 720); the four Wikimedia stills carry no size
+// because their dimensions are not on file. Eff 12 the 360px pass.
+// Eff 13 one alignment system per screen: Tonight is centered, the
+// other screens are left-aligned, and Tonight's stream, alternate,
+// note, double-feature, ratings, and summary lines are centered now
+// instead of sitting left inside a centered screen. Eff 14 touch
+// target audit: every control is 44px minimum except the Year view
+// dots, which are 28px because 365 dots cannot be 44px on a phone;
+// the zoomed month view uses full-size night cards. Eff 15 the
+// check-in note field stays visible when the keyboard opens: the
+// viewport now says interactive-widget=resizes-content, and the
+// focus scroll waits for the keyboard to finish opening. Eff 16
+// safe-area audit: the credits tap line, the lightbox, and the
+// credits overlay now clear the notch and home indicator.
+function stillImgAttrs(still){
+  if(still && still.indexOf("https://image.tmdb.org/t/p/w1280/") === 0) return ' width="1280" height="720"';
+  return "";
+}
+function liteOn(){ return lsGet("cd_lite", false) === true; }
+function setLite(on){
+  lsSet("cd_lite", !!on);
+  if(on) stopAmbience();
+  var b = $("liteBtn");
+  if(b) b.textContent = on ? "Lite mode on" : "Lite mode off";
+}
+function updateOfflineBanner(){
+  var b = $("offlineBanner");
+  if(!b) return;
+  var online = true;
+  try { if(typeof navigator !== "undefined" && typeof navigator.onLine === "boolean") online = navigator.onLine; } catch(e){}
+  b.hidden = online;
+}
+function updatePendingSyncLine(){
+  var el = $("pendingSyncLine");
+  if(!el) return;
+  var n = 0;
+  try { n = syncLoadPending().length; } catch(e){ n = 0; }
+  if(n > 0){ el.hidden = false; el.textContent = n + " check-in" + (n === 1 ? "" : "s") + " waiting to sync. They will send when you are back online."; }
+  else { el.hidden = true; el.textContent = ""; }
+}
+function keepNoteVisible(){
+  var n = $("noteInput");
+  if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
+}
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -7315,7 +7390,7 @@ function renderFilm(set, day){
   var label = (monthShort(set)) + day;
   var html = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
     '<p class="day" style="margin-top:10px">' + label + ' &middot; ' + esc(f.genre) + '</p>' +
-    '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, true) + '</button></div>' +
+    '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, false) + '</button></div>' +
     filmStillHtml(f) +
     '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
     '<p class="film-emoji" aria-hidden="true">' + esc(f.emoji || "") + '</p>' +
@@ -8596,7 +8671,8 @@ premiereCheck();
 holidayEggs();
 if(routedFilm) openFilm(filmSet, filmDay);
 syncInit();
-window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
+window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
+window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
 window.addEventListener("hashchange", function(){
   if(applyFilmHash()){ showScreen("film"); renderFilm(filmSet, filmDay); emojiStorm(filmEmojis(filmSet, filmDay, false), 20); return; }
   var en = parseEntryHash(location.hash);
@@ -8606,6 +8682,7 @@ window.addEventListener("hashchange", function(){
 });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
 $("grainBtn").addEventListener("click", function(){ setGrain(!grainOn()); toast(grainOn() ? "Film grain on. Rental tape mode." : "Film grain off."); });
+$("liteBtn").addEventListener("click", function(){ setLite(!liteOn()); toast(liteOn() ? "Lite mode on. Storms and sounds are off." : "Lite mode off."); });
 $("pushBtn").addEventListener("click", pushToggle);
 $("burgerBtn").addEventListener("click", toggleDrawer);
 $("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
@@ -8630,9 +8707,12 @@ if(drawerEl){
     if(dx < -50) closeDrawer();
   }, { passive: true });
 }
-$("noteInput").addEventListener("focus", function(){ var n = $("noteInput"); if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" }); });
+$("noteInput").addEventListener("focus", function(){ setTimeout(keepNoteVisible, 350); });
 setMuted(muted());
 setGrain(grainOn());
+setLite(liteOn());
+updateOfflineBanner();
+updatePendingSyncLine();
 showMonth("dec");
 showScreen("tonight");
 scheduleReminder();

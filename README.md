@@ -1089,4 +1089,20 @@ The site sounds and moves like a cinema, and never in a way that hurts. After yo
 - Eff 17 Reduced-motion audit: a deep pass over every new effect, and the one real gap the audit found in older code. The delight wiggle had no reduced-motion rule, so the consolidated block now covers it. The intermission countdown is plain text, the grain is static, and the marquee scroll turns off under reduced motion.
 - Two new local-only keys, cd_grain and cd_marquee. No new Firebase writes, no film data changes in this phase.
 
+## Phase 30: Fast and thumb-friendly (December 2, 2026)
+
+The last phase in the 100-build plan. The site loads fast on a slow connection and every control is reachable with a thumb, even on a small phone.
+
+- Eff 4 Preload only tonight's poster: only Tonight's main poster loads eagerly, with fetchpriority high. The flip-back alternate and the film page hero are lazy now, like every other poster and still.
+- Eff 5 Lite mode: one toggle in the menu that turns off emoji storms and sounds for slow connections, remembered on this device.
+- Eff 6 Offline banner: a clear line at the top when you are offline, saying check-ins save on this device and will sync later.
+- Eff 7 Pending sync count in the drawer: the menu shows how many check-ins are still waiting to sync.
+- Eff 11 Image audit: posters carry width 500 and height 750, TMDB stills carry width 1280 and height 720, so the space is reserved before the image loads. The four Wikimedia stills carry no size because their dimensions are not on file.
+- Eff 12 The 360px pass: real CSS rules for small phones, tighter type, a smaller hero poster, and a narrower menu.
+- Eff 13 One alignment system per screen: Tonight is centered, the other screens are left-aligned, and Tonight's stream, alternate, note, double-feature, ratings, and summary lines are centered now instead of sitting left inside a centered screen.
+- Eff 14 Touch target audit: every control is 44 pixels minimum except the Year view dots, which are 28 pixels because 365 dots cannot be 44 pixels on a phone; the zoomed month view uses full-size night cards.
+- Eff 15 Keyboard-safe check-in sheet: the viewport says interactive-widget resizes content, and the note field scroll waits for the keyboard to finish opening.
+- Eff 16 Safe-area audit: the credits tap line, the lightbox, and the credits overlay now clear the notch and home indicator.
+- One new local-only key, cd_lite. No new Firebase writes, no film data changes in this phase.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
