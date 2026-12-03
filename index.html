@@ -565,6 +565,13 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .reaction-frame img,.reaction-frame video{width:100%;height:auto;display:block}
 .reaction-frame video{background:#000}
 .diary-entry .reaction-frame,.comment .reaction-frame{max-width:320px}
+.streak-cal{border-collapse:collapse}
+.streak-cal td,.streak-cal th{text-align:center;padding:4px 6px;font-size:13px}
+.diary-entry.diary-flash{outline:3px solid var(--pink);outline-offset:2px}
+#yearbookOverlay{background:#fff;color:#141414;padding:24px;max-width:700px;margin:0 auto}
+#yearbookOverlay h1{font-size:26px}
+#yearbookOverlay ul{padding-left:20px}
+@media print{body>*:not(#yearbookOverlay){display:none!important}#yearbookOverlay{display:block!important;position:static!important}#yearbookOverlay .no-print{display:none!important}}
 .comment img,.comment video{max-width:100%;height:auto;display:block}
 #photoPreview img{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:12px}
 #recPreview,#recPlayback{width:100%;max-width:100%;height:auto;border:3px solid var(--line);border-radius:12px}
@@ -682,6 +689,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
     <label for="diaryViewer" class="small" style="margin:0">Viewing diary of</label>
     <select id="diaryViewer"></select>
     <button class="btn ghost small" id="downloadDiaryBtn">Download diary</button>
+    <button class="btn ghost small" data-yearbook-open>Yearbook</button>
   </div>
   <div class="flex" style="margin-top:8px">
     <input id="diarySearch" type="search" placeholder="Search a film title" aria-label="Search diary by film title">
@@ -702,8 +710,25 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
       <option value="bleak">Something bleak</option>
     </select>
   </div>
+  <div id="verdictWallBox"></div>
   <div id="diaryList"></div>
   <div id="rewindStripDiary"></div>
+  <div id="rewindSlideshowBox"></div>
+</section>
+<section>
+  <h2>Swap history</h2>
+  <p class="muted small">Nights you swapped, and what you watched instead.</p>
+  <div id="swapHistoryBox"></div>
+</section>
+<section>
+  <h2>Watched together</h2>
+  <p class="muted small">Nights you both checked in, with both star ratings side by side.</p>
+  <div id="bothWatchedBox"></div>
+</section>
+<section>
+  <h2>Streak calendar</h2>
+  <p class="muted small">Checked-in nights, as dots on a tiny calendar.</p>
+  <div id="streakCalendarBox"></div>
 </section>
 </div>
 
@@ -819,6 +844,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>Every film page is a little world now. Movie bingo: a card of nine tropes for the film, tap a square when it happens, no score, and the middle square is free because you showed up. After the sad ones there is a "Did you cry?" toggle, just for you, on this device only. Every genre gets a second toy: horror gets a jump scare, romance gets a hearts burst, and the rest get their own second trick. The Couch selfie button opens the camera with the night's poster as a frame, using the same capture path as the other reactions. "Watch the alternate tonight" swaps the film in and jumps straight to Tonight. Stump the other player sends them a trivia question about the film as a local notification while the site is open, and shows it to you as a toast. Night notes are one shared line per film: either of you can write it, and the page shows who wrote it last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
   <h3>The Games screen earns a daily visit</h3>
   <p>The top of the Game screen now shows today's game, one mini-game a day on rotation through Guess the still, the Wheel, tonight's trivia, and movie bingo, and Saturdays are duel nights. The Wheel dresses up for the month: Christmas in December, bleak and weird in January, romance in February, and a new costume for every month after that, named in the spin toast. Spin for both picks one night neither of you has watched yet. The duel season score keeps the tally of every decided Saturday duel, who leads, and whether it is dead even. The photo booth takes three shots and makes one strip with tonight's film as the frame, and the strip saves as tonight's photo reaction.</p>
+  <h3>The Diary becomes a keepsake</h3>
+  <p>The Diary reads like a yearbook of the year you spent together now, not a log. The Verdict Wall collects every one-liner from the month in big type, and you each vote for the best line with one vote per player per month; the winner gets a badge on the diary entry and a share card. Swap history lists the nights you swapped and what you watched instead. Watched together lists the nights you both checked in, with both star ratings side by side. The streak calendar shows checked-in nights as dots on a tiny month grid. The rewind strip plays the last week's check-ins as a slideshow, and the Yearbook button opens a printable page of the whole year, local only, nothing uploaded. Every diary entry has a copy entry link that opens that one check-in straight from the Diary. The check-in sheet has a rewatch checkbox, and a rewatched night wears a small rewatch badge in the diary.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Coming attractions, Guess the still, and share cards</h3>
@@ -876,6 +903,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
     <div class="stars" id="starRow"></div>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
+    <p class="muted small"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
@@ -2836,7 +2864,7 @@ function shareStillFor(set, day, pid){
   var f = filmsFor(set)[day-1];
   return (f && f.still) ? f.still : null;
 }
-function shareCheckinCard(set, day, pid){
+function shareCheckinCard(set, day, pid, verdictMonth){
   var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e){ toast("Check in first, then share the card."); return; }
@@ -2887,6 +2915,7 @@ function shareCheckinCard(set, day, pid){
     ctx.fillText("COUCH DIMENSION", 540, 170);
     ctx.fillStyle = "#e10600"; ctx.font = "900 44px sans-serif";
     ctx.fillText(label + "  -  " + (p ? p.name : ""), 540, 240);
+    if(verdictMonth){ ctx.fillStyle = "#e10600"; ctx.font = "900 36px sans-serif"; ctx.fillText("VERDICT WALL WINNER", 540, 292); }
     ctx.fillStyle = "#141414";
     var titleLines = wrapCanvasText(ctx, shown.title + " (" + shown.year + ")", 800);
     ctx.font = "900 64px sans-serif";
@@ -3599,6 +3628,7 @@ function emojiBurst(emojis){ emojiStorm(emojis, 10); }
 var currentScreen = "tonight";
 function showScreen(name){
   currentScreen = name;
+  if(name !== "diary") stopRewindSlideshow();
   var screens = document.querySelectorAll(".screen");
   for(var i = 0; i < screens.length; i++){ screens[i].classList.toggle("active", screens[i].id === "screen-" + name); }
   var tabs = document.querySelectorAll("#screenNav [data-screen]");
@@ -3882,7 +3912,7 @@ function rewindStripHtml(suffix){
   return '<div class="rewind-strip"><p class="muted small">📼 Rewind the year</p>' +
     '<input type="range" id="rewindRange' + suffix + '" min="0" max="' + (nights.length-1) + '" value="' + (nights.length-1) + '" step="1" aria-label="Rewind to a watched night">' +
     '<p class="rewind-preview" id="rewindPreview' + suffix + '">' + esc(rewindPreviewText(last)) + '</p>' +
-    '<button type="button" class="btn ghost small" data-rewind-go="' + suffix + '">Go to this night</button></div>';
+    '<button type="button" class="btn ghost small" data-rewind-go="' + suffix + '">Go to this night</button>' + (suffix === "Diary" ? '<button type="button" class="btn ghost small" data-rewind-play>Play the rewind</button>' : '') + '</div>';
 }
 function renderRewindStrips(){
   var a = $("rewindStrip"); if(a) a.innerHTML = rewindStripHtml("Hub");
@@ -4814,6 +4844,7 @@ function syncCloudDoc(pid, set, day, e){
   if(e.photoUrl) doc.photoUrl = e.photoUrl;
   if(e.videoUrl) doc.videoUrl = e.videoUrl;
   if(e.reactions) doc.reactions = e.reactions;
+  if(e.rewatch) doc.rewatch = true;
   if(e.snack) doc.snack = e.snack;
   return doc;
 }
@@ -4879,6 +4910,7 @@ function syncFlushPending(){
     if(item.op === "comment"){ syncFlushComment(item); return; }
     if(item.op === "duel"){ syncFlushDuel(item); return; }
     if(item.op === "note"){ syncFlushNote(item); return; }
+    if(item.op === "verdict"){ syncFlushVerdict(item); return; }
     if(item.op === "media") return;
     var d = diarySetFor(item.set, item.pid);
     if(d[item.day]) syncPush(item.pid, item.set, item.day);
@@ -4914,7 +4946,7 @@ function syncApplyCheckins(docs){
     var store = c.set === "jan" ? allJ : (c.set === "feb" ? allF : all);
     if(!store[c.playerId]) store[c.playerId] = {};
     var local = store[c.playerId][c.day];
-    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", snack: c.snack || "", reactions: c.reactions || {} };
+    var cloudEntry = { day: c.day, film: c.title, swapped: !!c.swapped, stars: c.stars || 0, note: c.note || "", ts: c.ts || "", photoUrl: c.photoUrl || "", videoUrl: c.videoUrl || "", snack: c.snack || "", reactions: c.reactions || {}, rewatch: !!c.rewatch };
     if(!local){
       store[c.playerId][c.day] = cloudEntry; changed = true;
       if(wasSettled && c.playerId !== currentPlayerId()){
@@ -4940,6 +4972,7 @@ function syncApplyCheckins(docs){
       if(c.photoUrl && local.photoUrl !== c.photoUrl){ local.photoUrl = c.photoUrl; changed = true; }
       if(c.videoUrl && local.videoUrl !== c.videoUrl){ local.videoUrl = c.videoUrl; changed = true; }
       if(c.snack && local.snack !== c.snack){ local.snack = c.snack; changed = true; }
+      if(c.rewatch && !local.rewatch){ local.rewatch = true; changed = true; }
       if(c.reactions){
         var lr = local.reactions || {};
         var rkeys = Object.keys(c.reactions);
@@ -5114,6 +5147,7 @@ function syncSubscribe(){
     try { syncSubscribePresence(); } catch(e){}
     try { syncSubscribeDuels(); } catch(e){}
     try { syncSubscribeNightNotes(); } catch(e){}
+    try { syncSubscribeVerdictVotes(); } catch(e){}
   } catch(e){
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
@@ -6242,6 +6276,343 @@ function boothFinishStrip(imgs, urls){
   }, "image/jpeg", 0.85);
 }
 
+
+// ---------------- Phase 25: the Diary becomes a keepsake ----------------
+var verdictMonth = null;
+var streakMonth = null;
+var verdictVotesMap = {};
+var VERDICT_MONTHS = ["dec", "jan", "feb"];
+var MONTH_LABELS = { dec: "December", jan: "January", feb: "February" };
+var MONTH_INDEX = { dec: 11, jan: 0, feb: 1 };
+var rewindShow = null;
+
+// Verdict Wall: a read view over diary entries that already exist.
+function verdictWallEntries(month){
+  var out = [];
+  allPlayers().forEach(function(p){
+    var d = diarySetFor(month, p.id);
+    Object.keys(d).forEach(function(day){
+      var e = d[day];
+      if(!e || !e.note) return;
+      out.push({ set: month, day: Number(day), pid: p.id, name: p.name, e: e });
+    });
+  });
+  out.sort(function(a, b){ return a.day - b.day; });
+  return out;
+}
+function entryFilmTitle(en){
+  var f = filmsFor(en.set)[en.day-1];
+  if(!f) return en.e.film || "";
+  return en.e.swapped ? f.alt.title : f.title;
+}
+function verdictEntryId(en){ return en.pid + "__" + en.set + "__" + en.day; }
+function verdictVotesFor(month){
+  var counts = {};
+  Object.keys(verdictVotesMap).forEach(function(id){
+    var v = verdictVotesMap[id];
+    if(v && v.month === month && v.entry) counts[v.entry] = (counts[v.entry] || 0) + 1;
+  });
+  return counts;
+}
+function verdictWinner(month){
+  var entries = verdictWallEntries(month);
+  var counts = verdictVotesFor(month);
+  var best = null, bestVotes = 0, tie = false;
+  entries.forEach(function(en){
+    var n = counts[verdictEntryId(en)] || 0;
+    if(n > bestVotes){ bestVotes = n; best = en; tie = false; }
+    else if(n === bestVotes && n > 0){ tie = true; }
+  });
+  if(tie || !best) return null;
+  return { entry: best, votes: bestVotes };
+}
+function isVerdictWinner(set, day, pid){
+  var w = verdictWinner(set);
+  return !!(w && w.entry.set === set && w.entry.day === day && w.entry.pid === pid);
+}
+function verdictWallHtml(){
+  var month = verdictMonth || tonightSet().set;
+  var entries = verdictWallEntries(month);
+  var counts = verdictVotesFor(month);
+  var me = currentPlayerId();
+  var myVote = verdictVotesMap[month + "__" + me];
+  var w = verdictWinner(month);
+  var html = '<h3>The Verdict Wall</h3><p class="muted small">Every one-liner from the month, on one wall. Vote for the best line. One vote per player per month, and the winner gets a badge and a share card.</p>';
+  html += '<div class="actions">' + VERDICT_MONTHS.map(function(m){ return '<button type="button" class="btn small' + (m === month ? ' on' : '') + '" data-verdict-month="' + m + '">' + MONTH_LABELS[m] + '</button>'; }).join("") + '</div>';
+  if(w){
+    html += '<p><b>' + esc(MONTH_LABELS[month]) + ' winner: &ldquo;' + esc(w.entry.e.note) + '&rdquo;</b> ' + esc(w.entry.name) + ', ' + esc(entryFilmTitle(w.entry)) + ' ' + starsText(w.entry.e.stars || 0) + ' (' + w.votes + ' vote' + (w.votes > 1 ? 's' : '') + ').</p><div class="actions"><button type="button" class="btn small" data-verdict-share="' + w.entry.set + '" data-day="' + w.entry.day + '" data-share-pid="' + esc(w.entry.pid) + '" data-verdict-month="' + esc(MONTH_LABELS[month]) + '">Share the winner card</button></div>';
+  }
+  if(!entries.length){ html += '<p class="muted small">No one-liners in ' + esc(MONTH_LABELS[month]) + ' yet. Check in with a note and it lands here.</p>'; return html; }
+  html += '<div class="verdict-wall">';
+  entries.forEach(function(en){
+    var id = verdictEntryId(en);
+    var n = counts[id] || 0;
+    var mine = myVote && myVote.entry === id;
+    html += '<div class="verdict-line"><p>&ldquo;' + esc(en.e.note) + '&rdquo;</p><p class="muted small">' + esc(en.name) + ', ' + esc(entryFilmTitle(en)) + ' ' + starsText(en.e.stars || 0) + ' &middot; ' + n + ' vote' + (n === 1 ? '' : 's') + (mine ? ' &middot; your vote' : '') + '</p><div class="actions"><button type="button" class="btn ghost small" data-verdict-vote="' + esc(id) + '" data-verdict-month="' + month + '"' + (mine ? ' disabled' : '') + '>' + (mine ? 'Voted' : 'Vote for this line') + '</button></div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+function voteVerdict(month, entryId){
+  if(!month || !entryId) return;
+  var me = currentPlayerId();
+  var docId = month + "__" + me;
+  verdictVotesMap[docId] = { playerId: me, month: month, entry: entryId, ts: new Date().toISOString() };
+  renderDiary();
+  syncPushVerdictVote(me, month, entryId);
+}
+function syncPushVerdictVote(pid, month, entryId){
+  var docId = month + "__" + pid;
+  var doc = { playerId: pid, month: month, entry: entryId, ts: new Date().toISOString() };
+  if(!syncDb){
+    syncQueueRemove(pid, month, 0, "verdict");
+    syncQueueAdd(pid, month, 0, "verdict", null, { month: month, entry: entryId });
+    return Promise.resolve("queued");
+  }
+  return syncDb.collection("verdictVotes").doc(docId).set(doc).then(function(){
+    syncQueueRemove(pid, month, 0, "verdict");
+    return "ok";
+  }).catch(function(){
+    syncQueueRemove(pid, month, 0, "verdict");
+    syncQueueAdd(pid, month, 0, "verdict", null, { month: month, entry: entryId });
+    return "queued";
+  });
+}
+function syncFlushVerdict(item){
+  if(!syncDb) return;
+  var doc = { playerId: item.pid, month: item.month, entry: item.entry, ts: new Date().toISOString() };
+  syncDb.collection("verdictVotes").doc(item.month + "__" + item.pid).set(doc).then(function(){
+    syncQueueRemove(item.pid, item.month, 0, "verdict");
+  }).catch(function(){});
+}
+function syncApplyVerdictVotes(docs){
+  var next = {};
+  docs.forEach(function(doc){
+    var d = doc.data() || {};
+    if(!d.playerId || !d.month || !d.entry) return;
+    if(d.deleted) return;
+    next[doc.id] = { playerId: d.playerId, month: d.month, entry: d.entry, ts: d.ts || "" };
+  });
+  var changed = JSON.stringify(next) !== JSON.stringify(verdictVotesMap);
+  verdictVotesMap = next;
+  if(changed) renderDiary();
+}
+function syncSubscribeVerdictVotes(){
+  if(!syncDb) return;
+  try { syncDb.collection("verdictVotes").onSnapshot(function(snap){ syncApplyVerdictVotes(snap.docs); }, function(){}); } catch(e){}
+}
+
+// Swap history: which nights you swapped and what you watched instead.
+function swapHistoryHtml(){
+  var pid = $("diaryViewer") ? $("diaryViewer").value : currentPlayerId();
+  var items = [];
+  VERDICT_MONTHS.forEach(function(set){
+    var d = diarySetFor(set, pid);
+    Object.keys(d).forEach(function(day){
+      var e = d[day];
+      if(e && e.swapped){
+        var f = filmsFor(set)[Number(day)-1];
+        items.push({ set: set, day: Number(day), date: monthYear(set) + "-" + String(MONTH_INDEX[set]+1).padStart(2, "0") + "-" + String(day).padStart(2, "0"), e: e, main: f ? f.title : "" });
+      }
+    });
+  });
+  items.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  if(!items.length) return '<p class="muted small">No swaps yet. Flip a poster to swap in the alternate.</p>';
+  return '<ul>' + items.map(function(it){
+    return '<li><b>' + (monthShort(it.set)) + it.day + ':</b> watched ' + esc(it.e.film || "") + ' instead of ' + esc(it.main) + ' ' + starsText(it.e.stars || 0) + '</li>';
+  }).join("") + '</ul>';
+}
+
+// Both-watched history: nights you both checked in, stars side by side.
+function bothWatchedHtml(){
+  var ps = allPlayers();
+  var nights = [];
+  VERDICT_MONTHS.forEach(function(set){
+    filmsFor(set).forEach(function(f){
+      var got = [];
+      ps.forEach(function(p){
+        var e = diarySetFor(set, p.id)[f.day];
+        if(e) got.push({ p: p, e: e });
+      });
+      if(got.length >= 2) nights.push({ set: set, day: f.day, date: monthYear(set) + "-" + String(MONTH_INDEX[set]+1).padStart(2, "0") + "-" + String(f.day).padStart(2, "0"), got: got });
+    });
+  });
+  nights.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+  if(!nights.length) return '<p class="muted small">No night yet where you both checked in. When you both watch the same night, it lands here with both star ratings side by side.</p>';
+  return '<ul>' + nights.map(function(n){
+    var f = filmsFor(n.set)[n.day-1];
+    return '<li><b>' + (monthShort(n.set)) + n.day + ': ' + esc(f ? f.title : "") + '</b> ' + n.got.map(function(g){ return esc(g.p.name) + ' ' + starsText(g.e.stars || 0); }).join(' &middot; ') + '</li>';
+  }).join("") + '</ul>';
+}
+
+// Streak calendar: a tiny month grid, checked-in nights as dots.
+function streakCalendarHtml(){
+  var month = streakMonth || tonightSet().set;
+  var pid = $("diaryViewer") ? $("diaryViewer").value : currentPlayerId();
+  var d = diarySetFor(month, pid);
+  var days = filmsFor(month).length;
+  var first = new Date(monthYear(month), MONTH_INDEX[month], 1).getDay();
+  var p = playerById(pid);
+  var html = '<p class="muted small">Checked-in nights, as dots. ' + esc(p ? p.name : "") + ', ' + esc(MONTH_LABELS[month]) + '.</p>';
+  html += '<div class="actions">' + VERDICT_MONTHS.map(function(m){ return '<button type="button" class="btn small' + (m === month ? ' on' : '') + '" data-streak-month="' + m + '">' + MONTH_LABELS[m] + '</button>'; }).join("") + '</div>';
+  html += '<table class="streak-cal"><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr><tr>';
+  var cell = 0;
+  for(var i = 0; i < first; i++){ html += '<td></td>'; cell++; }
+  for(var day = 1; day <= days; day++){
+    html += '<td>' + day + (d[day] ? '<br><span aria-label="checked in">●</span>' : '') + '</td>';
+    cell++;
+    if(cell % 7 === 0 && day < days) html += '</tr><tr>';
+  }
+  while(cell % 7 !== 0){ html += '<td></td>'; cell++; }
+  html += '</tr></table>';
+  var count = Object.keys(d).length;
+  html += '<p class="muted small">' + count + ' night' + (count === 1 ? '' : 's') + ' checked in this month.</p>';
+  return html;
+}
+
+// Rewind slideshow: the last week's check-ins, one slide at a time.
+function slideshowNights(){
+  var pid = currentPlayerId();
+  return watchedNights(pid).map(function(n){
+    var e = diarySetFor(n.set, pid)[n.day];
+    var f = filmsFor(n.set)[n.day-1];
+    if(e && e.swapped && e.film) n.title = e.film;
+    if(f) n.year = e && e.swapped ? f.alt.year : f.year;
+    if(e) n.rewatch = !!e.rewatch;
+    return n;
+  }).slice(-7);
+}
+function rewindSlideHtml(n, i, total){
+  return '<div class="rewind-slide">' + posterHtml(n.title, n.year || "", false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') + '<b>' + esc((monthShort(n.set)) + n.day + ': ' + n.title) + '</b> ' + starsText(n.stars) + (n.rewatch ? ' <span class="pill">rewatch</span>' : '') + '<p>' + (n.note ? '&ldquo;' + esc(n.note) + '&rdquo;' : '<span class="muted small">No note on this one.</span>') + '</p>' + '<p class="muted small">Slide ' + (i+1) + ' of ' + total + '</p>' + '<div class="actions"><button type="button" class="btn ghost small" data-rewind-prev>Back</button><button type="button" class="btn ghost small" data-rewind-next>Next</button><button type="button" class="btn ghost small" data-rewind-stop>Stop the rewind</button></div></div>';
+}
+function renderRewindSlideshow(){
+  var box = $("rewindSlideshowBox");
+  if(!box) return;
+  if(!rewindShow){ box.innerHTML = ""; return; }
+  box.innerHTML = rewindSlideHtml(rewindShow.nights[rewindShow.i], rewindShow.i, rewindShow.nights.length);
+}
+function startRewindSlideshow(){
+  var nights = slideshowNights();
+  if(!nights.length){ toast("Nothing to rewind yet. Check in tonight and the rewind finds you."); return; }
+  stopRewindSlideshow();
+  rewindShow = { nights: nights, i: 0, timer: null };
+  renderRewindSlideshow();
+  if(motionOK() && typeof setInterval === "function"){
+    rewindShow.timer = setInterval(function(){ if(rewindShow) rewindStep(1); }, 3500);
+  }
+}
+function rewindStep(dir){
+  if(!rewindShow) return;
+  var total = rewindShow.nights.length;
+  rewindShow.i = (rewindShow.i + dir + total) % total;
+  renderRewindSlideshow();
+}
+function stopRewindSlideshow(){
+  if(rewindShow && rewindShow.timer){ try { clearInterval(rewindShow.timer); } catch(e){} }
+  rewindShow = null;
+  var box = $("rewindSlideshowBox");
+  if(box) box.innerHTML = "";
+}
+
+// Share a check-in: a deep link to one diary entry, not just to a night.
+function entryHash(set, day, pid){ return "#/diary/" + set + "-" + day + "/" + pid; }
+function entryLink(set, day, pid){
+  try { if(typeof location !== "undefined" && location.href) return location.href.split("#")[0] + entryHash(set, day, pid); } catch(e){}
+  return entryHash(set, day, pid);
+}
+function parseEntryHash(h){
+  try {
+    var m = (h || "").match(/^#\/diary\/(dec|jan|feb)-(\d+)\/([A-Za-z0-9-]+)$/);
+    if(m){ var d = Number(m[2]); if(d >= 1 && d <= filmsFor(m[1]).length && playerById(m[3])) return { set: m[1], day: d, pid: m[3] }; }
+  } catch(e){}
+  return null;
+}
+function applyEntryHash(){
+  try {
+    var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+    var en = parseEntryHash(h);
+    if(en){ var v = $("diaryViewer"); if(v) v.value = en.pid; return en; }
+  } catch(e){}
+  return null;
+}
+function highlightDiaryEntry(set, day){
+  var el = $("diary-entry-" + set + "-" + day);
+  if(!el){ toast("That night is not in this diary yet."); return; }
+  try { if(el.scrollIntoView) el.scrollIntoView({ block: "center" }); } catch(e){}
+  el.classList.add("diary-flash");
+  setTimeout(function(){ try { el.classList.remove("diary-flash"); } catch(e){} }, 2600);
+}
+function copyEntryLink(set, day, pid){
+  var link = entryLink(set, day, pid);
+  var p = playerById(pid);
+  if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ toast("Entry link copied. It opens " + (p ? p.name : "that player") + "'s check-in for " + (monthShort(set)) + day + "."); }).catch(function(){ toast(link); });
+    return;
+  }
+  toast(link);
+}
+
+// Diary yearbook: the year as one printable page, local only.
+function yearbookHtml(){
+  var ps = allPlayers().filter(function(p){ return !p.imported; });
+  var html = '<h1>Couch Dimension: The Year in Movies</h1><p class="muted">A yearbook of the year you spent together. One movie a night, all year.</p>';
+  ps.forEach(function(p){
+    var s = playerStats(p.id);
+    var five = [];
+    VERDICT_MONTHS.forEach(function(set){
+      var d = diarySetFor(set, p.id);
+      Object.keys(d).forEach(function(day){
+        if(d[day].stars === 5){ var f = filmsFor(set)[Number(day)-1]; if(f) five.push(d[day].swapped ? d[day].film : f.title); }
+      });
+    });
+    html += '<h2>' + esc(p.name) + '</h2><p>' + s.nights + ' nights, ' + s.points + ' points' + (s.starCount ? ', averaging ' + s.avg.toFixed(1) + ' stars over ' + s.starCount + ' rated nights' : '') + '.</p>';
+    if(five.length) html += '<p class="muted small">Five stars: ' + esc(five.join(", ")) + '.</p>';
+  });
+  [["dec", "December 2026"], ["jan", "January 2027"], ["feb", "February 2027"]].forEach(function(pair){
+    var items = [];
+    ps.forEach(function(p){
+      var d = diarySetFor(pair[0], p.id);
+      Object.keys(d).forEach(function(day){ items.push({ day: Number(day), p: p, e: d[day] }); });
+    });
+    if(!items.length) return;
+    items.sort(function(a, b){ return a.day - b.day || (a.p.name < b.p.name ? -1 : 1); });
+    html += '<h2>' + pair[1] + '</h2><ul>';
+    items.forEach(function(it){
+      var f = filmsFor(pair[0])[it.day-1];
+      var shown = it.e.swapped ? (f ? f.alt.title : it.e.film) : (f ? f.title : it.e.film);
+      html += '<li><b>' + (monthShort(pair[0])) + it.day + ': ' + esc(shown) + '</b> ' + starsText(it.e.stars || 0) + ' ' + esc(it.p.name) + (it.e.swapped && f ? ' (swapped in, the main film was ' + esc(f.title) + ')' : '') + (it.e.rewatch ? ' [rewatch]' : '') + (it.e.note ? '<br>&ldquo;' + esc(it.e.note) + '&rdquo;' : '') + '</li>';
+    });
+    html += '</ul>';
+  });
+  html += '<p class="muted small">Printed from this device. Nothing was uploaded.</p>';
+  return html;
+}
+function openYearbook(){
+  var ov = document.createElement("div");
+  ov.id = "yearbookOverlay";
+  ov.innerHTML = '<div class="actions no-print"><button type="button" class="btn small" data-yearbook-print>Print the yearbook</button><button type="button" class="btn ghost small" data-yearbook-close>Close</button></div>' + yearbookHtml();
+  document.body.appendChild(ov);
+  try { if(ov.scrollIntoView) ov.scrollIntoView(); } catch(e){}
+}
+function closeYearbook(){
+  var ov = document.getElementById("yearbookOverlay");
+  if(ov && ov.parentNode) ov.parentNode.removeChild(ov);
+}
+function printYearbook(){
+  if(typeof window !== "undefined" && window.print){ window.print(); return; }
+  toast("Printing is not available here. Use the browser print button with the yearbook open.");
+}
+
+// All four keepsake boxes render together with the diary.
+function renderDiaryExtras(){
+  var sb = $("swapHistoryBox"); if(sb) sb.innerHTML = swapHistoryHtml();
+  var bw = $("bothWatchedBox"); if(bw) bw.innerHTML = bothWatchedHtml();
+  var sc = $("streakCalendarBox"); if(sc) sc.innerHTML = streakCalendarHtml();
+  var vw = $("verdictWallBox"); if(vw) vw.innerHTML = verdictWallHtml();
+}
+// ---------------- end Phase 25 ----------------
+
+
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -6891,6 +7262,7 @@ function renderDiary(){
   Object.keys(df).forEach(function(day){ items.push({ set:"feb", day:Number(day), e:df[day], date:"2027-02-" + String(day).padStart(2, "0") }); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
   items = items.filter(diaryFilterMatches);
+  renderDiaryExtras();
   var box = $("diaryList");
   var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
   if(!items.length){ box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
@@ -6901,15 +7273,17 @@ function renderDiary(){
     var shown = it.e.swapped ? f.alt : f;
     var label = (monthShort(it.set)) + it.day;
     var hidden = mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId();
-    html += '<div class="diary-entry">' +
+    html += '<div class="diary-entry" id="diary-entry-' + it.set + '-' + it.day + '">' +
       (hidden ? '<span class="mystery-q" aria-hidden="true">?</span>' : posterHtml(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"')) +
       (hidden ? '<b>' + label + ': Mystery Movie Night</b> ' : '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + starsText(it.e.stars || 0)) +
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
+      (it.e.rewatch ? ' <span class="pill">rewatch</span>' : '') +
+      (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
-      (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button></div>') +
+      (hidden ? '' : '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn ghost small" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn ghost small" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button></div>') +
       reactionsHtml(pid, it.set, it.day, it.e) +
       '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
       '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
@@ -6944,6 +7318,7 @@ function openCheckin(set, day, mediaFocus){
   checkinStars = entry ? (entry.stars || 0) : 0;
   renderStars();
   $("noteInput").value = entry ? (entry.note || "") : "";
+  $("rewatchInput").checked = !!(entry && entry.rewatch);
   $("photoInput").value = "";
   $("photoPreview").innerHTML = entry && entry.photo ? '<p class="muted small">A photo reaction is already saved for this night. Uploading a new one replaces it.</p>' : "";
   $("videoPreview").innerHTML = entry && entry.video ? '<p class="muted small">A video reaction is already saved for this night. Recording a new one replaces it.</p>' : "";
@@ -7179,6 +7554,7 @@ function saveCheckin(){
     swapped: swapped,
     stars: checkinStars,
     note: $("noteInput").value.trim(),
+    rewatch: $("rewatchInput").checked,
     ts: old.ts || new Date().toISOString(),
     photo: old.photo || !!pendingPhoto,
     video: old.video || !!pendingVideo
@@ -7354,7 +7730,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -7399,6 +7775,18 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-mystery")){ mysteryTap(); return; }
   if(t.hasAttribute("data-mystery-reveal")){ revealMysteryAnimated(t.getAttribute("data-mystery-set") || "dec", Number(t.getAttribute("data-mystery-day") || 1), t); return; }
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
+  if(t.hasAttribute("data-entry-link")){ copyEntryLink(t.getAttribute("data-entry-link") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-entry-pid") || currentPlayerId()); return; }
+  if(t.hasAttribute("data-verdict-vote")){ voteVerdict(t.getAttribute("data-verdict-month") || "dec", t.getAttribute("data-verdict-vote") || ""); return; }
+  if(t.hasAttribute("data-verdict-share")){ shareCheckinCard(t.getAttribute("data-verdict-share") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId(), t.getAttribute("data-verdict-month") || ""); return; }
+  if(t.hasAttribute("data-verdict-month")){ verdictMonth = t.getAttribute("data-verdict-month") || "dec"; renderDiaryExtras(); return; }
+  if(t.hasAttribute("data-streak-month")){ streakMonth = t.getAttribute("data-streak-month") || "dec"; renderDiaryExtras(); return; }
+  if(t.hasAttribute("data-rewind-play")){ startRewindSlideshow(); return; }
+  if(t.hasAttribute("data-rewind-next")){ rewindStep(1); return; }
+  if(t.hasAttribute("data-rewind-prev")){ rewindStep(-1); return; }
+  if(t.hasAttribute("data-rewind-stop")){ stopRewindSlideshow(); return; }
+  if(t.hasAttribute("data-yearbook-open")){ openYearbook(); return; }
+  if(t.hasAttribute("data-yearbook-close")){ closeYearbook(); return; }
+  if(t.hasAttribute("data-yearbook-print")){ printYearbook(); return; }
   if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
@@ -7642,6 +8030,8 @@ syncInit();
 window.addEventListener("online", function(){ if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("hashchange", function(){
   if(applyFilmHash()){ showScreen("film"); renderFilm(filmSet, filmDay); emojiStorm(filmEmojis(filmSet, filmDay, false), 20); return; }
+  var en = parseEntryHash(location.hash);
+  if(en){ showScreen("diary"); renderDiary(); highlightDiaryEntry(en.set, en.day); return; }
   if(applyNightHash()){ showScreen("tonight"); renderTonight(); return; }
   if(currentScreen === "film") backFromFilm();
 });
@@ -7672,6 +8062,8 @@ $("noteInput").addEventListener("focus", function(){ var n = $("noteInput"); if(
 setMuted(muted());
 showMonth("dec");
 showScreen("tonight");
+var routedEntry = applyEntryHash();
+if(routedEntry){ showScreen("diary"); renderDiary(); highlightDiaryEntry(routedEntry.set, routedEntry.day); }
 var touchStartX = null;
 var tonightSection = $("tonightSection");
 if(tonightSection){

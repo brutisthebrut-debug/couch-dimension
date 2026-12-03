@@ -1031,4 +1031,18 @@ This lands with the month-view work in Phase 7.
   existing emoji storm and confetti, which respect reduced motion.
 - Build: `build-v2p24.py`. Harness: `validate-v2.js` section 34.
 
+## Phase 25: Diary becomes a keepsake (December 2, 2026)
+
+The Diary reads like a yearbook of the year you spent together now, not a log. The Verdict Wall collects every one-liner from the month in big type, and you each vote for the best line with one vote per player per month; the winner gets a badge on the diary entry and a share card. Swap history lists the nights you swapped and what you watched instead. Watched together lists the nights you both checked in, with both star ratings side by side. The streak calendar shows checked-in nights as dots on a tiny month grid. The rewind strip plays the last week's check-ins as a slideshow. The Yearbook button opens a printable page of the whole year, local only, nothing uploaded. Every diary entry has a copy entry link that opens that one check-in straight from the Diary. The check-in sheet has a rewatch checkbox, and a rewatched night wears a small rewatch badge in the diary.
+
+- Fun 24 rewind slideshow: the last 7 watched nights, one slide every 3.5 seconds, with back/next/stop. Stops when you leave the Diary.
+- Enh 7 swap history: swapped nights listed as "watched X instead of Y", across all three months.
+- Enh 15 share a check-in: deep link `#/diary/{set}-{day}/{playerId}` to one diary entry, routed at boot and on hash change, with a flash on the entry.
+- Enh 16 diary yearbook: both players' stats, five-star lists, and month-by-month entries with swap and rewatch markers. Print button, print CSS hides everything but the yearbook.
+- Enh 17 rewatch flag: a checkbox in the check-in sheet, stored on the check-in doc, merged from the cloud, shown as a pill.
+- Enh 28 both-watched history: nights where two or more players checked in, names and stars side by side.
+- Enh 29 check-in streak calendar: a tiny month grid with dots on checked-in days, Dec/Jan/Feb switcher.
+- Verdict Wall (branch idea 7): a read view over diary entries that already exist, one vote per player per month in a new Firestore collection verdictVotes, doc id month__playerId, fields playerId/month/entry/ts. Ties return no winner. The winner gets a badge on the diary entry and a VERDICT WALL WINNER line on the share card.
+- Rules carry-over (local file only, not tested, emulator unavailable): the local firestore.rules now allows the rewatch flag on check-ins and the verdictVotes write shape. The rules file is local only; the live Firebase project is untouched. The lock is not live until Daniel pastes the rules into the Firebase console, as before.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
