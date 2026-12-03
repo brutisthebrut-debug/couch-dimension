@@ -1247,4 +1247,15 @@ Saturdays get a second act: the alternate gets its own second showing check-in, 
 - Applause button (Fun 10): after the end credits roll, a big clap button plays applause and shows both players clapping. The sound is synthesized under the same mute switch, the clapping display is static text with no animation, and tapping the clap button never skips the credits by accident.
 - No new local-only storage keys, no new Firebase writes or collections, no film data changes. The second showing rides the existing check-in doc; the local rules file allows the optional second field (local only until Daniel pastes it). No new animation, so the reduced-motion gate still passes.
 
+## Phase 44: Tonight comes alive (December 3, 2026)
+
+Tonight starts like a screening: a 5, 4, 3, 2, 1 countdown with a gong, lights down to near black except the poster, a fake remote, a big pause button, and a reel change between the film page and Tonight.
+
+- Starting soon countdown (Fun 1): tap Start the film on Tonight and the night counts down 5, 4, 3, 2, 1, then a gong sounds and the card says Enjoy the film. The gong is synthesized WebAudio under the same mute switch as every other sound. Under reduced motion there is no ticking: the card jumps straight to Enjoy the film. A hidden Mystery Night gets no countdown and no Start button, because the countdown would name nothing and the night stays secret.
+- Lights down mode (Fun 2): one tap dims the whole page to near black except the poster, a second tap brings the lights back up. The dim is an overlay that never takes pointer events, and the poster, the check-in row, the pause button, the remote, and the countdown card all sit above it, so the check-in controls stay bright and reachable while the lights are down.
+- The remote control (Fun 4): a fake remote on Tonight with play, pause, and rewind. Play starts the countdown, or resumes if the night is paused; pause freezes the countdowns and silences the sounds; rewind plays the VHS strip backwards, stepping through the nights already watched, newest to oldest, and says so plainly when nothing is watched yet.
+- The pause button (Fun 26): a big pause button on Tonight that freezes the countdowns and silences the sounds while somebody goes for more popcorn. It writes the same shared pause state as the remote pause button, never its own flag, so the countdown, the pause, and the remote's pause all freeze the same three timers: the starting soon countdown, the intermission countdown, and the New Year's Eve countdown.
+- Reel change (Fun 24): a little reel-change animation between the film page and Tonight, like a projector swapping reels. It is a 600ms overlay on top of the new screen, so the move itself is instant, and a tap on it skips it at once. It never plays at all when motion is reduced.
+- No new local-only storage keys, no new Firebase writes or collections, no film data changes. Two new animations (countdown pop, reel spin), both covered by the Phase 32 reduced-motion gate.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

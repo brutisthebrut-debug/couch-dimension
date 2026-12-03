@@ -296,6 +296,8 @@ footer li{margin:4px 0}
   .credits-roll{animation:none}
   .slot-spin .flip-inner{animation:none}
   #filmView.jumpscare{animation:none}
+  .countdown-num.pop{animation:none}
+  #reelChangeOverlay .reel{animation:none}
   .icon-btn.wiggle,.concession-shelf.wiggle{animation:none}
   .marquee-scroll{animation:none;white-space:normal}
 }
@@ -489,6 +491,23 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 #checkinModal.second-mode #draftNote{display:none}
 #checkinModal.second-mode .rewatch-line{display:none}
 .credits-roll.done{animation:none;transform:none}
+.screening-countdown{text-align:center;border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
+.countdown-num{font-size:3.2rem;font-weight:800;margin:0;line-height:1}
+.countdown-num.pop{animation:count-pop .5s ease}
+@keyframes count-pop{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.pause-row{text-align:center;margin:12px 0}
+.pause-btn{font-size:1.2rem;padding:14px 24px;min-height:56px}
+.remote-control{display:flex;gap:10px;align-items:center;justify-content:center;border:3px solid var(--line);border-radius:14px;padding:10px;margin:12px 0;background:#1a1a1a;box-shadow:3px 3px 0 var(--line)}
+.remote-label{color:#fff;font-weight:800;letter-spacing:.08em}
+.remote-btn{font-size:1.5rem;min-width:56px;min-height:56px;border-radius:12px;border:3px solid #fff;background:#333;color:#fff;cursor:pointer}
+.remote-btn.remote-paused{outline:3px solid #ffe600}
+#lightsDownOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:40;pointer-events:none}
+body.lights-down #lightsDownOverlay{display:block}
+body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row,body.lights-down .remote-control,body.lights-down .lights-down-row,body.lights-down .screening-countdown{position:relative;z-index:41}
+#reelChangeOverlay{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(0,0,0,.82);color:#fff}
+body.reel-change #reelChangeOverlay{display:flex}
+#reelChangeOverlay .reel{font-size:3rem;animation:reel-spin .6s linear infinite}
+@keyframes reel-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .yhide{display:none}
 .btn.on{background:var(--yellow)}
 .year-filters{margin-top:10px}
@@ -944,6 +963,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong, like a screening. Lights down dims the whole page to near black except the poster, and a second tap brings the lights back up, with the check-in controls still in reach. A fake remote offers play, pause, and rewind: play starts the countdown or resumes, pause freezes the countdowns and silences the sounds, rewind plays the VHS strip backwards through the nights you have already watched. A big pause button does the same pause while somebody goes for more popcorn. Moving between a film page and Tonight plays a quick reel-change animation you can tap to skip, and it never plays at all when motion is reduced.</p>
   <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in as the main film, so the night still counts once for points and streaks. One Saturday a month the duel becomes the Couch Olympics, a three-event games night with a combined tally on the Scoreboard that is computed from the games and never stored. The intermission card asks one trivia question from tonight's film and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</p>
   <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge on the Scoreboard to see what it is, how it was earned, and the date it was earned, read from the check-in that earned it. The Wheel shows what it picked last time and when, so a re-spin is a choice, not a mystery. A stream line more than 30 days old gets a check again nudge, computed from its checked date. A check-in that was queued offline gets a visible Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
   <p class="muted small"><b>Both on the couch:</b> when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. When the other player opens the site, a gentle toast says they are on the couch, once per page load, and never while sound is muted. On a film page with an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, never saying what they are doing or watching. The Scoreboard shows who leads this month, computed from that month's check-ins, next to the season totals. In the Year mosaic, nights you swapped glow orange, so swaps are visible at a glance.</p>
@@ -1076,9 +1096,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tonight comes alive: Start the film counts down 5, 4, 3, 2, 1 with a gong, Lights down dims the page except the poster, a fake remote offers play, pause, and rewind, a big pause button freezes the countdowns and silences the sounds, and moving between a film page and Tonight plays a quick reel-change animation you can tap to skip.</li>
     <li>Saturday double features: on Saturdays the alternate gets its own second showing check-in card, one Saturday a month the duel becomes the Couch Olympics with a combined tally on the Scoreboard, the intermission card asks one trivia question and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</li>
     <li>Scoreboard, badges, and the honest nudge: tap any badge to see what it is, how it was earned, and the date it was earned; the Wheel shows its last pick and when; a stream line more than 30 days old gets a check again nudge; an offline check-in gets a Synced tick once it lands; the 7 PM reminder fires again at 8 PM if tonight is still unwatched.</li>
-    <li>Both on the couch: Tonight shows a both here badge when both players have the site open, a gentle toast says the other player is on the couch when they arrive, a film page with a trailer offers to watch it together, the Scoreboard shows who leads this month, and swapped nights glow orange in the Year mosaic.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1212,6 +1232,8 @@ body.film-grain #filmGrain{display:block}
 <div class="reminder-banner" id="reminderBanner" hidden></div>
 <div class="offline-banner" id="offlineBanner" hidden role="status">You are offline. Check-ins save on this device and will sync later.</div>
 <div id="filmGrain" aria-hidden="true"></div>
+<div id="lightsDownOverlay" aria-hidden="true"></div>
+<div id="reelChangeOverlay" role="status" aria-label="Reel change" data-reel-change-skip><span class="reel" aria-hidden="true">&#127902;</span><span>Reel change</span><span style="color:#fff">Tap to skip</span></div>
 
 <script>
 
@@ -3313,6 +3335,178 @@ function openSecondCheckin(set, day){
   openCheckin(set, day);
 }
 
+/* ---------- v2 phase 44: Tonight comes alive ----------
+   Fun 1 starting soon countdown, Fun 2 lights down mode, Fun 4
+   the remote control, Fun 26 the pause button, Fun 24 reel
+   change. One shared pause state, screeningPaused, freezes the
+   same three countdowns everywhere: the starting soon countdown,
+   the intermission countdown, and the New Year's Eve countdown.
+   The big pause button and the remote pause button both write
+   that one state, never their own. Every new sound goes through
+   sfx under the global mute, and sfx also stays quiet while
+   paused, so the pause silences the sounds. Every new animation
+   is instant under reduced motion: the countdown jumps straight
+   to the end, the reel change never shows, the rewind jumps
+   straight to the first watched night. Lights down dims the
+   page but never hides the check-in controls: the poster, the
+   check-in row, the pause button, the remote, and the countdown
+   card all sit above the dim overlay, and the overlay never
+   takes pointer events. The reel change is a 600ms overlay on
+   top of the new screen, so the navigation itself is instant,
+   and a tap on it skips it at once. No new storage key, no new
+   Firebase write, no film data change. */
+var screeningPaused = false;
+var lightsDown = false;
+var screeningCount = 0;
+var screeningCountNight = null;
+var screeningCountTimer = null;
+var screeningCountDone = false;
+var vhsRewindIdx = -1;
+var vhsRewindTimer = null;
+function screeningPausedNow(){ return screeningPaused; }
+function setScreeningPaused(on){
+  screeningPaused = !!on;
+  var b = $("screeningPauseBtn");
+  if(b){
+    b.textContent = screeningPaused ? "\u25B6 Paused. Tap to resume." : "\u23F8 Pause the night";
+    if(b.setAttribute) b.setAttribute("aria-label", screeningPaused ? "Resume the night" : "Pause the night");
+  }
+  var line = $("pauseStateLine");
+  if(line) line.textContent = screeningPaused ? "Paused. The countdowns are frozen and the sounds are off until you resume." : "Going for popcorn? Pause freezes the countdowns and silences the sounds.";
+  try {
+    var rb = document.querySelector('[data-remote="pause"]');
+    if(rb && rb.classList) rb.classList.toggle("remote-paused", screeningPaused);
+  } catch(e){}
+  toast(screeningPaused ? "Paused. The countdowns are frozen and the sounds are off." : "Playing. The film rolls on.");
+  return screeningPaused;
+}
+function pauseRowHtml(){
+  return '<div class="pause-row"><button type="button" class="btn pink pause-btn" id="screeningPauseBtn" data-screening-pause aria-label="' + (screeningPaused ? "Resume the night" : "Pause the night") + '">' + (screeningPaused ? "\u25B6 Paused. Tap to resume." : "\u23F8 Pause the night") + '</button><p class="muted small" id="pauseStateLine">' + (screeningPaused ? "Paused. The countdowns are frozen and the sounds are off until you resume." : "Going for popcorn? Pause freezes the countdowns and silences the sounds.") + '</p></div>';
+}
+function toggleLightsDown(){
+  lightsDown = !lightsDown;
+  try { if(document.body && document.body.classList) document.body.classList.toggle("lights-down", lightsDown); } catch(e){}
+  var b = $("lightsDownBtn");
+  if(b) b.textContent = lightsDown ? "Lights up" : "Lights down";
+  toast(lightsDown ? "Lights down. The poster stays lit, the check-in stays in reach." : "Lights up. Welcome back.");
+  return lightsDown;
+}
+function lightsDownHtml(){
+  return '<div class="actions lights-down-row"><button type="button" class="btn ghost" id="lightsDownBtn" data-lights-down>' + (lightsDown ? "Lights up" : "Lights down") + '</button></div>';
+}
+function screeningCountdownHtml(set, day){
+  if(mysteryHiddenFor(set, day)) return "";
+  if(screeningCountNight && (screeningCountNight.set !== set || screeningCountNight.day !== day)) return "";
+  if(screeningCountDone) return '<div class="screening-countdown" id="screeningCountdownCard"><p class="muted small">The gong sounded.</p><p class="countdown-num">Enjoy the film</p><p class="muted small">Tap Start the film to count down again.</p></div>';
+  if(screeningCount > 0) return '<div class="screening-countdown" id="screeningCountdownCard"><p class="muted small">Starting soon</p><p class="countdown-num pop" id="screeningCountdownNum">' + screeningCount + '</p><p class="muted small">The film starts when the gong sounds.</p></div>';
+  return "";
+}
+function startScreeningCountdown(set, day){
+  if(mysteryHiddenFor(set, day)){ toast("That night is still a mystery. Reveal it on Tonight first."); return false; }
+  if(screeningCountTimer !== null || screeningCount > 0){ toast("The countdown is already running."); return false; }
+  screeningCountDone = false;
+  screeningCountNight = { set: set, day: day };
+  if(!motionOK()){
+    screeningCount = 0;
+    screeningCountDone = true;
+    sfx("gong");
+    renderTonight();
+    toast("Enjoy the film.");
+    return true;
+  }
+  screeningCount = 5;
+  renderTonight();
+  if(typeof setInterval !== "function") return true;
+  screeningCountTimer = setInterval(screeningCountdownStep, 1000);
+  if(screeningCountTimer && screeningCountTimer.unref) screeningCountTimer.unref();
+  return true;
+}
+function screeningCountdownStep(){
+  if(screeningPaused) return;
+  var el = $("screeningCountdownNum");
+  if(!el){ stopScreeningCountdown(); return; }
+  if(screeningCount > 1){
+    screeningCount--;
+    el.textContent = String(screeningCount);
+    try { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } catch(e){}
+    return;
+  }
+  screeningCount = 0;
+  stopScreeningCountdown();
+  screeningCountDone = true;
+  sfx("gong");
+  renderTonight();
+  toast("Enjoy the film.");
+}
+function stopScreeningCountdown(){
+  if(screeningCountTimer && typeof clearInterval === "function"){ try { clearInterval(screeningCountTimer); } catch(e){} }
+  screeningCountTimer = null;
+}
+function remoteHtml(set, day){
+  return '<div class="remote-control" role="group" aria-label="Remote control"><span class="remote-label" aria-hidden="true">REMOTE</span>' +
+    '<button type="button" class="remote-btn" data-remote="play" aria-label="Play">\u25B6</button>' +
+    '<button type="button" class="remote-btn' + (screeningPaused ? " remote-paused" : "") + '" data-remote="pause" aria-label="Pause">\u23F8</button>' +
+    '<button type="button" class="remote-btn" data-remote="rewind" aria-label="Rewind">\u23EA</button></div>' +
+    '<p class="muted small" id="rewindLine">The VHS strip is ready to rewind.</p>';
+}
+function remotePress(kind){
+  var v = viewNight();
+  if(kind === "play"){
+    if(screeningPaused){ setScreeningPaused(false); return "resumed"; }
+    if(screeningCountTimer !== null || screeningCount > 0){ toast("Already playing. The countdown is running."); return "already"; }
+    startScreeningCountdown(v.set, v.day);
+    return "started";
+  }
+  if(kind === "pause"){ setScreeningPaused(true); return "paused"; }
+  if(kind === "rewind"){ return remoteRewind(); }
+  return null;
+}
+function remoteRewind(){
+  var nights = watchedNights(currentPlayerId());
+  if(!nights.length){ toast("Nothing to rewind yet. Watch a night first, then the tape has somewhere to go."); return null; }
+  if(vhsRewindTimer !== null){ stopVhsRewind(); toast("The tape stops rewinding."); return "stopped"; }
+  vhsRewindIdx = nights.length - 1;
+  var line = $("rewindLine");
+  if(!motionOK() || typeof setInterval !== "function"){
+    vhsRewindIdx = 0;
+    if(line) line.textContent = "Rewound to the start: " + rewindPreviewText(nights[0]);
+    return nights[0].title;
+  }
+  if(line) line.textContent = "Rewinding: " + rewindPreviewText(nights[vhsRewindIdx]);
+  vhsRewindTimer = setInterval(vhsRewindStep, 1200);
+  if(vhsRewindTimer && vhsRewindTimer.unref) vhsRewindTimer.unref();
+  return nights[vhsRewindIdx].title;
+}
+function vhsRewindStep(){
+  var nights = watchedNights(currentPlayerId());
+  var line = $("rewindLine");
+  if(!nights.length || !line){ stopVhsRewind(); return; }
+  if(vhsRewindIdx <= 0){
+    stopVhsRewind();
+    line.textContent = "That is the start of the tape: " + rewindPreviewText(nights[0]);
+    toast("That is the start of the tape.");
+    return;
+  }
+  vhsRewindIdx--;
+  line.textContent = "Rewinding: " + rewindPreviewText(nights[vhsRewindIdx]);
+}
+function stopVhsRewind(){
+  if(vhsRewindTimer && typeof clearInterval === "function"){ try { clearInterval(vhsRewindTimer); } catch(e){} }
+  vhsRewindTimer = null;
+}
+var reelChangeTimer = null;
+function playReelChange(){
+  if(!motionOK()) return false;
+  try { if(document.body && document.body.classList) document.body.classList.add("reel-change"); } catch(e){}
+  if(reelChangeTimer){ try { clearTimeout(reelChangeTimer); } catch(e){} }
+  reelChangeTimer = setTimeout(function(){ hideReelChange(); }, 600);
+  return true;
+}
+function hideReelChange(){
+  if(reelChangeTimer){ try { clearTimeout(reelChangeTimer); } catch(e){} reelChangeTimer = null; }
+  try { if(document.body && document.body.classList) document.body.classList.remove("reel-change"); } catch(e){}
+}
+
 /* ---------- v2 phase 5: share cards ----------
    A canvas-drawn Memphis card for a check-in: film, stars, one-liner,
    night, player, title. No poster image (CORS), shapes and text only.
@@ -4069,7 +4263,7 @@ function setMuted(m){
   renderAmbienceBtn();
 }
 function sfx(kind){
-  if(muted() || liteOn()) return;
+  if(muted() || liteOn() || screeningPaused) return;
   try {
     var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
     if(!AC) return;
@@ -4087,6 +4281,7 @@ function sfx(kind){
       o.start(start); o.stop(start + dur + 0.05);
     }
     if(kind === "pop"){ tone(520, t, 0.08, "triangle", 0.18); tone(780, t + 0.05, 0.08, "triangle", 0.12); }
+    else if(kind === "gong"){ tone(98, t, 1.4, "sine", 0.25); tone(147, t + 0.05, 1.1, "sine", 0.15); tone(196, t + 0.1, 0.9, "sine", 0.1); tone(294, t + 0.15, 0.7, "sine", 0.08); }
     else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); tone(1760, t + 0.32, 0.2, "sine", 0.1); tone(2093, t + 0.42, 0.3, "sine", 0.08); }
     else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
     else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
@@ -7601,14 +7796,16 @@ function nyeCountdownLine(){
   if(!txt) return "";
   return '<p class="muted small" id="nyeCountdown" style="margin:0">' + esc(txt) + '</p>';
 }
+function nyeTick(){
+  if(screeningPaused) return;
+  var el = $("nyeCountdown");
+  if(!el){ stopNyeTicker(); return; }
+  el.textContent = nyeCountdownText(new Date());
+}
 function startNyeTicker(){
   stopNyeTicker();
   if(typeof setInterval !== "function") return;
-  nyeTimer = setInterval(function(){
-    var el = $("nyeCountdown");
-    if(!el){ stopNyeTicker(); return; }
-    el.textContent = nyeCountdownText(new Date());
-  }, 1000);
+  nyeTimer = setInterval(nyeTick, 1000);
 }
 function stopNyeTicker(){
   if(nyeTimer && typeof clearInterval === "function"){ try { clearInterval(nyeTimer); } catch(e){} }
@@ -8020,14 +8217,16 @@ function intermissionHtml(set, day, pid, isToday){
   else body = '<p>Next showing: <b>' + esc(label) + '</b> starts in <span class="intermission-count" id="intermissionCountdown">' + intermissionCountdownText(new Date()) + '</span></p>';
   return '<div class="intermission-card" id="intermissionCard"><h3>INTERMISSION</h3><p>Let' + "'" + 's all go to the lobby.</p>' + body + intermissionTriviaHtml(set, day) + snackSurpriseHtml() + '</div>';
 }
+function intermissionTick(){
+  if(screeningPaused) return;
+  var el = $("intermissionCountdown");
+  if(!el){ stopIntermissionTicker(); return; }
+  el.textContent = intermissionCountdownText(new Date());
+}
 function startIntermissionTicker(){
   stopIntermissionTicker();
   if(typeof setInterval !== "function") return;
-  intermissionTimer = setInterval(function(){
-    var el = $("intermissionCountdown");
-    if(!el){ stopIntermissionTicker(); return; }
-    el.textContent = intermissionCountdownText(new Date());
-  }, 1000);
+  intermissionTimer = setInterval(intermissionTick, 1000);
   if(intermissionTimer && intermissionTimer.unref) intermissionTimer.unref();
 }
 function stopIntermissionTicker(){
@@ -8197,6 +8396,9 @@ function renderTonight(){
     mysteryPosterHtml(v.set, v.day, f, swapped) +
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
     swapPreviewHtml(v.set, v.day) +
+    screeningCountdownHtml(v.set, v.day) +
+    pauseRowHtml() +
+    remoteHtml(v.set, v.day) +
     weatherLineHtml(v.set, v.day, shown, mysteryHidden) +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
     (swapped ? revengeLineHtml(v.set, v.day) : '') +
@@ -8228,6 +8430,7 @@ function renderTonight(){
     '<button type="button" class="sound-btn" data-sound="airhorn" aria-label="Air horn">&#128226;</button>' +
     '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
     '<button type="button" class="sound-btn" data-sound="scratch" aria-label="Record scratch">&#128191;</button></div>' +
+    lightsDownHtml() +
     '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<div id="tonightTrailerInline"></div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
@@ -8236,6 +8439,7 @@ function renderTonight(){
     couchFillLine(v.set) +
     '<div class="couch-says"><p class="muted small">' + esc(fortuneFor(n)) + '</p><p class="muted small">' + esc(wisdomPick()) + '</p></div>' +
     '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn cta-text' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
+    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-start-film aria-label="Start the film">Start the film</button>') +
     ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
     (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '">Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
     (isToday ? '' : '<button class="btn ghost cta-text" data-back-tonight aria-label="Back to tonight">Back to tonight</button>') + '</div>' +
@@ -8430,8 +8634,10 @@ function openFilm(set, day){
   renderFilm(set, day);
   emojiStorm(filmEmojis(set, day, false), 20);
   sfx("sparkle");
+  playReelChange();
 }
 function backFromFilm(){
+  playReelChange();
   if(filmReturn === "tonight" && filmReturnNight){ viewSet = filmReturnNight.set; viewDay = filmReturnNight.day; syncNightHash(); showScreen("tonight"); renderTonight(); return; }
   showScreen(filmReturn || "tonight");
   if((filmReturn || "tonight") === "tonight") renderTonight();
@@ -9717,7 +9923,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -9797,6 +10003,11 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-applause-close")){ hideCredits(); return; }
   if(t.hasAttribute("data-olympics-guess")){ playOlympicsGuess(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-olympics-guess"))); return; }
   if(t.hasAttribute("data-olympics-wheel")){ playOlympicsWheel(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-olympics-wheel"))); return; }
+  if(t.hasAttribute("data-start-film")){ var sf44 = viewNight(); startScreeningCountdown(sf44.set, sf44.day); return; }
+  if(t.hasAttribute("data-screening-pause")){ setScreeningPaused(!screeningPaused); return; }
+  if(t.hasAttribute("data-lights-down")){ toggleLightsDown(); return; }
+  if(t.hasAttribute("data-remote")){ remotePress(t.getAttribute("data-remote") || "play"); return; }
+  if(t.hasAttribute("data-reel-change-skip")){ hideReelChange(); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
