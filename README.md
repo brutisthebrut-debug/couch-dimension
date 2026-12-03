@@ -1105,4 +1105,12 @@ The last phase in the 100-build plan. The site loads fast on a slow connection a
 - Eff 16 Safe-area audit: the credits tap line, the lightbox, and the credits overlay now clear the notch and home indicator.
 - One new local-only key, cd_lite. No new Firebase writes, no film data changes in this phase.
 
+## Phase 31: Flip overflow fix and text-first check-in buttons (December 3, 2026)
+
+A bug fix from Daniel's screenshot of Tonight on Dec 17, swapped to the alternate You've Got Mail (1998). Keller is coming over that night to watch movies, so this went out the same day.
+
+- The alternate's stream line rendered on top of the flip hint, and the Check JustWatch link rendered on top of the big marquee title. Cause: the flip-back face carried three caption lines (title, stream, JustWatch) while the front face carries one, and the back face is absolutely positioned to the front face's height, so the two extra lines overflowed visibly below the flip. Fix: the back face holds only poster plus title cap, the same shape as the front, and the stream and JustWatch link render in a normal-flow line below the flip, only while swapped, so nothing can overlap at any width. The film page never had this problem (all flow layout, no flip) and is untouched.
+- The three icon-only buttons in the check-in cluster are plain text now: Check in / Edit check-in, Flip to the alternate / Flip to the main film, Back to tonight. The do-over dice and the photo and video buttons stay icons. The actions row wraps and the text buttons grow to fill it, so the labels fit at 360 pixels.
+- No new storage keys, no new Firebase writes, no film data changes in this phase.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

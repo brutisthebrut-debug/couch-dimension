@@ -609,6 +609,11 @@ body.film-grain #filmGrain{display:block}
 .icon-btn.small{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
+/* ---------- Phase 31: text-first check-in buttons, flip overflow fix ----------
+   The check-in cluster used icon-only buttons, which do not say what they do, so the check-in, flip, and back buttons are plain text now. The actions row is a flex row that wraps, and the text buttons grow to fill it, so the labels fit at 360 pixels. The photo and video buttons stay icons.
+   The flip-back face holds only poster plus title cap, the same shape as the front face, so the absolutely positioned back face can never overflow the flip box. The alternate's stream and JustWatch link live in the .flip-alt-stream line below the flip, in normal flow. */
+.night-view .tonight-cta .actions{display:flex;gap:8px;flex-wrap:wrap}
+.night-view .tonight-cta .actions .cta-text{flex:1 1 auto}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
 .concession-shelf{display:flex;gap:8px;border:3px solid var(--line);border-radius:16px;padding:10px;margin:12px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .snack-tile{flex:1 1 0;min-width:0;min-height:56px;font-size:1.6rem;line-height:1;background:#fff;border:3px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:2px 2px 0 var(--line);padding:6px 2px}
@@ -2713,6 +2718,17 @@ function revealMystery(set, day){
   sfx("sparkle");
   renderTonight(); renderCalendar(); renderJanuary(); renderFebruary();
 }
+/* ---------- Phase 31: flip overflow fix ----------
+   The flip-back face used to carry the alternate's stream line and
+   Check JustWatch link as well as the poster and title cap. The back
+   face is absolutely positioned inside the flip box, so its box is
+   exactly the front face's height (poster plus one caption line),
+   and the two extra lines overflowed visibly below the flip: the
+   stream line landed on the flip hint and the JustWatch link landed
+   on the hero title. The back face now holds only poster plus title
+   cap, the same shape as the front, and the stream and JustWatch
+   link render in a normal-flow line below the flip, only while
+   swapped, so nothing can overlap at any width. */
 function mysteryPosterHtml(set, day, f, swapped){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
     return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
@@ -2720,8 +2736,9 @@ function mysteryPosterHtml(set, day, f, swapped){
   return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
     '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
-    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, false) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p>' + (f.alt.stream ? '<p class="flip-cap muted small">Stream: ' + esc(f.alt.stream) + '</p>' : '') + (f.alt.jw ? '<p class="flip-cap"><a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a></p>' : '') + '</div>' +
+    '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, false) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p></div>' +
     '</div></div>' +
+    (swapped && (f.alt.stream || f.alt.jw) ? '<p class="flip-cap muted small flip-alt-stream">' + (f.alt.stream ? 'Stream: ' + esc(f.alt.stream) + (f.alt.jw ? ' ' : '') : '') + (f.alt.jw ? '<a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a>' : '') + '</p>' : '') +
     '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>';
 }
 
@@ -7301,10 +7318,10 @@ function renderTonight(){
     repairHtml(pid) +
     couchFillLine(v.set) +
     '<div class="couch-says"><p class="muted small">' + esc(fortuneFor(n)) + '</p><p class="muted small">' + esc(wisdomPick()) + '</p></div>' +
-    '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn icon-btn icon-btn-big' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '" data-delight>&#9989;</button>' +
+    '<div class="tonight-cta">' + (showHint ? '<div class="first-hint" id="firstHint">Tap here after you watch <button type="button" class="btn ghost icon-btn small" data-dismiss-hint aria-label="Got it">&#10006;</button></div>' : '') + '<div class="actions"><button class="btn cta-text' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
     ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
-    (mysteryHidden ? '' : '<button class="btn ghost icon-btn" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '" data-delight>&#128260;</button>') +
-    (isToday ? '' : '<button class="btn ghost icon-btn" data-back-tonight aria-label="Back to tonight" data-delight>&#11013;</button>') + '</div>' +
+    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '">Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
+    (isToday ? '' : '<button class="btn ghost cta-text" data-back-tonight aria-label="Back to tonight">Back to tonight</button>') + '</div>' +
     '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247;</button>' +
     '<button type="button" class="btn blue media-big icon-btn" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909;</button></div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
