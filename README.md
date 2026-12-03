@@ -1180,4 +1180,15 @@ Tonight is one tap away from everywhere: a sticky Tonight button follows you, th
 - Nights left card (Enh 24): the month landing shows how many nights are left and the next unwatched night as a big card. Nights left means nights from tonight through the end of the month that the current player has not checked in yet. Hidden Mystery Nights are skipped and never named; once the 13th is revealed it counts like any night. Only live months get the card. On Dec 3 with an empty diary, December shows 28 nights left with Dec 3 next.
 - No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 38: The check-in sheet, better (December 3, 2026)
+
+The check-in sheet got better in five small ways: the stars are big at the top so rating takes one tap, the film's poster sits at the top so you never rate the wrong night, swapping shows a preview card first, a swapped night says so plainly on Tonight, and you can attach a photo after you rate.
+
+- One-tap stars (Enh 2): the five stars sit at the top of the check-in sheet, right under the poster and ahead of the note and the media section, at 52px with 2rem stars, so rating takes one tap and no scroll.
+- Poster on the sheet (Enh 3): the film's poster shows small (120px) at the top of the sheet, the shown film's real poster, so a swapped night shows the alternate's poster and you never rate the wrong night.
+- Swap preview (Enh 4): before you swap, a card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file. No alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking a button; the button is proven on the flip-back branch, where the target is a main film with a trailer. A hidden Mystery Night never gets a preview, because the preview would name the film. The preview gate lives in the tap path; the Flip button, the film page Swap button, and the Watch the alternate tonight button all show the preview first, and the confirm button runs the same swap as before. Phase 31's text labels are kept everywhere.
+- Swapped night label (Enh 5): a swapped night says so plainly at the top of Tonight, before the poster, with the alternate's name and its real stream line from the verified data, never invented and never buried in a toast. The old Swapped in badge stays where it was.
+- Attach a late photo (Enh 28): once a night is rated, a row right under the stars offers Add a photo to this check-in, so a late photo still lands on the right night. An already saved check-in with no photo says so plainly; one with a photo says a new one replaces it. The photo still goes through the existing reaction capture path and saves with the check-in, the same as before.
+- No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

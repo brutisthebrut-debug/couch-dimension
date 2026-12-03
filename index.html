@@ -120,6 +120,30 @@ tr.leader td{font-weight:700}
 .stars{display:flex;gap:4px;margin:6px 0}
 .stars button{background:#fff;border:2px solid var(--line);color:var(--muted);border-radius:8px;font-size:1.15rem;padding:4px 10px;cursor:pointer;min-width:44px;min-height:44px}
 .stars button.on{background:var(--yellow);color:var(--ink);border-color:var(--line)}
+/* Phase 38, Enh 2: one-tap stars. The check-in sheet shows the five
+   stars big at the top, so rating takes one tap and no scroll. The
+   rule is scoped to #starRow, the sheet's row, so no other star
+   row changes size. */
+#starRow button{font-size:2rem;min-width:52px;min-height:52px;padding:6px 10px}
+/* Phase 38, Enh 3: poster on the sheet. The film's poster, small at
+   the top of the check-in sheet, so you never rate the wrong night. */
+.checkin-poster{text-align:center;margin:2px 0 4px}
+.checkin-poster img.poster{width:120px;height:180px;object-fit:cover;margin:0 auto}
+.checkin-poster .poster-fallback{width:120px;height:180px;margin:0 auto;font-size:.85rem}
+/* Phase 38, Enh 28: attach a late photo. The row sits right under
+   the stars and only shows once the night is rated, so the photo
+   attach is one tap away after rating, not buried under the note. */
+.late-photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+/* Phase 38, Enh 5: swapped night label. A plain banner at the very
+   top of Tonight, with the alternate's name and stream line, so a
+   swapped night says so before the poster, not buried in a toast. */
+.swapped-night-label{background:var(--yellow);border:3px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:1rem;box-shadow:4px 4px 0 var(--line)}
+/* Phase 38, Enh 4: swap preview. A card shown before any swap, with
+   the alternate's poster, its real stream line, and its trailer
+   button when one exists on file. Text buttons only, per Phase 31. */
+.swap-preview{border:3px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff;box-shadow:4px 4px 0 var(--line)}
+.swap-preview img.poster{width:140px;height:210px;object-fit:cover;margin:6px auto}
+.swap-preview .poster-fallback{width:140px;height:210px;margin:6px auto;font-size:.85rem}
 input[type=text],textarea{width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
 select{min-height:44px;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:64px;resize:vertical}
@@ -884,6 +908,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top of the check-in sheet, so rating takes one tap and no scroll, and the film's poster sits small at the top of the sheet, so you never rate the wrong night. Before you swap, a preview card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file; no alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking one, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight, with the alternate's name and stream line, not buried in a toast. Once you have rated a night, a row right under the stars lets you attach a photo to that check-in, so a late photo still lands on the right night through the same photo capture as before.</p>
   <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight itself, where it would point at the screen you are already on. It rides above the tab bar, so it never covers the tabs. The coming attractions reel has a Tonight only shortcut that jumps straight to tonight's trailer, and it only shows when tonight has a real official trailer. The trailer button on Tonight plays the trailer in a small inline player right there, through the same tap-to-play facade as the film page, so nothing auto-plays and a night with no trailer shows no player at all. Months pins a tonight at a glance card at the top with tonight's film, stream line, and both players' check-in state. The month landing shows a nights left card with how many nights are left and the next unwatched night, skipping hidden Mystery Nights, which it never names.</p>
   <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, so a stale showtime never shows. It writes the new matches into the site only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
   <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong, in plain words, instead of failing silently. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only, never synced, and offers it back the next time you open that night. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the check-in sheet keeps focus inside it while it is open.</p>
@@ -1010,9 +1035,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>The check-in sheet, better: the five stars are big at the top so rating takes one tap, the film's poster sits at the top so you never rate the wrong night, swapping shows a preview card first, a swapped night says so plainly on Tonight, and you can attach a photo after you rate.</li>
     <li>Tonight, one tap away: a Tonight button follows you on every screen, the reel jumps straight to tonight's trailer, the trailer plays right on Tonight, Months pins tonight at a glance, and the month landing counts the nights left.</li>
     <li>Now Playing stays fresh, pushes stay quiet: passed showtimes drop off the list, unchanged days never trigger a push, the build refuses if the film list changed outside a monthly build, and the drawer search finds months and screens too.</li>
-    <li>Sync you can trust: the offline queue shows an all caught up tick when it drains, errors say plainly what went wrong, deletes ask first, and the check-in sheet keeps your unfinished note.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1040,10 +1065,12 @@ body.film-grain #filmGrain{display:block}
 <div class="modal" id="checkinModal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
   <div class="sheet" id="checkinSheet" tabindex="-1">
     <h2 id="checkinTitle">Check in</h2>
-    <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost icon-btn small" id="switchPlayerCheckinBtn" aria-label="Switch player" data-delight>&#128256;</button></p>
-    <p class="muted" id="checkinFilm"></p>
+    <div class="checkin-poster" id="checkinPoster"></div>
     <label>Your stars</label>
     <div class="stars" id="starRow"></div>
+    <div class="late-photo-row hidden" id="latePhotoRow"><button type="button" class="btn pink small" id="latePhotoBtn">Add a photo to this check-in</button><span class="muted small" id="latePhotoStatus"></span></div>
+    <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost icon-btn small" id="switchPlayerCheckinBtn" aria-label="Switch player" data-delight>&#128256;</button></p>
+    <p class="muted" id="checkinFilm"></p>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
     <p class="muted small" id="draftNote" hidden></p>
@@ -4889,6 +4916,101 @@ function flipPoster(){
   }, 450);
 }
 
+/* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4,
+   5, 28) ----------
+   Enh 4 swap preview: before you swap, a card shows the film you
+   are swapping into, its poster, its real stream line, and its
+   trailer button when one exists on file. No alternate in the
+   verified data has an official trailer on file, so the card says
+   so honestly instead of faking a button; the button renders only
+   when the target film carries a trailer, which today means the
+   flip-back to a main film that has one. A hidden Mystery Night
+   never gets a preview, because the preview would name the film.
+   The preview gate lives in the click path, which is what a tap
+   hits: flipPoster, filmSwap, and filmWatchAlt stay direct commits,
+   so existing callers keep working, and the confirm button calls
+   the same commit. Phase 31's text labels are kept everywhere:
+   Flip to the alternate / Flip to the main film, Swap to the
+   alternate / Back to the main film, Back to tonight.
+   Enh 5 swapped night label: Tonight says so plainly at the top,
+   with the alternate's name and its real stream line from the
+   verified data, never invented, never buried in a toast. */
+var swapPreview = null;
+function swapTargetFor(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f) return null;
+  var swapped = swappedFor(set, currentPlayerId(), day);
+  if(swapped) return { title: f.title, year: f.year, stream: f.stream, trailer: f.trailer, trailerChannel: f.trailerChannel, isAlt: false };
+  return { title: f.alt.title, year: f.alt.year, stream: f.alt.stream, trailer: f.alt.trailer, trailerChannel: f.alt.trailerChannel, isAlt: true };
+}
+function swapPreviewHtml(set, day){
+  if(mysteryHiddenFor(set, day)) return "";
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  if(!swapPreview || swapPreview.set !== set || swapPreview.day !== day) return "";
+  var t = swapTargetFor(set, day);
+  if(!t) return "";
+  var streamLine = t.stream ? '<p><b>Stream:</b> ' + esc(t.stream) + '</p>' : '<p class="muted small">No stream line on file for this one.</p>';
+  var trailerPart = t.trailer ? '<button type="button" class="btn" data-swap-trailer="' + set + '-' + day + '">Watch the trailer</button><div id="swapPreviewTrailer"></div>' : '<p class="muted small">No official trailer on file for this one.</p>';
+  return '<div class="swap-preview" role="group" aria-label="Swap preview"><h3>' + (t.isAlt ? 'Swap to the alternate?' : 'Back to the main film?') + '</h3>' +
+    posterHtml(t.title, t.year, false) +
+    '<p><b>' + esc(t.title) + ' (' + t.year + ')</b>' + (t.isAlt && f.alt.reason ? ' ' + esc(f.alt.reason) : '') + '</p>' +
+    streamLine + trailerPart +
+    '<div class="actions" style="margin-top:10px"><button type="button" class="btn" data-swap-confirm>' + (t.isAlt ? 'Swap to the alternate' : 'Back to the main film') + '</button>' +
+    '<button type="button" class="btn ghost" data-swap-cancel>' + (t.isAlt ? 'Keep the main film' : 'Keep the alternate') + '</button></div></div>';
+}
+function swapPreviewIsOpen(set, day, where){
+  return !!(swapPreview && swapPreview.set === set && swapPreview.day === day && (!where || swapPreview.where === where));
+}
+function openSwapPreview(set, day, where){
+  if(mysteryHiddenFor(set, day)) return false;
+  swapPreview = { set: set, day: day, where: where || "tonight" };
+  if(where === "film" || where === "watch-alt") renderFilm(set, day);
+  else renderTonight();
+  var el = null;
+  try { el = document.querySelector(".swap-preview"); } catch(e){}
+  if(el && el.scrollIntoView) el.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" });
+  return true;
+}
+function closeSwapPreview(){
+  if(!swapPreview) return;
+  var where = swapPreview.where, set = swapPreview.set, day = swapPreview.day;
+  swapPreview = null;
+  if(where === "film" || where === "watch-alt") renderFilm(set, day);
+  else renderTonight();
+}
+function confirmSwapPreview(){
+  if(!swapPreview) return;
+  var where = swapPreview.where;
+  swapPreview = null;
+  if(where === "film") filmSwap();
+  else if(where === "watch-alt") filmWatchAlt();
+  else flipPoster();
+}
+function playSwapPreviewTrailer(set, day){
+  var t = swapTargetFor(set, day);
+  if(!t || !t.trailer) return false;
+  var box = $("swapPreviewTrailer");
+  if(!box) return false;
+  box.innerHTML = trailerEmbedHtml(t.trailer);
+  return true;
+}
+function swappedNightLabelHtml(set, day){
+  if(mysteryHiddenFor(set, day)) return "";
+  if(!swappedFor(set, currentPlayerId(), day)) return "";
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  var streamPart = f.alt.stream ? ' Stream: ' + esc(f.alt.stream) : '';
+  return '<div class="swapped-night-label"><b>Swapped night:</b> watching ' + esc(f.alt.title) + ' (' + f.alt.year + ') instead of ' + esc(f.title) + '.' + streamPart + '</div>';
+}
+/* Enh 28: attach a late photo. Opens the check-in sheet for the
+   night with the photo picker focused, so a photo taken after
+   rating still lands on the right night, through the existing
+   reaction capture path. No new Firebase write, no new key. */
+function attachLatePhoto(set, day){
+  openCheckin(set, day, "photo");
+}
+
 /* ---------- deep links: #/dec-5, #/jan-12 ----------
    A link to a night wins over today's date. Opening one jumps straight
    to that night. In-app moves keep the address bar current with
@@ -7581,6 +7703,7 @@ function renderTonight(){
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
+    swappedNightLabelHtml(v.set, v.day) +
     '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
     '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
@@ -7589,6 +7712,7 @@ function renderTonight(){
     '<div class="memphis-zig" aria-hidden="true"></div>' +
     mysteryPosterHtml(v.set, v.day, f, swapped) +
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
+    swapPreviewHtml(v.set, v.day) +
     weatherLineHtml(v.set, v.day, shown, mysteryHidden) +
     (swapped ? '<span class="badge swap">Swapped in</span>' : '') +
     (swapped ? revengeLineHtml(v.set, v.day) : '') +
@@ -7730,7 +7854,7 @@ function renderFilm(set, day){
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
-    '<div class="actions"><button class="btn ghost small" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div></div>' +
+    '<div class="actions"><button class="btn ghost small" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div>' + swapPreviewHtml(set, day) + '</div>' +
     altExtrasHtml(set, day) +
     '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(triviaFor(set, day)) + '</p></div>' +
     bingoHtml(set, day) + cryHtml(set, day) +
@@ -8520,6 +8644,8 @@ function openCheckin(set, day, mediaFocus){
   swapped = swappedFor(set, pid, day);
   shown = swapped ? f.alt : f;
   $("checkinTitle").textContent = (monthShort(set)) + day + ": " + shown.title + " (" + shown.year + ")";
+  var cp = $("checkinPoster");
+  if(cp) cp.innerHTML = posterHtml(shown.title, shown.year, false);
   var asName = $("checkinAsName");
   if(asName){ var cp0 = currentPlayer(); asName.textContent = cp0 ? cp0.name : ""; }
   $("checkinFilm").textContent = swapped ? "Swapped in. The main film tonight was " + f.title + "." : "Main film tonight. The alternate is " + f.alt.title + ".";
@@ -8600,6 +8726,24 @@ function renderStars(){
       b.addEventListener("click", function(){ checkinStars = (checkinStars === n) ? 0 : n; renderStars(); });
       row.appendChild(b);
     })(i);
+  }
+  /* Phase 38, Enh 28: attach a late photo. The row under the stars
+     only shows once the night is rated, so the photo attach is one
+     tap away after rating, not buried under the note. An already
+     saved check-in with no photo says so plainly here. */
+  var lpr = $("latePhotoRow");
+  if(lpr && checkinDay != null){
+    var hasEntry28 = false, hasPhoto28 = false;
+    try { var de28 = diarySetFor(checkinSet, currentPlayerId())[checkinDay]; hasEntry28 = !!de28; hasPhoto28 = !!(de28 && (de28.photo || de28.photoUrl)); } catch(e){}
+    var rated28 = checkinStars > 0 || hasEntry28;
+    lpr.classList.toggle("hidden", !rated28);
+    var lps28 = $("latePhotoStatus");
+    if(lps28){
+      if(hasEntry28 && !hasPhoto28) lps28.textContent = "No photo on this check-in yet. Add one now, it lands on this night.";
+      else if(hasEntry28 && hasPhoto28) lps28.textContent = "A photo is already saved for this night. A new one replaces it.";
+      else if(checkinStars > 0) lps28.textContent = "Rated. Add a photo now, before you save.";
+      else lps28.textContent = "";
+    }
   }
 }
 /* ---------- camera filters and movie overlays (v2 phase 3) ----------
@@ -8961,7 +9105,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -8993,7 +9137,7 @@ function bindGlobalClicks(e){
     else toast("That photo is still loading. Try again in a moment.");
     return;
   }
-  if(t.hasAttribute("data-media-photo")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo")), "photo"); return; }
+  if(t.hasAttribute("data-media-photo")){ attachLatePhoto(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-photo"))); return; }
   if(t.hasAttribute("data-media-video")){ mediaCta(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-media-video")), "video"); return; }
   if(t.hasAttribute("data-dismiss-hint")){ dismissHint(); return; }
   if(t.hasAttribute("data-kernel")){ kernelTap(); return; }
@@ -9032,10 +9176,24 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
-  if(t.hasAttribute("data-film-swap")){ filmSwap(); return; }
+  if(t.hasAttribute("data-swap-confirm")){ confirmSwapPreview(); return; }
+  if(t.hasAttribute("data-swap-cancel")){ closeSwapPreview(); return; }
+  if(t.hasAttribute("data-swap-trailer")){ var st38 = (t.getAttribute("data-swap-trailer") || "dec-1").split("-"); playSwapPreviewTrailer(st38[0], Number(st38[1])); return; }
+  if(t.hasAttribute("data-film-swap")){
+    var fsv38 = { set: filmSet || "dec", day: filmDay || 1 };
+    if(swapPreviewIsOpen(fsv38.set, fsv38.day, "film")){ confirmSwapPreview(); }
+    else { openSwapPreview(fsv38.set, fsv38.day, "film"); }
+    return;
+  }
   if(t.hasAttribute("data-film-toy")){ filmToyEffect(t.getAttribute("data-film-toy") || "burst", filmSet, filmDay); return; }
   if(t.hasAttribute("data-film-toy2")){ filmToy2Effect(t.getAttribute("data-film-toy2") || "burst2", filmSet, filmDay); return; }
-  if(t.hasAttribute("data-film-watch-alt")){ filmWatchAlt(); return; }
+  if(t.hasAttribute("data-film-watch-alt")){
+    var wav38 = { set: filmSet || "dec", day: filmDay || 1 };
+    if(swappedFor(wav38.set, currentPlayerId(), wav38.day)){ filmWatchAlt(); }
+    else if(swapPreviewIsOpen(wav38.set, wav38.day, "watch-alt")){ confirmSwapPreview(); }
+    else { openSwapPreview(wav38.set, wav38.day, "watch-alt"); }
+    return;
+  }
   if(t.hasAttribute("data-film-selfie")){ startSelfie(); return; }
   if(t.hasAttribute("data-stump")){ stumpOther(filmSet, filmDay); return; }
   if(t.hasAttribute("data-bingo")){ toggleBingo(currentPlayerId(), filmSet, filmDay, Number(t.getAttribute("data-bingo") || 0)); renderFilm(filmSet, filmDay); return; }
@@ -9077,7 +9235,12 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-year-toggle")){ toggleYearView(); return; }
   if(t.hasAttribute("data-year-cell")){ var yc = t.getAttribute("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
   if(t.hasAttribute("data-step")){ stepNight(Number(t.getAttribute("data-step"))); return; }
-  if(t.hasAttribute("data-flip") || t.hasAttribute("data-flip-card")){ flipPoster(); return; }
+  if(t.hasAttribute("data-flip") || t.hasAttribute("data-flip-card")){
+    var fv38 = viewNight();
+    if(swapPreviewIsOpen(fv38.set, fv38.day, "tonight")){ confirmSwapPreview(); }
+    else { openSwapPreview(fv38.set, fv38.day, "tonight"); }
+    return;
+  }
   if(t.hasAttribute("data-back-tonight")){ var tn = tonightSet(); viewSet = tn.set; viewDay = tn.day; syncNightHash(); renderTonight(); return; }
   if(t.hasAttribute("data-comment-post")){ postComment(); return; }
   if(t.hasAttribute("data-react")){
@@ -9130,6 +9293,7 @@ $("cancelRemoveBtn").addEventListener("click", function(){
 });
 $("removeModal").addEventListener("click", function(e){ if(e.target === $("removeModal")){ pendingRemoveId = null; $("removeModal").classList.remove("open"); } });
 $("saveCheckinBtn").addEventListener("click", saveCheckin);
+$("latePhotoBtn").addEventListener("click", function(){ var pi = $("photoInput"); if(pi && pi.click) pi.click(); });
 $("cancelCheckinBtn").addEventListener("click", closeCheckin);
 $("checkinModal").addEventListener("click", function(e){ if(e.target === $("checkinModal")) closeCheckin(); });
 $("deleteCheckinBtn").addEventListener("click", requestDeleteCheckin);
@@ -9154,6 +9318,8 @@ $("photoInput").addEventListener("change", function(){
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
     $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
+    var lpsPhoto = $("latePhotoStatus");
+    if(lpsPhoto) lpsPhoto.textContent = "Photo picked. Save the check-in to attach it to this night.";
   }).catch(function(err){ showPlainError("photo"); });
 });
 $("recStartBtn").addEventListener("click", function(){
