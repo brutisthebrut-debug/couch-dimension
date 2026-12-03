@@ -1113,4 +1113,15 @@ A bug fix from Daniel's screenshot of Tonight on Dec 17, swapped to the alternat
 - The three icon-only buttons in the check-in cluster are plain text now: Check in / Edit check-in, Flip to the alternate / Flip to the main film, Back to tonight. The do-over dice and the photo and video buttons stay icons. The actions row wraps and the text buttons grow to fill it, so the labels fit at 360 pixels.
 - No new storage keys, no new Firebase writes, no film data changes in this phase.
 
+## Phase 32: Reliability gates for tonight (December 3, 2026)
+
+The film-page overlap bug from Phase 31 is what started round 2, so the first round 2 phase makes sure a bug like it can never ship again. Five reliability gates, no pixels changed: the assembled file is byte-identical to Phase 31 (506,622 bytes).
+
+- Overlap guard (Eff 1): validate-v2.js section 42 renders Tonight and the film page at 360px wide in a layout model and fails the build if any two text blocks overlap. The overlap guard checks the flip-back face never carries more caption lines than the front face on any of the 90 nights, and every absolute-positioned text block must fit inside its positioned container. Proven by a scratch test: the Phase 31 overlap reintroduced in a scratch copy was caught by the gate before anything shipped.
+- Harness on the assembled file (Eff 22): every harness refuses to run on anything but couch-dimension-site/index.html (assembled backups stay runnable for regression checks), and section 42 verifies the assembled file is exactly head plus data plus middle plus app plus tail, so a part that assembles wrong is caught.
+- Pre-push checklist (Eff 23): pre-push-checklist.json names the four enforced items (harness green, film data byte-identical, zero em dashes, hosts allowlisted), and build-v2p32.py reads it and refuses to proceed when any item fails.
+- Reduced-motion gate (Eff 13): every animation in the page must ship with a reduced-motion rule covering its selector. All 21 animations are covered today, so the gate passes and any new animation without a rule fails the build.
+- Label audit (Eff 12): any button whose visible text is empty or emoji-only must carry a non-empty aria-label. No violations today; the one runtime-filled button, the ambience button, gets its text label from renderAmbienceBtn.
+- No new storage keys, no new Firebase writes, no film data changes in this phase.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
