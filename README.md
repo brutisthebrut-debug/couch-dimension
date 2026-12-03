@@ -1067,4 +1067,15 @@ You always know how close you are to the next badge and title, and what the othe
 - Enh 20 Tonight in ten seconds: one line with the night, the film, the stream, and both players' stars or not yet. The copy button puts it on the clipboard for a text message.
 - No new storage keys, no new Firebase writes, no film data changes in this phase. Badge and title progress are computed from the diary, never stored.
 
+## Phase 28: Honest freshness and reminders (December 2, 2026)
+
+The app tells you what is fresh, what is leaving, and nudges you at 7 PM, with no sender needed. Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027.
+
+- Enh 4 Verified date on stream lines: a small checked line under every stream line on Tonight, film pages, month cards, and the alternate spotlight.
+- Enh 5 Leaving soon flags: the titles one listing says will leave wear a Leaving soon flag with the date it runs out. Christmas Vacation on Hulu through end of 2026, the Dec 1 and Dec 22 films with one offer through Dec 31, 2026, The Night Before free on Tubi through Dec 31, 2026, and A Girl Walks Home Alone at Night free on Kanopy through Feb 7, 2027.
+- Enh 6 Conflict explainer: when the guides disagree, the stream line says so and a Sources disagree button explains why. Elf, The Shining, and Mulholland Drive, each with the real disagreement from the verified streaming notes.
+- Enh 21 Local reminder: at 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight. No sender, no push, just the page itself, and it never reminds you about a night you already checked in. A hidden Mystery Night stays secret in the reminder.
+- Eff 23 Add to Home Screen instructions in About: iPhone Safari Share then Add to Home Screen, Android Chrome menu then Add to Home Screen, and why iPhone web alerts need that step first.
+- No new storage keys, no new Firebase writes, no film data changes in this phase. The reminder is in-memory only.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

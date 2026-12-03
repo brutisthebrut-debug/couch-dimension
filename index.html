@@ -499,6 +499,11 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .title-progress .tp-label{font-weight:800;font-size:.92rem;margin:0}
 .other-thought{border:3px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
 .tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.stream-checked{font-size:.85rem;margin:2px 0 0}
+.leaving-flag{margin:4px 0;font-size:.9rem;font-weight:800}
+.conflict-box{margin:6px 0}
+.conflict-note{margin:6px 0;font-size:.92rem}
+.reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:60;border:3px solid var(--line);border-radius:14px;background:var(--yellow);padding:12px;box-shadow:4px 4px 0 var(--line)}
 .board-player{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff;box-shadow:3px 3px 0 var(--line)}
 .board-player h3{margin:0 0 4px}
 .couch-wrap{border:3px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 60%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
@@ -860,7 +865,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Ratings</h3>
   <p>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</p>
   <h3>Streaming</h3>
-  <p>December streaming was verified live on JustWatch US on Nov 30, 2026. Elf has conflicting listings, so check it in the app on Dec 5. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. Catalogs rotate, so re-check close to Jan 1.</p>
+  <p>December streaming was verified live on JustWatch US on Nov 30, 2026, and the whole December list was checked again Dec 2. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. February streaming is still to be verified in January 2027. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. Catalogs rotate, so re-check close to Jan 1.</p>
+  <h3>Honest freshness and reminders</h3>
+  <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
   <h3>Posters</h3>
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
@@ -902,6 +909,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Alerts for local screenings need the Phase 16 sender deployed. The sender code is written (functions/ in the build folder) and the deploy is still open.</p>
   <h3>Check-in alerts</h3>
   <p>Check-in alerts are per device and opt-in: tap Alerts in the menu on each device you want pinged. While this site is open, the other player's check-in shows a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so alerts cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs the sender deployed: the Cloud Function code is written and ready (functions/ in the build folder), it watches check-ins and sends through Firebase Cloud Messaging, but it is not deployed yet, so nothing arrives while the site is closed.</p>
+  <h3>Add to Home Screen</h3>
+  <p>Put Couch Dimension on your phone like an app. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home Screen. It opens full screen, no browser chrome. On iPhone this is also the step web alerts need: push alerts only arrive when the site is installed on the home screen first.</p>
   <h3>Watched early and watched late</h3>
   <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
   <h3>Diary filter</h3>
@@ -1024,6 +1033,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 <div id="staticFlicker" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
+<div class="reminder-banner" id="reminderBanner" hidden></div>
 
 <script>
 
@@ -2311,6 +2321,28 @@ var RATINGS = {"dec":[{"day":1,"imdb":8.6,"lb":4.4,"meta":89,"rt":94,"rta":95},{
    NOW_PLAYING_CHECKED is a baked literal, never computed
    from Date.now(), because the harnesses pin Date to Dec 1,
    2026. */
+/* ---------- Phase 28: Honest freshness and reminders ----------
+   STREAM_CHECKED is the date each month's streaming was last checked
+   on JustWatch US. December mains were first checked Nov 30, 2026
+   and the whole December list was checked again Dec 2; January mains
+   and alternates were checked Dec 2. February has no check yet: its
+   stream strings already say verification lands in January 2027,
+   and the checked line says the same. LEAVING_SOON and
+   CONFLICT_NOTES are keyed set-day, with -alt for the alternate:
+   every entry is drawn from streaming-verified.md, nothing invented. */
+var STREAM_CHECKED = { dec: "Dec 2, 2026", jan: "Dec 2, 2026", feb: "" };
+var LEAVING_SOON = {
+  "dec-1": "One listing runs only through Dec 31, 2026.",
+  "dec-11": "Hulu runs through end of 2026.",
+  "dec-22": "One listing runs only through Dec 31, 2026.",
+  "dec-4-alt": "Free with ads on Tubi only through Dec 31, 2026.",
+  "jan-5-alt": "Free on Kanopy only through Feb 7, 2027."
+};
+var CONFLICT_NOTES = {
+  "dec-5": "The freshest JustWatch crawl (Nov 23, 2026) lists Prime Video and Max, while older Aug 2026 sources said rent or buy only, or Paramount+ and fuboTV. The two do not agree, so check in the app on the night itself.",
+  "jan-3": "JustWatch US listed rent only on Dec 2, while earlier checks list HBO Max and AMC+, and one aggregator lists Philo only. Verify on the night.",
+  "jan-1-alt": "JustWatch US says rent only. Other listings claim HBO Max and AMC+."
+};
 var NOW_PLAYING = {"checkedAt": "2026-12-02T09:39:32-06:00", "checkedDate": "2026-12-02", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 7, 7:00 PM", "Dec 9, 3:30 PM", "Dec 9, 7:00 PM", "Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 2, 7:30 PM", "Dec 6, 1:00 PM", "Dec 6, 7:30 PM", "Dec 8, 4:10 PM", "Dec 9, 1:20 PM", "Dec 9, 7:00 PM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 2, 7:30 PM", "Dec 5, 2:00 PM", "Dec 6, 3:30 PM", "Dec 8, 3:30 PM", "Dec 12, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 2, 7:00 PM", "Dec 7, 7:00 PM", "Dec 8, 7:15 PM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 4, 11:30 AM", "Dec 6, 11:30 AM", "Dec 9, 12:40 PM", "Dec 9, 7:00 PM", "Dec 13, 12:00 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 6, 2:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 4, 2:40 PM", "Dec 8, 7:00 PM", "Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 9, 7:30 PM", "Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 7, 7:00 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Batman Returns", "month": "dec", "day": 18, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 3, 9:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 2, 10:05 PM"], "note": null}]}, {"title": "The Holiday", "month": "dec", "day": 20, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 11, 1:00 PM", "Dec 12, 12:20 PM", "Dec 13, 12:20 PM", "Dec 14, 3:30 PM", "Dec 15, 2:40 PM", "Dec 16, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 11, 12:30 PM", "Dec 12, 1:00 PM", "Dec 13, 12:30 PM", "Dec 14, 12:00 PM", "Dec 15, 12:00 PM", "Dec 16, 3:00 PM"], "note": null}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 12:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 12, 10:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}], "totalMatches": 8};
 var NOW_PLAYING_CHECKED = "Dec 2";
 </script>
@@ -6829,7 +6861,7 @@ function altSpotlightHtml(){
   var t = tonightSet();
   var s = altSpotlightFor(t.set, t.day);
   if(!s) return "";
-  return '<div class="alt-spotlight theme-' + s.set + '"><p class="muted small" style="margin:0">Alternate of the day</p><h3>' + esc(s.alt.title) + ' (' + s.alt.year + ')</h3><p class="muted small" style="margin:0">The main film tonight is ' + esc(s.main.title) + ', a big one, so here is the alternate that could have been: ' + esc(s.alt.reason) + '</p><p class="muted small">Stream: ' + esc(s.alt.stream || "No home listed.") + '</p><div class="actions"><button type="button" class="btn small" data-film="' + s.set + '-' + s.day + '">Film page for tonight</button></div></div>';
+  return '<div class="alt-spotlight theme-' + s.set + '"><p class="muted small" style="margin:0">Alternate of the day</p><h3>' + esc(s.alt.title) + ' (' + s.alt.year + ')</h3><p class="muted small" style="margin:0">The main film tonight is ' + esc(s.main.title) + ', a big one, so here is the alternate that could have been: ' + esc(s.alt.reason) + '</p><p class="muted small">Stream: ' + esc(s.alt.stream || "No home listed.") + '</p>' + streamCheckedHtml(s.set) + leavingFlagHtml(s.set + "-" + s.day + "-alt") + conflictBoxHtml(s.set + "-" + s.day + "-alt") + '<div class="actions"><button type="button" class="btn small" data-film="' + s.set + '-' + s.day + '">Film page for tonight</button></div></div>';
 }
 function renderAltSpotlight(){
   var box = $("altSpotlightBox");
@@ -6909,6 +6941,86 @@ function copyTonightSummary(set, day){
   }
   toast(txt);
 }
+// ---------------------------------------------------------------- Phase 28: Honest freshness and reminders.
+// Enh 4 verified date on stream lines, Enh 5 leaving soon flags,
+// Enh 6 conflict explainer, Enh 21 local 7 PM reminder, Eff 23
+// Add to Home Screen instructions (About only). The checked dates,
+// leaving flags, and conflict notes all come from the verified data
+// in data.js, nothing invented. No new storage keys: the reminder
+// is in-memory only, it fires once per page load. The Mystery Night
+// stays secret: the reminder never names a hidden 13th.
+var REMINDER_HOUR = 19;
+function streamCheckedHtml(set){
+  var d = STREAM_CHECKED[set];
+  if(d) return '<p class="stream-checked muted small">Checked ' + esc(d) + ' on JustWatch US</p>';
+  return '<p class="stream-checked muted small">Not checked yet. Streaming to be verified in January 2027 on JustWatch US.</p>';
+}
+function leavingFlagHtml(key){
+  var txt = LEAVING_SOON[key];
+  if(!txt) return "";
+  return '<p class="leaving-flag">Leaving soon: ' + esc(txt) + '</p>';
+}
+function conflictBoxHtml(key){
+  var txt = CONFLICT_NOTES[key];
+  if(!txt) return "";
+  return '<div class="conflict-box"><button type="button" class="btn ghost small" data-conflict="' + esc(key) + '">Sources disagree. Tap to see why.</button><p class="conflict-note" id="conflict-' + esc(key) + '" hidden>' + esc(txt) + '</p></div>';
+}
+function streamExtrasHtml(set, day){
+  return streamCheckedHtml(set) + leavingFlagHtml(set + "-" + day) + conflictBoxHtml(set + "-" + day);
+}
+function altExtrasHtml(set, day){
+  return leavingFlagHtml(set + "-" + day + "-alt") + conflictBoxHtml(set + "-" + day + "-alt");
+}
+function toggleConflict(key){
+  var el = $("conflict-" + key);
+  if(!el) return;
+  el.hidden = !el.hidden;
+}
+function reminderMsUntil(now){
+  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), REMINDER_HOUR, 0, 0, 0);
+  var ms = target - now;
+  return ms > 0 ? ms : 0;
+}
+function liveMonthNow(now){
+  if(now.getFullYear() === 2026 && now.getMonth() === 11) return true;
+  if(now.getFullYear() === 2027 && (now.getMonth() === 0 || now.getMonth() === 1)) return true;
+  return false;
+}
+function reminderTextFor(set, day, pid){
+  if(mysteryHiddenFor(set, day)) return "Tonight is Mystery Movie Night. The envelope is waiting on Tonight.";
+  var f = filmsFor(set)[day - 1];
+  if(!f) return "";
+  var shown = swappedFor(set, pid, day) ? f.alt : f;
+  return "Tonight is " + shown.title + " (" + shown.year + ")." + (shown.stream ? " Stream: " + shown.stream + "." : "") + " Time to watch?";
+}
+function showReminder(){
+  var t = tonightSet();
+  var pid = currentPlayerId();
+  if(!liveMonthNow(new Date())) return;
+  if(diarySetFor(t.set, pid)[t.day]) return;
+  var b = $("reminderBanner");
+  if(!b) return;
+  var txt = reminderTextFor(t.set, t.day, pid);
+  if(!txt) return;
+  b.innerHTML = '<p style="margin:0 0 8px">' + esc(txt) + '</p><div class="actions"><button type="button" class="btn pink small" data-reminder-tonight>Go to Tonight</button><button type="button" class="btn ghost small" data-reminder-dismiss>Not tonight</button></div>';
+  b.hidden = false;
+}
+function hideReminder(){
+  var b = $("reminderBanner");
+  if(b) b.hidden = true;
+}
+function scheduleReminder(){
+  if(typeof setTimeout !== "function") return;
+  try {
+    if(!liveMonthNow(new Date())) return;
+    var t = tonightSet();
+    if(diarySetFor(t.set, currentPlayerId())[t.day]) return;
+    var ms = reminderMsUntil(new Date());
+    if(ms === 0){ showReminder(); return; }
+    var h = setTimeout(function(){ showReminder(); }, ms);
+    if(h && h.unref) h.unref();
+  } catch(e){}
+}
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -6946,8 +7058,8 @@ function renderTonight(){
     (doOverNightFor(pid, v.set, v.day) ? '<span class="badge do-over-badge">Do-over night</span>' : '') +
     (mysteryHidden ? '<p class="muted">Tap the mystery card to reveal tonight&rsquo;s film.</p>' : (ratingsHtml(v.set, v.day) +
     vibeHtml(v.set, v.day) +
-    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') : '') +
-    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>' + nowPlayingFilmLine(v.set, v.day, swapped))) +
+    (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' + (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') + streamExtrasHtml(v.set, v.day) : '') +
+    '<p class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + '). ' + esc(f.alt.reason || '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + '</p>' + altExtrasHtml(v.set, v.day) + nowPlayingFilmLine(v.set, v.day, swapped))) +
     (entry ? quoteCardHtml(v.set, v.day, swapped) : '') +
     (isSaturdayNight(v.set, v.day) ? '<p class="df-line">&#127916; Double feature Saturday: the main film and the alternate, both count.</p>' : '') +
     duelHtml(v.set, v.day) +
@@ -7071,12 +7183,14 @@ function renderFilm(set, day){
     vibeHtml(set, day) +
     (f.stream ? '<p class="stream"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '') +
     (f.note ? '<p class="note">' + esc(f.note) + '</p>' : '') +
+    streamExtrasHtml(set, day) +
     nowPlayingFilmLine(set, day, swapped) +
     trailerBoxHtml(f) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
     '<div class="actions"><button class="btn ghost small" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div></div>' +
+    altExtrasHtml(set, day) +
     '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(triviaFor(set, day)) + '</p></div>' +
     bingoHtml(set, day) + cryHtml(set, day) +
     '<div id="filmNotes">' + nightNotesHtml(set, day) + '</div>' +
@@ -7205,8 +7319,8 @@ function renderCalendar(){
       ratingsHtml("dec", f.day) +
       vibeHtml("dec", f.day) +
       '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("dec", f.day) +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("dec", f.day) +
       checkmarksHtml("dec", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
@@ -7249,8 +7363,8 @@ function renderJanuary(){
       ratingsHtml("jan", f.day) +
       vibeHtml("jan", f.day) +
       (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("jan", f.day) +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("jan", f.day) +
       checkmarksHtml("jan", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
@@ -7293,8 +7407,8 @@ function renderFebruary(){
       ratingsHtml("feb", f.day) +
       vibeHtml("feb", f.day) +
       (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("feb", f.day) +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="muted small">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("feb", f.day) +
       checkmarksHtml("feb", f.day) +
       (entry ? '<span class="badge">Checked in ' + starsText(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
@@ -7877,6 +7991,7 @@ function saveCheckin(){
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
+    if(savedSet === tonightSet().set && savedDay === tonightSet().day) hideReminder();
     renderAll();
     petBounce();
     kernelPop();
@@ -7900,6 +8015,7 @@ function saveCheckin(){
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin();
+    if(savedSet === tonightSet().set && savedDay === tonightSet().day) hideReminder();
     renderAll();
     petBounce();
     kernelPop();
@@ -8032,7 +8148,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -8079,6 +8195,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-share-card")){ shareCheckinCard(t.getAttribute("data-share-card") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-entry-link")){ copyEntryLink(t.getAttribute("data-entry-link") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-entry-pid") || currentPlayerId()); return; }
   if(t.hasAttribute("data-copy-summary")){ copyTonightSummary(t.getAttribute("data-copy-summary") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
+  if(t.hasAttribute("data-conflict")){ toggleConflict(t.getAttribute("data-conflict") || ""); return; }
+  if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }
+  if(t.hasAttribute("data-reminder-dismiss")){ hideReminder(); return; }
   if(t.hasAttribute("data-verdict-vote")){ voteVerdict(t.getAttribute("data-verdict-month") || "dec", t.getAttribute("data-verdict-vote") || ""); return; }
   if(t.hasAttribute("data-verdict-share")){ shareCheckinCard(t.getAttribute("data-verdict-share") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId(), t.getAttribute("data-verdict-month") || ""); return; }
   if(t.hasAttribute("data-verdict-month")){ verdictMonth = t.getAttribute("data-verdict-month") || "dec"; renderDiaryExtras(); return; }
@@ -8369,6 +8488,7 @@ $("noteInput").addEventListener("focus", function(){ var n = $("noteInput"); if(
 setMuted(muted());
 showMonth("dec");
 showScreen("tonight");
+scheduleReminder();
 var routedEntry = applyEntryHash();
 if(routedEntry){ showScreen("diary"); renderDiary(); highlightDiaryEntry(routedEntry.set, routedEntry.day); }
 var touchStartX = null;
