@@ -1078,4 +1078,15 @@ The app tells you what is fresh, what is leaving, and nudges you at 7 PM, with n
 - Eff 23 Add to Home Screen instructions in About: iPhone Safari Share then Add to Home Screen, Android Chrome menu then Add to Home Screen, and why iPhone web alerts need that step first.
 - No new storage keys, no new Firebase writes, no film data changes in this phase. The reminder is in-memory only.
 
+## Phase 29: Sound and motion, done properly (December 2, 2026)
+
+The site sounds and moves like a cinema, and never in a way that hurts. After you check in, Tonight shows an intermission card with a countdown to the next night.
+
+- Fun 10 Intermission card: a vintage intermission screen on Tonight once tonight is checked in. "Let's all go to the lobby", plus the next night's film and a countdown to midnight, ticking every second. On Feb 28 it says the next month's list lands soon instead. The next night's film stays a secret when it is a Mystery Night.
+- Fun 22 Film grain toggle: a switch in the menu that makes everything look like a rental tape, a static grain speckle over the whole page. It remembers the setting on this device.
+- Fun 23 Marquee message board: Daniel types a custom marquee message for the night, right under NOW SHOWING. It scrolls like a theater marquee and is stored only on this device, never shared. It stays hidden on a hidden Mystery Night.
+- Fun 28 Snack rain weather: the snack rain changes with the holidays. A popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Tonight says so on the day itself.
+- Eff 17 Reduced-motion audit: a deep pass over every new effect, and the one real gap the audit found in older code. The delight wiggle had no reduced-motion rule, so the consolidated block now covers it. The intermission countdown is plain text, the grain is static, and the marquee scroll turns off under reduced motion.
+- Two new local-only keys, cd_grain and cd_marquee. No new Firebase writes, no film data changes in this phase.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

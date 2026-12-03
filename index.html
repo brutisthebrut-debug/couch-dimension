@@ -242,6 +242,8 @@ footer li{margin:4px 0}
   .credits-roll{animation:none}
   .slot-spin .flip-inner{animation:none}
   #filmView.jumpscare{animation:none}
+  .icon-btn.wiggle,.concession-shelf.wiggle{animation:none}
+  .marquee-scroll{animation:none;white-space:normal}
 }
 /* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
@@ -504,6 +506,19 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .conflict-box{margin:6px 0}
 .conflict-note{margin:6px 0;font-size:.92rem}
 .reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:60;border:3px solid var(--line);border-radius:14px;background:var(--yellow);padding:12px;box-shadow:4px 4px 0 var(--line)}
+.intermission-card{border:3px solid var(--line);border-radius:14px;background:#141414;color:#ffe600;padding:16px;margin:12px 0;text-align:center;box-shadow:4px 4px 0 var(--line)}
+.intermission-card h3{margin:0 0 4px;font-size:1.5rem;letter-spacing:.12em;color:#ffe600}
+.intermission-card p{margin:6px 0;color:#fff}
+.intermission-count{font-size:1.3rem;font-weight:900;color:#ffe600}
+.marquee-board{border:3px solid var(--line);border-radius:12px;background:#141414;color:#ffe600;overflow:hidden;padding:8px 10px;margin:8px 0;display:flex;align-items:center;gap:10px}
+.marquee-board .marquee-scroll{display:inline-block;white-space:nowrap;font-weight:900;letter-spacing:.06em;animation:marquee-scroll 14s linear infinite;flex:1;min-width:0}
+@keyframes marquee-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.marquee-board button{flex:none}
+.marquee-editor{margin:8px 0}
+.marquee-editor input{width:100%;box-sizing:border-box;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem;font-family:inherit}
+.marquee-editor .actions{margin-top:8px}
+#filmGrain{display:none;position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.10;background-image:radial-gradient(rgba(0,0,0,.6) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.5px);background-size:7px 7px,11px 11px;background-position:0 0,4px 6px}
+body.film-grain #filmGrain{display:block}
 .board-player{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff;box-shadow:3px 3px 0 var(--line)}
 .board-player h3{margin:0 0 4px}
 .couch-wrap{border:3px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 60%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
@@ -640,6 +655,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <div class="flex">
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
+    <button class="btn ghost small" id="grainBtn">Film grain off</button>
     <button class="btn ghost small" id="pushBtn">Alerts off</button>
   </div>
   <p class="muted small" id="currentPlayerNote"></p>
@@ -868,6 +884,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>December streaming was verified live on JustWatch US on Nov 30, 2026, and the whole December list was checked again Dec 2. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. February streaming is still to be verified in January 2027. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. Catalogs rotate, so re-check close to Jan 1.</p>
   <h3>Honest freshness and reminders</h3>
   <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
+  <h3>Sound and motion</h3>
+  <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
   <h3>Posters</h3>
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
@@ -1034,6 +1052,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 
 <div class="toast" id="toast"></div>
 <div class="reminder-banner" id="reminderBanner" hidden></div>
+<div id="filmGrain" aria-hidden="true"></div>
 
 <script>
 
@@ -3055,6 +3074,7 @@ var SNACKDEX_TYPES = [
   { id:"drink", icon:"\ud83e\udd64", label:"A drink" },
   { id:"reel", icon:"\ud83c\udfac", label:"Film reel" },
   { id:"star", icon:"\u2b50", label:"Star" },
+  { id:"petal", icon:"\ud83c\udf38", label:"Petal", rare:true },
   { id:"golden", icon:"\ud83c\udf1f", label:"Golden star", rare:true },
   { id:"mystery", icon:"\ud83c\udfad", label:"Mystery mask", rare:true }
 ];
@@ -3432,8 +3452,9 @@ function snackRainCount(){
   var month = lsGet(snackRainCountKey(), 0) || 0;
   return { total: total, month: month };
 }
-function snackRain(n){
-  var count = n || 12;
+function snackRain(n, when){
+  var w = snackWeatherFor(when || new Date());
+  var count = w ? w.count : (n || 12);
   try {
     lsSet("cd_snack_rain", (lsGet("cd_snack_rain", 0) || 0) + count);
     var mk = snackRainCountKey();
@@ -3447,8 +3468,8 @@ function snackRain(n){
     for(var i = 0; i < count; i++){
       var b = document.createElement("span");
       b.className = "fx-bit fx-fall";
-      b.textContent = SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length];
-      logSnackdex(SNACK_BIT_TYPES[i % SNACK_BIT_TYPES.length]);
+      b.textContent = w ? w.bits[i % w.bits.length] : SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length];
+      logSnackdex(w ? w.type : SNACK_BIT_TYPES[i % SNACK_BIT_TYPES.length]);
       if(b.style.setProperty){
         b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
@@ -7021,6 +7042,122 @@ function scheduleReminder(){
     if(h && h.unref) h.unref();
   } catch(e){}
 }
+// ---------------------------------------------------------------- Phase 29: Sound and motion, done properly.
+// Fun 10 intermission card, Fun 22 film grain toggle, Fun 23
+// marquee message board, Fun 28 snack rain weather, Eff 17
+// reduced-motion audit. Two new local-only keys: cd_grain (the
+// grain toggle) and cd_marquee (one message per night, 140 chars).
+// No new Firebase writes, no film data changes. The marquee board
+// stays hidden on a hidden Mystery Night, so nothing leaks the
+// film. The intermission countdown is plain text, no animation.
+// The grain overlay is a static speckle, no animation. The marquee
+// scroll is the only new animation, and the reduced-motion block
+// in head.html turns it off. Eff 17 also found one real gap in
+// older code: the delight wiggle had no reduced-motion rule, so
+// the consolidated block now covers .icon-btn.wiggle and
+// .concession-shelf.wiggle too. The intermission ticker unrefs
+// itself when the runtime offers it, so the harness process can
+// still exit; in the browser it ticks every second.
+var MARQUEE_MAX = 140;
+var marqueeEditing = null;
+var intermissionTimer = null;
+function grainOn(){ return lsGet("cd_grain", false) === true; }
+function setGrain(on){
+  lsSet("cd_grain", !!on);
+  try { if(document.body && document.body.classList) document.body.classList.toggle("film-grain", !!on); } catch(e){}
+  var b = $("grainBtn");
+  if(b) b.textContent = on ? "Film grain on" : "Film grain off";
+}
+function marqueeKey(set, day){ return set + "-" + day; }
+function marqueeGet(set, day){
+  var m = lsGet("cd_marquee", {}) || {};
+  return m[marqueeKey(set, day)] || "";
+}
+function marqueeSet(set, day, msg){
+  var m = lsGet("cd_marquee", {}) || {};
+  var clean = String(msg || "").trim().slice(0, MARQUEE_MAX);
+  if(clean) m[marqueeKey(set, day)] = clean; else delete m[marqueeKey(set, day)];
+  lsSet("cd_marquee", m);
+}
+function marqueeBoardHtml(set, day, mysteryHidden){
+  if(mysteryHidden) return "";
+  var key = marqueeKey(set, day);
+  var msg = marqueeGet(set, day);
+  if(marqueeEditing === key){
+    return '<div class="marquee-editor"><input id="marqueeInput" type="text" maxlength="140" value="' + esc(msg) + '" aria-label="Marquee message" placeholder="Write tonight' + "'" + 's marquee message"><div class="actions"><button type="button" class="btn pink small icon-btn" data-marquee-save data-marquee-set="' + esc(set) + '" data-marquee-day="' + day + '" aria-label="Save marquee message">&#9989;</button><button type="button" class="btn ghost small icon-btn" data-marquee-clear data-marquee-set="' + esc(set) + '" data-marquee-day="' + day + '" aria-label="Clear marquee message">&#128465;</button><button type="button" class="btn ghost small icon-btn" data-marquee-cancel aria-label="Cancel">&#10006;</button></div></div>';
+  }
+  if(msg){
+    var shown = esc(msg) + " &nbsp;&#10022;&nbsp; " + esc(msg);
+    return '<div class="marquee-board" role="note" aria-label="Marquee message: ' + esc(msg) + '"><span class="marquee-scroll">' + shown + '</span><button type="button" class="btn ghost small" data-marquee-edit data-marquee-set="' + esc(set) + '" data-marquee-day="' + day + '">Edit</button></div>';
+  }
+  return '<div class="marquee-board empty"><button type="button" class="btn ghost small" data-marquee-edit data-marquee-set="' + esc(set) + '" data-marquee-day="' + day + '">Write a marquee message</button></div>';
+}
+var SNACK_WEATHER = [
+  { month: 11, day: 25, label: "Popcorn blizzard", bits: ["\ud83c\udf7f"], count: 24, type: "popcorn" },
+  { month: 9, day: 31, label: "Candy shower", bits: ["\ud83c\udf6c", "\ud83c\udf6d"], count: 20, type: "candy" },
+  { month: 1, day: 14, label: "Petal shower", bits: ["\ud83c\udf38", "\ud83c\udf39"], count: 20, type: "petal" }
+];
+function snackWeatherFor(d){
+  var out = null;
+  SNACK_WEATHER.forEach(function(w){ if(d.getMonth() === w.month && d.getDate() === w.day) out = w; });
+  return out;
+}
+function snackWeatherLineHtml(isToday, when){
+  if(!isToday) return "";
+  var w = snackWeatherFor(when || new Date());
+  if(!w) return "";
+  var what = w.type === "petal" ? "petals" : w.type;
+  return '<p class="muted small">' + w.bits[0] + ' Today: ' + w.label.toLowerCase() + '. Every snack rain falls as ' + what + '.</p>';
+}
+function nextNight(set, day){
+  var days = monthDays(set);
+  if(day < days) return { set: set, day: day + 1 };
+  if(set === "dec") return { set: "jan", day: 1 };
+  if(set === "jan") return { set: "feb", day: 1 };
+  return null;
+}
+function nextNightLabel(set, day){
+  var n = nextNight(set, day);
+  if(!n) return "";
+  if(mysteryHiddenFor(n.set, n.day)) return "Mystery Movie Night";
+  var f = filmsFor(n.set)[n.day - 1];
+  if(!f) return "";
+  return f.title + " (" + f.year + ")";
+}
+function msUntilMidnight(now){
+  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+  return target - now;
+}
+function intermissionCountdownText(now){
+  var s = Math.max(0, Math.floor(msUntilMidnight(now) / 1000));
+  var h = Math.floor(s / 3600); s -= h * 3600;
+  var m = Math.floor(s / 60); s -= m * 60;
+  function pad(x){ return (x < 10 ? "0" : "") + x; }
+  return pad(h) + ":" + pad(m) + ":" + pad(s);
+}
+function intermissionHtml(set, day, pid, isToday){
+  if(!isToday) return "";
+  if(!diarySetFor(set, pid)[day]) return "";
+  var label = nextNightLabel(set, day);
+  var body;
+  if(!label) body = "<p>The next month's list lands soon. That is a wrap for tonight.</p>";
+  else body = '<p>Next showing: <b>' + esc(label) + '</b> starts in <span class="intermission-count" id="intermissionCountdown">' + intermissionCountdownText(new Date()) + '</span></p>';
+  return '<div class="intermission-card" id="intermissionCard"><h3>INTERMISSION</h3><p>Let' + "'" + 's all go to the lobby.</p>' + body + '</div>';
+}
+function startIntermissionTicker(){
+  stopIntermissionTicker();
+  if(typeof setInterval !== "function") return;
+  intermissionTimer = setInterval(function(){
+    var el = $("intermissionCountdown");
+    if(!el){ stopIntermissionTicker(); return; }
+    el.textContent = intermissionCountdownText(new Date());
+  }, 1000);
+  if(intermissionTimer && intermissionTimer.unref) intermissionTimer.unref();
+}
+function stopIntermissionTicker(){
+  if(intermissionTimer && typeof clearInterval === "function"){ try { clearInterval(intermissionTimer); } catch(e){} }
+  intermissionTimer = null;
+}
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -7048,6 +7185,7 @@ function renderTonight(){
     '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
     '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
+    marqueeBoardHtml(v.set, v.day, mysteryHidden) +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
     '<div class="memphis-zig" aria-hidden="true"></div>' +
     mysteryPosterHtml(v.set, v.day, f, swapped) +
@@ -7067,8 +7205,10 @@ function renderTonight(){
     checkmarksHtml(v.set, v.day) +
     otherThoughtHtml(v.set, v.day, pid) +
     tonightSummaryHtml(v.set, v.day, pid) +
+    intermissionHtml(v.set, v.day, pid, isToday) +
     nowPlayingSectionHtml() +
     petRowHtml(pid, v.set, v.day) +
+    snackWeatherLineHtml(isToday) +
     '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
     '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
     '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
@@ -7105,6 +7245,7 @@ function renderTonight(){
   var newInput = $("commentInput");
   if(newInput && draft) newInput.value = draft;
   hydrateMediaSlots($("tonight"));
+  startIntermissionTicker();
 }
 /* ---------- v2 phase 7: per-movie detail pages ----------
    One view per film, in the same file, not a new page or server route.
@@ -8148,7 +8289,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -8198,6 +8339,10 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-conflict")){ toggleConflict(t.getAttribute("data-conflict") || ""); return; }
   if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }
   if(t.hasAttribute("data-reminder-dismiss")){ hideReminder(); return; }
+  if(t.hasAttribute("data-marquee-edit")){ marqueeEditing = (t.getAttribute("data-marquee-set") || "dec") + "-" + (t.getAttribute("data-marquee-day") || "1"); renderTonight(); return; }
+  if(t.hasAttribute("data-marquee-save")){ var mi = $("marqueeInput"); marqueeSet(t.getAttribute("data-marquee-set") || "dec", Number(t.getAttribute("data-marquee-day") || 1), mi ? mi.value : ""); marqueeEditing = null; renderTonight(); return; }
+  if(t.hasAttribute("data-marquee-clear")){ marqueeSet(t.getAttribute("data-marquee-set") || "dec", Number(t.getAttribute("data-marquee-day") || 1), ""); marqueeEditing = null; renderTonight(); return; }
+  if(t.hasAttribute("data-marquee-cancel")){ marqueeEditing = null; renderTonight(); return; }
   if(t.hasAttribute("data-verdict-vote")){ voteVerdict(t.getAttribute("data-verdict-month") || "dec", t.getAttribute("data-verdict-vote") || ""); return; }
   if(t.hasAttribute("data-verdict-share")){ shareCheckinCard(t.getAttribute("data-verdict-share") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-share-pid") || currentPlayerId(), t.getAttribute("data-verdict-month") || ""); return; }
   if(t.hasAttribute("data-verdict-month")){ verdictMonth = t.getAttribute("data-verdict-month") || "dec"; renderDiaryExtras(); return; }
@@ -8460,6 +8605,7 @@ window.addEventListener("hashchange", function(){
   if(currentScreen === "film") backFromFilm();
 });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
+$("grainBtn").addEventListener("click", function(){ setGrain(!grainOn()); toast(grainOn() ? "Film grain on. Rental tape mode." : "Film grain off."); });
 $("pushBtn").addEventListener("click", pushToggle);
 $("burgerBtn").addEventListener("click", toggleDrawer);
 $("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
@@ -8486,6 +8632,7 @@ if(drawerEl){
 }
 $("noteInput").addEventListener("focus", function(){ var n = $("noteInput"); if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" }); });
 setMuted(muted());
+setGrain(grainOn());
 showMonth("dec");
 showScreen("tonight");
 scheduleReminder();
