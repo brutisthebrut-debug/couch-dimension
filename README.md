@@ -1202,4 +1202,15 @@ The Diary got deeper in five ways: you can edit your stars and note from a diary
 - Watch it again (Enh 29): any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready. For a swapped night that is the film actually watched, the alternate, which is already the hero on that page, and its stream line is the one shown as the stream line, with the page scrolled to it. A hidden Mystery Night never gets the shortcut: it goes to Tonight to be revealed first, like every other hidden film link.
 - No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 40: Film pages, deeper (December 3, 2026)
+
+Film pages got deeper in five ways: tomorrow's film waits at the bottom of every film page, both players' verdicts sit side by side once both have checked in, the check-in sheet shows the other player's note, a guessed still opens full screen, and night notes count down from 140 as you type.
+
+- Up next tomorrow (Enh 17): every film page ends with an Up next tomorrow card for the next night's film, with its date and stream line and a tap to its page. A hidden Mystery Night stays secret there: the card says only Mystery Movie Night, never the title, and offers no tap to a page that does not open. The last night of the year says so plainly instead of inventing a next night.
+- Verdicts side by side (Enh 30): once both players have checked in for a night, the film page shows both verdicts side by side, each with the player's name, stars, and one-liner, read from the diary entries already on file. Before both have checked in it shows nothing, so nobody's half of the night is shown alone.
+- Read their note (Enh 23): the check-in sheet shows the other player's one-liner for that same night once they have checked in, so you can read it while writing yours. Nothing shows before they check in, and never a note from another night.
+- Still reveal (Enh 14): after you guess in Guess the Still, the still opens full screen in the existing lightbox, so you can actually look at the frame. The lightbox has a plain Close button, and the result below the frame keeps a button to open it again.
+- Note counter (Enh 22): night notes show a 140-character counter that counts down as you type in the night-notes field, so the cap never surprises you.
+- No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

@@ -625,6 +625,13 @@ body.film-grain #filmGrain{display:block}
 @keyframes jumpscare-flash{0%{background:#000}30%{background:#e10600}60%{background:#000}100%{background:transparent}}
 .cry-btn.on{background:var(--blue);color:#fff}
 .night-notes{border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#e8f6ff;box-shadow:3px 3px 0 var(--line)}
+/* ---------- v2 phase 40: film pages, deeper ---------- */
+.verdicts-side{margin:12px 0}
+.verdicts-side h3{margin:0 0 8px}
+.verdicts-row{display:flex;gap:12px}
+.verdict-col{flex:1;border:3px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.up-next{margin:16px 0 4px;border:3px solid var(--line);border-radius:14px;padding:12px;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
+.up-next h3{margin:0 0 6px}
 .note-line{font-weight:700}
 /* Month themes: one visual world per month, same loud Memphis language.
    --m-bg tints the months screen, --m-acc is the accent. The hub cards
@@ -910,6 +917,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card for the next night's film, with a tap to its page; a hidden Mystery Night stays secret there, showing only Mystery Movie Night, never the title. Once both players have checked in for a night, the film page shows both verdicts side by side, stars and one-liners, and shows nothing until both are in. The check-in sheet shows the other player's one-liner for that same night once they check in, so you can read it while writing yours. After you guess in Guess the Still, the still opens full screen in the lightbox, with a plain Close button and a button to open it again. Night notes show a 140-character counter that counts down as you type, so the cap never surprises you.</p>
   <p class="muted small"><b>The Diary, deeper:</b> any diary entry of yours has an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same save as the sheet, never a second write path, and you can never edit the other player's entry. Month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings. Diary search covers your note text and one-liners now, not just film titles. Every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, and a hidden Mystery Night shows no genre, because it shows no title either. Any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready; for a swapped night that is the film actually watched, the alternate, and its stream line is the one shown.</p>
   <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top of the check-in sheet, so rating takes one tap and no scroll, and the film's poster sits small at the top of the sheet, so you never rate the wrong night. Before you swap, a preview card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file; no alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking one, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight, with the alternate's name and stream line, not buried in a toast. Once you have rated a night, a row right under the stars lets you attach a photo to that check-in, so a late photo still lands on the right night through the same photo capture as before.</p>
   <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight itself, where it would point at the screen you are already on. It rides above the tab bar, so it never covers the tabs. The coming attractions reel has a Tonight only shortcut that jumps straight to tonight's trailer, and it only shows when tonight has a real official trailer. The trailer button on Tonight plays the trailer in a small inline player right there, through the same tap-to-play facade as the film page, so nothing auto-plays and a night with no trailer shows no player at all. Months pins a tonight at a glance card at the top with tonight's film, stream line, and both players' check-in state. The month landing shows a nights left card with how many nights are left and the next unwatched night, skipping hidden Mystery Nights, which it never names.</p>
@@ -1038,9 +1046,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Film pages, deeper: the film page shows tomorrow's film at the bottom with a tap to its page, both players' verdicts side by side once both have checked in, the other player's note in the check-in sheet once they check in, the still full screen after you guess, and a 140-character counter on night notes.</li>
     <li>The Diary, deeper: edit your stars and note right from a diary entry, tap a month name to jump to that month's entries, search finds words from your notes too, every entry shows its genre tag, and any entry has a watch it again shortcut to the film's page with the stream line ready.</li>
     <li>The check-in sheet, better: the five stars are big at the top so rating takes one tap, the film's poster sits at the top so you never rate the wrong night, swapping shows a preview card first, a swapped night says so plainly on Tonight, and you can attach a photo after you rate.</li>
-    <li>Tonight, one tap away: a Tonight button follows you on every screen, the reel jumps straight to tonight's trailer, the trailer plays right on Tonight, Months pins tonight at a glance, and the month landing counts the nights left.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1076,6 +1084,7 @@ body.film-grain #filmGrain{display:block}
     <p class="muted" id="checkinFilm"></p>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
+    <p class="muted small" id="otherNoteLine" hidden></p>
     <p class="muted small" id="draftNote" hidden></p>
     <button type="button" class="btn ghost small hidden" id="clearDraftBtn">Clear draft</button>
     <p class="muted small"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
@@ -4812,12 +4821,22 @@ function guessHtml(r){
   });
   return html + '</div>';
 }
+function revealGuessStill(){
+  if(!guessRound || !guessRound.still) return false;
+  openLightbox(guessRound.still, guessRound.title + " (" + guessRound.year + ")");
+  return true;
+}
 function guessPick(title){
   if(!guessRound) return null;
   var right = title === guessRound.title;
   guessResult = { title: title, right: right };
   if(right){ emojiBurst(filmEmojis(guessRound.set, guessRound.day, false)); sfx("sparkle"); }
   renderGuess();
+  /* Phase 40, Enh 14: after you guess, the still opens full
+     screen in the existing lightbox, so you can actually look at
+     the frame. The lightbox has a plain Close button, and the
+     result below still shows the answer with the same frame. */
+  revealGuessStill();
   return right;
 }
 function renderGuess(){
@@ -4835,7 +4854,7 @@ function renderGuess(){
       (guessResult.right
         ? '<p><b>You got it.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Sharp eye.</p>'
         : '<p><b>Close.</b> That frame is ' + esc(r.title) + ' (' + r.year + '). Good guess though.</p>') +
-      '<div class="actions"><button type="button" class="btn" data-guess-again>Another round</button><button type="button" class="btn ghost small" data-film="' + r.set + '-' + r.day + '">Film page</button></div>';
+      '<div class="actions"><button type="button" class="btn" data-guess-again>Another round</button><button type="button" class="btn ghost small" data-guess-still-reveal>See the frame full screen</button><button type="button" class="btn ghost small" data-film="' + r.set + '-' + r.day + '">Film page</button></div>';
     return;
   }
   box.innerHTML = guessHtml(guessRound);
@@ -6625,8 +6644,22 @@ function nightNotesHtml(set, day){
   } else {
     html += '<p class="muted small">No note yet. One shared line for this film, either of you can write it.</p>';
   }
-  html += '<div class="flex"><input type="text" id="nightNoteInput" maxlength="140" placeholder="One line for this film (140 characters max)"><button class="btn small" data-note-save>Save note</button></div></div>';
+  html += '<div class="flex"><input type="text" id="nightNoteInput" maxlength="140" placeholder="One line for this film (140 characters max)"><button class="btn small" data-note-save>Save note</button></div><p class="muted small" id="nightNoteCount">140 characters left</p></div>';
   return html;
+}
+function updateNightNoteCount(){
+  var input = $("nightNoteInput");
+  var c = $("nightNoteCount");
+  if(!c) return;
+  var len = input ? (input.value || "").length : 0;
+  var left = 140 - len;
+  if(left < 0) left = 0;
+  c.textContent = left + " characters left";
+}
+function wireNightNoteCounter(){
+  var input = $("nightNoteInput");
+  if(input && input.addEventListener) input.addEventListener("input", updateNightNoteCount);
+  updateNightNoteCount();
 }
 function renderNightNotes(){
   var box = $("filmNotes");
@@ -6637,6 +6670,7 @@ function renderNightNotes(){
   box.innerHTML = nightNotesHtml(filmSet || "dec", filmDay || 1);
   var input2 = $("nightNoteInput");
   if(input2 && draft) input2.value = draft;
+  wireNightNoteCounter();
 }
 
 
@@ -7823,6 +7857,35 @@ function filmToyEffect(key, set, day){
   if(key === "cheeky"){ emojiStorm("🎭👁️", 8); toast("Grown-ups only. Very much a grown-ups night."); return; }
   emojiBurst(filmEmojis(set, day, false));
 }
+/* ---------- v2 phase 40: film pages, deeper ----------
+   Enh 17 up next tomorrow: the film page ends with a card for the
+   next night's film, with a tap to its page. A hidden Mystery Night
+   stays secret: the card says only Mystery Movie Night, never the
+   title, and offers no tap to a page that does not open. The last
+   night of the year says so plainly instead of inventing a next
+   night. Enh 30 verdicts side by side: once both players have
+   checked in for the night, the film page shows their stars and
+   one-liners side by side. Before both have checked in it shows
+   nothing, so nobody's half of the night is shown alone. */
+function upNextHtml(set, day){
+  var n = nextNight(set, day);
+  if(!n) return '<div class="up-next"><h3>Up next tomorrow</h3><p class="muted small">That is the last night of the year. The next list lands soon.</p></div>';
+  if(mysteryHiddenFor(n.set, n.day)) return '<div class="up-next"><h3>Up next tomorrow</h3><p><b>Mystery Movie Night</b></p><p class="muted small">' + esc(monthShort(n.set)) + n.day + '. The film stays secret until tomorrow.</p></div>';
+  var f = filmsFor(n.set)[n.day-1];
+  if(!f) return "";
+  return '<div class="up-next"><h3>Up next tomorrow</h3><p><b>' + esc(f.title) + ' (' + f.year + ')</b></p><p class="muted small">' + esc(monthShort(n.set)) + n.day + (f.stream ? ' &middot; Stream: ' + esc(f.stream) : '') + '</p><div class="actions"><button type="button" class="btn" data-film="' + n.set + '-' + n.day + '">See tomorrow\'s film</button></div></div>';
+}
+function verdictsSideBySideHtml(set, day){
+  var ps = allPlayers();
+  if(ps.length < 2) return "";
+  var cols = [];
+  for(var i = 0; i < ps.length; i++){
+    var e = diarySetFor(set, ps[i].id)[day];
+    if(!e) return "";
+    cols.push('<div class="verdict-col"><p><b>' + esc(ps[i].name) + '</b></p><p>' + starsText(e.stars || 0) + '</p>' + (e.note ? '<p>&ldquo;' + esc(e.note) + '&rdquo;</p>' : '<p class="muted small">No one-liner yet.</p>') + '</div>');
+  }
+  return '<div class="verdicts-side"><h3>Both verdicts</h3><div class="verdicts-row">' + cols.join("") + '</div></div>';
+}
 function renderFilm(set, day){
   var f = filmsFor(set)[day-1];
   if(!f) return;
@@ -7875,7 +7938,9 @@ function renderFilm(set, day){
     '<button class="btn ghost small" data-share-night="' + set + '" data-day="' + day + '">Share this night</button>' +
     (entry ? '<button class="btn ghost small" data-share-card="' + set + '" data-day="' + day + '">Share card</button>' : '') + '</div>' +
     checkmarksHtml(set, day) +
-    '<div id="filmReactions">' + nightReactionsHtml(set, day) + '</div>';
+    verdictsSideBySideHtml(set, day) +
+    '<div id="filmReactions">' + nightReactionsHtml(set, day) + '</div>' +
+    upNextHtml(set, day);
   var noteDraft = "";
   var oldNoteInput = $("nightNoteInput");
   if(oldNoteInput) noteDraft = oldNoteInput.value;
@@ -7883,6 +7948,7 @@ function renderFilm(set, day){
   if(watchAgain39){ var waEl39 = $("watchAgainStream"); if(waEl39 && waEl39.scrollIntoView){ try { waEl39.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
   var newNoteInput = $("nightNoteInput");
   if(newNoteInput && noteDraft) newNoteInput.value = noteDraft;
+  wireNightNoteCounter();
   hydrateMediaSlots($("filmView"));
   if(trailerAuto && trailerAuto.set === set && trailerAuto.day === day){ trailerAuto = null; playTrailer(set, day); }
 }
@@ -8716,6 +8782,17 @@ function openCheckin(set, day, mediaFocus){
   checkinStars = entry ? (entry.stars || 0) : 0;
   renderStars();
   $("noteInput").value = entry ? (entry.note || "") : "";
+  /* Phase 40, Enh 23: read their note. The sheet shows the other
+     player's one-liner for this same night once they have checked
+     in, so you can read it while writing yours. Nothing shows
+     before they check in, and never a note from another night. */
+  var other40 = otherPlayerFor(pid);
+  var otherEntry40 = other40 ? diarySetFor(set, other40.id)[day] : null;
+  var onl40 = $("otherNoteLine");
+  if(onl40){
+    if(otherEntry40 && otherEntry40.note){ onl40.hidden = false; onl40.textContent = (other40 ? other40.name : "The other player") + " wrote: \u201c" + otherEntry40.note + "\u201d"; }
+    else { onl40.hidden = true; onl40.textContent = ""; }
+  }
   $("rewatchInput").checked = !!(entry && entry.rewatch);
   var draft45 = loadSheetDraft(set, day, pid);
   if(!entry && draft45){
@@ -9169,7 +9246,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -9285,6 +9362,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-guess-start")){ guessNewRound(); renderGuess(); return; }
   if(t.hasAttribute("data-guess-again")){ guessNewRound(); renderGuess(); return; }
   if(t.hasAttribute("data-guess-pick")){ guessPick(t.getAttribute("data-guess-pick") || ""); return; }
+  if(t.hasAttribute("data-guess-still-reveal")){ revealGuessStill(); return; }
   if(t.hasAttribute("data-channel-surf")){ channelSurf(); return; }
   if(t.hasAttribute("data-mood")){ setMonthsMood(t.getAttribute("data-mood") || ""); return; }
   if(t.hasAttribute("data-rewind-go")){ rewindGo(t.getAttribute("data-rewind-go") || "Hub"); return; }
