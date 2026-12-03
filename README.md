@@ -1124,4 +1124,15 @@ The film-page overlap bug from Phase 31 is what started round 2, so the first ro
 - Label audit (Eff 12): any button whose visible text is empty or emoji-only must carry a non-empty aria-label. No violations today; the one runtime-filled button, the ambience button, gets its text label from renderAmbienceBtn.
 - No new storage keys, no new Firebase writes, no film data changes in this phase.
 
+## Phase 33: Tonight loads fast and offline (December 3, 2026)
+
+Tonight is the screen that has to work on a bad night, so this phase makes it fast and offline-proof, with a first-load budget that fails the build if it ever slips.
+
+- First-load budget (Eff 2): Tonight must render in under 2 seconds, measured in the harness as the assembled file size at a stated 3 Mbps slow-connection reference plus the measured Tonight render time in the harness environment, and the build fails if it does not. Stated plainly: that is a harness-environment proxy, not a device measurement, and on a 1.6 Mbps Slow 4G link the same file would take about 2.5 seconds to transfer alone, so the budget is defined at the 3 Mbps reference.
+- Blur-up posters (Eff 3): Tonight's front poster and the film page hero show the same poster at 20 pixels wide from the same Wikimedia host as a soft preview while the full poster loads, so the layout never jumps. Every other poster stays a single request, and the box was already reserved by the width and height attributes plus aspect-ratio.
+- Tonight works offline (Eff 4): the page registers the same service worker file separately from the VAPID-gated push registration and posts tonight's poster and still to it; the worker caches them offline-first under a cache named for tonight's date. The worker only serves the cache while its date is still today in America/Chicago and deletes older tonight caches on activate, so yesterday's film can never show after midnight. A hidden Mystery Night is never cached, because its poster URL would name the film.
+- Fonts without shift (Eff 20): no webfont is fetched, which would cost the first-load budget on a slow connection. The display face resolves from fonts already on the device through local() with font-display: swap, and the titles carry font-size-adjust matched to that face, so the fallback occupies the same box while the face swaps in.
+- Size warning (Eff 14): the build script warns when the assembled file crosses 550KB. The file is under the line today.
+- No new storage keys, no new Firebase writes, no film data changes in this phase. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

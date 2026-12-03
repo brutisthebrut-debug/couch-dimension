@@ -28,6 +28,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 a{color:var(--purple)}
 .wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
+/* ---------- v2 phase 33: fonts without shift (Eff 20) ----------
+   No webfont is fetched: that would cost the first-load budget on a
+   slow connection. The display face resolves from fonts already on
+   the device through local() with font-display: swap, and the titles
+   carry font-size-adjust matched to that face (Arial's aspect value,
+   0.52), so the system fallback occupies the same box while the face
+   swaps in and the title never shifts. */
+@font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:swap}
+h1,.hero-title{font-family:"Couch Display","Arial Black",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:.52}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
 h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
 .sub{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
@@ -112,6 +121,7 @@ footer li{margin:4px 0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
+/* .poster-blurup (Phase 33, Eff 3): the same img, with a 20px Wikimedia thumb of the same poster as its inline background, stretched to fill, which reads as a soft blur while the full poster loads. No extra rule: the inline style does the work, and the box is already reserved by width, height, and aspect-ratio. */
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
 .hero .poster-wrap{flex:0 0 260px;max-width:40%}
@@ -911,7 +921,7 @@ body.film-grain #filmGrain{display:block}
   <h3>Sound and motion</h3>
   <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
   <h3>Fast and thumb-friendly</h3>
-  <p>Only tonight's poster loads eagerly; every other poster and still waits until you scroll to it, so the page opens fast on a slow connection. Lite mode in the menu turns off emoji storms and sounds. When you are offline, a banner at the top says so plainly, and the menu shows how many check-ins are still waiting to sync. Posters and stills carry their size now, so the space they need is reserved before they load. On a small phone the layout tightens up at 360 pixels wide, every control is at least 44 pixels tall to tap, the check-in note field stays visible when the keyboard opens, and the notch and home indicator have room on every screen. The Year view dots are the one exception to the 44 pixel rule: 365 dots cannot be that big on a phone, so they are 28 pixels, and the zoomed month view you actually navigate with uses full-size night cards.</p>
+  <p>Only tonight's poster loads eagerly; every other poster and still waits until you scroll to it, so the page opens fast on a slow connection. Lite mode in the menu turns off emoji storms and sounds. When you are offline, a banner at the top says so plainly, and the menu shows how many check-ins are still waiting to sync. Posters and stills carry their size now, so the space they need is reserved before they load. On a small phone the layout tightens up at 360 pixels wide, every control is at least 44 pixels tall to tap, the check-in note field stays visible when the keyboard opens, and the notch and home indicator have room on every screen. The Year view dots are the one exception to the 44 pixel rule: 365 dots cannot be that big on a phone, so they are 28 pixels, and the zoomed month view you actually navigate with uses full-size night cards. Tonight's poster and still are cached on this device for tonight only, so a flaky connection still shows the film. Posters show a soft preview of themselves while the full image loads, so the layout never jumps. The big titles use a display face that swaps in over a size-matched fallback, so the title never shifts when the font arrives.</p>
   <h3>Posters</h3>
   <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
   <h3>Recording</h3>
@@ -2402,9 +2412,41 @@ function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"
 function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return iso; } }
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
-function posterHtml(title, year, eager){
+/* ---------- v2 phase 33: blur-up posters (Eff 3) ----------
+   The placeholder is the same poster at 20 pixels wide from the
+   same Wikimedia host, set as the img's inline background and
+   stretched to fill, which reads as a soft blur while the full
+   poster loads. The box is already reserved by the width and height
+   attributes plus aspect-ratio, so nothing moves. Only Tonight's
+   front poster and the film page hero ask for one (blurUp true):
+   every other poster stays a single request. A poster with no
+   derivable thumb, or no poster at all, renders exactly as before.
+   No new host: the thumb lives on upload.wikimedia.org or
+   thumb.wikimedia.org, both already allowlisted. */
+function thumbUrlFor(url){
+  if(!url) return null;
+  var m = url.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(?:en|commons)\/)(.*)$/);
+  if(!m) return null;
+  var rest = m[2];
+  var file = rest.split("/").pop();
+  if(!file) return null;
+  if(rest.indexOf("thumb/") === 0) return url.replace(/\/[^\/]*$/, "/20px-" + file.replace(/^\d+px-/, ""));
+  return m[1] + "thumb/" + rest + "/20px-" + file;
+}
+function posterHtml(title, year, eager, blurUp){
   var url = posterFor(title, year);
-  if(url) return '<img class="poster" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + '>';
+  if(url){
+    var cls = "poster";
+    var extra = "";
+    if(blurUp){
+      var thumb = thumbUrlFor(url);
+      if(thumb){
+        cls = "poster poster-blurup";
+        extra = ' style="background-image:url(\'' + esc(thumb) + '\');background-size:cover;background-position:center"';
+      }
+    }
+    return '<img class="' + cls + '" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + extra + '>';
+  }
   return '<div class="poster-fallback">' + esc(title) + '</div>';
 }
 
@@ -2735,7 +2777,7 @@ function mysteryPosterHtml(set, day, f, swapped){
   }
   return '<div class="flip' + (swapped ? ' flipped' : '') + '" data-flip-card>' +
     '<div class="flip-inner">' +
-    '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
+    '<div class="flip-face flip-front">' + posterHtml(f.title, f.year, true, true) + '<p class="flip-cap">' + esc(f.title) + ' (' + f.year + ')</p></div>' +
     '<div class="flip-face flip-back">' + posterHtml(f.alt.title, f.alt.year, false) + '<p class="flip-cap">' + esc(f.alt.title) + ' (' + f.alt.year + ')</p></div>' +
     '</div></div>' +
     (swapped && (f.alt.stream || f.alt.jw) ? '<p class="flip-cap muted small flip-alt-stream">' + (f.alt.stream ? 'Stream: ' + esc(f.alt.stream) + (f.alt.jw ? ' ' : '') : '') + (f.alt.jw ? '<a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Check JustWatch</a>' : '') + '</p>' : '') +
@@ -3364,6 +3406,61 @@ function pushInit(){
         });
       }
     }).catch(function(){});
+  } catch(e){}
+}
+/* ---------- v2 phase 33: tonight works offline (Eff 4) ----------
+   The push worker is registered only after the VAPID key is set, so
+   offline caching gets its own registration of the same file here,
+   which is idempotent: a second register call returns the same
+   registration. At boot the page posts tonight's poster and still
+   to the worker, which caches them offline-first under a cache
+   named for tonight's date. A hidden Mystery Night is never posted:
+   its poster URL would name the film. renderTonight re-posts if the
+   date rolled over while the page was open. The worker itself
+   refuses to serve the cache after midnight, so a stale film can
+   never show. No Firebase is touched: this is the page talking to
+   its own service worker, and no new storage key is added. */
+var offlineCacheReg = null;
+var lastTonightCachePost = "";
+function tonightCacheDate(d){
+  try { return (d || new Date()).toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
+  catch(e){ var x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
+}
+function tonightCacheUrls(set, day){
+  var t = (set && day) ? { set: set, day: day } : tonightSet();
+  if(isMysteryNight(t.set, t.day) && !mysteryRevealed(t.set, t.day)) return [];
+  var f = filmsFor(t.set)[t.day - 1];
+  if(!f) return [];
+  var urls = [];
+  var p = posterFor(f.title, f.year);
+  if(p) urls.push(p);
+  if(f.still) urls.push(f.still);
+  return urls;
+}
+function postTonightCache(reg){
+  try {
+    var target = (reg && (reg.active || reg.waiting || reg.installing)) ||
+      (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller);
+    if(!target || typeof target.postMessage !== "function") return false;
+    var date = tonightCacheDate();
+    target.postMessage({ type: "CD_CACHE_TONIGHT", date: date, urls: tonightCacheUrls() });
+    lastTonightCachePost = date;
+    return true;
+  } catch(e){ return false; }
+}
+function offlineCacheInit(){
+  try {
+    if(typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("firebase-messaging-sw.js").then(function(reg){
+      offlineCacheReg = reg;
+      postTonightCache(reg);
+    }).catch(function(){});
+  } catch(e){}
+}
+function offlineCacheRefresh(){
+  try {
+    if(tonightCacheDate() === lastTonightCachePost) return;
+    if(offlineCacheReg) postTonightCache(offlineCacheReg);
   } catch(e){}
 }
 function pushToggle(){
@@ -5343,6 +5440,7 @@ function syncInit(){
     syncSetStatus("Live sync is off right now. Check-ins save on this device and sync when you are back online.");
   }
   pushInit();
+  offlineCacheInit();
 }
 
 /* ---------- media upload: Firebase Storage ----------
@@ -7251,6 +7349,7 @@ function keepNoteVisible(){
   if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
 }
 function renderTonight(){
+  offlineCacheRefresh();
   var v = viewNight();
   var pid = currentPlayerId();
   var n = new Date();
@@ -7407,7 +7506,7 @@ function renderFilm(set, day){
   var label = (monthShort(set)) + day;
   var html = '<button type="button" class="btn ghost small" data-film-back>&#9664; Back</button>' +
     '<p class="day" style="margin-top:10px">' + label + ' &middot; ' + esc(f.genre) + '</p>' +
-    '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, false) + '</button></div>' +
+    '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, false, true) + '</button></div>' +
     filmStillHtml(f) +
     '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
     '<p class="film-emoji" aria-hidden="true">' + esc(f.emoji || "") + '</p>' +
