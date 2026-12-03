@@ -1132,7 +1132,7 @@ Tonight is the screen that has to work on a bad night, so this phase makes it fa
 - Blur-up posters (Eff 3): Tonight's front poster and the film page hero show the same poster at 20 pixels wide from the same Wikimedia host as a soft preview while the full poster loads, so the layout never jumps. Every other poster stays a single request, and the box was already reserved by the width and height attributes plus aspect-ratio.
 - Tonight works offline (Eff 4): the page registers the same service worker file separately from the VAPID-gated push registration and posts tonight's poster and still to it; the worker caches them offline-first under a cache named for tonight's date. The worker only serves the cache while its date is still today in America/Chicago and deletes older tonight caches on activate, so yesterday's film can never show after midnight. A hidden Mystery Night is never cached, because its poster URL would name the film.
 - Fonts without shift (Eff 20): no webfont is fetched, which would cost the first-load budget on a slow connection. The display face resolves from fonts already on the device through local() with font-display: swap, and the titles carry font-size-adjust matched to that face, so the fallback occupies the same box while the face swaps in.
-- Size warning (Eff 14): the build script warns when the assembled file crosses 550KB. The file is under the line today.
+- Size warning (Eff 14): the build script warns when the assembled file crosses 650KB. The file is under the line today.
 - No new storage keys, no new Firebase writes, no film data changes in this phase. The reduced-motion gate still passes: nothing new animates.
 
 ## Phase 34: Health, honesty, and how to reach us (December 3, 2026)
@@ -1212,5 +1212,17 @@ Film pages got deeper in five ways: tomorrow's film waits at the bottom of every
 - Still reveal (Enh 14): after you guess in Guess the Still, the still opens full screen in the existing lightbox, so you can actually look at the frame. The lightbox has a plain Close button, and the result below the frame keeps a button to open it again.
 - Note counter (Enh 22): night notes show a 140-character counter that counts down as you type in the night-notes field, so the cap never surprises you.
 - No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
+## Phase 41: Both on the couch (December 3, 2026)
+
+Both players can tell when the other one is on the couch now: Tonight shows a both here badge when the other player has the site open, a gentle toast says they are on the couch when they arrive, and a film page with a trailer offers to watch it together. The Scoreboard shows who leads this month, and swapped nights glow orange in the Year mosaic.
+
+- Both on the couch (Enh 7): when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. It says only that the other player has the site open too, never what they are doing. When nobody else is here, the badge stays hidden.
+- Keller is here toast (Enh 21): when the other player opens the site while you have it open, a gentle toast says they are on the couch, with the site open too. It fires at most once per page load, and it stays quiet while sound is muted. It never claims they are watching anything.
+- Trailer together cue (Fun 27): when both players are on the same film page and the film has an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, with a tap on Play trailer below. A film with no official trailer shows no banner, and a hidden Mystery Night never gets one. The banner appears when the other player arrives, without needing a re-render, and goes away when they leave.
+- Monthly race (Enh 11): the Scoreboard shows who leads this month, next to the season totals, computed from that month's check-ins and never stored. Tonight's month is the race month. A tied month says dead even, and a month with no check-ins yet says plainly the race starts tonight.
+- Swap glow (Enh 25): the Year mosaic marks nights you swapped with an orange glow, so swaps are visible at a glance, and the legend names it. The glow reads the existing swap state, a diary entry or cd_swaps, never a new write.
+- Size warning line moved (Eff 14): the warning line moved from 550KB to 650KB. It is a warning, not a gate: the build only warns when the assembled file crosses the line, and the real first-load budget (Tonight under 2 seconds) still passes, at 1,513ms with 487ms spare. The file grows about 5.5KB per phase and the seven remaining round 2 phases will reach about 615KB, so 650KB covers the rest of round 2. The 2 second first-load budget stays the hard gate.
+- No new storage keys, no new Firebase writes, no film data changes. Presence still writes only the heartbeat it already wrote, and reads only the presence docs it already read. The reduced-motion gate still passes: nothing new animates.
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

@@ -462,6 +462,11 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .ycell.watched{opacity:1;box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
 .ycell.today{outline:3px solid var(--ink);outline-offset:2px}
 .ycell.soon{opacity:.28}
+.ycell.swapped{box-shadow:0 0 0 2px #fff,0 0 14px 3px #ff9f1c}
+.both-here-badge{background:#e6ffe6;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
+.trailer-together{background:#fff7d6;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
+.month-race{background:#eaf4ff;border:3px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.month-race h3{margin:0 0 6px}
 .yhide{display:none}
 .btn.on{background:var(--yellow)}
 .year-filters{margin-top:10px}
@@ -917,6 +922,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Both on the couch:</b> when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. When the other player opens the site, a gentle toast says they are on the couch, once per page load, and never while sound is muted. On a film page with an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, never saying what they are doing or watching. The Scoreboard shows who leads this month, computed from that month's check-ins, next to the season totals. In the Year mosaic, nights you swapped glow orange, so swaps are visible at a glance.</p>
   <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card for the next night's film, with a tap to its page; a hidden Mystery Night stays secret there, showing only Mystery Movie Night, never the title. Once both players have checked in for a night, the film page shows both verdicts side by side, stars and one-liners, and shows nothing until both are in. The check-in sheet shows the other player's one-liner for that same night once they check in, so you can read it while writing yours. After you guess in Guess the Still, the still opens full screen in the lightbox, with a plain Close button and a button to open it again. Night notes show a 140-character counter that counts down as you type, so the cap never surprises you.</p>
   <p class="muted small"><b>The Diary, deeper:</b> any diary entry of yours has an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same save as the sheet, never a second write path, and you can never edit the other player's entry. Month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings. Diary search covers your note text and one-liners now, not just film titles. Every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, and a hidden Mystery Night shows no genre, because it shows no title either. Any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready; for a swapped night that is the film actually watched, the alternate, and its stream line is the one shown.</p>
   <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top of the check-in sheet, so rating takes one tap and no scroll, and the film's poster sits small at the top of the sheet, so you never rate the wrong night. Before you swap, a preview card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file; no alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking one, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight, with the alternate's name and stream line, not buried in a toast. Once you have rated a night, a row right under the stars lets you attach a photo to that check-in, so a late photo still lands on the right night through the same photo capture as before.</p>
@@ -989,7 +995,7 @@ body.film-grain #filmGrain{display:block}
   <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
     <p>Pick a filter and a frame before you shoot and the saved photo or video keeps it. On an older browser the preview shows the effect but the saved file comes out plain, and the sheet says so.</p>
   <h3>Presence</h3>
-  <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list.</p>
+  <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list. When both of you have the site open, Tonight shows a both here badge, and a gentle toast says the other player is on the couch when they arrive. It still never says what anyone is doing.</p>
   <h3>Wrap-up and the Wheel</h3>
   <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide. The Wheel dresses up for the month now, and the Game screen has a Spin for both that picks a night neither of you has watched.</p>
   <h3>Badges, titles, and the Couch</h3>
@@ -1046,9 +1052,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Both on the couch: Tonight shows a both here badge when both players have the site open, a gentle toast says the other player is on the couch when they arrive, a film page with a trailer offers to watch it together, the Scoreboard shows who leads this month, and swapped nights glow orange in the Year mosaic.</li>
     <li>Film pages, deeper: the film page shows tomorrow's film at the bottom with a tap to its page, both players' verdicts side by side once both have checked in, the other player's note in the check-in sheet once they check in, the still full screen after you guess, and a 140-character counter on night notes.</li>
     <li>The Diary, deeper: edit your stars and note right from a diary entry, tap a month name to jump to that month's entries, search finds words from your notes too, every entry shows its genre tag, and any entry has a watch it again shortcut to the film's page with the stream line ready.</li>
-    <li>The check-in sheet, better: the five stars are big at the top so rating takes one tap, the film's poster sits at the top so you never rate the wrong night, swapping shows a preview card first, a swapped night says so plainly on Tonight, and you can attach a photo after you rate.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2774,7 +2780,45 @@ function presenceBeat(){
   } catch(e){}
   presenceLater();
 }
+function othersHere(){
+  return allPlayers().filter(function(p){ return p.id !== currentPlayerId() && !p.imported && presenceIsHere(p.id); });
+}
+var presenceToastDone = {};
+function presenceToastFor(p){
+  if(presenceToastDone[p.id]) return;
+  presenceToastDone[p.id] = true;
+  if(muted()) return;
+  toast(p.name + " is on the couch. They have the site open too.");
+}
+function bothHereInner(){
+  var others = othersHere();
+  if(!others.length) return "";
+  return '<span class="presence-dot"></span> Both here: ' + esc(others.map(function(p){ return p.name; }).join(" and ")) + (others.length > 1 ? " have" : " has") + ' the site open too.';
+}
+function bothHereHtml(){
+  var others = othersHere();
+  return '<p class="both-here-badge" id="bothHereBadge"' + (others.length ? "" : " hidden") + '>' + bothHereInner() + '</p>';
+}
+function trailerTogetherInner(set, day){
+  var others = othersHere();
+  if(!others.length) return "";
+  var f = filmsFor(set)[day-1];
+  if(!f || !f.trailer || mysteryHiddenFor(set, day)) return "";
+  return '<span class="presence-dot"></span> ' + esc(others.map(function(p){ return p.name; }).join(" and ")) + (others.length > 1 ? " have" : " has") + ' the site open too. Want to watch this trailer together? Tap Play trailer below.';
+}
+function trailerTogetherHtml(set, day){
+  var inner = trailerTogetherInner(set, day);
+  return '<div class="trailer-together" id="trailerTogetherBanner"' + (inner ? "" : " hidden") + '>' + inner + '</div>';
+}
+function refreshPresenceViews(){
+  var b = $("bothHereBadge");
+  if(b){ var others = othersHere(); b.innerHTML = bothHereInner(); b.hidden = !others.length; }
+  var tb = $("trailerTogetherBanner");
+  if(tb && filmSet){ var inner = trailerTogetherInner(filmSet, filmDay); tb.innerHTML = inner; tb.hidden = !inner; }
+}
 function syncApplyPresence(docs){
+  var beforeHere = {};
+  allPlayers().forEach(function(p){ if(presenceIsHere(p.id)) beforeHere[p.id] = true; });
   var next = {};
   docs.forEach(function(doc){
     var d = doc.data();
@@ -2783,6 +2827,10 @@ function syncApplyPresence(docs){
   presenceMap = next;
   renderProfiles();
   updatePresenceLine();
+  refreshPresenceViews();
+  othersHere().forEach(function(p){
+    if(!beforeHere[p.id]) presenceToastFor(p);
+  });
 }
 function updatePresenceLine(){
   var el = $("presenceLine");
@@ -3371,8 +3419,38 @@ function renderAwards(){
 }
 
 /* ---------- v2 phase 5: board extras (badges, titles, couch, duels) ---------- */
+function monthRaceFor(set){
+  var counts = {};
+  var total = 0;
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var n = Object.keys(diarySetFor(set, p.id)).length;
+    counts[p.id] = n;
+    total += n;
+  });
+  var ids = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; });
+  var leader = ids.length ? ids[0] : null;
+  var tie = ids.length > 1 && counts[ids[0]] === counts[ids[1]] && counts[ids[0]] > 0;
+  return { set: set, counts: counts, total: total, leader: tie ? null : leader, tie: tie };
+}
+function monthRaceHtml(set){
+  if(!set) set = tonightSet().set;
+  var r = monthRaceFor(set);
+  var label = monthLabel(set);
+  var tally = allPlayers().filter(function(p){ return !p.imported; }).map(function(p){ return p.name + " " + (r.counts[p.id] || 0); }).join(", ");
+  if(!r.total) return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p class="muted small">No check-ins yet this month. The race starts tonight.</p></div>';
+  var line;
+  if(r.tie) line = "Dead even in " + label + ": " + r.counts[Object.keys(r.counts)[0]] + " nights each.";
+  else {
+    var lead = playerById(r.leader);
+    var others = Object.keys(r.counts).filter(function(id){ return id !== r.leader; });
+    var second = others.length ? r.counts[others[0]] : 0;
+    line = (lead ? lead.name : r.leader) + " leads " + label + ", " + r.counts[r.leader] + " nights to " + second + ".";
+  }
+  return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p>' + esc(line) + '</p><p class="muted small">' + esc(tally) + '.</p></div>';
+}
 function boardExtrasHtml(){
-  var html = "";
+  var html = monthRaceHtml();
   allPlayers().forEach(function(p){
     if(p.imported) return;
     var s = playerStats(p.id);
@@ -4624,6 +4702,11 @@ function yearWatched(set, day){
   });
   return hit;
 }
+function anySwapped(set, day){
+  var hit = false;
+  allPlayers().forEach(function(p){ if(!p.imported && swappedFor(set, p.id, day)) hit = true; });
+  return hit;
+}
 function yearToday(){
   var n = new Date();
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return {set:"dec", day:n.getDate()};
@@ -4646,8 +4729,8 @@ function yearViewHtml(){
     hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (monthShort(today.set)) + today.day + (hereTitle ? ', ' + esc(hereTitle) : '') + '.</p>';
   }
   var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + nyeCountdownLine() + '</div></div>' +
-    '<p class="muted small">One dot per night, colored by its month. Glowing dots are watched. The ringed dot is tonight. Dim dots are still ahead, or still to come. Zoom in on a month to see the nights and their titles.</p>' +
-    '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>' +
+    '<p class="muted small">One dot per night, colored by its month. Glowing dots are watched. Swapped nights glow orange. The ringed dot is tonight. Dim dots are still ahead, or still to come. Zoom in on a month to see the nights and their titles.</p>' +
+    '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell swapped legend-dot" aria-hidden="true"></span> Swapped</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>' +
     '<div class="actions year-filters" role="group" aria-label="Filter the year mosaic">' +
     '<button type="button" class="btn small' + (yearFilter === "all" ? " on" : "") + '" data-year-filter="all">All 365</button>' +
     '<button type="button" class="btn small' + (yearFilter === "watched" ? " on" : "") + '" data-year-filter="watched">Watched</button>' +
@@ -4664,6 +4747,7 @@ function yearViewHtml(){
         label = m.label + " " + d + ": " + (f ? f.title : "");
         if(yearWatched(m.id, d)) cls += " watched";
         else cls += " dim";
+        if(anySwapped(m.id, d)){ cls += " swapped"; label += " (swapped)"; }
         if(today && today.set === m.id && today.day === d){ cls += " today pin"; label += " (tonight)"; }
       } else {
         cls += " soon";
@@ -7743,6 +7827,7 @@ function renderTonight(){
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
     swappedNightLabelHtml(v.set, v.day) +
+    bothHereHtml() +
     '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
     '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
@@ -7921,6 +8006,7 @@ function renderFilm(set, day){
     streamExtrasHtml(set, day) +
     nowPlayingFilmLine(set, day, swapped) +
     trailerBoxHtml(f) +
+    trailerTogetherHtml(set, day) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
