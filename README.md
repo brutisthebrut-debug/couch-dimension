@@ -1158,4 +1158,15 @@ The offline queue now says when it is done, errors say plainly what went wrong, 
 - Focus trap (Eff 11): tab order follows the visual order on every screen, no positive tabindex anywhere. The check-in sheet takes focus when it opens, traps Tab while it is open, and returns focus to the element that opened it when it closes.
 - Two new storage keys in this phase, both local only: cd_checkin_draft and cd_lite_auto. No new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 36: Now Playing stays fresh, pushes stay quiet (December 3, 2026)
+
+The daily theater check drops stale showtimes, unchanged days never trigger a push, the build refuses a film list change outside a monthly build, every push is verified live, and the drawer search finds months and screens too.
+
+- Passed showtimes drop off (Eff 16): the Now Playing checker drops a matched showtime once its time has passed in America/Chicago, so a stale showtime never displays. The business-date filter already dropped whole past days; the time filter drops passed times within today. AFS entries carry date ranges only, no times, so they are unaffected. Proven by test-now-playing-p36.py against a fixture.
+- No-op pushes stop (Eff 17): the checker bakes its result into the site data (parts/data.js, the NOW_PLAYING literal) only when the matches changed. The comparison is on the matches list only, never on checkedAt, which changes every run. An unchanged match set leaves parts/data.js untouched, so unchanged days never trigger a push. Proven by the same fixture test: an unchanged match set leaves the file byte-identical with its mtime alone.
+- Data change guard (Eff 24): the build script compares the film data slice against the previous backup (index-pre-v2p35-backup.html) and refuses to push if it changed without --monthly-list-build. NOW_PLAYING sits outside that slice on purpose, so a checker bake never trips the guard.
+- Live verify step (Eff 25): after every push, run python3 build-v2p36.py --verify-live. It fetches the repo file from raw.githubusercontent.com and the live page from GitHub Pages, both fresh, and compares sha256 values against the local pushed files, for index.html and tonight.html. A repo file that differs from the local file fails at once. A live page that differs is retried 6 times, 30 seconds apart, to cover the Pages rebuild lag, then fails loudly rather than passing silently.
+- Drawer search finds screens (Eff 10): the drawer search also matches month names and themes (December, Christmas, Bleak and Weird) and screen names (Diary, Wheel, Scoreboard), not just film titles. A month hit opens that month, the landing view for a month whose list has not landed yet. A screen hit opens that screen. The Wheel lives on The Game screen, so a Wheel hit opens The Game; About opens The Game scrolled to About.
+- No new storage keys, no new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

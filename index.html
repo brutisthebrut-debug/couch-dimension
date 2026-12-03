@@ -678,8 +678,8 @@ body.film-grain #filmGrain{display:block}
   <button class="drawer-row" data-screen="board"><span class="d-ico" aria-hidden="true">♛</span>Scoreboard<span class="drawer-badge" id="dotBoard"></span><span class="d-shape" style="background:var(--yellow)"></span></button>
   <button class="drawer-row" data-screen="game"><span class="d-ico" aria-hidden="true">✦</span>The Game<span class="d-shape" style="background:var(--purple)"></span></button>
   <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
-  <p class="drawer-sec">Find a film</p>
-  <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Type a film title" aria-label="Search films by title" autocomplete="off">
+  <p class="drawer-sec">Find a film, a month, or a screen</p>
+  <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Search films, months, and screens" aria-label="Search films, months, and screens" autocomplete="off">
   <div id="filmSearchResults"></div>
   <p class="drawer-sec">Players</p>
   <div class="versus" id="versus"></div>
@@ -863,6 +863,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, so a stale showtime never shows. It writes the new matches into the site only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
   <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong, in plain words, instead of failing silently. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only, never synced, and offers it back the next time you open that night. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the check-in sheet keeps focus inside it while it is open.</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
   <div class="flex">
@@ -987,9 +988,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Now Playing stays fresh, pushes stay quiet: passed showtimes drop off the list, unchanged days never trigger a push, the build refuses if the film list changed outside a monthly build, and the drawer search finds months and screens too.</li>
     <li>Sync you can trust: the offline queue shows an all caught up tick when it drains, errors say plainly what went wrong, deletes ask first, and the check-in sheet keeps your unfinished note.</li>
     <li>Health, honesty, and how to reach us: a plain tonight page if the app fails to load, one honest health line, a last verified date, and a report a bug button.</li>
-    <li>Tonight loads fast and offline: tonight's poster and still are cached for tonight only, and posters show a soft preview while the full image loads.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -7013,6 +7014,25 @@ function setYearFilter(f){
   yearFilter = (f === "watched" || f === "unwatched" || f === "tonight") ? f : "all";
   renderYearView();
 }
+/* ---------- v2 phase 36: drawer search finds screens (Eff 10) ----------
+   The drawer search used to match film titles only. It now matches
+   month names and themes (December, Christmas, Bleak and Weird) and
+   screen names (Diary, Wheel, Scoreboard), not just film titles.
+   A hit carries a kind: "film" opens the film page, "month" opens
+   that month (the landing view for a month whose list has not
+   landed yet), "screen" opens that screen. The Wheel lives on The
+   Game screen, so a Wheel hit opens The Game; About opens The Game
+   scrolled to About. Film hits keep their exact old shape plus the
+   kind, so the Phase 26 checks still hold. */
+var DRAWER_SCREENS = [
+  { screen: "tonight", label: "Tonight", aliases: ["tonight"] },
+  { screen: "months", label: "Months", aliases: ["months", "month"] },
+  { screen: "diary", label: "Diary", aliases: ["diary"] },
+  { screen: "board", label: "Scoreboard", aliases: ["scoreboard", "board"] },
+  { screen: "game", label: "The Game", aliases: ["game", "the game"] },
+  { screen: "game", label: "Wheel", aliases: ["wheel"] },
+  { screen: "game", label: "About the game", aliases: ["about"], goto: "about" }
+];
 function searchFilms(q){
   q = (q || "").trim().toLowerCase();
   if(!q) return [];
@@ -7020,8 +7040,16 @@ function searchFilms(q){
   ["dec", "jan", "feb"].forEach(function(set){
     filmsFor(set).forEach(function(f){
       var label = mysteryHiddenFor(set, f.day) ? "Mystery Movie Night" : f.title;
-      if(f.title.toLowerCase().indexOf(q) >= 0 || label.toLowerCase().indexOf(q) >= 0) out.push({ set: set, day: f.day, title: label });
+      if(f.title.toLowerCase().indexOf(q) >= 0 || label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
     });
+  });
+  HUB.forEach(function(m){
+    var hay = (m.label + " " + m.theme + " " + m.id).toLowerCase();
+    if(hay.indexOf(q) >= 0) out.push({ kind: "month", set: m.id, title: m.label + ": " + m.theme });
+  });
+  DRAWER_SCREENS.forEach(function(s){
+    var hit = s.aliases.some(function(a){ return a.indexOf(q) >= 0 || q.indexOf(a) >= 0; });
+    if(hit) out.push({ kind: "screen", screen: s.screen, title: s.label, goto: s.goto || null });
   });
   return out;
 }
@@ -7031,8 +7059,11 @@ function renderFilmSearch(){
   var q = inp.value;
   if(!q.trim()){ box.innerHTML = ""; return; }
   var hits = searchFilms(q);
-  if(!hits.length){ box.innerHTML = '<p class="muted small">No film with that name yet.</p>'; return; }
+  if(!hits.length){ box.innerHTML = '<p class="muted small">Nothing with that name yet.</p>'; return; }
   box.innerHTML = hits.map(function(h){
+    if(h.kind === "month") return '<button type="button" class="film-search-result search-month" data-month="' + h.set + '">' + esc(h.title) + '</button>';
+    if(h.kind === "screen" && h.goto === "about") return '<button type="button" class="film-search-result search-screen" data-goto-about>' + esc(h.title) + '</button>';
+    if(h.kind === "screen") return '<button type="button" class="film-search-result search-screen" data-screen="' + h.screen + '">' + esc(h.title) + '</button>';
     return '<button type="button" class="film-search-result" data-film="' + h.set + '-' + h.day + '">' + esc(monthShort(h.set)) + h.day + ': ' + esc(h.title) + '</button>';
   }).join("");
 }
