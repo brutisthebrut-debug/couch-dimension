@@ -399,12 +399,31 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .legend-dot{display:inline-block;width:18px;min-height:18px;aspect-ratio:auto}
 .year-month{margin-top:16px;border:3px solid var(--ink);border-radius:14px;padding:10px;background:var(--m-bg);border-color:var(--m-acc)}
 .year-month h3{margin:0 0 2px}
-.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px;margin-top:8px}
-.ycell{aspect-ratio:1/1;min-height:30px;border:2px solid var(--ink);border-radius:8px;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0}
+.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:6px;margin-top:8px}
+.ycell{aspect-ratio:1/1;min-height:20px;border:2px solid var(--ink);border-radius:50%;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.ycell-dot{display:block;width:8px;height:8px;border-radius:50%;background:#fff}
 .ycell.dim{opacity:.28}
 .ycell.watched{opacity:1;box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
 .ycell.today{outline:3px solid var(--ink);outline-offset:2px}
 .ycell.soon{opacity:.28}
+.yhide{display:none}
+.btn.on{background:var(--yellow)}
+.year-filters{margin-top:10px}
+.film-search-input{width:100%;box-sizing:border-box;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-size:1rem;font-family:inherit;margin:4px 0 8px}
+.film-search-result{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:.95rem;font-weight:700;cursor:pointer;margin:4px 0;font-family:inherit;color:var(--ink)}
+.cal-grid{border-collapse:collapse;width:100%}
+.cal-grid th,.cal-grid td{border:2px solid var(--line);padding:4px;text-align:center;vertical-align:top}
+.cal-grid th{font-size:.8rem}
+.cal-day.today{outline:3px solid var(--ink);outline-offset:-3px}
+.cal-cell{display:block;width:100%;background:none;border:0;padding:2px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.cal-cell b{font-size:.9rem}
+.cal-cell span{display:block;font-size:.75rem;line-height:1.2}
+.cal-thumb img{width:100%;height:auto;display:block;border-radius:6px}
+.cal-thumb .poster-fallback{font-size:.7rem;padding:6px}
+.cal-watched{font-weight:800;color:var(--red)}
+.cal-mystery{font-size:1.4rem;font-weight:900}
+.alt-spotlight{border:3px solid var(--ink);border-radius:14px;padding:12px;margin:12px 0;background:var(--m-bg)}
+.alt-spotlight h3{margin:4px 0}
 
 /* ---------- v2 phase 10: coming attractions reel, guess the still ----------
    The reel sheet is a touch wider than the check-in sheet so the 16:9
@@ -597,6 +616,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <button class="drawer-row" data-screen="board"><span class="d-ico" aria-hidden="true">♛</span>Scoreboard<span class="drawer-badge" id="dotBoard"></span><span class="d-shape" style="background:var(--yellow)"></span></button>
   <button class="drawer-row" data-screen="game"><span class="d-ico" aria-hidden="true">✦</span>The Game<span class="d-shape" style="background:var(--purple)"></span></button>
   <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
+  <p class="drawer-sec">Find a film</p>
+  <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Type a film title" aria-label="Search films by title" autocomplete="off">
+  <div id="filmSearchResults"></div>
   <p class="drawer-sec">Players</p>
   <div class="versus" id="versus"></div>
   <p class="muted small" id="presenceLine"></p>
@@ -646,6 +668,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 <section id="yearSection">
   <h2>The year ahead</h2>
   <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December, January, and February are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
+  <div id="altSpotlightBox"></div>
   <div class="hub-grid" id="yearHub"></div>
   <div class="actions year-toggle-row"><button class="btn" id="yearViewBtn" data-year-toggle>See the whole year</button></div>
   <div id="yearView" class="hidden"></div>
@@ -665,18 +688,21 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 <section id="decemberSection">
   <h2>The 31 nights</h2>
   <p class="muted">Tap a night to check in. Streaming was checked Nov 30, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
+  <div class="actions"><button type="button" class="btn ghost small" data-cal-toggle="dec">Calendar view</button></div>
   <div class="night-picker" id="pickerDec"></div>
   <div class="grid" id="calendarGrid"></div>
 </section>
 <section id="januarySection" class="hidden">
   <h2>January nights: Bleak and Weird</h2>
   <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming was checked Dec 2, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
+  <div class="actions"><button type="button" class="btn ghost small" data-cal-toggle="jan">Calendar view</button></div>
   <div class="night-picker" id="pickerJan"></div>
   <div class="grid" id="januaryGrid"></div>
 </section>
 <section id="februarySection" class="hidden">
   <h2>February nights: Romance</h2>
   <p class="muted">The 28-night February challenge, same as December and January: poster, swap, check in with proof. Streaming will be verified in January 2027 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
+  <div class="actions"><button type="button" class="btn ghost small" data-cal-toggle="feb">Calendar view</button></div>
   <div class="night-picker" id="pickerFeb"></div>
   <div class="grid" id="februaryGrid"></div>
 </section>
@@ -851,7 +877,9 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Coming attractions, Guess the still, and share cards</h3>
   <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, like a cinema pre-show. Tap to start, tap to skip, and it ends back on Tonight. Nights with no official trailer are skipped, never faked. Guess the still lives on the game screen: one frame, four film titles, wrong guesses just show the answer. No score, no shame. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
   <h3>The Year view</h3>
-  <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic grid, colored by each month's theme. Watched nights glow, tonight is ringed, dim squares are still ahead. Tap any live night to jump to its film page; future months show dim squares and say when their list lands.</p>
+  <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic of dots, colored by each month's theme. Watched nights glow, tonight is ringed, dim dots are still ahead. Tap any live night to jump to its film page; future months show dim dots and say when their list lands.</p>
+  <h3>The Months and Year screens get smarter</h3>
+  <p>The Year view is dots now, not squares with numbers, and it zooms in the same as before. Filter the mosaic by watched, unwatched, or tonight, and a countdown to New Year's Eve sits at the top of the Year view, ticking down to midnight on December 31. The drawer has a film search: type a title and jump straight to its film page, with the Mystery Movie Night on the 13th staying secret until you reveal it. Each month has a calendar view with poster thumbnails, and you can flip back to the night list whenever you like. When tonight's main film is a big one, its alternate gets a spotlight on the Months screen. A big film is the month's anchor, a film rated 8.0 or higher on IMDb, or one with an official trailer.</p>
   <h3>The zoom, the pin, the shelf, and couch sounds</h3>
   <p>Zoom in on any month in the Year view to see its nights bigger, then tap a night to jump to its film page, then zoom back out to the whole year. A pin marks where you are tonight. The catch-up shelf at the bottom of the Year view lists nights that slipped by, with no judgment, and one tap jumps to a night so you can check in late. Couch sounds play a little ambience for the month you are looking at, fireplace crackle for December, bleak rain for January, crickets for July, and a playful sound for every other month, all made with the same synthesized audio as the other sounds, no files. The toggle sits next to the month toy button and it respects the global mute.</p>
   <h3>Month landing views, brighter colors, readable text</h3>
@@ -4222,9 +4250,15 @@ function yearViewHtml(){
     var hereTitle = mysteryHiddenFor(today.set, today.day) ? "Mystery Movie Night" : (tf ? tf.title : "");
     hereLine = '<p class="muted small" style="margin:0">📍 You are here: ' + (monthShort(today.set)) + today.day + (hereTitle ? ', ' + esc(hereTitle) : '') + '.</p>';
   }
-  var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + '</div></div>' +
-    '<p class="muted small">One square per night, colored by its month. Glowing squares are watched. The ringed square is tonight. Dim squares are still ahead, or still to come.</p>' +
-    '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>';
+  var html = '<div class="year-head">' + progressRingHtml() + '<div><p style="margin:0"><b>Day ' + gameDayNumber(new Date()) + ' of 365</b></p><p class="muted small" style="margin:0">' + watched + ' of 365 nights watched by someone on this couch.</p>' + hereLine + nyeCountdownLine() + '</div></div>' +
+    '<p class="muted small">One dot per night, colored by its month. Glowing dots are watched. The ringed dot is tonight. Dim dots are still ahead, or still to come. Zoom in on a month to see the nights and their titles.</p>' +
+    '<div class="year-legend" aria-label="Year view legend"><span class="legend-item"><span class="ycell watched legend-dot" aria-hidden="true"></span> Watched</span> <span class="legend-item"><span class="ycell today legend-dot" aria-hidden="true"></span> Tonight</span> <span class="legend-item"><span class="ycell dim legend-dot" aria-hidden="true"></span> Still ahead</span></div>' +
+    '<div class="actions year-filters" role="group" aria-label="Filter the year mosaic">' +
+    '<button type="button" class="btn small' + (yearFilter === "all" ? " on" : "") + '" data-year-filter="all">All 365</button>' +
+    '<button type="button" class="btn small' + (yearFilter === "watched" ? " on" : "") + '" data-year-filter="watched">Watched</button>' +
+    '<button type="button" class="btn small' + (yearFilter === "unwatched" ? " on" : "") + '" data-year-filter="unwatched">Unwatched</button>' +
+    '<button type="button" class="btn small' + (yearFilter === "tonight" ? " on" : "") + '" data-year-filter="tonight">Tonight</button></div>';
+  var yearFilterCount = 0;
   HUB.forEach(function(m){
     var cells = "";
     for(var d = 1; d <= m.days; d++){
@@ -4240,10 +4274,16 @@ function yearViewHtml(){
         cls += " soon";
         label = m.label + " " + d + ": lands in " + m.lands;
       }
-      cells += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(label) + '">' + d + '</button>';
+      var yshow = true;
+      if(yearFilter === "watched") yshow = m.live && yearWatched(m.id, d);
+      else if(yearFilter === "unwatched") yshow = m.live && !yearWatched(m.id, d);
+      else if(yearFilter === "tonight") yshow = !!(today && today.set === m.id && today.day === d);
+      if(!yshow){ cls += " yhide"; } else { yearFilterCount++; }
+      cells += '<button type="button" class="' + cls + '" data-year-cell="' + m.id + '-' + d + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"><span class="ycell-dot" aria-hidden="true"></span></button>';
     }
     html += '<div class="year-month theme-' + m.id + '"><div class="year-month-head"><h3>' + esc(m.label) + '</h3><button type="button" class="btn ghost small" data-year-zoom="' + m.id + '">Zoom in</button></div><p class="muted small" style="margin:0">' + esc(m.theme) + (m.live ? '' : ' &middot; daily list lands in ' + esc(m.lands)) + '</p><div class="year-cells">' + cells + '</div></div>';
   });
+  if(yearFilter !== "all") html += '<p class="muted small" style="margin:6px 0 0">' + yearFilterCount + ' night' + (yearFilterCount === 1 ? "" : "s") + ' match.</p>';
   return html + catchUpHtml();
 }
 function renderYearView(){
@@ -4257,7 +4297,7 @@ function toggleYearView(){
   if(!hub || !view) return;
   yearViewOpen = !yearViewOpen;
   if(yearViewOpen) yearZoomMonth = null;
-  if(yearViewOpen){ renderYearView(); }
+  if(yearViewOpen){ renderYearView(); startNyeTicker(); } else { stopNyeTicker(); }
   hub.classList.toggle("hidden", yearViewOpen);
   view.classList.toggle("hidden", !yearViewOpen);
   if(btn) btn.textContent = yearViewOpen ? "Back to the months" : "See the whole year";
@@ -6613,6 +6653,149 @@ function renderDiaryExtras(){
 // ---------------- end Phase 25 ----------------
 
 
+// ---------------------------------------------------------------- Phase 26: Months and Year get smarter.
+// Fun 19 New Year countdown, Enh 18 drawer film search, Enh 19 year
+// mosaic filters, Enh 26 calendar grid view, Enh 30 alternate of the
+// day, Eff 3 the year mosaic renders dots, not posters. No new storage
+// keys, no new Firebase writes, no film data changes.
+var yearFilter = "all";
+var calGridOn = false;
+var nyeTimer = null;
+function nyeTarget(){ return new Date(2026, 11, 31, 23, 59, 59); }
+function nyeCountdownText(now){
+  var t = nyeTarget();
+  var diff = t - now;
+  if(diff <= 0){
+    if(now.getFullYear() === 2027 && now.getMonth() === 0) return "Happy New Year! The year is underway.";
+    return "";
+  }
+  var s = Math.floor(diff / 1000);
+  var days = Math.floor(s / 86400); s -= days * 86400;
+  var hrs = Math.floor(s / 3600); s -= hrs * 3600;
+  var mins = Math.floor(s / 60); s -= mins * 60;
+  var out = "New Year's Eve in " + days + (days === 1 ? " day" : " days") + ", " + hrs + (hrs === 1 ? " hour" : " hours") + ", " + mins + (mins === 1 ? " minute" : " minutes");
+  if(days === 0) out += ", " + s + (s === 1 ? " second" : " seconds");
+  return out;
+}
+function nyeCountdownLine(){
+  var txt = nyeCountdownText(new Date());
+  if(!txt) return "";
+  return '<p class="muted small" id="nyeCountdown" style="margin:0">' + esc(txt) + '</p>';
+}
+function startNyeTicker(){
+  stopNyeTicker();
+  if(typeof setInterval !== "function") return;
+  nyeTimer = setInterval(function(){
+    var el = $("nyeCountdown");
+    if(!el){ stopNyeTicker(); return; }
+    el.textContent = nyeCountdownText(new Date());
+  }, 1000);
+}
+function stopNyeTicker(){
+  if(nyeTimer && typeof clearInterval === "function"){ try { clearInterval(nyeTimer); } catch(e){} }
+  nyeTimer = null;
+}
+function setYearFilter(f){
+  yearFilter = (f === "watched" || f === "unwatched" || f === "tonight") ? f : "all";
+  renderYearView();
+}
+function searchFilms(q){
+  q = (q || "").trim().toLowerCase();
+  if(!q) return [];
+  var out = [];
+  ["dec", "jan", "feb"].forEach(function(set){
+    filmsFor(set).forEach(function(f){
+      var label = mysteryHiddenFor(set, f.day) ? "Mystery Movie Night" : f.title;
+      if(f.title.toLowerCase().indexOf(q) >= 0 || label.toLowerCase().indexOf(q) >= 0) out.push({ set: set, day: f.day, title: label });
+    });
+  });
+  return out;
+}
+function renderFilmSearch(){
+  var inp = $("filmSearchInput"), box = $("filmSearchResults");
+  if(!inp || !box) return;
+  var q = inp.value;
+  if(!q.trim()){ box.innerHTML = ""; return; }
+  var hits = searchFilms(q);
+  if(!hits.length){ box.innerHTML = '<p class="muted small">No film with that name yet.</p>'; return; }
+  box.innerHTML = hits.map(function(h){
+    return '<button type="button" class="film-search-result" data-film="' + h.set + '-' + h.day + '">' + esc(monthShort(h.set)) + h.day + ': ' + esc(h.title) + '</button>';
+  }).join("");
+}
+function swappedFor(set, pid, day){
+  if(set === "jan") return isJanSwapped(pid, day);
+  if(set === "feb") return isFebSwapped(pid, day);
+  return isSwapped(pid, day);
+}
+function calGridHtml(set){
+  var m = monthById(set);
+  var films = filmsFor(set);
+  var first = new Date(monthYear(set), monthIndex(set), 1).getDay();
+  var pid = currentPlayerId();
+  var t = tonightSet();
+  var html = '<table class="cal-grid"><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>';
+  var cell = 0;
+  for(var i = 0; i < first; i++){ html += '<td class="cal-empty"></td>'; cell++; }
+  films.forEach(function(f){
+    var hidden = mysteryHiddenFor(set, f.day);
+    var watched = false;
+    allPlayers().forEach(function(p){ if(!p.imported && diarySetFor(set, p.id)[f.day]) watched = true; });
+    var isTonight = (t.set === set && t.day === f.day);
+    html += '<td class="cal-day' + (watched ? ' watched' : '') + (isTonight ? ' today' : '') + '">';
+    if(hidden){
+      html += '<button type="button" class="cal-cell" data-jump-night="' + set + '-' + f.day + '" aria-label="' + esc(monthShort(set)) + f.day + ': Mystery Movie Night"><b>' + f.day + '</b><span class="cal-mystery">?</span><span>Mystery Movie Night</span></button>';
+    } else {
+      html += '<button type="button" class="cal-cell" data-film="' + set + '-' + f.day + '" aria-label="' + esc(monthShort(set)) + f.day + ': ' + esc(f.title) + '"><b>' + f.day + '</b><span class="cal-thumb">' + posterHtml(f.title, f.year, false) + '</span><span>' + esc(f.title) + '</span>' + (watched ? '<span class="cal-watched">Watched</span>' : '') + (isTonight ? '<span class="cal-watched">Tonight</span>' : '') + (swappedFor(set, pid, f.day) ? '<span class="cal-watched">Swapped</span>' : '') + '</button>';
+    }
+    html += '</td>';
+    cell++;
+    if(cell % 7 === 0 && f.day < films.length) html += '</tr><tr>';
+  });
+  while(cell % 7 !== 0){ html += '<td class="cal-empty"></td>'; cell++; }
+  return html + '</tr></table>';
+}
+function toggleCalGrid(){
+  calGridOn = !calGridOn;
+  renderCalendar(); renderJanuary(); renderFebruary();
+  renderCalToggles();
+}
+function renderCalToggles(){
+  try {
+    var btns = document.querySelectorAll("[data-cal-toggle]");
+    for(var i = 0; i < btns.length; i++){ btns[i].textContent = calGridOn ? "Night list" : "Calendar view"; }
+  } catch(e){}
+}
+function isBigFilm(set, day){
+  var f = filmsFor(set)[day - 1];
+  if(!f) return false;
+  var m = monthById(set);
+  if(m && m.anchor && m.anchor.title === f.title) return true;
+  var r = ratingFor(set, day);
+  if(r && r.imdb >= 8.0) return true;
+  if(f.trailer) return true;
+  return false;
+}
+function altSpotlightFor(set, day){
+  var f = filmsFor(set)[day - 1];
+  if(!f || !f.alt) return null;
+  if(mysteryHiddenFor(set, day)) return null;
+  if(!isBigFilm(set, day)) return null;
+  return { set: set, day: day, main: f, alt: f.alt };
+}
+function altSpotlightHtml(){
+  var n = new Date();
+  var live = (n.getFullYear() === 2026 && n.getMonth() === 11) || (n.getFullYear() === 2027 && (n.getMonth() === 0 || n.getMonth() === 1));
+  if(!live) return "";
+  var t = tonightSet();
+  var s = altSpotlightFor(t.set, t.day);
+  if(!s) return "";
+  return '<div class="alt-spotlight theme-' + s.set + '"><p class="muted small" style="margin:0">Alternate of the day</p><h3>' + esc(s.alt.title) + ' (' + s.alt.year + ')</h3><p class="muted small" style="margin:0">The main film tonight is ' + esc(s.main.title) + ', a big one, so here is the alternate that could have been: ' + esc(s.alt.reason) + '</p><p class="muted small">Stream: ' + esc(s.alt.stream || "No home listed.") + '</p><div class="actions"><button type="button" class="btn small" data-film="' + s.set + '-' + s.day + '">Film page for tonight</button></div></div>';
+}
+function renderAltSpotlight(){
+  var box = $("altSpotlightBox");
+  if(!box) return;
+  box.innerHTML = altSpotlightHtml();
+}
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -6878,6 +7061,7 @@ function renderLeaderboard(){
 
 /* ---------- render: December calendar ---------- */
 function renderCalendar(){
+  if(calGridOn){ $("calendarGrid").innerHTML = calGridHtml("dec"); return; }
   var pid = currentPlayerId();
   var diary = diaryFor(pid);
   var t = tonightSet();
@@ -6921,6 +7105,7 @@ function renderCalendar(){
 }
 /* ---------- render: January calendar ---------- */
 function renderJanuary(){
+  if(calGridOn){ $("calendarGridJan").innerHTML = calGridHtml("jan"); return; }
   var pid = currentPlayerId();
   var diary = diaryJanFor(pid);
   var t = tonightSet();
@@ -6964,6 +7149,7 @@ function renderJanuary(){
 }
 
 function renderFebruary(){
+  if(calGridOn){ $("calendarGridFeb").innerHTML = calGridHtml("feb"); return; }
   var pid = currentPlayerId();
   var diary = diaryFebFor(pid);
   var t = tonightSet();
@@ -7164,6 +7350,7 @@ function renderHub(){
       '</div>';
   });
   $("yearHub").innerHTML = html;
+  renderAltSpotlight();
   renderMonthLanding();
   if(yearViewOpen) renderYearView();
 }
@@ -7730,7 +7917,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -7787,6 +7974,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-yearbook-open")){ openYearbook(); return; }
   if(t.hasAttribute("data-yearbook-close")){ closeYearbook(); return; }
   if(t.hasAttribute("data-yearbook-print")){ printYearbook(); return; }
+  if(t.hasAttribute("data-year-filter")){ setYearFilter(t.getAttribute("data-year-filter") || "all"); return; }
+  if(t.hasAttribute("data-cal-toggle")){ toggleCalGrid(); return; }
   if(t.hasAttribute("data-duel-pick")){ predictDuel(t.getAttribute("data-duel-set") || "dec", Number(t.getAttribute("data-duel-day") || 1), Number(t.getAttribute("data-duel-pick"))); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
@@ -8044,6 +8233,8 @@ $("drawerBackdrop").addEventListener("click", closeDrawer);
 $("lightboxClose").addEventListener("click", closeLightbox);
 $("lightbox").addEventListener("click", function(e){ if(e.target === $("lightbox")) closeLightbox(); });
 $("drawerCloseBtn").addEventListener("click", closeDrawer);
+var filmSearch = $("filmSearchInput");
+if(filmSearch) filmSearch.addEventListener("input", renderFilmSearch);
 $("premiereGoBtn").addEventListener("click", function(){ var s = premiereSet || tonightSet().set; closePremiere(); showScreen("months"); showMonth(s); });
 $("premiereLaterBtn").addEventListener("click", closePremiere);
 var drawerEl = $("drawer");

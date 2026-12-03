@@ -1045,4 +1045,16 @@ The Diary reads like a yearbook of the year you spent together now, not a log. T
 - Verdict Wall (branch idea 7): a read view over diary entries that already exist, one vote per player per month in a new Firestore collection verdictVotes, doc id month__playerId, fields playerId/month/entry/ts. Ties return no winner. The winner gets a badge on the diary entry and a VERDICT WALL WINNER line on the share card.
 - Rules carry-over (local file only, not tested, emulator unavailable): the local firestore.rules now allows the rewatch flag on check-ins and the verdictVotes write shape. The rules file is local only; the live Firebase project is untouched. The lock is not live until Daniel pastes the rules into the Firebase console, as before.
 
+## Phase 26: Months and Year get smarter (December 2, 2026)
+
+The Year view is dots now, not squares with numbers, and it zooms in the same as before. Filter the mosaic by watched, unwatched, or tonight, with a match count, and a countdown to New Year's Eve sits at the top of the Year view, ticking down to midnight on December 31. The drawer has a film search: type a title and jump straight to its film page, with the Mystery Movie Night on the 13th staying secret until you reveal it. Each month has a calendar view with poster thumbnails, and you can flip back to the night list whenever you like. When tonight's main film is a big one, its alternate gets a spotlight on the Months screen.
+
+- Fun 19 New Year's Eve countdown: on the Year view, ticking every second while the view is open, silent under reduced motion where the harness has no ticker. After midnight it reads Happy New Year through January, then goes quiet.
+- Enh 18 search all films from the drawer: type a title, tap a result, jump to its film page. Covers all 90 live films across December, January, and February. Hidden 13ths show as Mystery Movie Night, never the title.
+- Enh 19 Year mosaic filters: All 365, Watched, Unwatched, and Tonight, with a match count. Hidden cells keep their class, attributes, and aria-labels, so the zoom path is untouched.
+- Enh 26 calendar grid view: a real week grid per month with poster thumbnails, watched and tonight tags, and a swapped tag. The toggle flips all three months at once and remembers the choice while you browse.
+- Enh 30 alternate of the day: when tonight's main film is a big one, its alternate gets a spotlight on Months. A big film is the month's anchor, a film rated 8.0 or higher on IMDb, or one with an official trailer. February has no ratings and no trailers, so only its anchor qualifies.
+- Eff 3 Year mosaic renders dots: the 365 cells are round dots with a white center, keeping the same classes, data-year-cell attributes, and aria-labels as the old squares. The zoomed month view still shows numbers and titles.
+- No new storage keys, no new Firebase writes, no film data changes in this phase.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
