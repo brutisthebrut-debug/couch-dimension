@@ -978,4 +978,57 @@ This lands with the month-view work in Phase 7.
   prefers-reduced-motion.
 - Build: `build-v2p23.py`. Harness: `validate-v2.js` section 33.
 
+### Phase 24: The Games screen earns a daily visit
+
+- Today's game: the top of the Game screen shows one mini-game a
+  day, on rotation through Guess the still, the Wheel, tonight's
+  trivia, and movie bingo, and Saturdays are duel nights. The
+  rotation is date-seeded, so the same date always shows the same
+  game. The trivia game shows tonight's trivia line right on the
+  card, and its button jumps to tonight's film page, where the
+  bingo card lives too.
+- The Wheel gets costumes: every month has its own costume, named
+  in the spin toast, with a burst of the month's emojis on the
+  spin. December is Christmas, January is bleak and weird,
+  February is romance, June is Pride, October is Halloween, and
+  the rest follow the year hub themes. The Game screen shows this
+  month's costume next to the spin buttons.
+- Wheel for two: a Spin for both button on the Game screen picks
+  one night neither player has watched yet, and names both players
+  in the toast. When you two have watched everything, the Wheel
+  bows to you instead.
+- Duel season score: the Game screen keeps the tally of every
+  decided Saturday duel, wins per player, ties, and who leads the
+  season, or that it is dead even. It is computed from the duels
+  and diaries, never stored.
+- Photo booth mode: a Photo booth button on the Game screen opens
+  the check-in sheet for tonight's film with a new Photo Booth
+  frame picked. Take three shots and they are composed into one
+  vertical strip with the film title and COUCH DIMENSION - PHOTO
+  BOOTH on the bottom bar, saved as tonight's photo reaction
+  through the existing capture path. The first shot is kept as the
+  photo if the strip does not come together, and closing the sheet
+  ends booth mode. The Photo Booth frame is also pickable in the
+  sheet on its own, for a single framed photo.
+- Wheel pool fix: the Phase 4 Wheel only spun December and
+  January nights, February was never in the pool. Both Wheel spins
+  now cover all three live months, and both skip hidden 13ths, so
+  Mystery Night secrecy holds.
+- Rules carry-over fixed: the local firestore.rules file now
+  allows the nightNotes write shape from Phase 23 (collection
+  nightNotes, doc id set__day, fields playerId, set, day, text up
+  to 140, ts), following the comments pattern. Either player can
+  rewrite the shared line, but the set and day never move to
+  another film, and tombstones stay tombstoned. The rules file is
+  local only and still goes live when Daniel pastes it into the
+  Firebase console. test-rules.js gained nine nightNotes checks,
+  but the emulator test cannot run in this environment (no
+  firebase SDK, no java), the same pre-existing condition Phase 22
+  recorded, so the rules change is not claimed as tested.
+- Everything new is local except the booth strip, which saves as
+  the check-in's photo reaction: no data touched, no storage keys
+  renamed, no new storage keys at all. Every new effect uses the
+  existing emoji storm and confetti, which respect reduced motion.
+- Build: `build-v2p24.py`. Harness: `validate-v2.js` section 34.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

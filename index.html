@@ -738,6 +738,11 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p class="muted small"><a href="#about">About the game: sync, ratings, posters, and the fine print.</a></p>
 </section>
 <section>
+  <h2>Today's game</h2>
+  <p class="muted small">One game a day, on rotation. Saturdays are duel nights.</p>
+  <div id="dailyGameBox"></div>
+</section>
+<section>
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
@@ -758,6 +763,21 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h2>Guess the still</h2>
   <p class="muted small">One frame, name the film. Wrong guesses just show the answer. No score, no shame, just a good eye.</p>
   <div id="guessBox"></div>
+</section>
+<section>
+  <h2>The Wheel</h2>
+  <p class="muted small">Spin for a night you have not watched yet. The Wheel dresses up for the month.</p>
+  <div id="wheelBox"></div>
+</section>
+<section>
+  <h2>Duel season score</h2>
+  <p class="muted small">Saturday duels, all season. Closest guess wins the night.</p>
+  <div id="duelSeasonBox"></div>
+</section>
+<section>
+  <h2>Photo booth</h2>
+  <p class="muted small">Three shots, one strip, tonight's film as the frame. It saves as tonight's photo reaction.</p>
+  <div class="actions"><button type="button" class="btn" data-booth>Open the photo booth</button></div>
 </section>
 <section id="how-it-works">
   <h2>How this works</h2>
@@ -788,7 +808,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <h3>Presence</h3>
   <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list.</p>
   <h3>Wrap-up and the Wheel</h3>
-  <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide.</p>
+  <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide. The Wheel dresses up for the month now, and the Game screen has a Spin for both that picks a night neither of you has watched.</p>
   <h3>Badges, titles, and the Couch</h3>
   <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
   <h3>Trivia, Mystery night, duels, and double features</h3>
@@ -797,6 +817,8 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   <p>Checking in is a little ceremony now. After you check in, the end credits roll, naming both players as cast and crew, and the film&rsquo;s famous line shows as the quote of the night. The soundboard on Tonight plays an air horn, a sad trombone, or a record scratch. Swap in the alternate and it gets a grumpy face and a one-liner. Once a month you can spend a do-over token to re-roll a night to the alternate, and once a month a streak repair keeps the flame alive when life happened, with an honest label that says so. The 13th is a black envelope on Tonight: tap it to open it and reveal the film. The Confessional in the check-in sheet records a 60-second vertical hot take with the Memphis frame burned in; it saves as your video reaction and you post it yourself.</p>
   <h3>Film pages get deeper</h3>
   <p>Every film page is a little world now. Movie bingo: a card of nine tropes for the film, tap a square when it happens, no score, and the middle square is free because you showed up. After the sad ones there is a "Did you cry?" toggle, just for you, on this device only. Every genre gets a second toy: horror gets a jump scare, romance gets a hearts burst, and the rest get their own second trick. The Couch selfie button opens the camera with the night's poster as a frame, using the same capture path as the other reactions. "Watch the alternate tonight" swaps the film in and jumps straight to Tonight. Stump the other player sends them a trivia question about the film as a local notification while the site is open, and shows it to you as a toast. Night notes are one shared line per film: either of you can write it, and the page shows who wrote it last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
+  <h3>The Games screen earns a daily visit</h3>
+  <p>The top of the Game screen now shows today's game, one mini-game a day on rotation through Guess the still, the Wheel, tonight's trivia, and movie bingo, and Saturdays are duel nights. The Wheel dresses up for the month: Christmas in December, bleak and weird in January, romance in February, and a new costume for every month after that, named in the spin toast. Spin for both picks one night neither of you has watched yet. The duel season score keeps the tally of every decided Saturday duel, who leads, and whether it is dead even. The photo booth takes three shots and makes one strip with tonight's film as the frame, and the strip saves as tonight's photo reaction.</p>
   <h3>Share cards and awards</h3>
   <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
   <h3>Coming attractions, Guess the still, and share cards</h3>
@@ -879,6 +901,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
       <button type="button" class="filter-btn" data-overlay="strip">Film strip</button>
       <button type="button" class="filter-btn" data-overlay="marquee">Marquee</button>
       <button type="button" class="filter-btn" data-overlay="selfie">Couch Selfie</button>
+      <button type="button" class="filter-btn" data-overlay="booth">Photo Booth</button>
     </div>
     <p class="muted small" id="filterNote"></p>
     <div id="photoPreview"></div>
@@ -2498,17 +2521,20 @@ function syncSubscribePresence(){
 /* ---------- v2 phase 4: the Wheel ---------- */
 function spinWheel(){
   var pid = currentPlayerId();
-  var d = diaryFor(pid), dj = diaryJanFor(pid);
+  var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
   var open = [];
   FILMS.forEach(function(f){ if(!d[f.day] && !mysteryHiddenFor("dec", f.day)) open.push({ set: "dec", day: f.day }); });
   JAN_FILMS.forEach(function(f){ if(!dj[f.day] && !mysteryHiddenFor("jan", f.day)) open.push({ set: "jan", day: f.day }); });
+  FEB_FILMS.forEach(function(f){ if(!df[f.day] && !mysteryHiddenFor("feb", f.day)) open.push({ set: "feb", day: f.day }); });
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
   var f = filmsFor(pick.set)[pick.day-1];
   var label = (monthShort(pick.set)) + pick.day;
+  var costume = wheelCostumeFor(pick.set);
   goNight(pick.set, pick.day);
-  toast("The Wheel says: " + label + ", " + f.title + ".");
+  toast("The Wheel, in its " + costume.label + " costume, says: " + label + ", " + f.title + ".");
   sfx("sparkle");
+  emojiStorm(costume.emoji, 16);
   confetti();
 }
 
@@ -6011,6 +6037,211 @@ function renderNightNotes(){
   if(input2 && draft) input2.value = draft;
 }
 
+
+/* ---------- v2 phase 24: the Games screen earns a daily visit ----------
+   Fun 29 photo booth mode, Fun 30 the Wheel gets costumes, Enh 22
+   Wheel for two, Enh 23 duel season score, Enh 27 daily game
+   prompt. Everything new is local and read-only except the photo
+   booth strip, which saves as tonight's photo reaction through the
+   existing capture path. No new storage keys: the daily game is
+   date-derived, the costumes come from the month, the season score
+   is computed from the duels and diaries, and the booth holds its
+   shots in memory only. The Wheel pool fix is in here too: the
+   Phase 4 Wheel only spun December and January nights, February
+   was never in the pool, and now it is. Mystery Night secrecy
+   holds: both Wheel spins skip hidden 13ths, and the daily game
+   never names a hidden film. */
+var WHEEL_COSTUMES = {
+  dec: { label: "Christmas", emoji: "🎄🎅❄️" },
+  jan: { label: "Bleak and Weird", emoji: "🌧️🕳️👁️" },
+  feb: { label: "Romance", emoji: "❤️💕💋" },
+  mar: { label: "Cursed Objects", emoji: "👻🕯️📦" },
+  apr: { label: "Liars, Cheats and Humbugs", emoji: "🃏🎭🤥" },
+  may: { label: "Dream Logic", emoji: "💭🌙🌀" },
+  jun: { label: "Pride", emoji: "🌈🏳️‍🌈✨" },
+  jul: { label: "Shark Week", emoji: "🦈🌊🏖️" },
+  aug: { label: "The Last Summer Ever", emoji: "☀️🍦🌅" },
+  sep: { label: "Detention Forever", emoji: "📚✏️🏫" },
+  oct: { label: "Halloween", emoji: "🎃👻🦇" },
+  nov: { label: "Found Family", emoji: "🏠💛🤗" }
+};
+function wheelCostumeFor(set){ return WHEEL_COSTUMES[set] || WHEEL_COSTUMES.dec; }
+function wheelPoolForTwo(){
+  var ps = playablePlayers();
+  var open = [];
+  [["dec", FILMS], ["jan", JAN_FILMS], ["feb", FEB_FILMS]].forEach(function(pair){
+    var set = pair[0];
+    pair[1].forEach(function(f){
+      if(mysteryHiddenFor(set, f.day)) return;
+      var watched = ps.some(function(p){ return !!diarySetFor(set, p.id)[f.day]; });
+      if(!watched) open.push({ set: set, day: f.day });
+    });
+  });
+  return open;
+}
+function spinWheelForTwo(){
+  var open = wheelPoolForTwo();
+  if(!open.length){ toast("You two watched them all. The Wheel bows to you."); return; }
+  var pick = open[Math.floor(Math.random() * open.length)];
+  var f = filmsFor(pick.set)[pick.day-1];
+  var label = (monthShort(pick.set)) + pick.day;
+  var costume = wheelCostumeFor(pick.set);
+  goNight(pick.set, pick.day);
+  toast("The Wheel, in its " + costume.label + " costume, picked one for both of you: " + label + ", " + f.title + ".");
+  sfx("sparkle");
+  emojiStorm(costume.emoji, 16);
+  confetti();
+}
+function duelSeason(){
+  var ps = playablePlayers();
+  var nights = 0, ties = 0;
+  var wins = {};
+  ps.forEach(function(p){ wins[p.id] = 0; });
+  ["dec", "jan", "feb"].forEach(function(set){
+    filmsFor(set).forEach(function(f){
+      if(!isDuelNight(set, f.day)) return;
+      var r = duelResult(set, f.day);
+      if(!r) return;
+      nights++;
+      if(r.winner) wins[r.winner]++;
+      else ties++;
+    });
+  });
+  var leader = null, best = -1, tied = false;
+  ps.forEach(function(p){
+    if(wins[p.id] > best){ best = wins[p.id]; leader = p; tied = false; }
+    else if(wins[p.id] === best){ tied = true; }
+  });
+  return { nights: nights, ties: ties, wins: wins, leader: tied ? null : leader, best: best };
+}
+function duelSeasonHtml(){
+  var s = duelSeason();
+  var ps = playablePlayers();
+  if(!s.nights) return '<p class="muted small">No duel has been decided yet. Saturdays are duel nights: guess the stars before you watch.</p>';
+  var html = '<p><b>Season so far: ' + s.nights + ' duel' + (s.nights > 1 ? 's' : '') + ' decided' + (s.ties ? ', ' + s.ties + ' tied' : '') + '.</b></p><ul>';
+  ps.forEach(function(p){ html += '<li>' + esc(p.name) + ': ' + (s.wins[p.id] || 0) + ' win' + ((s.wins[p.id] || 0) === 1 ? '' : 's') + '</li>'; });
+  html += '</ul>';
+  html += s.leader ? '<p>' + esc(s.leader.name) + ' leads the season.</p>' : '<p>Dead even. Somebody has to break the tie.</p>';
+  return html;
+}
+function renderDuelSeason(){ var box = $("duelSeasonBox"); if(box) box.innerHTML = duelSeasonHtml(); }
+var DAILY_GAMES = [
+  { key: "guess", label: "Guess the still", blurb: "One frame, name the film. Wrong guesses just show the answer." },
+  { key: "wheel", label: "Spin the Wheel", blurb: "The Wheel picks a night you have not watched yet." },
+  { key: "trivia", label: "Tonight's trivia", blurb: "One fact about tonight's film, straight from the page." },
+  { key: "bingo", label: "Movie bingo", blurb: "Tonight's bingo card. Tap a square when it happens." }
+];
+function dailyGameFor(d, set, day){
+  if(set && day && isDuelNight(set, day)) return { key: "duel", label: "Duel night", blurb: "Saturday duel: guess the stars before you watch. Closest guess wins." };
+  var start = new Date(d.getFullYear(), 0, 0);
+  var dayNo = Math.floor((d - start) / 86400000);
+  return DAILY_GAMES[dayNo % DAILY_GAMES.length];
+}
+function dailyGameHtml(){
+  var t = tonightSet();
+  var g = dailyGameFor(new Date(), t.set, t.day);
+  var html = '<p><b>Today: ' + esc(g.label) + '.</b> ' + esc(g.blurb) + '</p>';
+  if(g.key === "trivia") html += '<p class="muted small">' + esc(triviaFor(t.set, t.day)) + '</p>';
+  html += '<div class="actions">';
+  if(g.key === "guess") html += '<button type="button" class="btn" data-daily-game="guess">Play it</button>';
+  else if(g.key === "wheel") html += '<button type="button" class="btn" data-daily-game="wheel">Spin it</button>';
+  else if(g.key === "duel") html += '<button type="button" class="btn" data-daily-game="duel">Go to Tonight</button>';
+  else html += '<button type="button" class="btn" data-daily-game="' + g.key + '">See tonight\'s film</button>';
+  return html + '</div>';
+}
+function renderDailyGame(){ var box = $("dailyGameBox"); if(box) box.innerHTML = dailyGameHtml(); }
+function playDailyGame(key){
+  var t = tonightSet();
+  if(key === "guess"){ guessNewRound(); renderGuess(); showScreen("game"); var gb = $("guessBox"); if(gb && gb.scrollIntoView) gb.scrollIntoView(); return; }
+  if(key === "wheel"){ spinWheel(); return; }
+  if(key === "duel"){ showScreen("tonight"); renderTonight(); return; }
+  openFilm(t.set, t.day);
+}
+function renderWheelBox(){
+  var box = $("wheelBox");
+  if(!box) return;
+  var t = tonightSet();
+  var costume = wheelCostumeFor(t.set);
+  box.innerHTML = '<p>This month the Wheel is wearing its <b>' + esc(costume.label) + '</b> costume.</p>' +
+    '<div class="actions"><button type="button" class="btn" data-wheel>Spin the Wheel</button>' +
+    '<button type="button" class="btn" data-wheel-two>Spin for both</button></div>' +
+    '<p class="muted small">Spin for both picks one night neither of you has watched yet.</p>';
+}
+var boothMode = false;
+var boothShots = [];
+var BOOTH_SHOTS = 3;
+function startBooth(){
+  var t = tonightSet();
+  boothMode = true;
+  boothShots = [];
+  setMediaOverlay("booth");
+  mediaCta(t.set, t.day, "photo");
+  toast("Photo booth: three shots, one strip. Take the first one.");
+}
+function boothStripSize(w, h){
+  var gap = 8, bar = Math.max(48, Math.round(h * 0.12));
+  return { width: w, height: h * BOOTH_SHOTS + gap * (BOOTH_SHOTS - 1) + bar, bar: bar, gap: gap };
+}
+function boothShotReady(blob){
+  boothShots.push(blob);
+  if(boothShots.length === 1) pendingPhoto = blob;
+  var pv = $("photoPreview");
+  if(pv) pv.innerHTML = '<p class="muted small">Shot ' + boothShots.length + ' of ' + BOOTH_SHOTS + ' in the booth. ' + (boothShots.length < BOOTH_SHOTS ? 'Take the next one.' : 'Making the strip.') + '</p>';
+  if(boothShots.length >= BOOTH_SHOTS) boothMakeStrip();
+}
+function boothMakeStrip(){
+  if(boothShots.length < 2) return;
+  var urls = boothShots.slice(0, BOOTH_SHOTS).map(function(b){ try { return URL.createObjectURL(b); } catch(e){ return ""; } });
+  var loaded = 0, imgs = [];
+  urls.forEach(function(u, i){
+    var im = new Image();
+    im.onload = function(){
+      imgs[i] = im; loaded++;
+      if(loaded === urls.length) boothFinishStrip(imgs, urls);
+    };
+    im.onerror = function(){ loaded++; if(loaded === urls.length) boothFinishStrip(imgs, urls); };
+    im.src = u;
+  });
+}
+function boothFinishStrip(imgs, urls){
+  var first = imgs[0];
+  if(!first || !first.width){ toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
+  var max = 1200, w = first.width, h = first.height;
+  var s = Math.min(1, max / Math.max(w, h));
+  w = Math.round(w * s); h = Math.round(h * s);
+  var lay = boothStripSize(w, h);
+  var c = document.createElement("canvas");
+  c.width = lay.width; c.height = lay.height;
+  var ctx = c.getContext("2d");
+  if(!ctx){ toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
+  ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, lay.width, lay.height);
+  var y = 0;
+  imgs.forEach(function(im){
+    if(!im || !im.width) return;
+    ctx.drawImage(im, 0, y, w, h);
+    y += h + lay.gap;
+  });
+  ctx.fillStyle = "#141414"; ctx.fillRect(0, lay.height - lay.bar, lay.width, lay.bar);
+  ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(lay.bar * 0.34)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(mediaOverlayTitle().slice(0, 30), lay.width / 2, lay.height - lay.bar / 2 - 6);
+  ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(lay.bar * 0.24)) + "px system-ui, sans-serif";
+  ctx.fillText("COUCH DIMENSION - PHOTO BOOTH", lay.width / 2, lay.height - lay.bar / 2 + Math.max(10, Math.round(lay.bar * 0.22)));
+  ctx.textAlign = "left";
+  urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
+  c.toBlob(function(b){
+    if(b){
+      pendingPhoto = b;
+      var url = URL.createObjectURL(b);
+      var pv = $("photoPreview");
+      if(pv) pv.innerHTML = '<img src="' + url + '" alt="Photo booth strip preview">';
+      toast("Strip ready. Save the check-in to keep it.");
+    } else {
+      toast("The strip did not come together. The first shot is still saved as the photo.");
+    }
+    boothMode = false;
+  }, "image/jpeg", 0.85);
+}
+
 function renderTonight(){
   var v = viewNight();
   var pid = currentPlayerId();
@@ -6748,6 +6979,7 @@ function dismissHint(){
 }
 function closeCheckin(){
   stopRecording(true);
+  boothMode = false; boothShots = [];
   $("checkinModal").classList.remove("open");
   checkinDay = null;
 }
@@ -6782,7 +7014,7 @@ var FILTERS = {
   vhs: { label: "VHS", css: "saturate(0.65) contrast(1.15) brightness(1.1) hue-rotate(-8deg)" },
   popcorn: { label: "Popcorn Glow", css: "saturate(1.35) brightness(1.12) sepia(0.22)" }
 };
-var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee", selfie: "Couch Selfie Frame" };
+var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee", selfie: "Couch Selfie Frame", booth: "Photo Booth Frame" };
 var mediaFilter = "", mediaOverlay = "";
 var pendingPhotoSrc = null;
 var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
@@ -6872,6 +7104,17 @@ function drawOverlay(ctx, w, h, overlay, title, label){
     ctx.fillText((title || "").slice(0, 30), w / 2, h - sh / 2 - 6);
     ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(sh * 0.26)) + "px system-ui, sans-serif";
     ctx.fillText("COUCH DIMENSION" + (label ? "  " + label : ""), w / 2, h - sh / 2 + Math.max(10, Math.round(sh * 0.24)));
+    ctx.textAlign = "left";
+  } else if(overlay === "booth"){
+    var bw2 = Math.max(10, Math.round(w * 0.025));
+    ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, w, bw2); ctx.fillRect(0, h - bw2, w, bw2); ctx.fillRect(0, 0, bw2, h); ctx.fillRect(w - bw2, 0, bw2, h);
+    ctx.fillStyle = "#ffe600"; ctx.fillRect(bw2, bw2, w - 2 * bw2, 3); ctx.fillRect(bw2, h - bw2 - 3, w - 2 * bw2, 3);
+    var sh2 = Math.max(30, Math.round(h * 0.1));
+    ctx.fillStyle = "#141414"; ctx.fillRect(0, h - sh2, w, sh2);
+    ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(sh2 * 0.38)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText((title || "").slice(0, 30), w / 2, h - sh2 / 2 - 6);
+    ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(sh2 * 0.26)) + "px system-ui, sans-serif";
+    ctx.fillText("COUCH DIMENSION - PHOTO BOOTH", w / 2, h - sh2 / 2 + Math.max(10, Math.round(sh2 * 0.24)));
     ctx.textAlign = "left";
   }
   ctx.restore();
@@ -7101,6 +7344,9 @@ function renderAll(){
   renderBoardExtras();
   renderSnackdex();
   renderGuess();
+  renderDailyGame();
+  renderWheelBox();
+  renderDuelSeason();
   renderAwards();
   renderDiary();
   renderRewindStrips();
@@ -7108,7 +7354,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -7168,6 +7414,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-note-save")){ postNightNote(); return; }
   if(t.hasAttribute("data-month-toy")){ monthToy(); return; }
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
+  if(t.hasAttribute("data-wheel-two")){ spinWheelForTwo(); return; }
+  if(t.hasAttribute("data-booth")){ startBooth(); return; }
+  if(t.hasAttribute("data-daily-game")){ playDailyGame(t.getAttribute("data-daily-game") || "guess"); return; }
   if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }
   if(t.hasAttribute("data-filter")){ setMediaFilter(t.getAttribute("data-filter") || ""); return; }
   if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
@@ -7273,6 +7522,15 @@ $("photoInput").addEventListener("change", function(){
   var file = $("photoInput").files && $("photoInput").files[0];
   if(!file) return;
   pendingPhotoSrc = file;
+  if(boothMode){
+    var keepOverlay = mediaOverlay;
+    mediaOverlay = "";
+    fileToJpegBlob(file).then(function(blob){
+      mediaOverlay = keepOverlay;
+      boothShotReady(blob);
+    }).catch(function(err){ mediaOverlay = keepOverlay; toast(err.message); });
+    return;
+  }
   fileToJpegBlob(file).then(function(blob){
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
