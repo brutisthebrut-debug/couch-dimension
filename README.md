@@ -1146,4 +1146,16 @@ The site now says plainly how healthy it is, when it was last checked, and how t
 - What is new (Enh 27): About gets a what is new section, updated per push, listing the last three changes in plain words.
 - No new storage keys, no new Firebase writes, no film data changes in this phase. The reduced-motion gate still passes: nothing new animates.
 
+## Phase 35: Sync you can trust (December 3, 2026)
+
+The offline queue now says when it is done, errors say plainly what went wrong, deletes ask first, the check-in sheet keeps an unfinished note, slow loads turn Lite mode on once, and the sheet traps focus while it is open.
+
+- All caught up tick (Eff 19): when the offline queue drains from non-empty to empty, the drawer shows a quiet tick: All caught up. Everything is synced. An empty queue on first load shows nothing, so the tick always means something just finished syncing.
+- Plain-word errors (Eff 6): error toasts say what happened in plain words instead of failing silently. The photo did not save, try again. The check-in did not save, try again. A failed check-in push, a failed photo or video upload, and a failed photo encode all toast through one plain-word map.
+- Confirm before you delete (Eff 7): the delete button in the check-in sheet only asks. The confirm names the player, the night, and the film, and nothing is deleted until it runs. Removing a player already had its confirm and still names the player first.
+- Sheet drafts (Eff 8): closing the check-in sheet mid-note saves a draft in cd_checkin_draft, localStorage only, never synced to Firebase, and offers it back the next time the same player opens the same night. Saving the check-in discards the draft. A saved entry wins over a stale draft.
+- Auto Lite mode (Eff 9): if the page loads slowly (over 3 seconds, measured at the window load event), Lite mode turns itself on once per device, guarded by cd_lite_auto, and says plainly why. The manual toggle still works after it fires.
+- Focus trap (Eff 11): tab order follows the visual order on every screen, no positive tabindex anywhere. The check-in sheet takes focus when it opens, traps Tab while it is open, and returns focus to the element that opened it when it closes.
+- Two new storage keys in this phase, both local only: cd_checkin_draft and cd_lite_auto. No new Firebase writes, no film data changes. The reduced-motion gate still passes: nothing new animates.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

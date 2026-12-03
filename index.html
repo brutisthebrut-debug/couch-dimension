@@ -694,6 +694,7 @@ body.film-grain #filmGrain{display:block}
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
   <p class="muted small" id="pendingSyncLine" hidden></p>
+  <p class="muted small" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
   <p class="muted small">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
   <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
 </nav>
@@ -862,6 +863,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong, in plain words, instead of failing silently. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only, never synced, and offers it back the next time you open that night. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the check-in sheet keeps focus inside it while it is open.</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
   <div class="flex">
     <button class="btn" id="exportBtn">Export the diary</button>
@@ -985,9 +987,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Sync you can trust: the offline queue shows an all caught up tick when it drains, errors say plainly what went wrong, deletes ask first, and the check-in sheet keeps your unfinished note.</li>
     <li>Health, honesty, and how to reach us: a plain tonight page if the app fails to load, one honest health line, a last verified date, and a report a bug button.</li>
     <li>Tonight loads fast and offline: tonight's poster and still are cached for tonight only, and posters show a soft preview while the full image loads.</li>
-    <li>Reliability gates: the build now fails if Tonight or a film page overlaps at phone width, if a button has no label, or if an animation skips reduced motion.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1013,7 +1015,7 @@ body.film-grain #filmGrain{display:block}
 </div>
 
 <div class="modal" id="checkinModal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
-  <div class="sheet">
+  <div class="sheet" id="checkinSheet" tabindex="-1">
     <h2 id="checkinTitle">Check in</h2>
     <p class="checkin-as">Checking in as <b id="checkinAsName"></b> <button type="button" class="btn ghost icon-btn small" id="switchPlayerCheckinBtn" aria-label="Switch player" data-delight>&#128256;</button></p>
     <p class="muted" id="checkinFilm"></p>
@@ -1021,6 +1023,8 @@ body.film-grain #filmGrain{display:block}
     <div class="stars" id="starRow"></div>
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
+    <p class="muted small" id="draftNote" hidden></p>
+    <button type="button" class="btn ghost small hidden" id="clearDraftBtn">Clear draft</button>
     <p class="muted small"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
@@ -1075,6 +1079,17 @@ body.film-grain #filmGrain{display:block}
     <div class="flex" style="margin-top:14px">
       <button class="btn pink" id="confirmRemoveBtn">Remove player</button>
       <button class="btn ghost" id="cancelRemoveBtn">Keep them</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="deleteCheckinModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+  <div class="sheet">
+    <h2 id="deleteConfirmTitle">Delete this check-in?</h2>
+    <p id="deleteConfirmText"></p>
+    <div class="flex" style="margin-top:14px">
+      <button class="btn pink" id="confirmDeleteCheckinBtn">Delete check-in</button>
+      <button class="btn ghost" id="cancelDeleteCheckinBtn">Keep it</button>
     </div>
   </div>
 </div>
@@ -5155,6 +5170,25 @@ var FCM_VAPID_KEY = "";
 var syncDb = null;
 var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
+/* ---------- v2 phase 35: plain-word errors (Eff 6) ----------
+   Every failure the player can hit says what happened in plain
+   words, in a toast, instead of failing silently or showing a raw
+   error. plainErrorText is the single source of that copy. */
+var PLAIN_ERRORS = {
+  photo: "The photo did not save, try again.",
+  video: "The video did not save, try again.",
+  checkin: "The check-in did not save, try again.",
+  comment: "That comment did not send, try again.",
+  sync: "Live sync is off right now. Your check-in is saved on this device and will try again when you are back online.",
+  share: "Sharing did not work, try again.",
+  upload: "The upload did not finish, try again.",
+  camera: "The camera did not open, try again.",
+  "delete": "That check-in did not delete, try again."
+};
+function plainErrorText(kind){
+  return PLAIN_ERRORS[kind] || "Something did not work, try again.";
+}
+function showPlainError(kind){ toast(plainErrorText(kind)); }
 function syncDocId(pid, set, day){ return pid + "__" + set + "__" + day; }
 function syncCloudDoc(pid, set, day, e){
   var f = filmsFor(set)[day-1];
@@ -5208,7 +5242,7 @@ function syncPush(pid, set, day){
   var doc = syncCloudDoc(pid, set, day, e);
   return syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
     .then(function(){ syncQueueRemove(pid, set, day, "set"); return "ok"; })
-    .catch(function(){ syncQueueAdd(pid, set, day, "set"); return "failed"; });
+    .catch(function(){ syncQueueAdd(pid, set, day, "set"); showPlainError("sync"); return "failed"; });
 }
 /* Deletes are tombstones now, never erasures: the check-in doc stays
    in the cloud marked deleted, so a delete can never wipe the year, and
@@ -5218,7 +5252,7 @@ function syncDelete(pid, set, day){
   if(!syncDb){ syncQueueAdd(pid, set, day, "delete"); return; }
   syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set({ deleted: true }, { merge: true })
     .then(function(){ syncQueueRemove(pid, set, day, "delete"); })
-    .catch(function(){ syncQueueAdd(pid, set, day, "delete"); });
+    .catch(function(){ syncQueueAdd(pid, set, day, "delete"); showPlainError("delete"); });
 }
 function syncFlushPending(){
   if(!syncDb) return;
@@ -5559,7 +5593,7 @@ function syncUploadMedia(pid, set, day, blobs){
         }
         syncQueueMediaRemove(pid, set, day, kind);
         renderDiary();
-      }).catch(function(){ syncQueueMedia(pid, set, day, [kind]); });
+      }).catch(function(){ syncQueueMedia(pid, set, day, [kind]); showPlainError(kind); });
     };
     if(blobs && blobs[kind]) done(blobs[kind]);
     else idbGetMedia(pid, set, day, kind).then(done);
@@ -7385,13 +7419,21 @@ function updateOfflineBanner(){
   try { if(typeof navigator !== "undefined" && typeof navigator.onLine === "boolean") online = navigator.onLine; } catch(e){}
   b.hidden = online;
 }
+var lastPendingCount = 0;
 function updatePendingSyncLine(){
   var el = $("pendingSyncLine");
-  if(!el) return;
+  var tickEl = $("syncCaughtUpLine");
   var n = 0;
   try { n = syncLoadPending().length; } catch(e){ n = 0; }
-  if(n > 0){ el.hidden = false; el.textContent = n + " check-in" + (n === 1 ? "" : "s") + " waiting to sync. They will send when you are back online."; }
-  else { el.hidden = true; el.textContent = ""; }
+  if(el){
+    if(n > 0){ el.hidden = false; el.textContent = n + " check-in" + (n === 1 ? "" : "s") + " waiting to sync. They will send when you are back online."; }
+    else { el.hidden = true; el.textContent = ""; }
+  }
+  if(tickEl){
+    if(n > 0) tickEl.hidden = true;
+    else if(lastPendingCount > 0) tickEl.hidden = false;
+  }
+  lastPendingCount = n;
 }
 function keepNoteVisible(){
   var n = $("noteInput");
@@ -8091,6 +8133,184 @@ function renderDiary(){
   hydrateWallSlots(box);
 }
 
+/* ---------- v2 phase 35: sheet drafts, delete confirm, auto Lite, focus trap ----------
+   Eff 8 sheet drafts: an unfinished note lives in cd_checkin_draft,
+   localStorage only, one draft at a time. It is never passed to any
+   sync call, so it can never reach Firebase or the other player. It
+   restores only for the same player, set, and day, and only when no
+   saved check-in exists for that night; a saved entry wins and a
+   stale draft for that night is cleared. Saving the check-in
+   discards the draft. Closing the sheet mid-note saves it; closing
+   with nothing in it clears only a draft that matches this night.
+   Eff 7 confirm before you delete: requestDeleteCheckin only asks.
+   Nothing is deleted until confirmDeleteCheckin runs, and the ask
+   names the player, the night, and the film. Removing a player
+   already had its confirm (removePlayer); it is unchanged here.
+   Eff 9 auto Lite mode: autoLiteCheck turns Lite mode on once per
+   device, guarded by cd_lite_auto, only when the measured load is
+   over 3 seconds, and only from the window load event, when the
+   timing is real. The manual toggle still works after it fires.
+   Eff 11 focus trap: tab order is the DOM order on every screen
+   (no positive tabindex anywhere). The sheet takes focus when it
+   opens, traps Tab while it is open, and returns focus to the
+   element that opened it when it closes. */
+var SHEET_DRAFT_KEY = "cd_checkin_draft";
+function loadSheetDraft(set, day, pid){
+  var d = lsGet(SHEET_DRAFT_KEY, null);
+  if(!d || d.set !== set || d.day !== day || d.pid !== pid) return null;
+  return d;
+}
+function saveSheetDraft(){
+  if(checkinDay == null) return;
+  var pid = currentPlayerId();
+  var note = "";
+  try { note = ($("noteInput").value || "").trim(); } catch(e){}
+  var stars = checkinStars || 0;
+  var rewatch = false;
+  try { rewatch = !!$("rewatchInput").checked; } catch(e){}
+  if(note || stars || rewatch){
+    lsSet(SHEET_DRAFT_KEY, { set: checkinSet, day: checkinDay, pid: pid, stars: stars, note: note, rewatch: rewatch, savedAt: new Date().toISOString() });
+    return;
+  }
+  var existing = lsGet(SHEET_DRAFT_KEY, null);
+  if(existing && existing.set === checkinSet && existing.day === checkinDay && existing.pid === pid) lsSet(SHEET_DRAFT_KEY, null);
+}
+function clearSheetDraft(set, day, pid){
+  var existing = lsGet(SHEET_DRAFT_KEY, null);
+  if(!existing) return;
+  if(set != null && (existing.set !== set || existing.day !== day || existing.pid !== pid)) return;
+  lsSet(SHEET_DRAFT_KEY, null);
+}
+function clearDraftAndFields(){
+  clearSheetDraft(checkinSet, checkinDay, currentPlayerId());
+  checkinStars = 0;
+  renderStars();
+  try { $("noteInput").value = ""; $("rewatchInput").checked = false; } catch(e){}
+  var dn = $("draftNote");
+  if(dn){ dn.hidden = true; dn.textContent = ""; }
+  var cd = $("clearDraftBtn");
+  if(cd) cd.classList.add("hidden");
+}
+var pendingDeleteCheckin = null;
+function deleteConfirmTextFor(set, day, pid){
+  var p = playerById(pid);
+  var name = p ? p.name : pid;
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  var swapped = swappedFor(set, pid, day);
+  var shown = swapped ? f.alt : f;
+  return "Delete " + name + "'s check-in for " + monthShort(set) + day + ", " + shown.title + " (" + shown.year + ")? The stars and note go away, and the check-in will not sync back. The photo and video files stay in cloud storage.";
+}
+function requestDeleteCheckin(){
+  if(checkinDay == null) return false;
+  var pid = currentPlayerId();
+  pendingDeleteCheckin = { set: checkinSet, day: checkinDay, pid: pid };
+  var t = $("deleteConfirmText");
+  if(t) t.textContent = deleteConfirmTextFor(checkinSet, checkinDay, pid);
+  var m = $("deleteCheckinModal");
+  if(m) m.classList.add("open");
+  return true;
+}
+function cancelDeleteCheckin(){
+  pendingDeleteCheckin = null;
+  var m = $("deleteCheckinModal");
+  if(m) m.classList.remove("open");
+}
+function confirmDeleteCheckin(){
+  if(!pendingDeleteCheckin) return false;
+  var set = pendingDeleteCheckin.set, day = pendingDeleteCheckin.day, pid = pendingDeleteCheckin.pid;
+  pendingDeleteCheckin = null;
+  var m = $("deleteCheckinModal");
+  if(m) m.classList.remove("open");
+  var d = diarySetFor(set, pid);
+  delete d[day];
+  saveDiarySetFor(set, pid, d);
+  syncDelete(pid, set, day);
+  idbDel(mediaStoreKey(pid, set, day, "photo"));
+  idbDel(mediaStoreKey(pid, set, day, "video"));
+  idbDel(mediaLegacyKey(pid, set, day, "photo"));
+  idbDel(mediaLegacyKey(pid, set, day, "video"));
+  syncQueueRemove(pid, set, day, "media");
+  clearSheetDraft(set, day, pid);
+  closeCheckin(true);
+  renderAll();
+  toast("Check-in deleted.");
+  return true;
+}
+function autoLiteLoadMs(){
+  try {
+    if(typeof performance === "undefined" || !performance) return null;
+    if(performance.getEntriesByType){
+      var nav = performance.getEntriesByType("navigation");
+      if(nav && nav[0] && nav[0].duration) return nav[0].duration;
+    }
+    if(performance.timing && performance.timing.loadEventEnd && performance.timing.navigationStart) return performance.timing.loadEventEnd - performance.timing.navigationStart;
+  } catch(e){}
+  return null;
+}
+function autoLiteCheck(loadMs){
+  if(liteOn()) return false;
+  if(lsGet("cd_lite_auto", false) === true) return false;
+  if(loadMs == null || !(loadMs > 3000)) return false;
+  lsSet("cd_lite_auto", true);
+  setLite(true);
+  toast("Lite mode turned itself on because the page loaded slowly. You can turn it off from the menu.");
+  return true;
+}
+var sheetReturnFocus = null;
+function sheetFocusableEls(){
+  var modal = $("checkinModal");
+  if(!modal || !modal.querySelectorAll) return [];
+  var list = modal.querySelectorAll("button, input, select, textarea, [tabindex]");
+  var out = [];
+  for(var i = 0; i < list.length; i++){
+    var el = list[i];
+    if(el.disabled) continue;
+    if(el.classList && el.classList.contains && el.classList.contains("hidden")) continue;
+    if(el.getAttribute && el.getAttribute("tabindex") === "-1") continue;
+    out.push(el);
+  }
+  return out;
+}
+function trapFocusIndex(idx, count, shift){
+  if(!count || count <= 0) return -1;
+  if(idx == null || idx < 0) return shift ? count - 1 : 0;
+  if(shift) return idx <= 0 ? count - 1 : idx - 1;
+  return idx >= count - 1 ? 0 : idx + 1;
+}
+function sheetTrapTab(e){
+  if(checkinDay == null) return false;
+  var els45 = sheetFocusableEls();
+  if(!els45.length) return false;
+  var active = null;
+  try { active = document.activeElement; } catch(err){}
+  var idx = -1;
+  for(var i = 0; i < els45.length; i++){ if(els45[i] === active) idx = i; }
+  var shift = !!(e && e.shiftKey);
+  if(idx === -1){
+    if(els45[0] && els45[0].focus) els45[0].focus();
+    if(e && e.preventDefault) e.preventDefault();
+    return true;
+  }
+  if((!shift && idx === els45.length - 1) || (shift && idx === 0)){
+    var next = trapFocusIndex(idx, els45.length, shift);
+    if(els45[next] && els45[next].focus) els45[next].focus();
+    if(e && e.preventDefault) e.preventDefault();
+    return true;
+  }
+  return false;
+}
+function focusCheckinSheet(){
+  var sheet = $("checkinSheet");
+  if(sheet && sheet.focus) sheet.focus();
+}
+function returnSheetFocus(){
+  if(sheetReturnFocus && sheetReturnFocus.focus){
+    try { sheetReturnFocus.focus(); } catch(e){}
+  }
+  sheetReturnFocus = null;
+}
+
 /* ---------- check-in modal ---------- */
 var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
 var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
@@ -8098,6 +8318,7 @@ var confessionalMode = false;
 var recMaxMs = 30000;
 
 function openCheckin(set, day, mediaFocus){
+  try { sheetReturnFocus = (typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body) ? document.activeElement : null; } catch(e){ sheetReturnFocus = null; }
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
   checkinSet = set;
   checkinDay = day;
@@ -8116,6 +8337,23 @@ function openCheckin(set, day, mediaFocus){
   renderStars();
   $("noteInput").value = entry ? (entry.note || "") : "";
   $("rewatchInput").checked = !!(entry && entry.rewatch);
+  var draft45 = loadSheetDraft(set, day, pid);
+  if(!entry && draft45){
+    checkinStars = draft45.stars || 0;
+    renderStars();
+    $("noteInput").value = draft45.note || "";
+    $("rewatchInput").checked = !!draft45.rewatch;
+    var dn = $("draftNote");
+    if(dn){ dn.hidden = false; dn.textContent = "Your unfinished note from last time is back. Save it to keep it, or clear it to start fresh."; }
+    var cdb = $("clearDraftBtn");
+    if(cdb) cdb.classList.remove("hidden");
+  } else {
+    if(entry && draft45) clearSheetDraft(set, day, pid);
+    var dn2 = $("draftNote");
+    if(dn2){ dn2.hidden = true; dn2.textContent = ""; }
+    var cdb2 = $("clearDraftBtn");
+    if(cdb2) cdb2.classList.add("hidden");
+  }
   $("photoInput").value = "";
   $("photoPreview").innerHTML = entry && entry.photo ? '<p class="muted small">A photo reaction is already saved for this night. Uploading a new one replaces it.</p>' : "";
   $("videoPreview").innerHTML = entry && entry.video ? '<p class="muted small">A video reaction is already saved for this night. Recording a new one replaces it.</p>' : "";
@@ -8128,6 +8366,7 @@ function openCheckin(set, day, mediaFocus){
   $("deleteCheckinBtn").classList.toggle("hidden", !entry);
   renderMediaPickers();
   $("checkinModal").classList.add("open");
+  focusCheckinSheet();
   if(mediaFocus){
     var ms = $("mediaSection");
     if(ms){
@@ -8149,11 +8388,14 @@ function dismissHint(){
   var h = $("firstHint");
   if(h && h.remove) h.remove();
 }
-function closeCheckin(){
+function closeCheckin(discardDraft){
+  if(discardDraft) clearSheetDraft(checkinSet, checkinDay, currentPlayerId());
+  else saveSheetDraft();
   stopRecording(true);
   boothMode = false; boothShots = [];
   $("checkinModal").classList.remove("open");
   checkinDay = null;
+  returnSheetFocus();
 }
 function renderStars(){
   var row = $("starRow");
@@ -8236,7 +8478,7 @@ function reencodePendingPhoto(){
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
     $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
-  }).catch(function(err){ toast(err.message); });
+  }).catch(function(err){ showPlainError("photo"); });
 }
 function drawOverlay(ctx, w, h, overlay, title, label){
   if(!overlay || !ctx) return;
@@ -8371,7 +8613,7 @@ function saveCheckin(){
     saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
-    closeCheckin();
+    closeCheckin(true);
     if(savedSet === tonightSet().set && savedDay === tonightSet().day) hideReminder();
     renderAll();
     petBounce();
@@ -8395,7 +8637,7 @@ function saveCheckin(){
     saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
-    closeCheckin();
+    closeCheckin(true);
     if(savedSet === tonightSet().set && savedDay === tonightSet().day) hideReminder();
     renderAll();
     petBounce();
@@ -8698,23 +8940,11 @@ $("removeModal").addEventListener("click", function(e){ if(e.target === $("remov
 $("saveCheckinBtn").addEventListener("click", saveCheckin);
 $("cancelCheckinBtn").addEventListener("click", closeCheckin);
 $("checkinModal").addEventListener("click", function(e){ if(e.target === $("checkinModal")) closeCheckin(); });
-$("deleteCheckinBtn").addEventListener("click", function(){
-  if(checkinDay == null) return;
-  var pid = currentPlayerId();
-  var d = diarySetFor(checkinSet, pid);
-  delete d[checkinDay];
-  saveDiarySetFor(checkinSet, pid, d);
-  syncDelete(pid, checkinSet, checkinDay);
-  var setName = checkinSet;
-  idbDel(mediaStoreKey(pid, setName, checkinDay, "photo"));
-  idbDel(mediaStoreKey(pid, setName, checkinDay, "video"));
-  idbDel(mediaLegacyKey(pid, setName, checkinDay, "photo"));
-  idbDel(mediaLegacyKey(pid, setName, checkinDay, "video"));
-  syncQueueRemove(pid, setName, checkinDay, "media");
-  closeCheckin();
-  renderAll();
-  toast("Check-in deleted.");
-});
+$("deleteCheckinBtn").addEventListener("click", requestDeleteCheckin);
+$("confirmDeleteCheckinBtn").addEventListener("click", confirmDeleteCheckin);
+$("cancelDeleteCheckinBtn").addEventListener("click", cancelDeleteCheckin);
+$("deleteCheckinModal").addEventListener("click", function(e){ if(e.target === $("deleteCheckinModal")) cancelDeleteCheckin(); });
+$("clearDraftBtn").addEventListener("click", clearDraftAndFields);
 $("photoInput").addEventListener("change", function(){
   var file = $("photoInput").files && $("photoInput").files[0];
   if(!file) return;
@@ -8725,14 +8955,14 @@ $("photoInput").addEventListener("change", function(){
     fileToJpegBlob(file).then(function(blob){
       mediaOverlay = keepOverlay;
       boothShotReady(blob);
-    }).catch(function(err){ mediaOverlay = keepOverlay; toast(err.message); });
+    }).catch(function(err){ mediaOverlay = keepOverlay; showPlainError("photo"); });
     return;
   }
   fileToJpegBlob(file).then(function(blob){
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
     $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
-  }).catch(function(err){ toast(err.message); });
+  }).catch(function(err){ showPlainError("photo"); });
 });
 $("recStartBtn").addEventListener("click", function(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ $("recStatus").textContent = "Video recording is not available in this browser. A photo reaction still counts."; return; }
@@ -8821,7 +9051,8 @@ $("diaryMood").addEventListener("change", function(){ diaryFilterMood = $("diary
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if(e.key === "Tab" && checkinDay != null){ sheetTrapTab(e); return; }
+  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; cancelDeleteCheckin(); var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -8874,9 +9105,12 @@ if(drawerEl){
   }, { passive: true });
 }
 $("noteInput").addEventListener("focus", function(){ setTimeout(keepNoteVisible, 350); });
+$("noteInput").addEventListener("input", function(){ if(checkinDay != null) saveSheetDraft(); });
 setMuted(muted());
 setGrain(grainOn());
 setLite(liteOn());
+if(typeof window !== "undefined" && window.addEventListener){ window.addEventListener("load", function(){ autoLiteCheck(autoLiteLoadMs()); }); }
+try { if(document.readyState === "complete") autoLiteCheck(autoLiteLoadMs()); } catch(e){}
 updateOfflineBanner();
 updatePendingSyncLine();
 showMonth("dec");
