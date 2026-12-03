@@ -72,6 +72,24 @@ button{font-family:inherit}
 .tabs button{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:56px;padding:6px 2px;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .tabs button .tab-ico{font-size:1.3rem;line-height:1}
 .tabs button.active{background:var(--red);color:#fff;box-shadow:0 0 14px rgba(225,6,0,.6),2px 2px 0 var(--line)}
+/* ---------- v2 phase 37: Tonight, one tap away ----------
+   The sticky Tonight button rides above the tab bar, never on it:
+   the tab bar is about 72px tall, so the button sits at 96px plus
+   the safe area. It hides on Tonight itself, where it would point
+   at the screen you are already on. The glance card pins to the
+   top of Months with position sticky. The nights-left card is a
+   big yellow block on the month landing. The inline trailer reuses
+   the film page facade styles, capped narrower so it reads as a
+   small player, not a new page. No new animation anywhere, so the
+   Phase 32 reduced-motion gate still passes untouched. */
+.sticky-tonight-btn{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer;min-height:44px;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(225,6,0,.55);max-width:170px;font-family:inherit}
+.sticky-tonight-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.tonight-glance{position:sticky;top:8px;z-index:10;background:#fff;border:4px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 14px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
+.tonight-glance .glance-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.tonight-glance .glance-film{font-size:1.15rem;margin:4px 0}
+.nights-left-card{background:var(--yellow);border:3px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.nights-left-card .nights-left-big{font-size:1.8rem;font-weight:900;margin:0;line-height:1.1}
+.tonight-trailer{max-width:560px;margin-left:auto;margin-right:auto}
 .screen{display:none}
 .screen.active{display:block}
 section{background:var(--panel);border:3px solid var(--line);border-radius:20px;padding:18px;margin-top:18px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
@@ -641,6 +659,7 @@ body.film-grain #filmGrain{display:block}
   .stars button{padding:4px 8px}
   .month-strip button{padding:6px 10px}
   .landing-theme{font-size:1.6rem}
+  .sticky-tonight-btn{right:8px;bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 12px;font-size:.85rem}
 }
 .reaction-frame{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#ffe9f6;margin:8px 0;max-width:100%}
 .reaction-frame img,.reaction-frame video{width:100%;height:auto;display:block}
@@ -720,6 +739,7 @@ body.film-grain #filmGrain{display:block}
   <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Scoreboard</button>
   <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>The Game</button>
 </nav>
+<button type="button" class="sticky-tonight-btn hidden" id="stickyTonightBtn" data-screen="tonight" aria-label="Go to Tonight">&#9733; Tonight</button>
 
 <div class="screen active" id="screen-tonight">
 <section id="tonightSection">
@@ -731,6 +751,7 @@ body.film-grain #filmGrain{display:block}
 <div class="screen" id="screen-months">
 <div class="oct-fog" aria-hidden="true"></div>
 <div class="oct-bats" aria-hidden="true">&#129415;&nbsp;&#129415;&nbsp;&#129415;</div>
+<div id="tonightGlanceBox"></div>
 <section id="yearSection">
   <h2>The year ahead</h2>
   <p class="muted">Every month is a daily run, like December. However many days are in the month, that is how many movies you watch that month. One a night, all year, 365 movies. December, January, and February are live now. Each month after that lands the month before, with its streaming verified the month before.</p>
@@ -863,6 +884,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight itself, where it would point at the screen you are already on. It rides above the tab bar, so it never covers the tabs. The coming attractions reel has a Tonight only shortcut that jumps straight to tonight's trailer, and it only shows when tonight has a real official trailer. The trailer button on Tonight plays the trailer in a small inline player right there, through the same tap-to-play facade as the film page, so nothing auto-plays and a night with no trailer shows no player at all. Months pins a tonight at a glance card at the top with tonight's film, stream line, and both players' check-in state. The month landing shows a nights left card with how many nights are left and the next unwatched night, skipping hidden Mystery Nights, which it never names.</p>
   <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, so a stale showtime never shows. It writes the new matches into the site only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
   <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong, in plain words, instead of failing silently. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only, never synced, and offers it back the next time you open that night. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the check-in sheet keeps focus inside it while it is open.</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
@@ -988,9 +1010,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tonight, one tap away: a Tonight button follows you on every screen, the reel jumps straight to tonight's trailer, the trailer plays right on Tonight, Months pins tonight at a glance, and the month landing counts the nights left.</li>
     <li>Now Playing stays fresh, pushes stay quiet: passed showtimes drop off the list, unchanged days never trigger a push, the build refuses if the film list changed outside a monthly build, and the drawer search finds months and screens too.</li>
     <li>Sync you can trust: the offline queue shows an all caught up tick when it drains, errors say plainly what went wrong, deletes ask first, and the check-in sheet keeps your unfinished note.</li>
-    <li>Health, honesty, and how to reach us: a plain tonight page if the app fails to load, one honest health line, a last verified date, and a report a bug button.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3922,6 +3944,11 @@ function showScreen(name){
   for(var i = 0; i < screens.length; i++){ screens[i].classList.toggle("active", screens[i].id === "screen-" + name); }
   var tabs = document.querySelectorAll("#screenNav [data-screen]");
   for(var j = 0; j < tabs.length; j++){ tabs[j].classList.toggle("active", tabs[j].getAttribute("data-screen") === name); }
+  /* Phase 37 (Enh 1): the sticky Tonight button follows every
+     screen except Tonight itself, where it would point at the
+     screen you are already on. */
+  var stb = $("stickyTonightBtn");
+  if(stb && stb.classList) stb.classList.toggle("hidden", name === "tonight");
   if(name === "diary") lsSet("cd_dot_diary", false);
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
@@ -4295,6 +4322,38 @@ function playTrailer(set, day){
 }
 var trailerAuto = null;
 
+/* ---------- v2 phase 37: trailer in place (Enh 16) ----------
+   The trailer button on Tonight used to jump to the film page and
+   auto-play there. It now plays the trailer in a small inline
+   player right on Tonight, through the same tap-to-play facade the
+   film page uses: poster first, the embed loads only when you tap
+   Play trailer, nothing auto-plays. A night with no official
+   trailer skips it, never fakes one: showTonightTrailer returns
+   false and the inline box stays empty. A hidden Mystery Night
+   stays secret the same way. The film page keeps its own facade
+   and its own trailerAuto path, untouched. */
+function tonightTrailerFacadeHtml(f){
+  if(!f || !f.trailer) return "";
+  return '<div class="trailer-box tonight-trailer" id="tonightTrailerBox"><button type="button" class="trailer-facade" data-tonight-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterHtml(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</span></button></div>';
+}
+function showTonightTrailer(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f || !f.trailer || mysteryHiddenFor(set, day)) return false;
+  var box = $("tonightTrailerInline");
+  if(!box) return false;
+  box.innerHTML = tonightTrailerFacadeHtml(f);
+  if(box.scrollIntoView) box.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" });
+  return true;
+}
+function playTonightTrailer(set, day){
+  var f = filmsFor(set)[day-1];
+  if(!f || !f.trailer || mysteryHiddenFor(set, day)) return false;
+  var box = $("tonightTrailerBox");
+  if(!box) return false;
+  box.innerHTML = trailerEmbedHtml(f.trailer);
+  return true;
+}
+
 /* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ----------
    The zoom is year to month to night as one move: the mosaic, a month
    zoomed bigger, then a film page. The pin marks tonight. The catch-up
@@ -4631,6 +4690,33 @@ function reelStart(){
   var m = $("reelModal");
   if(m && m.classList) m.classList.add("open");
 }
+
+/* ---------- v2 phase 37: tonight only shortcut (Enh 15) ----------
+   The coming attractions reel gains a Tonight only shortcut that
+   jumps straight to tonight's trailer, skipping the rest of the
+   week. The shortcut only shows when tonight's film has a real
+   official trailer and is not a hidden Mystery Night; a night with
+   no trailer never shows it, never fakes one. The set and day
+   arguments exist so the harness can pin a night, the same way
+   reelNights takes its start night as arguments; with no arguments
+   both default to tonight. */
+function tonightOnlyAvailable(set, day){
+  if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
+  var f = filmsFor(set)[day-1];
+  return !!(f && f.trailer && !mysteryHiddenFor(set, day));
+}
+function reelTonightOnlyBtnHtml(set, day){
+  if(!tonightOnlyAvailable(set, day)) return "";
+  return '<button class="btn ghost" data-reel-tonight-only>Tonight only</button>';
+}
+function reelTonightOnly(set, day){
+  if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
+  if(!tonightOnlyAvailable(set, day)){ toast("Tonight has no official trailer to show."); return false; }
+  reelList = [{ set: set, day: day }];
+  reelIdx = 0;
+  renderReel();
+  return true;
+}
 function renderReel(){
   var box = $("reelBox");
   if(!box) return;
@@ -4643,7 +4729,7 @@ function renderReel(){
     '<p class="hero-title" style="font-size:1.2rem">' + esc(f.title) + ' (' + f.year + ')</p>' +
     '<p class="muted small">' + (monthShort(item.set)) + item.day + ' &middot; Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</p>' +
     '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + f.trailer + '?autoplay=1&rel=0" title="Official trailer for ' + esc(f.title) + '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>' +
-    '<div class="actions" style="margin-top:12px"><button class="btn" data-reel-skip>' + (last ? 'That is the week' : 'Skip to the next trailer') + '</button><button class="btn ghost" data-reel-end>Back to Tonight</button></div>';
+    '<div class="actions" style="margin-top:12px">' + reelTonightOnlyBtnHtml() + '<button class="btn" data-reel-skip>' + (last ? 'That is the week' : 'Skip to the next trailer') + '</button><button class="btn ghost" data-reel-end>Back to Tonight</button></div>';
 }
 function reelSkip(){
   reelIdx++;
@@ -7534,6 +7620,7 @@ function renderTonight(){
     '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
     '<button type="button" class="sound-btn" data-sound="scratch" aria-label="Record scratch">&#128191;</button></div>' +
     '<div class="actions" style="margin-top:10px"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
+    '<div id="tonightTrailerInline"></div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     streakLineHtml(st, pst.repaired) +
     repairHtml(pid) +
@@ -7971,6 +8058,43 @@ var MONTH_VIBES = {
 };
 var landingMonth = null;
 function monthVibe(id){ return MONTH_VIBES[id] || ""; }
+/* ---------- v2 phase 37: nights left card (Enh 24) ----------
+   The month landing shows how many nights are left and the next
+   unwatched night as a big card. Nights left means nights from
+   tonight through the end of the month that the current player has
+   not checked in yet, so a night already watched and a night
+   already past never count. Hidden Mystery Nights are skipped and
+   never named: a hidden 13th is neither counted nor shown as the
+   next night. Once the 13th is revealed it counts like any night.
+   Only live months get the card; a month whose list has not landed
+   has no nights to count. */
+function nightsLeftFor(set){
+  var pid = currentPlayerId();
+  var diary = diarySetFor(set, pid);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var films = filmsFor(set);
+  var left = 0, next = null;
+  films.forEach(function(f){
+    if(nightDate(set, f.day) < today) return;
+    if(diary[f.day]) return;
+    if(mysteryHiddenFor(set, f.day)) return;
+    left++;
+    if(!next) next = { set: set, day: f.day };
+  });
+  return { left: left, next: next };
+}
+function nightsLeftCardHtml(set){
+  var m = monthById(set);
+  if(!m || !m.live) return "";
+  var info = nightsLeftFor(set);
+  var label = esc(m.label);
+  if(!info.next) return '<div class="nights-left-card"><p class="nights-left-big">0 nights left</p><p style="margin:4px 0">Every night left in ' + label + ' is watched or secret. Nothing unwatched ahead.</p></div>';
+  var f = filmsFor(set)[info.next.day - 1];
+  return '<div class="nights-left-card"><p class="nights-left-big">' + info.left + ' night' + (info.left === 1 ? '' : 's') + ' left</p>' +
+    '<p style="margin:4px 0">Next unwatched night: <b>' + (monthShort(set)) + info.next.day + ', ' + esc(f.title) + ' (' + f.year + ')</b></p>' +
+    '<div class="actions"><button type="button" class="btn small" data-jump-night="' + set + '-' + info.next.day + '">Go to that night</button></div></div>';
+}
 function monthLandingHtml(id){
   var m = monthById(id);
   if(!m) return "";
@@ -7985,6 +8109,7 @@ function monthLandingHtml(id){
       ? '<p style="margin:6px 0 0"><b>' + couchNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p>'
       : '<p class="muted small" style="margin:6px 0 0">The full daily list lands in ' + esc(m.lands) + ', with streaming verified the month before. No films invented yet.</p>') +
     '</div>' +
+    (live ? nightsLeftCardHtml(m.id) : '') +
     '<div class="landing-actions">' +
     (live ? '<button type="button" class="btn small" data-landing-nights="' + m.id + '">See the nights</button><button type="button" class="btn ghost small" data-film="' + m.id + '-1">Film page</button>' : '') +
     '<button type="button" class="btn ghost small" data-landing-back>Back to the year</button>' +
@@ -8018,8 +8143,42 @@ function landingNights(id){
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 
+/* ---------- v2 phase 37: tonight at a glance (Enh 8) ----------
+   Months pins a card at the top with tonight's film, its stream
+   line, and both players' check-in state. The state is read from
+   each player's own diary, so it respects the current player's
+   check-ins and the other player's too, and it refreshes with every
+   renderAll. A hidden Mystery Night shows only its name and the
+   check-in states, never the film or the stream line. The set and
+   day arguments exist so the harness can pin a night; with no
+   arguments both default to tonight. */
+function tonightGlanceHtml(set, day){
+  if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  var hidden = mysteryHiddenFor(set, day);
+  var label = (monthShort(set)) + day;
+  var rows = "";
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    var e = diarySetFor(set, p.id)[day];
+    rows += '<p style="margin:4px 0"><b>' + esc(p.name) + ':</b> ' + (e ? ('Checked in ' + starsText(e.stars || 0)) : 'Not yet') + '</p>';
+  });
+  return '<div class="tonight-glance" id="tonightGlance"><p class="glance-label">Tonight at a glance</p>' +
+    (hidden ? '<p class="glance-film"><b>' + label + ': Mystery Movie Night</b></p><p class="muted small">The film stays secret until you open Tonight and tap the envelope.</p>'
+      : '<p class="glance-film"><b>' + label + ': ' + esc(f.title) + ' (' + f.year + ')</b></p>' + (f.stream ? '<p class="stream" style="margin:4px 0"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '')) +
+    rows +
+    '<div class="actions" style="margin-top:8px"><button type="button" class="btn small" data-screen="tonight">Go to Tonight</button>' + (hidden ? '' : '<button type="button" class="btn ghost small" data-film="' + set + '-' + day + '">Film page</button>') + '</div></div>';
+}
+function renderTonightGlance(){
+  var box = $("tonightGlanceBox");
+  if(!box) return;
+  box.innerHTML = tonightGlanceHtml();
+}
+
 /* ---------- render: the year ahead ---------- */
 function renderHub(){
+  renderTonightGlance();
   var html = "";
   HUB.forEach(function(m){
     html += '<div class="hub-card theme-' + m.id + (m.live ? ' live' : '') + '">' +
@@ -8802,7 +8961,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -8892,8 +9051,10 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-overlay")){ setMediaOverlay(t.getAttribute("data-overlay") || ""); return; }
   if(t.hasAttribute("data-share-night")){ shareNight(t.getAttribute("data-share-night") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-trailer-play")){ playTrailer(filmSet, filmDay); return; }
-  if(t.hasAttribute("data-trailer-btn")){ var tb = t.getAttribute("data-trailer-btn").split("-"); trailerAuto = { set: tb[0], day: Number(tb[1]) }; openFilm(tb[0], Number(tb[1])); return; }
+  if(t.hasAttribute("data-tonight-trailer-play")){ var v = viewNight(); playTonightTrailer(v.set, v.day); return; }
+  if(t.hasAttribute("data-trailer-btn")){ var tb = t.getAttribute("data-trailer-btn").split("-"); showTonightTrailer(tb[0], Number(tb[1])); return; }
   if(t.hasAttribute("data-reel-start")){ reelStart(); return; }
+  if(t.hasAttribute("data-reel-tonight-only")){ reelTonightOnly(); return; }
   if(t.hasAttribute("data-reel-skip")){ reelSkip(); return; }
   if(t.hasAttribute("data-reel-end")){ reelEnd(); return; }
   if(t.hasAttribute("data-guess-start")){ guessNewRound(); renderGuess(); return; }
