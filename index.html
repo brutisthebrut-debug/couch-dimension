@@ -467,6 +467,11 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .trailer-together{background:#fff7d6;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
 .month-race{background:#eaf4ff;border:3px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
 .month-race h3{margin:0 0 6px}
+.badge-pill{cursor:pointer;font:inherit}
+.badge-detail{background:#fff;border:3px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.last-spin{background:#eaf4ff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.stream-stale{background:#fff3cd;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
+.synced-tick{background:#e6ffe6}
 .yhide{display:none}
 .btn.on{background:var(--yellow)}
 .year-filters{margin-top:10px}
@@ -922,6 +927,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge on the Scoreboard to see what it is, how it was earned, and the date it was earned, read from the check-in that earned it. The Wheel shows what it picked last time and when, so a re-spin is a choice, not a mystery. A stream line more than 30 days old gets a check again nudge, computed from its checked date. A check-in that was queued offline gets a visible Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
   <p class="muted small"><b>Both on the couch:</b> when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. When the other player opens the site, a gentle toast says they are on the couch, once per page load, and never while sound is muted. On a film page with an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, never saying what they are doing or watching. The Scoreboard shows who leads this month, computed from that month's check-ins, next to the season totals. In the Year mosaic, nights you swapped glow orange, so swaps are visible at a glance.</p>
   <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card for the next night's film, with a tap to its page; a hidden Mystery Night stays secret there, showing only Mystery Movie Night, never the title. Once both players have checked in for a night, the film page shows both verdicts side by side, stars and one-liners, and shows nothing until both are in. The check-in sheet shows the other player's one-liner for that same night once they check in, so you can read it while writing yours. After you guess in Guess the Still, the still opens full screen in the lightbox, with a plain Close button and a button to open it again. Night notes show a 140-character counter that counts down as you type, so the cap never surprises you.</p>
   <p class="muted small"><b>The Diary, deeper:</b> any diary entry of yours has an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same save as the sheet, never a second write path, and you can never edit the other player's entry. Month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings. Diary search covers your note text and one-liners now, not just film titles. Every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, and a hidden Mystery Night shows no genre, because it shows no title either. Any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready; for a swapped night that is the film actually watched, the alternate, and its stream line is the one shown.</p>
@@ -984,7 +990,7 @@ body.film-grain #filmGrain{display:block}
   <h3>Streaming</h3>
   <p>December streaming was verified live on JustWatch US on Nov 30, 2026, and the whole December list was checked again Dec 2. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. February streaming is still to be verified in January 2027. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. Catalogs rotate, so re-check close to Jan 1.</p>
   <h3>Honest freshness and reminders</h3>
-  <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
+  <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight, and it fires again at 8 PM if tonight is still unwatched. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
   <h3>Sound and motion</h3>
   <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
   <h3>Fast and thumb-friendly</h3>
@@ -1052,9 +1058,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Scoreboard, badges, and the honest nudge: tap any badge to see what it is, how it was earned, and the date it was earned; the Wheel shows its last pick and when; a stream line more than 30 days old gets a check again nudge; an offline check-in gets a Synced tick once it lands; the 7 PM reminder fires again at 8 PM if tonight is still unwatched.</li>
     <li>Both on the couch: Tonight shows a both here badge when both players have the site open, a gentle toast says the other player is on the couch when they arrive, a film page with a trailer offers to watch it together, the Scoreboard shows who leads this month, and swapped nights glow orange in the Year mosaic.</li>
     <li>Film pages, deeper: the film page shows tomorrow's film at the bottom with a tap to its page, both players' verdicts side by side once both have checked in, the other player's note in the check-in sheet once they check in, the still full screen after you guess, and a 140-character counter on night notes.</li>
-    <li>The Diary, deeper: edit your stars and note right from a diary entry, tap a month name to jump to that month's entries, search finds words from your notes too, every entry shows its genre tag, and any entry has a watch it again shortcut to the film's page with the stream line ready.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2847,6 +2853,18 @@ function syncSubscribePresence(){
 }
 
 /* ---------- v2 phase 4: the Wheel ---------- */
+function lastSpinGet(){ return lsGet("cd_last_spin", null); }
+function recordLastSpin(pick, forBoth){
+  var f = filmsFor(pick.set)[pick.day-1];
+  if(!f) return;
+  lsSet("cd_last_spin", { set: pick.set, day: pick.day, title: f.title, forBoth: !!forBoth, ts: new Date().toISOString() });
+}
+function lastSpinHtml(){
+  var s = lastSpinGet();
+  if(!s) return '<p class="muted small last-spin">The Wheel has not spun yet on this device.</p>';
+  var label = (monthShort(s.set)) + s.day;
+  return '<p class="last-spin">Last spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fmtDate(s.ts)) + '.</p>';
+}
 function spinWheel(){
   var pid = currentPlayerId();
   var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
@@ -2856,6 +2874,7 @@ function spinWheel(){
   FEB_FILMS.forEach(function(f){ if(!df[f.day] && !mysteryHiddenFor("feb", f.day)) open.push({ set: "feb", day: f.day }); });
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
+  recordLastSpin(pick, false);
   var f = filmsFor(pick.set)[pick.day-1];
   var label = (monthShort(pick.set)) + pick.day;
   var costume = wheelCostumeFor(pick.set);
@@ -2974,6 +2993,54 @@ function badgesFor(pid){
   if(all.some(function(it){ return it.e.video || it.e.videoUrl; })) out.push("video");
   return out;
 }
+var badgeDetail = null;
+function badgeEarnedEntry(pid, id){
+  var all = diaryEntriesFor(pid).slice().sort(function(a, b){ return nightDate(a.set, a.day) - nightDate(b.set, b.day); });
+  var i, it;
+  function first(fn){ for(var k = 0; k < all.length; k++){ if(fn(all[k])) return all[k]; } return null; }
+  if(id === "swap") return first(function(x){ return !!x.e.swapped; });
+  if(id === "muppet") return first(function(x){ return entryIsOffSchedule(x.e, x.set, x.day); });
+  if(id === "week"){
+    var run = 0, prev = null;
+    for(i = 0; i < all.length; i++){
+      it = all[i];
+      var d = nightDate(it.set, it.day);
+      if(prev && (d - prev) === 86400000) run += 1; else run = 1;
+      prev = d;
+      if(run >= 7) return it;
+    }
+    return null;
+  }
+  if(id === "fivestar") return first(function(x){ return x.e.stars === 5; });
+  if(id === "owl") return first(function(x){ if(!x.e.ts) return false; var h = new Date(x.e.ts).getHours(); return h >= 23 || h < 2; });
+  if(id === "photo") return first(function(x){ return !!(x.e.photo || x.e.photoUrl); });
+  if(id === "video") return first(function(x){ return !!(x.e.video || x.e.videoUrl); });
+  return null;
+}
+function badgeHowLine(pid, id, hit){
+  var label = (monthShort(hit.set)) + hit.day;
+  var title = mysteryHiddenFor(hit.set, hit.day) ? "Mystery Movie Night" : (hit.e.film || "");
+  if(id === "swap") return "Earned by swapping in " + title + " on " + label + ".";
+  if(id === "muppet") return "Earned by watching " + title + " off schedule on " + label + ".";
+  if(id === "week") return "Earned on the seventh night in a row, " + label + ", " + title + ".";
+  if(id === "fivestar") return "Earned by giving five stars to " + title + " on " + label + ".";
+  if(id === "owl") return "Earned by checking in after 11 PM for " + title + " on " + label + ".";
+  if(id === "photo") return "Earned by posting a photo reaction for " + title + " on " + label + ".";
+  if(id === "video") return "Earned by posting a video reaction for " + title + " on " + label + ".";
+  return "Earned on " + label + ".";
+}
+function badgeDetailHtml(pid, id){
+  var bd = badgeById(id);
+  var p = playerById(pid);
+  var hit = badgeEarnedEntry(pid, id);
+  var body;
+  if(hit && hit.e.ts) body = '<p>' + esc(badgeHowLine(pid, id, hit)) + '</p><p class="muted small">Earned ' + esc(fmtDate(hit.e.ts)) + '.</p>';
+  else if(hit) body = '<p>' + esc(badgeHowLine(pid, id, hit)) + '</p><p class="muted small">The date was not recorded for this check-in.</p>';
+  else if(id === "swap" && hasAnySwap(pid)) body = '<p>Swapped a film. The date was not recorded on this device, so there is no earned date to show.</p>';
+  else body = '<p class="muted small">Not earned yet.</p>';
+  return '<div class="badge-detail" id="badgeDetail"><p><b>' + bd.icon + ' ' + esc(bd.label) + '</b>' + (p ? ' (' + esc(p.name) + ')' : '') + '</p><p>' + esc(bd.desc) + '</p>' + body + '<div class="actions"><button type="button" class="btn ghost small" data-badge-close>Close</button></div></div>';
+}
+function showBadgeDetail(pid, id){ badgeDetail = { pid: pid, id: id }; renderBoardExtras(); }
 var TITLES = [
   { n:0, name:"Couch Potato" },
   { n:3, name:"Couch Regular" },
@@ -3450,7 +3517,7 @@ function monthRaceHtml(set){
   return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p>' + esc(line) + '</p><p class="muted small">' + esc(tally) + '.</p></div>';
 }
 function boardExtrasHtml(){
-  var html = monthRaceHtml();
+  var html = (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
   allPlayers().forEach(function(p){
     if(p.imported) return;
     var s = playerStats(p.id);
@@ -3461,7 +3528,7 @@ function boardExtrasHtml(){
       (b.length
         ? '<div class="badge-row">' + b.map(function(id){
             var bd = badgeById(id);
-            return '<span class="badge-pill" title="' + esc(bd.desc) + '">' + bd.icon + ' ' + esc(bd.label) + '</span>';
+            return '<button type="button" class="badge-pill" data-badge="' + id + '" data-badge-pid="' + esc(p.id) + '" aria-label="' + esc(bd.label) + ' badge. Tap for details.">' + bd.icon + ' ' + esc(bd.label) + '</button>';
           }).join("") + '</div>'
         : '<p class="muted small">No badges yet. Swap a film, stay up late, take a photo.</p>') +
       badgeProgressHtml(p.id) +
@@ -5519,6 +5586,10 @@ function syncCloudDoc(pid, set, day, e){
   return doc;
 }
 function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
+function syncedKey(pid, set, day){ return pid + ":" + set + "-" + day; }
+function syncedHas(pid, set, day){ var m = lsGet("cd_synced", {}) || {}; return !!m[syncedKey(pid, set, day)]; }
+function syncedMark(pid, set, day){ var m = lsGet("cd_synced", {}) || {}; m[syncedKey(pid, set, day)] = true; lsSet("cd_synced", m); }
+function syncWasQueued(pid, set, day, op){ return syncLoadPending().some(function(it){ return it.pid === pid && it.set === set && it.day === day && it.op === op; }); }
 function syncSavePending(q){ lsSet("cd_pending_sync", q); updatePendingSyncLine(); }
 function syncQueueAdd(pid, set, day, op, kinds, extra){
   var q = syncLoadPending();
@@ -5556,9 +5627,10 @@ function syncPush(pid, set, day){
   var e = d[day];
   if(!e) return Promise.resolve("failed");
   if(!syncDb){ syncQueueAdd(pid, set, day, "set"); return Promise.resolve("queued"); }
+  var wasQueued = syncWasQueued(pid, set, day, "set");
   var doc = syncCloudDoc(pid, set, day, e);
   return syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
-    .then(function(){ syncQueueRemove(pid, set, day, "set"); return "ok"; })
+    .then(function(){ syncQueueRemove(pid, set, day, "set"); if(wasQueued) syncedMark(pid, set, day); return "ok"; })
     .catch(function(){ syncQueueAdd(pid, set, day, "set"); showPlainError("sync"); return "failed"; });
 }
 /* Deletes are tombstones now, never erasures: the check-in doc stays
@@ -6803,6 +6875,7 @@ function spinWheelForTwo(){
   var open = wheelPoolForTwo();
   if(!open.length){ toast("You two watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
+  recordLastSpin(pick, true);
   var f = filmsFor(pick.set)[pick.day-1];
   var label = (monthShort(pick.set)) + pick.day;
   var costume = wheelCostumeFor(pick.set);
@@ -6883,6 +6956,7 @@ function renderWheelBox(){
   var t = tonightSet();
   var costume = wheelCostumeFor(t.set);
   box.innerHTML = '<p>This month the Wheel is wearing its <b>' + esc(costume.label) + '</b> costume.</p>' +
+    lastSpinHtml() +
     '<div class="actions"><button type="button" class="btn" data-wheel>Spin the Wheel</button>' +
     '<button type="button" class="btn" data-wheel-two>Spin for both</button></div>' +
     '<p class="muted small">Spin for both picks one night neither of you has watched yet.</p>';
@@ -7554,6 +7628,8 @@ function copyTonightSummary(set, day){
 // is in-memory only, it fires once per page load. The Mystery Night
 // stays secret: the reminder never names a hidden 13th.
 var REMINDER_HOUR = 19;
+var REMINDER_HOUR_2 = 20;
+var reminderDismissed = false;
 function streamCheckedHtml(set){
   var d = STREAM_CHECKED[set];
   if(d) return '<p class="stream-checked muted small">Checked ' + esc(d) + ' on JustWatch US</p>';
@@ -7569,8 +7645,22 @@ function conflictBoxHtml(key){
   if(!txt) return "";
   return '<div class="conflict-box"><button type="button" class="btn ghost small" data-conflict="' + esc(key) + '">Sources disagree. Tap to see why.</button><p class="conflict-note" id="conflict-' + esc(key) + '" hidden>' + esc(txt) + '</p></div>';
 }
+function streamAgeDays(set, now){
+  var d = STREAM_CHECKED[set];
+  if(!d) return null;
+  var checked = new Date(d + " 12:00:00");
+  if(isNaN(checked.getTime())) return null;
+  var n = now || new Date();
+  var age = Math.floor((n - checked) / 86400000);
+  return age < 0 ? 0 : age;
+}
+function streamFreshnessHtml(set, now){
+  var age = streamAgeDays(set, now);
+  if(age === null || age <= 30) return "";
+  return '<p class="stream-stale">Check again: this stream line is ' + age + ' days old (checked ' + esc(STREAM_CHECKED[set]) + '). Streaming catalogs rotate, so confirm in the app on the night itself.</p>';
+}
 function streamExtrasHtml(set, day){
-  return streamCheckedHtml(set) + leavingFlagHtml(set + "-" + day) + conflictBoxHtml(set + "-" + day);
+  return streamCheckedHtml(set) + streamFreshnessHtml(set) + leavingFlagHtml(set + "-" + day) + conflictBoxHtml(set + "-" + day);
 }
 function altExtrasHtml(set, day){
   return leavingFlagHtml(set + "-" + day + "-alt") + conflictBoxHtml(set + "-" + day + "-alt");
@@ -7580,8 +7670,9 @@ function toggleConflict(key){
   if(!el) return;
   el.hidden = !el.hidden;
 }
-function reminderMsUntil(now){
-  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), REMINDER_HOUR, 0, 0, 0);
+function reminderMsUntil(now, hour){
+  var h = (hour === undefined || hour === null) ? REMINDER_HOUR : hour;
+  var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, 0, 0, 0);
   var ms = target - now;
   return ms > 0 ? ms : 0;
 }
@@ -7598,6 +7689,7 @@ function reminderTextFor(set, day, pid){
   return "Tonight is " + shown.title + " (" + shown.year + ")." + (shown.stream ? " Stream: " + shown.stream + "." : "") + " Time to watch?";
 }
 function showReminder(){
+  if(reminderDismissed) return;
   var t = tonightSet();
   var pid = currentPlayerId();
   if(!liveMonthNow(new Date())) return;
@@ -7613,6 +7705,7 @@ function hideReminder(){
   var b = $("reminderBanner");
   if(b) b.hidden = true;
 }
+function dismissReminder(){ reminderDismissed = true; hideReminder(); }
 function scheduleReminder(){
   if(typeof setTimeout !== "function") return;
   try {
@@ -7620,9 +7713,10 @@ function scheduleReminder(){
     var t = tonightSet();
     if(diarySetFor(t.set, currentPlayerId())[t.day]) return;
     var ms = reminderMsUntil(new Date());
-    if(ms === 0){ showReminder(); return; }
-    var h = setTimeout(function(){ showReminder(); }, ms);
-    if(h && h.unref) h.unref();
+    if(ms === 0){ showReminder(); }
+    else { var h = setTimeout(function(){ showReminder(); }, ms); if(h && h.unref) h.unref(); }
+    var ms2 = reminderMsUntil(new Date(), REMINDER_HOUR_2);
+    if(ms2 > 0){ var h2 = setTimeout(function(){ showReminder(); }, ms2); if(h2 && h2.unref) h2.unref(); }
   } catch(e){}
 }
 // ---------------------------------------------------------------- Phase 29: Sound and motion, done properly.
@@ -8649,6 +8743,7 @@ function renderDiary(){
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
       (it.e.swapped ? ' <span class="pill">swapped in</span>' : '') +
       (it.e.rewatch ? ' <span class="pill">rewatch</span>' : '') +
+      (syncedHas(pid, it.set, it.day) ? ' <span class="pill synced-tick">Synced \u2713</span>' : '') +
       (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
       '<p class="muted small">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
@@ -9332,7 +9427,7 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -9383,8 +9478,10 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-watch-again")){ var wa39 = (t.getAttribute("data-watch-again") || "dec-1").split("-"); watchItAgain(wa39[0], Number(wa39[1])); return; }
   if(t.hasAttribute("data-copy-summary")){ copyTonightSummary(t.getAttribute("data-copy-summary") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-conflict")){ toggleConflict(t.getAttribute("data-conflict") || ""); return; }
+  if(t.hasAttribute("data-badge")){ showBadgeDetail(t.getAttribute("data-badge-pid") || currentPlayerId(), t.getAttribute("data-badge") || ""); return; }
+  if(t.hasAttribute("data-badge-close")){ badgeDetail = null; renderBoardExtras(); return; }
   if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }
-  if(t.hasAttribute("data-reminder-dismiss")){ hideReminder(); return; }
+  if(t.hasAttribute("data-reminder-dismiss")){ dismissReminder(); return; }
   if(t.hasAttribute("data-marquee-edit")){ marqueeEditing = (t.getAttribute("data-marquee-set") || "dec") + "-" + (t.getAttribute("data-marquee-day") || "1"); renderTonight(); return; }
   if(t.hasAttribute("data-marquee-save")){ var mi = $("marqueeInput"); marqueeSet(t.getAttribute("data-marquee-set") || "dec", Number(t.getAttribute("data-marquee-day") || 1), mi ? mi.value : ""); marqueeEditing = null; renderTonight(); return; }
   if(t.hasAttribute("data-marquee-clear")){ marqueeSet(t.getAttribute("data-marquee-set") || "dec", Number(t.getAttribute("data-marquee-day") || 1), ""); marqueeEditing = null; renderTonight(); return; }
