@@ -243,6 +243,23 @@ footer li{margin:4px 0}
 @keyframes kernel-pop{0%{transform:scale(.6)}50%{transform:scale(1.5) rotate(12deg)}100%{transform:scale(1)}}
 .cushion{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
 .cushion.squeak{animation:icon-wiggle .6s ease-in-out}
+.couch-pet-btn{background:none;border:none;cursor:pointer;padding:2px}
+.couch-pet.trick-roll{animation:trick-roll 1.2s ease}
+.couch-pet.trick-dead{animation:trick-dead 1.2s ease}
+.couch-pet.trick-shake{animation:trick-shake .8s ease}
+@keyframes trick-roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes trick-dead{0%{transform:rotate(0);opacity:1}50%{transform:rotate(90deg) translateY(6px);opacity:.7}100%{transform:rotate(0);opacity:1}}
+@keyframes trick-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.couchie-trick{text-align:center}
+.fx-bit.pillow-bit{width:auto;height:auto;background:transparent;font-size:2rem;line-height:1;top:38%;left:50%}
+.fx-bit.pillow-fly-right{animation:pillow-right .9s ease forwards}
+.fx-bit.pillow-fly-left{animation:pillow-left .9s ease forwards}
+@keyframes pillow-right{from{left:2%;transform:rotate(-30deg)}to{left:88%;transform:rotate(30deg)}}
+@keyframes pillow-left{from{left:88%;transform:rotate(30deg)}to{left:2%;transform:rotate(-30deg)}}
+.goodbye-wave{text-align:center;margin:12px 0}
+.couchie-wave{display:inline-block;font-size:2.4rem;animation:couchie-wave 1.4s ease-in-out infinite}
+@keyframes couchie-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+.goodbye-line{font-weight:800;margin:4px 0 0}
 .flame-7{font-size:1.25rem}
 .flame-14{font-size:1.5rem}
 .flame-21{font-size:1.8rem}
@@ -290,6 +307,7 @@ footer li{margin:4px 0}
   .presence-dot{animation:none}
   .couch-pet.awake{animation:none}
   .couch-pet.bounce{animation:none}
+  .couch-pet.trick-roll,.couch-pet.trick-dead,.couch-pet.trick-shake,.fx-bit.pillow-fly-right,.fx-bit.pillow-fly-left,.couchie-wave{animation:none}
   .kernel.pop{animation:none}
   .cushion.squeak{animation:none}
   .env-flap{transition:none}
@@ -963,6 +981,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Couchie plays:</b> tap Couchie on Tonight and a pillow flies across the screen, tap again and one flies back, no score, just a pillow fight. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent, and the Snackdex never loses a snack over it. Every week Couchie learns a new trick on Tonight, roll over, play dead, or shake, the same trick for both players all week. When both players have checked in for the night, Couchie waves goodnight from the Scoreboard. While the site sits idle, a gentle couch creak sounds now and then, never while a film is playing or a countdown is running, and never when sound is muted.</p>
   <p class="muted small"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong, like a screening. Lights down dims the whole page to near black except the poster, and a second tap brings the lights back up, with the check-in controls still in reach. A fake remote offers play, pause, and rewind: play starts the countdown or resumes, pause freezes the countdowns and silences the sounds, rewind plays the VHS strip backwards through the nights you have already watched. A big pause button does the same pause while somebody goes for more popcorn. Moving between a film page and Tonight plays a quick reel-change animation you can tap to skip, and it never plays at all when motion is reduced.</p>
   <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in as the main film, so the night still counts once for points and streaks. One Saturday a month the duel becomes the Couch Olympics, a three-event games night with a combined tally on the Scoreboard that is computed from the games and never stored. The intermission card asks one trivia question from tonight's film and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</p>
   <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge on the Scoreboard to see what it is, how it was earned, and the date it was earned, read from the check-in that earned it. The Wheel shows what it picked last time and when, so a re-spin is a choice, not a mystery. A stream line more than 30 days old gets a check again nudge, computed from its checked date. A check-in that was queued offline gets a visible Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
@@ -1096,9 +1115,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Couchie plays: tap Couchie to toss a pillow across the screen, and tap again to toss one back; once a night Couchie steals one snack from the rain and looks innocent; every week Couchie learns a new trick on Tonight; when both players have checked in, Couchie waves goodnight from the Scoreboard; and a gentle couch creak sounds while the site sits idle.</li>
     <li>Tonight comes alive: Start the film counts down 5, 4, 3, 2, 1 with a gong, Lights down dims the page except the poster, a fake remote offers play, pause, and rewind, a big pause button freezes the countdowns and silences the sounds, and moving between a film page and Tonight plays a quick reel-change animation you can tap to skip.</li>
     <li>Saturday double features: on Saturdays the alternate gets its own second showing check-in card, one Saturday a month the duel becomes the Couch Olympics with a combined tally on the Scoreboard, the intermission card asks one trivia question and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</li>
-    <li>Scoreboard, badges, and the honest nudge: tap any badge to see what it is, how it was earned, and the date it was earned; the Wheel shows its last pick and when; a stream line more than 30 days old gets a check again nudge; an offline check-in gets a Synced tick once it lands; the 7 PM reminder fires again at 8 PM if tonight is still unwatched.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3507,6 +3526,106 @@ function hideReelChange(){
   try { if(document.body && document.body.classList) document.body.classList.remove("reel-change"); } catch(e){}
 }
 
+/* ---------- v2 phase 45: Couchie plays ----------
+   Fun 5 pillow fight, Fun 20 snack tax, Fun 25 Couchie learns a
+   trick, Fun 30 goodbye wave, Fun 18 the couch creak. Couchie
+   stays local and read-only, same as Phase 21: no new Firebase
+   write, no Snackdex count ever changes for the snack tax, no
+   score anywhere. One new local-only key, cd_snack_tax, the date
+   of the last stolen snack. Every new animation is still under
+   reduced motion, every new sound goes through sfx under the
+   global mute, and the creak never fires while a countdown is
+   running, while a trailer is playing, or while the site has been
+   used in the last minute. */
+var COUCHIE_TRICKS = [
+  { id:"roll", label:"roll over", cls:"trick-roll" },
+  { id:"dead", label:"play dead", cls:"trick-dead" },
+  { id:"shake", label:"shake", cls:"trick-shake" }
+];
+function couchieWeekNumber(d){
+  var start = new Date(d.getFullYear(), 0, 1);
+  var day = Math.floor((d - start) / 86400000) + 1;
+  return Math.floor((day - 1) / 7);
+}
+function couchieTrickFor(d){
+  return COUCHIE_TRICKS[couchieWeekNumber(d) % COUCHIE_TRICKS.length];
+}
+function couchieTrickHtml(d){
+  var tr = couchieTrickFor(d || new Date());
+  return '<p class="couchie-trick muted small">This week Couchie learned to ' + tr.label + '.</p>';
+}
+function couchieTodayKey(d){
+  var n = d || new Date();
+  return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+}
+var pillowDir = 1;
+function pillowFight(){
+  if(!motionOK()){ toast("Couchie tosses a pillow quietly. Motion is reduced on this device."); return "quiet"; }
+  var dir = pillowDir; pillowDir = -pillowDir;
+  try {
+    var box = $("fx");
+    if(box && document.createElement){
+      var p = document.createElement("span");
+      p.className = "fx-bit pillow-bit pillow-fly-" + (dir > 0 ? "right" : "left");
+      p.textContent = "\u2B1C";
+      if(p.setAttribute) p.setAttribute("aria-hidden", "true");
+      box.appendChild(p);
+      setTimeout(function(){ try { if(p && p.remove) p.remove(); } catch(e){} }, 1100);
+    }
+  } catch(e){}
+  sfx("pop");
+  toast(dir > 0 ? "Couchie tosses a pillow across the screen." : "Couchie tosses one back.");
+  return dir > 0 ? "right" : "left";
+}
+function couchieSnackTax(){
+  var key = couchieTodayKey();
+  if(lsGet("cd_snack_tax", "") === key) return false;
+  lsSet("cd_snack_tax", key);
+  sfx("crunch");
+  try {
+    var say = document.querySelector(".pet-say");
+    if(say) say.textContent += " Couchie stole a snack. Who, me?";
+  } catch(e){}
+  return true;
+}
+function bothCheckedInTonight(){
+  var t = tonightSet();
+  var real = allPlayers().filter(function(p){ return !p.imported; });
+  if(real.length < 2) return false;
+  return real.every(function(p){ return !!diarySetFor(t.set, p.id)[t.day]; });
+}
+function goodbyeWaveHtml(){
+  if(!bothCheckedInTonight()) return "";
+  return '<div class="goodbye-wave"><span class="couchie-wave" role="img" aria-label="Couchie waving goodnight">\uD83E\uDDF8</span><p class="goodbye-line">Couchie waves goodnight. That is a wrap for tonight.</p></div>';
+}
+var couchieLastCreak = 0;
+var couchieLastActivity = Date.now();
+var couchieCreakStarted = false;
+function couchieNoteActivity(){ couchieLastActivity = Date.now(); }
+function couchieFilmPlaying(){
+  if(screeningCountTimer !== null || screeningCount > 0) return true;
+  try {
+    var tr = $("tonightTrailerInline");
+    if(tr && tr.innerHTML && tr.innerHTML.indexOf("iframe") >= 0) return true;
+  } catch(e){}
+  return false;
+}
+function couchieCreakTick(now){
+  var t = now || Date.now();
+  if(t - couchieLastCreak < 180000) return false;
+  if(t - couchieLastActivity < 60000) return false;
+  if(couchieFilmPlaying()) return false;
+  couchieLastCreak = t;
+  sfx("creak");
+  return true;
+}
+function startCouchieCreak(){
+  if(couchieCreakStarted) return;
+  couchieCreakStarted = true;
+  if(typeof setInterval !== "function") return;
+  setInterval(function(){ couchieCreakTick(Date.now()); }, 60000);
+}
+
 /* ---------- v2 phase 5: share cards ----------
    A canvas-drawn Memphis card for a check-in: film, stars, one-liner,
    night, player, title. No poster image (CORS), shapes and text only.
@@ -3778,7 +3897,7 @@ function monthRaceHtml(set){
 }
 function boardExtrasHtml(){
   var t43 = tonightSet();
-  var html = (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
+  var html = goodbyeWaveHtml() + (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
   allPlayers().forEach(function(p){
     if(p.imported) return;
     var s = playerStats(p.id);
@@ -4097,6 +4216,7 @@ function snackRain(n, when){
     lsSet(mk, (lsGet(mk, 0) || 0) + count);
   } catch(e){}
   sfx("snackpop");
+  couchieSnackTax();
   if(!motionOK()){ toast("Snacks rained. Motion is reduced on this device, so they fell quietly."); return; }
   try {
     var box = $("fx");
@@ -4282,6 +4402,8 @@ function sfx(kind){
     }
     if(kind === "pop"){ tone(520, t, 0.08, "triangle", 0.18); tone(780, t + 0.05, 0.08, "triangle", 0.12); }
     else if(kind === "gong"){ tone(98, t, 1.4, "sine", 0.25); tone(147, t + 0.05, 1.1, "sine", 0.15); tone(196, t + 0.1, 0.9, "sine", 0.1); tone(294, t + 0.15, 0.7, "sine", 0.08); }
+    else if(kind === "crunch"){ tone(300, t, 0.06, "square", 0.1); tone(220, t + 0.07, 0.06, "square", 0.09); tone(160, t + 0.14, 0.08, "square", 0.07); }
+    else if(kind === "creak"){ tone(180, t, 0.25, "sine", 0.06); tone(140, t + 0.2, 0.3, "sine", 0.05); }
     else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); tone(1760, t + 0.32, 0.2, "sine", 0.1); tone(2093, t + 0.42, 0.3, "sine", 0.08); }
     else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
     else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
@@ -6570,14 +6692,18 @@ function birthdayBannerHtml(d){
 }
 function petRowHtml(pid, set, day){
   var entry = diarySetFor(set, pid)[day];
+  var trick = couchieTrickFor(new Date());
+  var taxed = lsGet("cd_snack_tax", "") === couchieTodayKey();
   var pet = entry
-    ? '<span class="couch-pet awake" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span><p class="pet-say">Couchie is awake and ready for the movie.</p>'
-    : '<span class="couch-pet napping" role="img" aria-label="Couchie, napping">\uD83E\uDDF8</span><p class="pet-say">Couchie is napping. No rush.</p>';
+    ? (taxed
+      ? '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is awake and ready for the movie. Couchie stole a snack. Who, me?</p>'
+      : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is awake and ready for the movie.</p>')
+    : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet napping ' + trick.cls + '" role="img" aria-label="Couchie, napping">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is napping. No rush.</p>';
   var kernel = entry
     ? '<button type="button" class="kernel" data-kernel aria-label="The kernel popped into popcorn">\uD83C\uDF7F</button>'
     : '<button type="button" class="kernel" data-kernel aria-label="A popcorn kernel, waiting to pop">\uD83C\uDF3D</button>';
   var cushion = '<button type="button" class="cushion" data-cushion aria-label="A hidden cushion. Tap it." title="A cushion">\uD83D\uDDE7</button>';
-  return '<div class="pet-row">' + pet + kernel + cushion + '</div>';
+  return '<div class="pet-row">' + pet + kernel + cushion + '</div>' + couchieTrickHtml();
 }
 function petBounce(){
   try {
@@ -9923,7 +10049,8 @@ function renderAll(){
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip]");
+  couchieNoteActivity();
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -10008,6 +10135,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-lights-down")){ toggleLightsDown(); return; }
   if(t.hasAttribute("data-remote")){ remotePress(t.getAttribute("data-remote") || "play"); return; }
   if(t.hasAttribute("data-reel-change-skip")){ hideReelChange(); return; }
+  if(t.hasAttribute("data-couch-pet")){ pillowFight(); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
@@ -10304,6 +10432,7 @@ setMuted(muted());
 setGrain(grainOn());
 setLite(liteOn());
 if(typeof window !== "undefined" && window.addEventListener){ window.addEventListener("load", function(){ autoLiteCheck(autoLiteLoadMs()); }); }
+startCouchieCreak();
 try { if(document.readyState === "complete") autoLiteCheck(autoLiteLoadMs()); } catch(e){}
 updateOfflineBanner();
 updatePendingSyncLine();

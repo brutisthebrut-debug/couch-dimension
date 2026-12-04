@@ -1258,4 +1258,15 @@ Tonight starts like a screening: a 5, 4, 3, 2, 1 countdown with a gong, lights d
 - Reel change (Fun 24): a little reel-change animation between the film page and Tonight, like a projector swapping reels. It is a 600ms overlay on top of the new screen, so the move itself is instant, and a tap on it skips it at once. It never plays at all when motion is reduced.
 - No new local-only storage keys, no new Firebase writes or collections, no film data changes. Two new animations (countdown pop, reel spin), both covered by the Phase 32 reduced-motion gate.
 
+## Phase 45: Couchie plays (December 3, 2026)
+
+Couchie gets playful: a pillow fight on Tonight, a once-a-night snack tax, a new trick every week, a goodbye wave when the night is done, and a gentle couch creak while the site sits idle.
+
+- Pillow fight (Fun 5): tap Couchie on Tonight and a pillow flies across the screen; tap again and one flies back. Taps only, no score, no stored state, just one in-memory direction flag that flips every tap. Under reduced motion there is no flying pillow, just a quiet toast that says so.
+- Snack tax (Fun 20): once a night, the first snack rain of the night ends with Couchie stealing one snack, eating it with a crunch, and looking innocent. The tax is date-keyed on one local-only key, cd_snack_tax, so it happens at most once per night per device, and it never touches the Snackdex counts: the rain is logged exactly as before, nothing is taken back. After the tax, Couchie's line on Tonight gains a second sentence, "Couchie stole a snack. Who, me?", until the next night. The tax sends no toast of its own, so it never clobbers the check-in toast.
+- Couchie learns a trick (Fun 25): once a week Couchie does a new trick on Tonight, a small rotation of three animations: roll over, play dead, shake. The trick rotates by week number, date-seeded, so both players see the same trick all week, and Tonight says plainly which trick it is this week. Under reduced motion the trick is words only, no animation.
+- Goodbye wave (Fun 30): when both players have checked in for the night, Couchie waves from the Scoreboard, a small waving animation with the line "Couchie waves goodnight. That is a wrap for tonight." It reads tonight's diary entries for both real players, so it shows only on a night both of them checked in on, and never when only one player is on the couch.
+- The couch creak (Fun 18): a random gentle creak sound while the site sits idle, like a real couch settling. A 60-second ticker checks every minute and only sounds after a full minute with no tap, at most once every three minutes, never while a countdown is running, never while a trailer is playing, and always through sfx under the global mute. The creak is synthesized WebAudio, low and gentle, no audio file.
+- One new local-only storage key, cd_snack_tax. No new Firebase writes or collections, no film data changes. Four new animations (trick roll, trick dead, trick shake, pillow flight, plus the goodbye wave), all covered by the Phase 32 reduced-motion gate.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
