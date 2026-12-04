@@ -260,6 +260,21 @@ footer li{margin:4px 0}
 .couchie-wave{display:inline-block;font-size:2.4rem;animation:couchie-wave 1.4s ease-in-out infinite}
 @keyframes couchie-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
 .goodbye-line{font-weight:800;margin:4px 0 0}
+.bucket-meter{margin:12px 0}
+.bucket-label{font-weight:800;margin:0 0 6px}
+.bucket{height:22px;border:3px solid #1a1a1a;border-radius:11px;overflow:hidden;background:#fff}
+.bucket-fill{height:100%;background:#ff2e88;transition:width .4s ease}
+.bucket-note{margin:6px 0 0}
+.popcorn-garland{text-align:center;margin:0 0 8px}
+.garland-kernels{font-size:1.4rem;letter-spacing:2px;margin:0;line-height:1.4}
+.candy-jar{margin:12px 0}
+.jar-label{font-weight:800;margin:0 0 6px}
+.jar{border:3px solid #1a1a1a;border-radius:12px 12px 16px 16px;background:#fff;min-height:44px;padding:8px;font-size:1.4rem;line-height:1.5}
+.ticket-stub{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:center}
+.ticket-label{font-weight:900;letter-spacing:2px;margin:0 0 6px}
+.ticket-film{font-size:1.2rem;margin:0 0 4px}
+.ticket-date,.ticket-names{margin:0 0 4px}
+.refill-row{text-align:center;margin:10px 0}
 .flame-7{font-size:1.25rem}
 .flame-14{font-size:1.5rem}
 .flame-21{font-size:1.8rem}
@@ -308,6 +323,7 @@ footer li{margin:4px 0}
   .couch-pet.awake{animation:none}
   .couch-pet.bounce{animation:none}
   .couch-pet.trick-roll,.couch-pet.trick-dead,.couch-pet.trick-shake,.fx-bit.pillow-fly-right,.fx-bit.pillow-fly-left,.couchie-wave{animation:none}
+  .bucket-fill{transition:none}
   .kernel.pop{animation:none}
   .cushion.squeak{animation:none}
   .env-flap{transition:none}
@@ -981,6 +997,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Snacks and tickets:</b> after you check in, a Refill the popcorn button rains a second round of the same snacks from the shelf, through the same rain. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. After check-in the night gets a movie night ticket stub with the film, the date, and both players' names, and Save ticket keeps it as a share card. Months shows a candy jar with one candy per checked-in night in the month. In December, a popcorn garland across the top of Tonight grows one kernel per checked-in night.</p>
   <p class="muted small"><b>Couchie plays:</b> tap Couchie on Tonight and a pillow flies across the screen, tap again and one flies back, no score, just a pillow fight. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent, and the Snackdex never loses a snack over it. Every week Couchie learns a new trick on Tonight, roll over, play dead, or shake, the same trick for both players all week. When both players have checked in for the night, Couchie waves goodnight from the Scoreboard. While the site sits idle, a gentle couch creak sounds now and then, never while a film is playing or a countdown is running, and never when sound is muted.</p>
   <p class="muted small"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong, like a screening. Lights down dims the whole page to near black except the poster, and a second tap brings the lights back up, with the check-in controls still in reach. A fake remote offers play, pause, and rewind: play starts the countdown or resumes, pause freezes the countdowns and silences the sounds, rewind plays the VHS strip backwards through the nights you have already watched. A big pause button does the same pause while somebody goes for more popcorn. Moving between a film page and Tonight plays a quick reel-change animation you can tap to skip, and it never plays at all when motion is reduced.</p>
   <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in as the main film, so the night still counts once for points and streaks. One Saturday a month the duel becomes the Couch Olympics, a three-event games night with a combined tally on the Scoreboard that is computed from the games and never stored. The intermission card asks one trivia question from tonight's film and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</p>
@@ -1115,9 +1132,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Snacks and tickets: after check-in, a refill button rains a second round of snacks, a popcorn bucket on Tonight fills as snacks rain and overflows with a party at 100, the night gets a movie night ticket stub with the film, the date, and both players' names, Months shows a candy jar with one candy per checked-in night, and in December a popcorn garland grows one kernel per checked-in night.</li>
     <li>Couchie plays: tap Couchie to toss a pillow across the screen, and tap again to toss one back; once a night Couchie steals one snack from the rain and looks innocent; every week Couchie learns a new trick on Tonight; when both players have checked in, Couchie waves goodnight from the Scoreboard; and a gentle couch creak sounds while the site sits idle.</li>
     <li>Tonight comes alive: Start the film counts down 5, 4, 3, 2, 1 with a gong, Lights down dims the page except the poster, a fake remote offers play, pause, and rewind, a big pause button freezes the countdowns and silences the sounds, and moving between a film page and Tonight plays a quick reel-change animation you can tap to skip.</li>
-    <li>Saturday double features: on Saturdays the alternate gets its own second showing check-in card, one Saturday a month the duel becomes the Couch Olympics with a combined tally on the Scoreboard, the intermission card asks one trivia question and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3626,6 +3643,97 @@ function startCouchieCreak(){
   setInterval(function(){ couchieCreakTick(Date.now()); }, 60000);
 }
 
+/* ---------- v2 phase 46: Snacks and tickets ----------
+   Fun 3 popcorn refill, Fun 14 popcorn bucket meter, Fun 6 movie
+   night ticket, Fun 7 the candy jar, Fun 29 popcorn string
+   garland. All five read state that already exists: the snack
+   counter (cd_snack_rain), the diaries, the shown film. No new
+   storage key, no new Firebase write, no film data touched. The
+   bucket counts every snack rained on this device, overflows with
+   a party at 100, then starts again from the remainder. The
+   ticket names the film actually watched, the real date, and both
+   players' real names, and saves through the existing canvas
+   share-card path. The jar and the garland count checked-in
+   nights from the diaries, never invented. Every new sound goes
+   through sfx under the global mute, and the overflow party stays
+   quiet under reduced motion, the same as the snack tax. */
+var BUCKET_SIZE = 100;
+function bucketFill(){
+  return (snackRainCount().total % BUCKET_SIZE);
+}
+function bucketMeterHtml(){
+  var fill = bucketFill();
+  var pct = Math.round(fill / BUCKET_SIZE * 100);
+  return '<div class="bucket-meter"><p class="bucket-label" id="bucketLabel">Popcorn bucket: ' + fill + ' of 100 snacks.</p>' +
+    '<div class="bucket"><div class="bucket-fill" id="bucketFill" style="width:' + pct + '%"></div></div>' +
+    '<p class="bucket-note muted small">\uD83C\uDF7F The bucket overflows with a party at 100, then starts again.</p></div>';
+}
+function refreshBucketMeter(){
+  var fill = bucketFill();
+  var pct = Math.round(fill / BUCKET_SIZE * 100);
+  var bar = $("bucketFill");
+  if(bar && bar.style) bar.style.width = pct + "%";
+  var lab = $("bucketLabel");
+  if(lab) lab.textContent = "Popcorn bucket: " + fill + " of 100 snacks.";
+}
+function bucketOverflowParty(){
+  if(motionOK()){ confetti(); emojiStorm("\uD83C\uDF7F\uD83C\uDF89\uD83E\uDD73\uD83C\uDF7F", 14); }
+  sfx("fanfare");
+}
+function ticketDateStr(set, day){
+  var nd = monthDate(set, day);
+  return monthLabel(set).split(" ")[0] + " " + day + ", " + nd.getFullYear();
+}
+function ticketNames(){
+  var names = [];
+  allPlayers().forEach(function(p){ if(!p.imported) names.push(p.name); });
+  return names;
+}
+function ticketInfoFor(set, day, pid){
+  var d = diarySetFor(set, pid);
+  var e = d[day];
+  if(!e) return null;
+  var f = filmsFor(set)[day-1];
+  if(!f) return null;
+  var shown = e.swapped ? f.alt : f;
+  return { film: shown.title, year: shown.year, date: ticketDateStr(set, day), names: ticketNames(), swapped: !!e.swapped };
+}
+function ticketStubHtml(set, day, pid){
+  if(mysteryHiddenFor(set, day)) return "";
+  var info = ticketInfoFor(set, day, pid);
+  if(!info || !info.names.length) return "";
+  var names = info.names.length === 2 ? info.names[0] + " and " + info.names[1] : info.names.join(", ");
+  return '<div class="ticket-stub"><p class="ticket-label">MOVIE NIGHT TICKET</p>' +
+    '<p class="ticket-film"><b>' + esc(info.film) + ' (' + info.year + ')</b></p>' +
+    '<p class="ticket-date">' + esc(info.date) + '</p>' +
+    '<p class="ticket-names">' + esc(names) + '</p>' +
+    (info.swapped ? '<p class="muted small">Swapped in: the alternate.</p>' : '') +
+    '<div class="actions"><button type="button" class="btn small" data-ticket-save="' + set + '" data-day="' + day + '">Save ticket</button></div></div>';
+}
+function shareTicketCard(set, day){
+  var pid = currentPlayerId();
+  if(!ticketInfoFor(set, day, pid)){ toast("Check in first, then save the ticket."); return; }
+  if(mysteryHiddenFor(set, day)){ toast("That night is still a mystery. Reveal it on Tonight first."); return; }
+  shareCheckinCard(set, day, pid, null, true);
+}
+function candyJarHtml(set){
+  var n = couchNights(set);
+  var total = monthDays(set);
+  var candies = "";
+  for(var i = 0; i < n; i++) candies += "\uD83C\uDF6C";
+  return '<div class="candy-jar"><p class="jar-label">Candy jar</p>' +
+    '<div class="jar" role="img" aria-label="Candy jar with ' + n + ' ' + (n === 1 ? "candy" : "candies") + '"><span aria-hidden="true">' + candies + '</span></div>' +
+    '<p class="muted small">One candy per checked-in night in ' + esc(monthLabel(set)) + '. ' + n + ' of ' + total + ' nights so far.</p></div>';
+}
+function garlandHtml(set){
+  if(set !== "dec") return "";
+  var n = couchNights("dec");
+  var kernels = "";
+  for(var i = 0; i < n; i++) kernels += "\uD83C\uDF7F";
+  return '<div class="popcorn-garland" aria-label="Popcorn garland, ' + n + ' ' + (n === 1 ? "kernel" : "kernels") + ' for ' + n + ' checked-in December night' + (n === 1 ? "" : "s") + '"><p class="garland-kernels" aria-hidden="true">' + kernels + '</p>' +
+    '<p class="muted small">Popcorn garland: one kernel per checked-in December night. ' + n + ' so far.</p></div>';
+}
+
 /* ---------- v2 phase 5: share cards ----------
    A canvas-drawn Memphis card for a check-in: film, stars, one-liner,
    night, player, title. No poster image (CORS), shapes and text only.
@@ -3648,7 +3756,7 @@ function shareStillFor(set, day, pid){
   var f = filmsFor(set)[day-1];
   return (f && f.still) ? f.still : null;
 }
-function shareCheckinCard(set, day, pid, verdictMonth){
+function shareCheckinCard(set, day, pid, verdictMonth, ticket){
   var d = diarySetFor(set, pid);
   var e = d[day];
   if(!e){ toast("Check in first, then share the card."); return; }
@@ -3678,6 +3786,40 @@ function shareCheckinCard(set, day, pid, verdictMonth){
     toast("Card image saved. Share it wherever you like.");
   }
   function drawCard(stillImg){
+    if(ticket){
+      var info = ticketInfoFor(set, day, pid);
+      if(!info){ toast("Check in first, then save the ticket."); return; }
+      ctx.fillStyle = "#ffe600"; ctx.fillRect(0, 0, 1080, 1080);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(90, 90, 900, 900);
+      ctx.fillStyle = "#141414"; ctx.textAlign = "center";
+      ctx.font = "900 52px sans-serif";
+      ctx.fillText("MOVIE NIGHT TICKET", 540, 170);
+      try {
+        ctx.setLineDash([18, 14]);
+        ctx.beginPath(); ctx.moveTo(120, 210); ctx.lineTo(960, 210); ctx.stroke();
+        ctx.setLineDash([]);
+      } catch(e){}
+      ctx.fillStyle = "#141414";
+      var titleLines = wrapCanvasText(ctx, info.film + " (" + info.year + ")", 800);
+      ctx.font = "900 64px sans-serif";
+      var ty = 340;
+      titleLines.slice(0, 3).forEach(function(ln){ ctx.fillText(ln, 540, ty); ty += 76; });
+      ctx.font = "700 48px sans-serif";
+      ctx.fillText(info.date, 540, ty + 30);
+      ty += 110;
+      var names = info.names.length === 2 ? info.names[0] + " and " + info.names[1] : info.names.join(", ");
+      wrapCanvasText(ctx, names, 800).slice(0, 2).forEach(function(ln){ ctx.fillText(ln, 540, ty); ty += 60; });
+      var admit = info.names.length === 1 ? "ADMIT ONE" : (info.names.length === 2 ? "ADMIT TWO" : "ADMIT ALL");
+      ctx.fillStyle = "#e10600"; ctx.font = "900 44px sans-serif";
+      ctx.fillText(admit, 540, 800);
+      ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
+      ctx.fillText("One movie a night, all year.", 540, 940);
+      ctx.fillStyle = "#0057ff";
+      ctx.fillText("COUCH DIMENSION", 540, 1000);
+      if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+      else { toast("The card image could not be made in this browser."); }
+      return;
+    }
     if(stillImg){
       try {
         var s = Math.max(1080 / stillImg.width, 1080 / stillImg.height);
@@ -3719,7 +3861,7 @@ function shareCheckinCard(set, day, pid, verdictMonth){
     if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
     else { toast("The card image could not be made in this browser."); }
   }
-  if(stillUrl && typeof Image !== "undefined"){
+  if(stillUrl && !ticket && typeof Image !== "undefined"){
     var drawn = false;
     var img = new Image();
     img.crossOrigin = "anonymous";
@@ -4210,13 +4352,16 @@ function snackRainCount(){
 function snackRain(n, when){
   var w = snackWeatherFor(when || new Date());
   var count = w ? w.count : (n || 12);
+  var beforeTotal = lsGet("cd_snack_rain", 0) || 0;
   try {
-    lsSet("cd_snack_rain", (lsGet("cd_snack_rain", 0) || 0) + count);
+    lsSet("cd_snack_rain", beforeTotal + count);
     var mk = snackRainCountKey();
     lsSet(mk, (lsGet(mk, 0) || 0) + count);
   } catch(e){}
   sfx("snackpop");
   couchieSnackTax();
+  if(Math.floor((beforeTotal + count) / BUCKET_SIZE) > Math.floor(beforeTotal / BUCKET_SIZE)) bucketOverflowParty();
+  refreshBucketMeter();
   if(!motionOK()){ toast("Snacks rained. Motion is reduced on this device, so they fell quietly."); return; }
   try {
     var box = $("fx");
@@ -8507,7 +8652,7 @@ function renderTonight(){
   var st = pst.streak;
   var showHint = !lsGet("cd_hint_seen", false) && !entry;
   var mysteryHidden = isMysteryNight(v.set, v.day) && !mysteryRevealed(v.set, v.day);
-  var html = '<div class="night-view">' + birthdayBannerHtml(n) +
+  var html = '<div class="night-view">' + birthdayBannerHtml(n) + garlandHtml(v.set) +
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
@@ -8541,6 +8686,7 @@ function renderTonight(){
     checkmarksHtml(v.set, v.day) +
     otherThoughtHtml(v.set, v.day, pid) +
     tonightSummaryHtml(v.set, v.day, pid) +
+    ticketStubHtml(v.set, v.day, pid) +
     intermissionHtml(v.set, v.day, pid, isToday) +
     nowPlayingSectionHtml() +
     petRowHtml(pid, v.set, v.day) +
@@ -8552,6 +8698,8 @@ function renderTonight(){
     '<button type="button" class="snack-tile" data-snack-rain="reel" aria-label="Rain film reels" title="Film reel">\uD83C\uDFAC</button>' +
     '<button type="button" class="snack-tile" data-snack-rain="star" aria-label="Rain stars" title="Star">\u2b50</button>' +
     '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
+    bucketMeterHtml() +
+    (entry ? '<div class="refill-row"><button type="button" class="btn" data-refill>Refill the popcorn</button></div><p class="muted small" style="text-align:center">The first bucket never survives the opening scene.</p>' : '') +
     '<div class="soundboard" role="group" aria-label="Soundboard. Tap a sound to play it.">' +
     '<button type="button" class="sound-btn" data-sound="airhorn" aria-label="Air horn">&#128226;</button>' +
     '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
@@ -9086,7 +9234,7 @@ function monthLandingHtml(id){
       ? '<p style="margin:6px 0 0"><b>' + couchNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p>'
       : '<p class="muted small" style="margin:6px 0 0">The full daily list lands in ' + esc(m.lands) + ', with streaming verified the month before. No films invented yet.</p>') +
     '</div>' +
-    (live ? nightsLeftCardHtml(m.id) : '') +
+    (live ? nightsLeftCardHtml(m.id) + candyJarHtml(m.id) : '') +
     '<div class="landing-actions">' +
     (live ? '<button type="button" class="btn small" data-landing-nights="' + m.id + '">See the nights</button><button type="button" class="btn ghost small" data-film="' + m.id + '-1">Film page</button>' : '') +
     '<button type="button" class="btn ghost small" data-landing-back>Back to the year</button>' +
@@ -10050,7 +10198,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -10136,6 +10284,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-remote")){ remotePress(t.getAttribute("data-remote") || "play"); return; }
   if(t.hasAttribute("data-reel-change-skip")){ hideReelChange(); return; }
   if(t.hasAttribute("data-couch-pet")){ pillowFight(); return; }
+  if(t.hasAttribute("data-refill")){ snackRain(12); if(motionOK()) toast("Refill rained. The first bucket never stood a chance."); return; }
+  if(t.hasAttribute("data-ticket-save")){ shareTicketCard(t.getAttribute("data-ticket-save") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
   if(t.hasAttribute("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
