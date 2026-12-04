@@ -1291,4 +1291,14 @@ The couch becomes a screening room: a blanket fort with fairy lights, a projecto
 - The blanket (Fun 16): a late-night switch in the menu that softens the colors and lowers the sounds for the second film of the night. It is a manual toggle, not automatic by time. The colors soften through CSS variable overrides and the sounds lower through a 0.5 multiplier inside sfx, so check-in sounds stay audible and are never muted entirely. It lives in one new local-only key cd_blanket.
 - Three new local-only storage keys (cd_fort, cd_blanket, cd_usher), no new Firebase writes or collections, no film data changes. One new animation (projector flicker), covered by the Phase 32 reduced-motion gate.
 
+## Phase 48: The after-show (December 4, 2026)
+
+The after-show: a Marvel-style stinger after the end credits, a gag director credit picked in the check-in sheet, a 10-second singalong on musical nights, and a confetti cannon for a 7-night streak.
+
+- The after-credits scene (Fun 15): after the end credits roll and the applause card shows, one more gag line appears, like a Marvel stinger, for anyone who stays to the end. The line is stable per night, picked from eight couch gags by the night itself, so both players see the same one. The credits roll itself never carries it, and under reduced motion it appears at once with no animation and no sound. Closing the credits clears the timer, so a skipped night never gets a late stinger.
+- Director for a night (Fun 22): the check-in sheet lets you pick a gag director credit, The Couch, The Popcorn Kernel, The Fridge Hum, The Remote Control, The Blanket Fort, The Snack Shelf, or The Couch Cushions, and it shows on the end credits as Directed by. It lives only in memory: it resets every time the sheet opens, no storage key and no check-in field ever carries it, and the picker hides on a second showing, which never rolls credits.
+- Singalong mode (Fun 13): on musical nights, the check-in sheet offers a 10-second singalong, for singing the chorus. It records through the existing capture path, the same recorder and the same video reaction save as the Confessional, with the cap set to 10 seconds and the take saved as the check-in's video reaction. A non-musical night never sees the offer, and stopping resets the cap to 30 seconds.
+- Confetti cannon (Fun 21): on a 7-night streak, a confetti cannon button appears on Tonight under the streak line. One tap fires the existing confetti and an emoji storm with a fanfare, one glorious mess. Below 7 nights there is no button at all. Under reduced motion it fires a quiet toast instead of a mess, and the fanfare travels through sfx, so the mute switch silences it.
+- No new local-only storage keys, no new Firebase writes or collections, no film data changes. No new animation, so the Phase 32 reduced-motion gate still passes untouched.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

@@ -275,6 +275,10 @@ footer li{margin:4px 0}
 .ticket-film{font-size:1.2rem;margin:0 0 4px}
 .ticket-date,.ticket-names{margin:0 0 4px}
 .refill-row{text-align:center;margin:10px 0}
+.confetti-row{text-align:center;margin:10px 0}
+.director-line{margin:10px 0}
+.director-line select{font:inherit;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.stinger-line{font-weight:800;text-align:center}
 #fairyLights{display:none;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;text-align:center;font-size:1.1rem;letter-spacing:8px;line-height:1.4;padding:2px 0}
 body.couch-fort #fairyLights{display:block}
 body.couch-fort{background-color:#3a2a18}
@@ -535,6 +539,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 #checkinModal.second-mode #clearDraftBtn{display:none}
 #checkinModal.second-mode #draftNote{display:none}
 #checkinModal.second-mode .rewatch-line{display:none}
+#checkinModal.second-mode .director-line{display:none}
 .credits-roll.done{animation:none;transform:none}
 .screening-countdown{text-align:center;border:3px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
 .countdown-num{font-size:3.2rem;font-weight:800;margin:0;line-height:1}
@@ -1011,6 +1016,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>The after-show:</b> after the end credits roll, one more gag line appears, like a Marvel stinger, for anyone who stays to the end. The check-in sheet lets you pick a gag director credit for the end credits, local only, never saved anywhere. On musical nights, the sheet offers a 10-second singalong through the same recorder as the video reaction, for singing the chorus. On a 7-night streak, a confetti cannon button appears on Tonight: one tap, one glorious mess.</p>
   <p class="muted small"><b>The screening room:</b> a Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights across the top. While a trailer plays, a subtle projector flicker runs over the poster, and it stops the moment the trailer closes. On first open of a night, a little usher greets you with one line tied to the film's genre, then steps aside. Tonight's poster glow takes the film's genre color, so horror nights glow red and romance nights glow pink. The blanket switch softens the colors and lowers the sounds for late nights, never muting the check-in sounds entirely.</p>
   <p class="muted small"><b>Snacks and tickets:</b> after you check in, a Refill the popcorn button rains a second round of the same snacks from the shelf, through the same rain. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. After check-in the night gets a movie night ticket stub with the film, the date, and both players' names, and Save ticket keeps it as a share card. Months shows a candy jar with one candy per checked-in night in the month. In December, a popcorn garland across the top of Tonight grows one kernel per checked-in night.</p>
   <p class="muted small"><b>Couchie plays:</b> tap Couchie on Tonight and a pillow flies across the screen, tap again and one flies back, no score, just a pillow fight. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent, and the Snackdex never loses a snack over it. Every week Couchie learns a new trick on Tonight, roll over, play dead, or shake, the same trick for both players all week. When both players have checked in for the night, Couchie waves goodnight from the Scoreboard. While the site sits idle, a gentle couch creak sounds now and then, never while a film is playing or a countdown is running, and never when sound is muted.</p>
@@ -1147,18 +1153,18 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>The after-show: after the end credits, one more gag line appears like a Marvel stinger, the check-in sheet lets you pick a gag director credit for the end credits, musical nights offer a 10-second singalong, and a 7-night streak earns a confetti cannon button on Tonight.</li>
     <li>The screening room: a couch fort mode with fairy lights, a projector flicker while the trailer plays, an usher who greets you once a night, a poster glow in the film's genre color, and a blanket mode that softens the colors and quiets the sounds for late nights.</li>
     <li>Snacks and tickets: after check-in, a refill button rains a second round of snacks, a popcorn bucket on Tonight fills as snacks rain and overflows with a party at 100, the night gets a movie night ticket stub with the film, the date, and both players' names, Months shows a candy jar with one candy per checked-in night, and in December a popcorn garland grows one kernel per checked-in night.</li>
-    <li>Couchie plays: tap Couchie to toss a pillow across the screen, and tap again to toss one back; once a night Couchie steals one snack from the rain and looks innocent; every week Couchie learns a new trick on Tonight; when both players have checked in, Couchie waves goodnight from the Scoreboard; and a gentle couch creak sounds while the site sits idle.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 3, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 4, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%203%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%204%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </section>
 </div>
@@ -1189,6 +1195,7 @@ body.film-grain #filmGrain{display:block}
     <p class="muted small" id="draftNote" hidden></p>
     <button type="button" class="btn ghost small hidden" id="clearDraftBtn">Clear draft</button>
     <p class="muted small rewatch-line"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
+    <p class="director-line"><label for="directorPick">Director for a night</label><br><select id="directorPick"><option value="">The Couch</option><option value="The Popcorn Kernel">The Popcorn Kernel</option><option value="The Fridge Hum">The Fridge Hum</option><option value="The Remote Control">The Remote Control</option><option value="The Blanket Fort">The Blanket Fort</option><option value="The Snack Shelf">The Snack Shelf</option><option value="The Couch Cushions">The Couch Cushions</option></select> <span class="muted small">A gag credit for the end credits. It lives only in this sheet, never saved anywhere.</span></p>
     <div class="media-section" id="mediaSection">
     <label style="margin-top:0">&#128247;&#127909; Photo or video reaction</label>
     <p class="muted small">Snap a photo or record a quick video. It uploads with your check-in so the other player sees it live.</p>
@@ -1224,6 +1231,8 @@ body.film-grain #filmGrain{display:block}
     <div id="videoPreview"></div>
     <div class="actions" style="margin-top:12px"><button type="button" class="btn ghost small" id="confessionalBtn" aria-label="Record a 60 second confessional">&#127908; Confessional: 60 seconds</button></div>
     <p class="muted small">Confessional: a 60-second vertical hot take. Hold the phone upright, the Memphis frame is burned in, and the video saves as this check-in&rsquo;s video reaction. You post it yourself, from your phone.</p>
+    <div id="singalongRow" class="hidden"><div class="actions" style="margin-top:12px"><button type="button" class="btn pink small" id="singalongBtn" aria-label="Record a 10 second singalong">&#127925; Singalong: 10 seconds</button></div>
+    <p class="muted small">Singalong: on a musical night, sing the chorus for 10 seconds. It records through the same recorder as the video reaction and saves as this check-in&rsquo;s video reaction, sound and all.</p></div>
     </div>
     <p class="muted small" id="checkinMeta"></p>
     <div class="flex" style="margin-top:14px">
@@ -3658,6 +3667,70 @@ function startCouchieCreak(){
   couchieCreakStarted = true;
   if(typeof setInterval !== "function") return;
   setInterval(function(){ couchieCreakTick(Date.now()); }, 60000);
+}
+
+/* ---------- v2 phase 48: The after-show ----------
+   Fun 15 the after-credits scene, Fun 22 director for a night,
+   Fun 13 singalong mode, Fun 21 confetti cannon. All four read
+   state that already exists or live only in memory. No new
+   Firebase write, no film data touched, no new storage key. The
+   stinger is one gag line, stable per night, that appears after
+   the end credits roll, never before. The director credit is an
+   in-memory pick from the check-in sheet, never saved anywhere:
+   it resets every time the sheet opens. Singalong is a 10-second
+   take through the existing capture path, offered only on
+   musical nights. The confetti cannon fires only on a 7-night
+   streak, one tap, through the existing confetti and emoji
+   storm, with its sound through sfx under the global mute.
+   Reduced motion stays quiet everywhere: the stinger appears
+   at once with no animation, and the cannon fires a quiet toast
+   instead of a mess. */
+var STINGER_LINES = [
+  "The couch has seen things. It will never tell.",
+  "Somewhere, a popcorn kernel is still popping.",
+  "The remote has gone missing again. It always does.",
+  "The credits are over. The talking has just begun.",
+  "No couches were harmed. One cushion may never recover.",
+  "The fridge hum has an encore planned.",
+  "Stay for the sequel. There is always a sequel.",
+  "The blanket has filed a complaint. It was too warm."
+];
+function stingerLineFor(set, day){
+  var off = set === "jan" ? 31 : (set === "feb" ? 62 : 0);
+  return STINGER_LINES[(day + off) % STINGER_LINES.length];
+}
+var stingerTimer = null;
+function showStinger(set, day){
+  var line = $("stingerLine");
+  if(!line) return;
+  line.textContent = stingerLineFor(set, day);
+  if(line.classList) line.classList.remove("hidden");
+  try { line.hidden = false; } catch(e){}
+}
+var directorCredit = "";
+var singalongMode = false;
+function isMusicalNight(shown){
+  return ((shown && shown.genre) || "").toLowerCase().indexOf("musical") >= 0;
+}
+function startSingalong(){
+  singalongMode = true;
+  recMaxMs = 10000;
+  var st = $("recStatus");
+  if(st) st.textContent = "Singalong: 10 seconds, sing the chorus. It saves as this check-in's video reaction, sound and all.";
+  var b = $("recStartBtn");
+  if(b && b.click) b.click();
+}
+function confettiCannonHtml(st){
+  if(!(st >= 7)) return "";
+  return '<div class="confetti-row"><button type="button" class="btn pink" data-confetti-cannon aria-label="Fire the confetti cannon">&#127881; Confetti cannon</button><p class="muted small">Seven nights in a row. One tap, one glorious mess.</p></div>';
+}
+function fireConfettiCannon(){
+  if(!motionOK()){ toast("Confetti fired quietly. Motion is reduced on this device."); return; }
+  confetti();
+  emojiStorm("🎉🎊✨🎈", 20);
+  sfx("fanfare");
+  buzz(20);
+  toast("Confetti cannon fired. One glorious mess.");
 }
 
 /* ---------- v2 phase 47: The screening room ----------
@@ -7167,7 +7240,7 @@ function creditsHtml(set, day, pid){
   var html = '<h2>THE END</h2><p class="credit-role">of another movie night</p>';
   html += '<p class="credit-role">Starring</p><p>' + esc(me ? me.name : "You") + ' as The Watcher</p>';
   if(other) html += '<p>' + esc(other.name) + ' as The Other Watcher</p>';
-  html += '<p class="credit-role">Directed by</p><p>The Couch</p>';
+  html += '<p class="credit-role">Directed by</p><p>' + esc(directorCredit || "The Couch") + '</p>';
   html += '<p class="credit-role">Popcorn by</p><p>The Snack Shelf</p>';
   html += '<p class="credit-role">Stunts by</p><p>The Couch Cushions</p>';
   html += '<p class="credit-role">Music by</p><p>The Fridge Hum</p>';
@@ -7199,7 +7272,7 @@ function applauseHtml(set, day, pid){
   var entry = diarySetFor(set, pid)[day];
   var shown = entry && entry.swapped ? f.alt : f;
   var names = playablePlayers().map(function(p){ return p.name; });
-  return '<div class="applause-card" id="applauseCard"><h2>THE END</h2><p>' + esc(shown.title) + ' (' + shown.year + ') deserves a round.</p><div class="actions" style="justify-content:center"><button type="button" class="btn pink applause-btn" data-applause data-applause-set="' + set + '" data-applause-day="' + day + '" aria-label="Applaud the film">Applaud the film</button></div><p class="muted small">Tap to clap. Sound follows the mute switch, and nothing moves if motion is reduced.</p><p id="applauseLine">' + (names.length ? esc(names.join(" and ")) + ' are ready to clap.' : '') + '</p><div class="actions" style="justify-content:center"><button type="button" class="btn ghost" data-applause-close>Close</button></div></div>';
+  return '<div class="applause-card" id="applauseCard"><h2>THE END</h2><p>' + esc(shown.title) + ' (' + shown.year + ') deserves a round.</p><div class="actions" style="justify-content:center"><button type="button" class="btn pink applause-btn" data-applause data-applause-set="' + set + '" data-applause-day="' + day + '" aria-label="Applaud the film">Applaud the film</button></div><p class="muted small">Tap to clap. Sound follows the mute switch, and nothing moves if motion is reduced.</p><p id="applauseLine">' + (names.length ? esc(names.join(" and ")) + ' are ready to clap.' : '') + '</p><p class="stinger-line hidden" id="stingerLine"></p><div class="actions" style="justify-content:center"><button type="button" class="btn ghost" data-applause-close>Close</button></div></div>';
 }
 function showApplause(set, day, pid){
   var ov = $("creditsOverlay");
@@ -7211,6 +7284,9 @@ function showApplause(set, day, pid){
   var tap = null;
   try { tap = document.querySelector(".credits-tap"); } catch(e){}
   if(tap) tap.textContent = "Tap anywhere to close.";
+  if(stingerTimer){ clearTimeout(stingerTimer); stingerTimer = null; }
+  if(motionOK()) stingerTimer = setTimeout(function(){ showStinger(set, day); }, 2000);
+  else showStinger(set, day);
 }
 function applauseNow(set, day){
   sfx("applause");
@@ -7231,6 +7307,7 @@ function hideCredits(){
   try { tap = document.querySelector(".credits-tap"); } catch(e){}
   if(tap) tap.textContent = "Tap anywhere to skip the credits.";
   if(creditsTimer){ clearTimeout(creditsTimer); creditsTimer = null; }
+  if(stingerTimer){ clearTimeout(stingerTimer); stingerTimer = null; }
 }
 function playSoundboard(kind){
   sfx(kind);
@@ -8807,6 +8884,7 @@ function renderTonight(){
     '<div id="tonightTrailerInline"></div>' +
     '<p class="muted small" id="snackCountLine">' + snackCountText() + '</p>' +
     streakLineHtml(st, pst.repaired) +
+    confettiCannonHtml(st) +
     repairHtml(pid) +
     couchFillLine(v.set) +
     '<div class="couch-says"><p class="muted small">' + esc(fortuneFor(n)) + '</p><p class="muted small">' + esc(wisdomPick()) + '</p></div>' +
@@ -9794,6 +9872,10 @@ function openCheckin(set, day, mediaFocus){
   checkinSet = set;
   checkinDay = day;
   pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null;
+  directorCredit = "";
+  singalongMode = false;
+  var dp48 = $("directorPick");
+  if(dp48) dp48.value = "";
   var pid = currentPlayerId();
   var f, entry, swapped, shown;
   f = filmsFor(set)[day-1];
@@ -9852,6 +9934,8 @@ function openCheckin(set, day, mediaFocus){
   $("checkinMeta").textContent = checkinSecond ? "Second showing for this night. Saving updates the second showing only." : (entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.");
   $("deleteCheckinBtn").classList.toggle("hidden", !entry || checkinSecond);
   renderMediaPickers();
+  var sl48 = $("singalongRow");
+  if(sl48) sl48.classList.toggle("hidden", !isMusicalNight(shown));
   var modal43 = $("checkinModal");
   if(modal43 && modal43.classList) modal43.classList.toggle("second-mode", !!checkinSecond);
   $("checkinModal").classList.add("open");
@@ -10075,7 +10159,7 @@ function fileToJpegBlob(file){
   });
 }
 function stopRecording(silent){
-  confessionalMode = false; recMaxMs = 30000;
+  confessionalMode = false; singalongMode = false; recMaxMs = 30000;
   if(recTimer){ clearTimeout(recTimer); recTimer = null; }
   if(recRaf){ try { cancelAnimationFrame(recRaf); } catch(e){} recRaf = 0; }
   if(recCanvasStream){ recCanvasStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); recCanvasStream = null; }
@@ -10296,7 +10380,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -10384,6 +10468,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-reel-change-skip")){ hideReelChange(); return; }
   if(t.hasAttribute("data-couch-pet")){ pillowFight(); return; }
   if(t.hasAttribute("data-refill")){ snackRain(12); if(motionOK()) toast("Refill rained. The first bucket never stood a chance."); return; }
+  if(t.hasAttribute("data-confetti-cannon")){ fireConfettiCannon(); return; }
   if(t.hasAttribute("data-ticket-save")){ shareTicketCard(t.getAttribute("data-ticket-save") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-film")){ var fp = (t.getAttribute("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(t.hasAttribute("data-film-back")){ backFromFilm(); return; }
@@ -10588,7 +10673,7 @@ $("recStartBtn").addEventListener("click", function(){
       var pb = $("recPlayback");
       pb.src = url;
       pb.classList.remove("hidden");
-      $("recStatus").textContent = "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it." + (useCanvas ? "" : ((mediaFilter || mediaOverlay) ? " This browser recorded it plain; the filter shows in the preview only." : ""));
+      $("recStatus").textContent = (singalongMode ? "Singalong recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can hear it." : "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it.") + ((!singalongMode && !useCanvas && (mediaFilter || mediaOverlay)) ? " This browser recorded it plain; the filter shows in the preview only." : "");
     };
     mediaRecorder.start();
     $("recStartBtn").classList.add("hidden");
@@ -10601,6 +10686,12 @@ $("recStartBtn").addEventListener("click", function(){
 });
 $("confessionalBtn").addEventListener("click", function(){
   startConfessional();
+});
+$("singalongBtn").addEventListener("click", function(){
+  startSingalong();
+});
+$("directorPick").addEventListener("change", function(){
+  directorCredit = $("directorPick").value || "";
 });
 $("creditsOverlay").addEventListener("click", function(e){ if(e && e.target && e.target.closest && e.target.closest("[data-applause]")) return; hideCredits(); });
 $("recStopBtn").addEventListener("click", function(){
