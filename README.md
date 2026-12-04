@@ -1280,4 +1280,15 @@ After check-in the night gets a refill, a ticket, and a fuller bucket; Months ge
 - Popcorn string garland (Fun 29): in December only, a garland of popcorn sits across the top of Tonight and grows one kernel per checked-in December night, counted from the diaries the same way. Other months get no garland.
 - No new storage key, no new Firebase writes or collections, no film data changes. No new animation, so the Phase 32 reduced-motion gate still passes untouched.
 
+## Phase 47: The screening room (December 3, 2026)
+
+The couch becomes a screening room: a blanket fort with fairy lights, a projector flicker while the trailer plays, an usher who greets you once a night, a poster glow in the film's genre color, and a blanket mode for late nights.
+
+- Couch fort mode (Fun 9): a Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights across the top, CSS and emoji only, no new assets. The toggle is remembered on this device under a new local-only key cd_fort, like the film grain and Lite toggles.
+- Projector flicker (Fun 11): while the Tonight trailer plays, a subtle projector flicker runs over the poster, a white overlay with a stepped opacity animation. It starts the moment the trailer embed loads and stops the moment the trailer closes: showing the facade again removes it, and every Tonight re-render removes it too, which is exactly when the embed leaves the page. Under reduced motion the overlay never animates, covered by the Phase 32 reduced-motion gate.
+- The usher (Fun 12): on first open of a night, a little usher greets you with one line tied to the shown film's genre, then steps aside. The greeting is a normal-flow card at the top of Tonight with a Step aside button, never an overlay, so it can never block a control. The seen nights live in one new local-only key cd_usher. A hidden Mystery Night gets the plain greeting, which names no film and no genre, and a swapped night greets with the alternate's genre.
+- Genre glow (Fun 19): Tonight's poster glow takes the shown film's genre color, so horror nights glow red and romance nights glow pink, action orange, musical magenta, animated cyan, comedy yellow, fantasy and gothic purple, drama blue. A film with no mapped genre keeps the default blue glow, never an invented color. A hidden Mystery Night has no flip at all, so it never gets a glow.
+- The blanket (Fun 16): a late-night switch in the menu that softens the colors and lowers the sounds for the second film of the night. It is a manual toggle, not automatic by time. The colors soften through CSS variable overrides and the sounds lower through a 0.5 multiplier inside sfx, so check-in sounds stay audible and are never muted entirely. It lives in one new local-only key cd_blanket.
+- Three new local-only storage keys (cd_fort, cd_blanket, cd_usher), no new Firebase writes or collections, no film data changes. One new animation (projector flicker), covered by the Phase 32 reduced-motion gate.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
