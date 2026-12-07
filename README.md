@@ -1342,4 +1342,10 @@ Eff 10: the service worker caches bonus search results for 24 hours, so a repeat
 
 Size by section: head 127,018 (18.2%), data 87,373 (12.5%), middle 1 byte, app 485,086 (69.3%), tail 17 bytes, script tags 34 bytes. Total 699,529 bytes, under the 700KB warning line by 17,271 bytes. Phase 55 adds 7,710 bytes over the previous live file (691,819 bytes).
 
+## Phase 56: Now Playing, honest
+
+Eff 19: the Now Playing checker retries Violet Crown once a week and logs whether the endpoint changed shape. The first retry ran Dec 7, 2026: HTTP 200, 9,884 bytes, one script, no GraphQL mention, no previous fingerprint to compare, and still no stable feed, so Violet Crown stays honestly unavailable and no GraphQL queries are guessed. The next retry is due Dec 14, 2026. Eff 20: the checker records which Alamo houses were checked, so a missing house is visible in the log and in now-playing.json; the Dec 7 run checked all five houses, 5 of 5. Eff 21: the static fallback page lists the last three nights in case tonight's data is stale. Enh 27: the Now Playing card shows the nearest Alamo house by default with a house switcher for the other four; the default before any location is South Lamar, the house closest to South 1st Street, and a picked house is remembered on the device in cd_np_house. Enh 28: the card flags limited runs that play this weekend only, meaning every screening falls on the Saturday and Sunday of the current week. The counting rule is unchanged. Verified by validate-v2.js section 67. The assembled file is 705872 bytes against the 700KB warning line; the line does not move in this phase (the round 3 plan recommends 800KB, Daniel has not chosen). The first-load budget check still passes.
+
+Size by section: head 127,050 (18.0%), data 87,373 (12.4%), middle 1 byte, app 491,397 (69.6%), tail 17 bytes, script tags 34 bytes. Total 705,872 bytes, under the 700KB warning line by 10,928 bytes. Phase 56 adds 6,343 bytes over the previous live file (699,529 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

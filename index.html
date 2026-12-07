@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 55, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 56, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1196,9 +1196,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Now Playing, honest: the card shows the nearest Alamo house first with a switcher for the other four, flags limited runs that play this weekend only, and the checker now logs which houses it checked and retries Violet Crown once a week.</li>
     <li>Faster everywhere: repeat bonus searches answer instantly, posters load from the offline cache, the Year view and the Diary open one piece at a time, and a new version offers a one-tap refresh.</li>
     <li>Sync you can see: a bonus photo taken offline shows a Photo pending pill until it lands, and the menu shows the last time everything synced, in plain words.</li>
-    <li>Bonus flow, hardened: the bonus search shows five films, bonus photos shrink to 1080px before upload, genre labels are cached so they fetch once, and a failed search offers a retry instead of a blank box.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -10391,27 +10391,161 @@ function nowPlayingFilmLine(set, day, swapped){
 }
 function nowPlayingSectionHtml(){
   if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return "";
+  npInitGeo();
   var head = '<div class="now-playing"><h3>&#127916; Now playing locally</h3>';
   if(NOW_PLAYING.matches.length === 0){
     return head + '<p>Nothing from the list is on a local screen right now. Checked ' + esc(NOW_PLAYING_CHECKED) + '.</p></div>';
   }
+  var house = npSelectedHouse();
   var byTitle = {};
   NOW_PLAYING.matches.forEach(function(m){
     if(mysteryHiddenFor(m.month, m.day)) return;
     var n = nowPlayingNext(m);
     if(!n) return;
     var cur = byTitle[m.title];
-    if(!cur || n.key < cur.next.key) byTitle[m.title] = {match:m, next:n};
+    if(!cur || n.key < cur.next.key) byTitle[m.title] = {match:m, next:n, show:(nowPlayingNextAt(m, house.name) || n)};
   });
   var rows = Object.keys(byTitle).map(function(t){ return byTitle[t]; });
   rows.sort(function(a, b){ return a.next.key - b.next.key; });
-  var out = head + '<ul>';
+  var out = head + npHouseSwitcherHtml(house) + '<p class="muted small">Times are for ' + esc(house.short) + ' first. A film with no showtime there shows its soonest showtime anywhere.</p><ul>';
   rows.forEach(function(r){
     var label = (monthShort(r.match.month)) + r.match.day;
-    out += '<li><b>' + esc(r.match.title) + '</b> (' + label + (r.match.kind === "alt" ? ', alternate' : '') + '): ' + esc(r.next.text) + ' at ' + esc(r.next.theater) + (r.next.note ? ' (' + esc(r.next.note) + ')' : '') + ' <a href="' + esc(r.next.url) + '" target="_blank" rel="noopener">' + nowPlayingLinkText(r.next.theater) + '</a></li>';
+    out += '<li><b>' + esc(r.match.title) + '</b> (' + label + (r.match.kind === "alt" ? ', alternate' : '') + '): ' + esc(r.show.text) + ' at ' + esc(r.show.theater) + (r.show.note ? ' (' + esc(r.show.note) + ')' : '') + ' <a href="' + esc(r.show.url) + '" target="_blank" rel="noopener">' + nowPlayingLinkText(r.show.theater) + '</a>' + (npWeekendOnly(r.match) ? ' <b>This weekend only.</b>' : '') + '</li>';
   });
   out += '</ul><p class="muted small">Checked ' + esc(NOW_PLAYING_CHECKED) + '. Listings change, so check the theater page before you go.</p></div>';
   return out;
+}
+
+/* ---------- v2 phase 56: nearest Alamo house first (Enh 27) ----------
+   The five Alamo houses with geocoded coordinates (Dec 7, 2026), so
+   the card can show the nearest house by default. The default before
+   any location is South Lamar, the house closest to South 1st
+   Street. A picked house is remembered on the device in cd_np_house;
+   a tap on another house switches the card to it. The card still
+   orders films by soonest showtime anywhere, so the order never
+   hides a film that plays sooner at another house; the time shown
+   is the next one at the picked house, or the soonest anywhere when
+   the picked house does not have the film. */
+var ALAMO_HOUSES = [
+  { slug: "south-lamar", name: "Alamo Drafthouse South Lamar", short: "South Lamar", lat: 30.25582, lon: -97.76358 },
+  { slug: "mueller", name: "Alamo Drafthouse Mueller", short: "Mueller", lat: 30.29844, lon: -97.70454 },
+  { slug: "village", name: "Alamo Drafthouse Village", short: "Village", lat: 30.35905, lon: -97.73459 },
+  { slug: "lakeline", name: "Alamo Drafthouse Lakeline", short: "Lakeline", lat: 30.47636, lon: -97.80252 },
+  { slug: "slaughter-lane", name: "Alamo Drafthouse Slaughter Lane", short: "Slaughter Lane", lat: 30.20055, lon: -97.87038 }
+];
+function npHouseBySlug(slug){
+  for(var i = 0; i < ALAMO_HOUSES.length; i++){ if(ALAMO_HOUSES[i].slug === slug) return ALAMO_HOUSES[i]; }
+  return null;
+}
+function npSelectedHouse(){
+  var h = null;
+  try { h = npHouseBySlug(lsGet("cd_np_house", "")); } catch(e){}
+  return h || ALAMO_HOUSES[0];
+}
+function npSetHouse(slug){
+  var h = npHouseBySlug(slug);
+  if(!h) return false;
+  try { lsSet("cd_np_house", slug); } catch(e){}
+  npGeoTried = true;
+  return true;
+}
+function npDistanceKm(lat1, lon1, lat2, lon2){
+  var r = 6371, dLa = (lat2 - lat1) * Math.PI / 180, dLo = (lon2 - lon1) * Math.PI / 180;
+  var a = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * r * Math.asin(Math.sqrt(a));
+}
+function npNearestHouse(lat, lon){
+  var best = ALAMO_HOUSES[0], bestD = Infinity;
+  ALAMO_HOUSES.forEach(function(h){ var d = npDistanceKm(lat, lon, h.lat, h.lon); if(d < bestD){ bestD = d; best = h; } });
+  return best;
+}
+var npGeoTried = false;
+function npInitGeo(){
+  /* One geolocation attempt, only when no house is picked yet. A
+     denied, missing, or slow geolocation leaves South Lamar in
+     place; the card never waits on it. */
+  if(npGeoTried) return;
+  npGeoTried = true;
+  try {
+    if(typeof navigator === "undefined" || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function") return;
+    if(lsGet("cd_np_house", "")) return;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      try {
+        var h = npNearestHouse(pos.coords.latitude, pos.coords.longitude);
+        if(!lsGet("cd_np_house", "")){ lsSet("cd_np_house", h.slug); renderTonight(); }
+      } catch(e){}
+    }, function(){}, { timeout: 5000, maximumAge: 3600000 });
+  } catch(e){}
+}
+function npHouseSwitcherHtml(house){
+  return '<p class="np-houses" role="group" aria-label="Pick an Alamo house">' + ALAMO_HOUSES.map(function(h){
+    return '<button type="button" class="btn ghost small' + (h.slug === house.slug ? " on" : "") + '" data-np-house="' + h.slug + '"' + (h.slug === house.slug ? ' aria-current="true"' : "") + '>' + esc(h.short) + '</button>';
+  }).join(" ") + '</p>';
+}
+function nowPlayingNextAt(m, theater){
+  var best = null;
+  (m.screenings || []).forEach(function(s){
+    if(s.theater !== theater) return;
+    (s.times || []).forEach(function(t){
+      var k = nowPlayingTimeKey(t);
+      if(k !== null && (!best || k < best.key)) best = {key:k, text:t, theater:s.theater, url:s.url, note:s.note || null, range:false};
+    });
+    if((s.times || []).length === 0 && s.dates){
+      var k2 = nowPlayingTimeKey(s.dates);
+      if(k2 !== null && (!best || k2 < best.key)) best = {key:k2, text:s.dates, theater:s.theater, url:s.url, note:s.note || null, range:true};
+    }
+  });
+  return best;
+}
+
+/* ---------- v2 phase 56: this weekend only flag (Enh 28) ----------
+   A limited run plays this weekend only when every one of its
+   screenings falls on the Saturday and Sunday of the current week
+   and none falls after that Sunday. Times are baked strings, so
+   nowPlayingTimeKey turns them into sortable keys; an AFS entry
+   carries a date range, so both its start and its end must land
+   inside the weekend. */
+function npWeekendDays(){
+  var n = new Date();
+  var dow = n.getDay();
+  var sat = new Date(n.getFullYear(), n.getMonth(), n.getDate() + ((6 - dow + 7) % 7));
+  var sun = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + 1);
+  return { sat: sat, sun: sun };
+}
+function npDayKey(d){ return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+function npWeekendOnly(m){
+  if(!m || !(m.screenings || []).length) return false;
+  var w = npWeekendDays();
+  var ok = {};
+  ok[npDayKey(w.sat)] = true;
+  ok[npDayKey(w.sun)] = true;
+  var seen = false;
+  for(var i = 0; i < m.screenings.length; i++){
+    var s = m.screenings[i];
+    var times = s.times || [];
+    if(times.length){
+      for(var j = 0; j < times.length; j++){
+        var k = nowPlayingTimeKey(times[j]);
+        if(k === null) return false;
+        if(!ok[npDayKey(new Date(k))]) return false;
+        seen = true;
+      }
+    } else if(s.dates){
+      var k2 = nowPlayingTimeKey(s.dates);
+      if(k2 === null) return false;
+      if(!ok[npDayKey(new Date(k2))]) return false;
+      var end = s.dates.split(" - ")[1];
+      if(end){
+        var k3 = nowPlayingTimeKey(end);
+        if(k3 === null) return false;
+        if(!ok[npDayKey(new Date(k3))]) return false;
+      }
+      seen = true;
+    } else {
+      return false;
+    }
+  }
+  return seen;
 }
 
 /* ---------- v2 phase 13: month landing views ----------
@@ -11517,7 +11651,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -11685,6 +11819,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-year-zoom-out")){ zoomOut(); return; }
   if(t.hasAttribute("data-year-rest")){ yearRenderRest(); return; }
   if(t.hasAttribute("data-sw-refresh")){ swApplyUpdate(); return; }
+  if(t.hasAttribute("data-np-house")){ if(npSetHouse(t.getAttribute("data-np-house"))) renderTonight(); return; }
   if(t.hasAttribute("data-ambience")){ toggleAmbience(); return; }
   if(t.hasAttribute("data-year-toggle")){ toggleYearView(); return; }
   if(t.hasAttribute("data-year-cell")){ var yc = t.getAttribute("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
