@@ -650,6 +650,14 @@ body.reel-change #reelChangeOverlay{display:flex}
 /* ---------- v2 phase 5: badges, titles, couch, trivia, mystery, duels, share cards, double features, snackdex, awards ---------- */
 .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .badge-pill{border:3px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.92rem;box-shadow:2px 2px 0 var(--line)}
+.profile-link{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
+.profile-stats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.profile-stat{border:3px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;box-shadow:3px 3px 0 var(--line);min-width:96px}
+.profile-stat b{display:block;font-size:1.4rem}
+.profile-badges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.badge-locked{opacity:.45}
+.profile-list{list-style:none;margin:8px 0;padding:0}
+.profile-list li{padding:8px 0;border-bottom:2px dashed var(--line)}
 .rank-tag{border:2px solid var(--line);background:var(--yellow);border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:900;white-space:nowrap}
 .badge-progress-wrap{margin:8px 0}
 .badge-progress{margin:10px 0}
@@ -856,7 +864,7 @@ body.film-grain #filmGrain{display:block}
   <p class="muted small" id="pushNote"></p>
   <p class="muted small" id="pendingSyncLine" hidden></p>
   <p class="muted small" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
-  <p class="muted small">Tap your name to play as them. Tap the × next to a name to remove that player.</p>
+  <p class="muted small">Tap your name to play as them. Tap Profile to see that player's nights, points, badges, and five-star films. Tap the × next to a name to remove that player.</p>
   <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
 </nav>
 <header>
@@ -943,6 +951,7 @@ body.film-grain #filmGrain{display:block}
   <div class="flex">
     <label for="diaryViewer" class="small" style="margin:0">Viewing diary of</label>
     <select id="diaryViewer"></select>
+    <button type="button" class="btn ghost small" data-diary-profile>View profile</button>
     <button class="btn ghost small" id="downloadDiaryBtn">Download diary</button>
     <button class="btn ghost small" data-yearbook-open>Yearbook</button>
   </div>
@@ -1008,6 +1017,13 @@ body.film-grain #filmGrain{display:block}
 </section>
 </div>
 
+<div class="screen" id="screen-profile">
+<section>
+  <div class="actions"><button type="button" class="btn ghost small" data-profile-back>Back</button></div>
+  <div id="profileBox"></div>
+</section>
+</div>
+
 <div class="screen" id="screen-game">
 <section>
   <h2>Welcome to the Couch Dimension</h2>
@@ -1026,6 +1042,7 @@ body.film-grain #filmGrain{display:block}
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
+  <p class="muted small"><b>Player profiles:</b> tap a name on the Scoreboard, in the menu, or in the Diary to see that player: nights watched, points, title, badges, five-star films, and recent check-ins. Badges open the same detail as on the Scoreboard. A hidden Mystery Night stays secret in someone else's profile, the same as in the Diary. Profiles are read only: no logins, no accounts, nothing new is saved.</p>
   <p class="muted small"><b>Bonus watch:</b> watched something off the list? Log it for the night. The search finds the real film and year, so nothing is invented. The search shows the film's genre tags, and when none of them fit the month's theme it asks before logging, so a wrong-theme pick is your call, never a surprise. Every bonus watch needs a star rating and a photo. A bonus watch never replaces the night's film and never counts for points, streaks, badges, duels, or the verdict wall. It shows in the Diary marked as a bonus watch, off-list. It works on any live night in December, January, or February, for any film that fits that month's theme. It never names the Mystery Night film.</p>
   <p class="muted small"><b>The after-show:</b> after the end credits roll, one more gag line appears, like a Marvel stinger, for anyone who stays to the end. The check-in sheet lets you pick a gag director credit for the end credits, local only, never saved anywhere. On musical nights, the sheet offers a 10-second singalong through the same recorder as the video reaction, for singing the chorus. On a 7-night streak, a confetti cannon button appears on Tonight: one tap, one glorious mess.</p>
   <p class="muted small"><b>The screening room:</b> a Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights across the top. While a trailer plays, a subtle projector flicker runs over the poster, and it stops the moment the trailer closes. On first open of a night, a little usher greets you with one line tied to the film's genre, then steps aside. Tonight's poster glow takes the film's genre color, so horror nights glow red and romance nights glow pink. The blanket switch softens the colors and lowers the sounds for late nights, never muting the check-in sounds entirely.</p>
@@ -1164,9 +1181,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Player profiles: tap a name on the Scoreboard, in the menu, or in the Diary to see that player's nights, points, title, badges, five-star films, and recent check-ins.</li>
     <li>Bonus watch: log an off-list film for any live night, found through a keyless search. It stays off the list and off the scoreboard.</li>
     <li>The after-show: after the end credits, one more gag line appears like a Marvel stinger, the check-in sheet lets you pick a gag director credit for the end credits, musical nights offer a 10-second singalong, and a 7-night streak earns a confetti cannon button on Tonight.</li>
-    <li>The screening room: a couch fort mode with fairy lights, a projector flicker while the trailer plays, an usher who greets you once a night, a poster glow in the film's genre color, and a blanket mode that softens the colors and quiets the sounds for late nights.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5413,6 +5430,7 @@ function screenDisplayName(name){
   if(name === "board") return "Scoreboard";
   if(name === "game") return "Game (About)";
   if(name === "film") return "Film page";
+  if(name === "profile") return "Profile";
   return name || "Tonight";
 }
 function bugDateStr(){
@@ -7381,6 +7399,7 @@ function renderProfiles(){
     var s = playerStats(p.id);
     var html = '<span class="player-wrap"><button class="player-chip' + (p.id===cur ? ' active' : '') + (p.imported ? ' imported' : '') + '" data-player="' + esc(p.id) + '">' + esc(p.name) +
       '<span class="tag">' + s.points + ' pts, ' + s.nights + ' nights</span>' + (presenceIsHere(p.id) && p.id !== cur ? ' <span class="presence-dot" title="Here now"></span>' : '') + '</button>' +
+      ' <button type="button" class="btn ghost small" data-profile="' + esc(p.id) + '" aria-label="View ' + esc(p.name) + '&rsquo;s profile">Profile</button>' +
       ((!p.imported && hasPendingAddPlayer(p.id)) ? ' <span class="pill">offline, not synced yet</span>' : '') +
       '<button type="button" class="player-remove" data-remove-player="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">&#215;</button></span>';
     if(i < allPlayers().length - 1) html += '<span class="vs">VS</span>';
@@ -7396,6 +7415,100 @@ function renderProfiles(){
   var cp = currentPlayer();
   $("currentPlayerNote").textContent = cp ? ("Checking in as " + cp.name + ".") : "";
   updatePresenceLine();
+}
+
+/* ---------- v2 phase 50: player profiles ----------
+   A read-only profile per player, computed from data already in
+   the app: nights watched, points, title, badges, five-star films,
+   and recent check-ins. No logins, no accounts, no new Firebase
+   writes, no new collections, no new storage key. The profile is
+   a view, not the gated v3 logins/profiles system. State lives
+   only in memory: which player, where to go back to, and which
+   badge detail is open. A hidden Mystery Night never leaks its
+   title here, the same rule as the Diary. */
+var profilePid = null;
+var profileReturn = "tonight";
+var profileBadge = null;
+function profileShownFilm(it){
+  var f = filmsFor(it.set)[it.day - 1];
+  if(!f) return null;
+  return it.e.swapped ? f.alt : f;
+}
+function profileFilmLabel(it, pid){
+  if(mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId()) return "Mystery Movie Night";
+  var shown = profileShownFilm(it);
+  if(!shown) return "Mystery Movie Night";
+  return shown.title + " (" + shown.year + ")";
+}
+function profileFiveStars(pid){
+  return diaryEntriesFor(pid).filter(function(it){ return it.e.stars === 5; }).sort(function(a, b){ return nightDate(b.set, b.day) - nightDate(a.set, a.day); });
+}
+function profileRecent(pid){
+  return diaryEntriesFor(pid).slice().sort(function(a, b){ return nightDate(b.set, b.day) - nightDate(a.set, a.day); }).slice(0, 6);
+}
+function profileHtml(pid){
+  var p = playerById(pid);
+  if(!p) return "";
+  var s = playerStats(pid);
+  var earned = badgesFor(pid);
+  var html = '<h2>' + esc(p.name) + '&rsquo;s profile</h2>';
+  html += '<p class="muted">' + esc(titleFor(pid)) + ' &middot; ' + s.nights + ' night' + (s.nights === 1 ? '' : 's') + ' watched &middot; ' + s.points + ' points</p>';
+  html += titleProgressHtml(pid);
+  html += '<div class="profile-stats"><div class="profile-stat"><b>' + s.nights + '</b>Nights watched</div>' +
+    '<div class="profile-stat"><b>' + s.points + '</b>Points</div>' +
+    '<div class="profile-stat"><b>' + (s.starCount ? s.avg.toFixed(1) : 'n/a') + '</b>Average stars</div>' +
+    '<div class="profile-stat"><b>' + s.streak + '</b>Night streak</div></div>';
+  html += '<h3>Badges, ' + earned.length + ' of ' + BADGES.length + '</h3><div class="profile-badges">';
+  BADGES.forEach(function(bd){
+    var has = earned.indexOf(bd.id) >= 0;
+    if(has) html += '<button type="button" class="badge-pill" data-profile-badge="' + bd.id + '" aria-label="' + esc(bd.label) + ' badge. Tap for details.">' + bd.icon + ' ' + esc(bd.label) + '</button>';
+    else html += '<span class="badge-pill badge-locked" aria-label="' + esc(bd.label) + ' badge, not earned yet.">' + bd.icon + ' ' + esc(bd.label) + '</span>';
+  });
+  html += '</div>';
+  if(profileBadge) html += badgeDetailHtml(pid, profileBadge);
+  var five = profileFiveStars(pid);
+  html += '<h3>Five-star films</h3>';
+  if(!five.length) html += '<p class="muted">No five-star films yet.</p>';
+  else {
+    html += '<ul class="profile-list">';
+    five.forEach(function(it){
+      html += '<li><b>' + esc(profileFilmLabel(it, pid)) + '</b> <span class="muted small">' + esc(monthShort(it.set)) + it.day + '</span> ' + starsText(5) + '</li>';
+    });
+    html += '</ul>';
+  }
+  var recent = profileRecent(pid);
+  html += '<h3>Recent check-ins</h3>';
+  if(!recent.length) html += '<p class="muted">No check-ins yet. Watch tonight&rsquo;s film and check in.</p>';
+  else {
+    html += '<ul class="profile-list">';
+    recent.forEach(function(it){
+      html += '<li><b>' + esc(profileFilmLabel(it, pid)) + '</b> <span class="muted small">' + esc(monthShort(it.set)) + it.day + ' &middot; ' + esc(fmtDate(it.e.ts)) + '</span> ' + starsText(it.e.stars || 0) + '</li>';
+    });
+    html += '</ul>';
+  }
+  html += '<div class="actions"><button type="button" class="btn small" data-profile-to-diary="' + esc(pid) + '">Open full diary</button></div>';
+  return html;
+}
+function renderProfile(){
+  var box = $("profileBox");
+  if(!box) return;
+  if(!profilePid){ box.innerHTML = ""; return; }
+  box.innerHTML = profileHtml(profilePid);
+}
+function showProfile(pid, from){
+  if(!playerById(pid)) return;
+  profilePid = pid;
+  profileReturn = from || currentScreen || "tonight";
+  profileBadge = null;
+  renderProfile();
+  showScreen("profile");
+}
+function closeProfile(){
+  var back = profileReturn || "tonight";
+  profilePid = null; profileBadge = null;
+  showScreen(back);
+  if(back === "diary") renderDiary();
+  if(back === "board"){ renderLeaderboard(); renderBoardExtras(); }
 }
 
 /* ---------- player toggle: who is checking in, at a glance ----------
@@ -9670,7 +9783,7 @@ function renderLeaderboard(){
   if(leaderId) lsSet("cd_last_leader", leaderId);
   var html = '<thead><tr><th>Player</th><th>Nights</th><th>Points</th><th>Avg stars</th><th>Streak</th></tr></thead><tbody>';
   rows.forEach(function(r, i){
-    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player">' + esc(r.p.name) + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + ' <span class="rank-tag">' + esc(titleFor(r.p.id)) + '</span></td>' +
+    html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player"><button type="button" class="profile-link" data-profile="' + esc(r.p.id) + '" aria-label="View ' + esc(r.p.name) + '&rsquo;s profile">' + esc(r.p.name) + '</button>' + (r.p.imported ? ' <span class="muted small">(imported)</span>' : '') + ' <span class="rank-tag">' + esc(titleFor(r.p.id)) + '</span></td>' +
       '<td data-label="Nights">' + r.s.nights + '</td><td data-label="Points">' + r.s.points + '</td>' +
       '<td data-label="Avg stars">' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starsText(Math.round(r.s.avg)) : 'n/a') + '</td>' +
       '<td data-label="Streak">' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
@@ -10940,12 +11053,13 @@ function renderAll(){
   renderAwards();
   renderDiary();
   renderRewindStrips();
+  if(currentScreen === "profile" && profilePid) renderProfile();
   if(currentScreen === "film" && filmSet) renderFilm(filmSet, filmDay);
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -10998,7 +11112,12 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-copy-summary")){ copyTonightSummary(t.getAttribute("data-copy-summary") || "dec", Number(t.getAttribute("data-day") || 1)); return; }
   if(t.hasAttribute("data-conflict")){ toggleConflict(t.getAttribute("data-conflict") || ""); return; }
   if(t.hasAttribute("data-badge")){ showBadgeDetail(t.getAttribute("data-badge-pid") || currentPlayerId(), t.getAttribute("data-badge") || ""); return; }
-  if(t.hasAttribute("data-badge-close")){ badgeDetail = null; renderBoardExtras(); return; }
+  if(t.hasAttribute("data-badge-close")){ if(profileBadge && currentScreen === "profile"){ profileBadge = null; renderProfile(); return; } badgeDetail = null; renderBoardExtras(); return; }
+  if(t.hasAttribute("data-profile")){ showProfile(t.getAttribute("data-profile") || currentPlayerId(), currentScreen); return; }
+  if(t.hasAttribute("data-profile-badge")){ profileBadge = t.getAttribute("data-profile-badge") || ""; renderProfile(); return; }
+  if(t.hasAttribute("data-profile-back")){ closeProfile(); return; }
+  if(t.hasAttribute("data-diary-profile")){ var dv = $("diaryViewer"); showProfile((dv && dv.value) || currentPlayerId(), "diary"); return; }
+  if(t.hasAttribute("data-profile-to-diary")){ var tp = t.getAttribute("data-profile-to-diary") || currentPlayerId(); var dv2 = $("diaryViewer"); if(dv2) dv2.value = tp; profilePid = null; profileBadge = null; renderDiary(); showScreen("diary"); return; }
   if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }
   if(t.hasAttribute("data-reminder-dismiss")){ dismissReminder(); return; }
   if(t.hasAttribute("data-marquee-edit")){ marqueeEditing = (t.getAttribute("data-marquee-set") || "dec") + "-" + (t.getAttribute("data-marquee-day") || "1"); renderTonight(); return; }
