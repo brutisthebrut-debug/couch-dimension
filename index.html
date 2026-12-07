@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 57, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 58, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1196,9 +1196,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Bonus shelves everywhere: bonus watch photos join the Diary photo wall, the Scoreboard carries a separate tally that never touches points, Tonight counts the night's bonus watches, and the month landing, the yearbook, and the Verdict Wall each carry a bonus shelf.</li>
     <li>Profiles, deeper: each profile now names your favorite film of the month, your longest streak, and your favorite genre, Tonight counts down to the next Mystery Night, and every month landing explains why its films fit the theme.</li>
     <li>Now Playing, honest: the card shows the nearest Alamo house first with a switcher for the other four, flags limited runs that play this weekend only, and the checker now logs which houses it checked and retries Violet Crown once a week.</li>
-    <li>Faster everywhere: repeat bonus searches answer instantly, posters load from the offline cache, the Year view and the Diary open one piece at a time, and a new version offers a one-tap refresh.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2771,19 +2771,27 @@ function refreshSnackCount(){
 }
 
 /* ---------- v2 phase 4: Diary photo wall ---------- */
-function photoWallHtml(pid, items){
+function photoWallHtml(pid, items, bonus){
   var photos = [];
   items.forEach(function(it){ if(it.e.photo || it.e.photoUrl) photos.push(it); });
-  if(!photos.length) return "";
+  if(!photos.length && !(bonus && bonus.length)) return "";
   var html = '<h3>Photo wall</h3><p class="muted small">Every photo reaction, tap one to see it big.</p><div class="photo-wall">';
   photos.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var cap = (monthShort(it.set)) + it.day + ": " + shown.title;
+    var cap = (monthShort(it.set)) + it.day + ": " + (!it.e.swapped && mysteryHiddenFor(it.set, it.day) ? "Mystery Movie Night" : shown.title);
     if(it.e.photoUrl){
       html += '<button type="button" class="wall-item" data-wall-photo="' + esc(it.e.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(it.e.photoUrl) + '" alt="Photo reaction, ' + esc(cap) + '"></button>';
     } else {
       html += '<button type="button" class="wall-item" data-wall-slot="' + esc(pid) + ':' + it.set + '-' + it.day + ':photo" data-wall-cap="' + esc(cap) + '"></button>';
+    }
+  });
+  (bonus || []).forEach(function(b){
+    var cap = (monthShort(b.set)) + b.day + ": " + b.title + " (bonus watch)";
+    if(b.photoUrl){
+      html += '<button type="button" class="wall-item" data-wall-photo="' + esc(b.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(b.photoUrl) + '" alt="Bonus watch photo, ' + esc(cap) + '"></button>';
+    } else {
+      html += '<button type="button" class="wall-item wall-pending"><span class="pill">Photo pending</span></button>';
     }
   });
   return html + '</div>';
@@ -4050,6 +4058,89 @@ function bonusThumbHtml(b){
   if(b && b.photoPending) return '<span class="pill">Photo pending</span>';
   return "";
 }
+/* ---------- v2 phase 58: bonus shelves everywhere (Enh 1/3/7/11/12/13) ----------
+   Bonus watches get their own shelves across the site: their
+   photos join the Diary photo wall, the Scoreboard carries a
+   separate tally that never touches points, Tonight counts them
+   for the night, the month landing and the yearbook each carry a
+   shelf, and the Verdict Wall names the month's top bonus watch.
+   All six read bonusCache only; nothing here writes. A hidden
+   13th never appears on any shelf: a bonus watch is an off-list
+   film the player chose, and its night is named through
+   bonusNightLabel, which says Mystery Movie Night while the 13th
+   stays hidden. */
+function bonusCountFor(pid){
+  var n = 0;
+  Object.keys(bonusCache).forEach(function(k){ if(bonusCache[k].playerId === pid) n++; });
+  return n;
+}
+function bonusWallFor(pid, set){
+  var out = [];
+  if(!set) return out;
+  Object.keys(bonusCache).forEach(function(k){
+    var b = bonusCache[k];
+    if(b.playerId !== pid || b.set !== set) return;
+    if(!b.photoUrl && !b.photoPending) return;
+    out.push(b);
+  });
+  out.sort(function(a, b){ return (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  return out;
+}
+function bonusTallyHtml(){
+  var total = 0;
+  Object.keys(bonusCache).forEach(function(){ total++; });
+  if(!total) return "";
+  var parts = [];
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    parts.push(esc(p.name) + " " + bonusCountFor(p.id));
+  });
+  return '<p><b>Bonus watches:</b> ' + parts.join(", ") + '.</p>';
+}
+function tonightBonusCountHtml(set, day){
+  var n = bonusForNight(set, day).length;
+  if(!n) return "";
+  return '<p class="muted small">' + n + ' bonus watch' + (n === 1 ? '' : 'es') + ' logged for this night.</p>';
+}
+function monthBonusShelfHtml(set){
+  var list = bonusAllFor(null).filter(function(b){ return b.set === set; });
+  if(!list.length) return "";
+  list.sort(function(a, b){ return (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  var html = '<h3>Bonus shelf</h3><p class="muted small">Off-list films watched this month.</p><div class="bonus-shelf-row">';
+  list.forEach(function(b){
+    var p = playerById(b.playerId);
+    html += '<div class="bonus-shelf-item">' + (bonusThumbHtml(b) || (b.poster ? bonusPosterHtml(b) : "")) +
+      '<p><b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' ' + starsText(b.stars) : '') + '</p>' +
+      '<p class="muted small">' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + '</p></div>';
+  });
+  return html + '</div>';
+}
+function yearbookBonusShelfHtml(){
+  var list = bonusAllFor(null);
+  if(!list.length) return "";
+  var order = { dec: 0, jan: 1, feb: 2 };
+  list.sort(function(a, b){ return ((order[a.set] || 0) - (order[b.set] || 0)) || (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  var html = '<h2>Bonus shelf</h2><p class="muted">The year&rsquo;s off-list films, one shelf for all of them.</p><ul>';
+  list.forEach(function(b){
+    var p = playerById(b.playerId);
+    html += '<li><b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' ' + starsText(b.stars) : '') + ' ' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + '</li>';
+  });
+  return html + '</ul>';
+}
+function verdictTopBonus(month){
+  var best = null;
+  bonusAllFor(null).forEach(function(b){
+    if(b.set !== month || !b.stars) return;
+    if(!best || b.stars > best.stars || (b.stars === best.stars && (b.ts || "") > (best.ts || ""))) best = b;
+  });
+  return best;
+}
+function verdictTopBonusHtml(month){
+  var best = verdictTopBonus(month);
+  if(!best) return "";
+  var p = playerById(best.playerId);
+  return '<p><b>Top bonus watch:</b> ' + esc(best.title) + ' (' + best.year + ') ' + starsText(best.stars) + ', ' + esc(p ? p.name : best.playerId) + '.</p>';
+}
 function bonusFormHtml(set, day){
   var r = bonusCtx.picked;
   var stars = bonusCtx.formStars || 0;
@@ -5023,6 +5114,7 @@ function boardExtrasHtml(){
     if(w) wins.push(esc(p.name) + ' ' + w);
   });
   if(wins.length) html += '<p><b>Duel wins:</b> ' + wins.join(', ') + '.</p>';
+  html += bonusTallyHtml();
   return html;
 }
 function renderBoardExtras(){
@@ -5068,7 +5160,10 @@ function diaryFilterMatches(it){
   if(diaryFilterText){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var hay = (shown.title + " " + f.title + " " + (f.alt.title || "") + " " + (it.e.note || "") + " " + ((it.e.second && it.e.second.note) || "") + " " + ((it.e.second && it.e.second.film) || "") + " " + (it.bonusTitles || "")).toLowerCase();
+    var hidden = mysteryHiddenFor(it.set, it.day);
+    var shownTitle = hidden && !it.e.swapped ? "Mystery Movie Night" : shown.title;
+    var altTitle = hidden && !it.e.swapped ? "" : (f.alt.title || "");
+    var hay = (shownTitle + " " + (hidden ? "" : f.title) + " " + altTitle + " " + (it.e.note || "") + " " + ((it.e.second && it.e.second.note) || "") + " " + ((it.e.second && it.e.second.film) || "") + " " + (it.bonusTitles || "")).toLowerCase();
     if(hay.indexOf(diaryFilterText) === -1) return false;
   }
   return true;
@@ -6395,7 +6490,7 @@ function yearViewHtml(){
       var label;
       if(m.live){
         var f = filmsFor(m.id)[d-1];
-        label = m.label + " " + d + ": " + (f ? f.title : "");
+        label = m.label + " " + d + ": " + (mysteryHiddenFor(m.id, d) ? "Mystery Movie Night" : (f ? f.title : ""));
         if(yearWatched(m.id, d)) cls += " watched";
         else cls += " dim";
         if(anySwapped(m.id, d)){ cls += " swapped"; label += " (swapped)"; }
@@ -9019,7 +9114,9 @@ function verdictWallEntries(month){
 function entryFilmTitle(en){
   var f = filmsFor(en.set)[en.day-1];
   if(!f) return en.e.film || "";
-  return en.e.swapped ? f.alt.title : f.title;
+  if(en.e.swapped) return f.alt.title;
+  if(mysteryHiddenFor(en.set, en.day)) return "Mystery Movie Night";
+  return f.title;
 }
 function verdictEntryId(en){ return en.pid + "__" + en.set + "__" + en.day; }
 function verdictVotesFor(month){
@@ -9058,6 +9155,7 @@ function verdictWallHtml(){
   if(w){
     html += '<p><b>' + esc(MONTH_LABELS[month]) + ' winner: &ldquo;' + esc(w.entry.e.note) + '&rdquo;</b> ' + esc(w.entry.name) + ', ' + esc(entryFilmTitle(w.entry)) + ' ' + starsText(w.entry.e.stars || 0) + ' (' + w.votes + ' vote' + (w.votes > 1 ? 's' : '') + ').</p><div class="actions"><button type="button" class="btn small" data-verdict-share="' + w.entry.set + '" data-day="' + w.entry.day + '" data-share-pid="' + esc(w.entry.pid) + '" data-verdict-month="' + esc(MONTH_LABELS[month]) + '">Share the winner card</button></div>';
   }
+  html += verdictTopBonusHtml(month);
   if(!entries.length){ html += '<p class="muted small">No one-liners in ' + esc(MONTH_LABELS[month]) + ' yet. Check in with a note and it lands here.</p>'; return html; }
   html += '<div class="verdict-wall">';
   entries.forEach(function(en){
@@ -9128,7 +9226,7 @@ function swapHistoryHtml(){
       var e = d[day];
       if(e && e.swapped){
         var f = filmsFor(set)[Number(day)-1];
-        items.push({ set: set, day: Number(day), date: monthYear(set) + "-" + String(MONTH_INDEX[set]+1).padStart(2, "0") + "-" + String(day).padStart(2, "0"), e: e, main: f ? f.title : "" });
+        items.push({ set: set, day: Number(day), date: monthYear(set) + "-" + String(MONTH_INDEX[set]+1).padStart(2, "0") + "-" + String(day).padStart(2, "0"), e: e, main: mysteryHiddenFor(set, Number(day)) ? "Mystery Movie Night" : (f ? f.title : "") });
       }
     });
   });
@@ -9157,7 +9255,7 @@ function bothWatchedHtml(){
   if(!nights.length) return '<p class="muted small">No night yet where you both checked in. When you both watch the same night, it lands here with both star ratings side by side.</p>';
   return '<ul>' + nights.map(function(n){
     var f = filmsFor(n.set)[n.day-1];
-    return '<li><b>' + (monthShort(n.set)) + n.day + ': ' + esc(f ? f.title : "") + '</b> ' + n.got.map(function(g){ return esc(g.p.name) + ' ' + starsText(g.e.stars || 0); }).join(' &middot; ') + '</li>';
+    return '<li><b>' + (monthShort(n.set)) + n.day + ': ' + esc(mysteryHiddenFor(n.set, n.day) ? "Mystery Movie Night" : (f ? f.title : "")) + '</b> ' + n.got.map(function(g){ return esc(g.p.name) + ' ' + starsText(g.e.stars || 0); }).join(' &middot; ') + '</li>';
   }).join("") + '</ul>';
 }
 
@@ -9278,7 +9376,7 @@ function yearbookHtml(){
     VERDICT_MONTHS.forEach(function(set){
       var d = diarySetFor(set, p.id);
       Object.keys(d).forEach(function(day){
-        if(d[day].stars === 5){ var f = filmsFor(set)[Number(day)-1]; if(f) five.push(d[day].swapped ? d[day].film : f.title); }
+        if(d[day].stars === 5){ var f = filmsFor(set)[Number(day)-1]; if(f) five.push(d[day].swapped ? d[day].film : (mysteryHiddenFor(set, Number(day)) ? "Mystery Movie Night" : f.title)); }
       });
     });
     html += '<h2>' + esc(p.name) + '</h2><p>' + s.nights + ' nights, ' + s.points + ' points' + (s.starCount ? ', averaging ' + s.avg.toFixed(1) + ' stars over ' + s.starCount + ' rated nights' : '') + '.</p>';
@@ -9295,11 +9393,12 @@ function yearbookHtml(){
     html += '<h2>' + pair[1] + '</h2><ul>';
     items.forEach(function(it){
       var f = filmsFor(pair[0])[it.day-1];
-      var shown = it.e.swapped ? (f ? f.alt.title : it.e.film) : (f ? f.title : it.e.film);
-      html += '<li><b>' + (monthShort(pair[0])) + it.day + ': ' + esc(shown) + '</b> ' + starsText(it.e.stars || 0) + ' ' + esc(it.p.name) + (it.e.swapped && f ? ' (swapped in, the main film was ' + esc(f.title) + ')' : '') + (it.e.rewatch ? ' [rewatch]' : '') + (it.e.note ? '<br>&ldquo;' + esc(it.e.note) + '&rdquo;' : '') + '</li>';
+      var shown = it.e.swapped ? (f ? f.alt.title : it.e.film) : (mysteryHiddenFor(pair[0], it.day) ? "Mystery Movie Night" : (f ? f.title : it.e.film));
+      html += '<li><b>' + (monthShort(pair[0])) + it.day + ': ' + esc(shown) + '</b> ' + starsText(it.e.stars || 0) + ' ' + esc(it.p.name) + (it.e.swapped && f ? ' (swapped in, the main film was ' + esc(mysteryHiddenFor(pair[0], it.day) ? "Mystery Movie Night" : f.title) + ')' : '') + (it.e.rewatch ? ' [rewatch]' : '') + (it.e.note ? '<br>&ldquo;' + esc(it.e.note) + '&rdquo;' : '') + '</li>';
     });
     html += '</ul>';
   });
+  html += yearbookBonusShelfHtml();
   html += '<p class="muted small">Printed from this device. Nothing was uploaded.</p>';
   return html;
 }
@@ -9403,7 +9502,7 @@ function searchFilms(q){
   ["dec", "jan", "feb"].forEach(function(set){
     filmsFor(set).forEach(function(f){
       var label = mysteryHiddenFor(set, f.day) ? "Mystery Movie Night" : f.title;
-      if(f.title.toLowerCase().indexOf(q) >= 0 || label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
+      if(label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
     });
   });
   HUB.forEach(function(m){
@@ -10071,6 +10170,7 @@ function renderTonight(){
     '<button type="button" class="btn blue media-big icon-btn" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909;</button></div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
+    tonightBonusCountHtml(v.set, v.day) +
     '<div id="bonusWatchBox" data-set="' + v.set + '" data-day="' + v.day + '">' + bonusWatchHtml(v.set, v.day) + '</div>' +
     '</div>';
   $("tonight").innerHTML = html;
@@ -10744,6 +10844,7 @@ function monthLandingHtml(id){
       : '<p class="muted small" style="margin:6px 0 0">The full daily list lands in ' + esc(m.lands) + ', with streaming verified the month before. No films invented yet.</p>') +
     '</div>' +
     (live ? nightsLeftCardHtml(m.id) + candyJarHtml(m.id) : '') +
+    monthBonusShelfHtml(m.id) +
     '<div class="landing-actions">' +
     (live ? '<button type="button" class="btn small" data-landing-nights="' + m.id + '">See the nights</button><button type="button" class="btn ghost small" data-film="' + m.id + '-1">Film page</button>' : '') +
     '<button type="button" class="btn ghost small" data-landing-back>Back to the year</button>' +
@@ -11037,7 +11138,7 @@ function renderDiary(){
      below it are the current page only. */
   var page55 = diaryPageFor(items);
   var pageItems55 = page55 ? items.filter(function(it){ return it.set === page55; }) : [];
-  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, pageItems55);
+  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, pageItems55, bonusWallFor(pid, page55));
   var lastMonth39 = "";
   pageItems55.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
