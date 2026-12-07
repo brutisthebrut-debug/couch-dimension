@@ -3907,7 +3907,7 @@ function bonusFormHtml(set, day){
     html += '<p><img class="bonus-thumb" src="' + esc(bonusCtx.photoPreview) + '" alt="Bonus watch photo preview"></p>';
   }
   html += '<div class="flex"><button type="button" class="btn small" data-bonus-photo">' + (bonusCtx.photoBlob ? "Change photo" : "Add a photo") + '</button><button type="button" class="btn small" data-bonus-log>Log bonus watch</button><button type="button" class="btn ghost small" data-bonus-form-cancel>Back</button></div>';
-  html += '<input type="file" id="bonusPhotoInput" accept="image/*" class="hidden">';
+  html += '<input type="file" id="bonusPhotoInput" accept="image/*" class="file-hidden">';
   html += '</div>';
   return html;
 }
