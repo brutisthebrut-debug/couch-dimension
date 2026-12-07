@@ -7,6 +7,11 @@
    Firebase console, no token is registered and this worker has nothing
    to deliver. The sender (functions/index.js) is written but not
    deployed yet, so no background message can arrive until the deploy. */
+/* v2 phase 55: faster everywhere. The worker also caches bonus
+   search results for 24 hours (Eff 10) and serves Wikimedia posters
+   from an offline cache first (Eff 14), and it answers CD_SKIP_WAITING
+   so a one-tap refresh can replace a stale worker (Eff 24). The push
+   sender stays untouched. */
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js");
 firebase.initializeApp({
@@ -61,6 +66,12 @@ function cdTodayStr(){
 }
 self.addEventListener("message", function(event){
   var d = event.data || {};
+  /* ---------- v2 phase 55: stale service worker refresh (Eff 24) ----------
+     The page posts CD_SKIP_WAITING when the user taps Refresh on the
+     update bar. skipWaiting lets the waiting worker activate at once
+     instead of waiting for every tab to close, which is how an open
+     tab kept running pre-fix code after the Dec 6 push. */
+  if(d.type === "CD_SKIP_WAITING"){ try { self.skipWaiting(); } catch(e){} return; }
   if(d.type !== "CD_CACHE_TONIGHT" || !d.date || !Array.isArray(d.urls)) return;
   cdTonightDate = d.date;
   cdTonightUrls = d.urls.slice();
@@ -75,9 +86,75 @@ self.addEventListener("message", function(event){
     }));
   }).catch(function(){}));
 });
+/* ---------- v2 phase 55: faster everywhere (Eff 10, Eff 14) ----------
+   Eff 10: bonus search results are cached for 24 hours. The search,
+   entities, and genre-label calls all go to the Wikidata API, so the
+   worker answers a repeat search for the same title from the cache
+   instead of the network. Freshness is judged from the cached
+   response's Date header: under 24 hours old it is served, older
+   than that it is refetched, and a failed refetch still serves the
+   stale copy rather than an error. The cache holds search responses
+   only, never film data, never a check-in, never a photo.
+   Eff 14: posters load from the offline cache before the network.
+   Any image from the two Wikimedia poster hosts is served from a
+   poster cache first and stored there on first fetch, so the
+   check-in sheet poster, the Diary thumbs, and the film page hero
+   all appear instantly on a repeat view. Posters do not change, so
+   this cache has no expiry; activate never deletes it. Tonight's
+   poster still goes through the date-aware tonight cache above,
+   because that branch is checked first. */
+var CD_SEARCH_CACHE = "cd-search-24h";
+var CD_SEARCH_TTL_MS = 24 * 60 * 60 * 1000;
+var CD_POSTER_CACHE = "cd-posters";
+function cdSearchCacheable(url){ return url.indexOf("https://www.wikidata.org/w/api.php") === 0; }
+function cdSearchFresh(res){
+  try {
+    var d = res.headers && res.headers.get && res.headers.get("date");
+    if(!d) return false;
+    var t = Date.parse(d);
+    if(isNaN(t)) return false;
+    return (Date.now() - t) < CD_SEARCH_TTL_MS;
+  } catch(e){ return false; }
+}
+function cdSearchFetch(req){
+  return caches.open(CD_SEARCH_CACHE).then(function(cache){
+    return cache.match(req).then(function(hit){
+      if(hit && cdSearchFresh(hit)) return hit;
+      return fetch(req).then(function(res){
+        if(res && res.ok){
+          try { cache.put(req, res.clone()); } catch(e){}
+        }
+        return res;
+      }).catch(function(){
+        if(hit) return hit;
+        throw new Error("bonus search fetch failed");
+      });
+    });
+  });
+}
+function cdPosterCacheable(url){
+  return url.indexOf("https://upload.wikimedia.org/") === 0 || url.indexOf("https://thumb.wikimedia.org/") === 0;
+}
+function cdPosterFetch(req){
+  return caches.open(CD_POSTER_CACHE).then(function(cache){
+    return cache.match(req).then(function(hit){
+      if(hit) return hit;
+      return fetch(req).then(function(res){
+        if(res && (res.ok || res.type === "opaque")){
+          try { cache.put(req, res.clone()); } catch(e){}
+        }
+        return res;
+      });
+    });
+  });
+}
 self.addEventListener("fetch", function(event){
   if(!event.request || event.request.method !== "GET") return;
-  if(cdTonightUrls.indexOf(event.request.url) === -1) return;
+  if(cdTonightUrls.indexOf(event.request.url) === -1){
+    if(cdSearchCacheable(event.request.url)){ event.respondWith(cdSearchFetch(event.request)); return; }
+    if(cdPosterCacheable(event.request.url)){ event.respondWith(cdPosterFetch(event.request)); return; }
+    return;
+  }
   if(cdTonightDate !== cdTodayStr()) return;
   event.respondWith(caches.open(cdTonightCacheName(cdTonightDate)).then(function(cache){
     return cache.match(event.request).then(function(hit){

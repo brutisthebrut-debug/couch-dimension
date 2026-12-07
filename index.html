@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 54, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 55, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -162,6 +162,9 @@ footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
+/* .sw-update-bar (Phase 55, Eff 24): the one-tap refresh bar for a stale service worker. Hidden until a waiting worker is found. The .hidden override below is needed because this rule sets display:flex, which would otherwise beat the plain .hidden rule that comes earlier in the file. */
+.sw-update-bar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:12px;padding:10px 14px;z-index:99;box-shadow:4px 4px 0 var(--line);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
+.sw-update-bar.hidden{display:none}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
 /* .poster-blurup (Phase 33, Eff 3): the same img, with a 20px Wikimedia thumb of the same poster as its inline background, stretched to fill, which reads as a soft blur while the full poster loads. No extra rule: the inline style does the work, and the box is already reserved by width, height, and aspect-ratio. */
@@ -1193,9 +1196,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Faster everywhere: repeat bonus searches answer instantly, posters load from the offline cache, the Year view and the Diary open one piece at a time, and a new version offers a one-tap refresh.</li>
     <li>Sync you can see: a bonus photo taken offline shows a Photo pending pill until it lands, and the menu shows the last time everything synced, in plain words.</li>
     <li>Bonus flow, hardened: the bonus search shows five films, bonus photos shrink to 1080px before upload, genre labels are cached so they fetch once, and a failed search offers a retry instead of a blank box.</li>
-    <li>Bonus watch counts: a bonus watch that fits the month's theme now counts as watched, toward the streak, and for 10 points, the same as a check-in. One that does not fit just logs.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1329,6 +1332,7 @@ body.film-grain #filmGrain{display:block}
 <div id="staticFlicker" aria-hidden="true"></div>
 
 <div class="toast" id="toast"></div>
+<div class="sw-update-bar hidden" id="swUpdateBar" role="status">A new version of Couch Dimension is ready. <button type="button" class="btn small" data-sw-refresh>Refresh now</button></div>
 <div class="reminder-banner" id="reminderBanner" hidden></div>
 <div class="offline-banner" id="offlineBanner" hidden role="status">You are offline. Check-ins save on this device and will sync later.</div>
 <div id="filmGrain" aria-hidden="true"></div>
@@ -5169,6 +5173,9 @@ function offlineCacheInit(){
     if(typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
     navigator.serviceWorker.register("firebase-messaging-sw.js").then(function(reg){
       offlineCacheReg = reg;
+      swNoteWaiting(reg);
+      swWatchForUpdate(reg);
+      try { if(reg.update) reg.update(); } catch(e){}
       postTonightCache(reg);
     }).catch(function(){});
   } catch(e){}
@@ -5178,6 +5185,65 @@ function offlineCacheRefresh(){
     if(tonightCacheDate() === lastTonightCachePost) return;
     if(offlineCacheReg) postTonightCache(offlineCacheReg);
   } catch(e){}
+}
+/* ---------- v2 phase 55: stale service worker refresh (Eff 24) ----------
+   Dec 6 lesson: an open tab kept running the pre-fix code after a
+   push, because the new worker sat waiting and the old one kept
+   serving. When a waiting worker exists, the app says so plainly
+   with a one-tap refresh bar instead of serving old code. The bar
+   lives in head.html as swUpdateBar, hidden until a waiting worker
+   is found. Tapping Refresh posts SKIP_WAITING to the waiting
+   worker and reloads once the new worker takes control, with a
+   timed reload as a backstop in case the handover stalls. No new
+   storage key, no Firebase touch. */
+var swUpdateReady = false;
+var swUpdateReg = null;
+function swShowUpdateBar(){
+  var bar = $("swUpdateBar");
+  if(bar && bar.classList) bar.classList.remove("hidden");
+  swUpdateReady = true;
+}
+function swHideUpdateBar(){
+  var bar = $("swUpdateBar");
+  if(bar && bar.classList) bar.classList.add("hidden");
+  swUpdateReady = false;
+}
+function swNoteWaiting(reg){
+  try {
+    if(!reg || !reg.waiting) return false;
+    swUpdateReg = reg;
+    swShowUpdateBar();
+    return true;
+  } catch(e){ return false; }
+}
+function swWatchForUpdate(reg){
+  try {
+    if(!reg || typeof reg.addEventListener !== "function") return;
+    reg.addEventListener("updatefound", function(){
+      var w = null;
+      try { w = reg.installing; } catch(e){}
+      if(!w || typeof w.addEventListener !== "function"){ swNoteWaiting(reg); return; }
+      w.addEventListener("statechange", function(){
+        if(w.state === "installed") swNoteWaiting(reg);
+      });
+    });
+  } catch(e){}
+}
+function swApplyUpdate(){
+  try {
+    var reg = swUpdateReg;
+    if(reg && reg.waiting && typeof reg.waiting.postMessage === "function"){
+      reg.waiting.postMessage({ type: "CD_SKIP_WAITING" });
+    }
+    if(typeof navigator !== "undefined" && navigator.serviceWorker && typeof navigator.serviceWorker.addEventListener === "function"){
+      navigator.serviceWorker.addEventListener("controllerchange", function(){ try { location.reload(); } catch(e){} });
+    }
+    if(typeof setTimeout === "function"){
+      setTimeout(function(){ try { location.reload(); } catch(e){} }, 1500);
+    }
+    swHideUpdateBar();
+    return true;
+  } catch(e){ return false; }
 }
 function pushToggle(){
   if(!FCM_VAPID_KEY){ toast("Alerts are not set up yet. The VAPID key step in the Firebase console is still open."); return; }
@@ -6199,6 +6265,7 @@ function zoomMonth(id){
 }
 function zoomOut(){
   yearZoomMonth = null;
+  yearAllRendered = false;
   renderYearView();
   var view = $("yearView");
   if(view){ view.classList.remove("year-view-anim"); void view.offsetWidth; view.classList.add("year-view-anim"); }
@@ -6313,7 +6380,15 @@ function yearViewHtml(){
     '<button type="button" class="btn small' + (yearFilter === "unwatched" ? " on" : "") + '" data-year-filter="unwatched">Unwatched</button>' +
     '<button type="button" class="btn small' + (yearFilter === "tonight" ? " on" : "") + '" data-year-filter="tonight">Tonight</button></div>';
   var yearFilterCount = 0;
-  HUB.forEach(function(m){
+  /* Phase 55, Eff 15: the mosaic renders only the visible months on
+     open and renders the rest on scroll. The visible months are the
+     live ones, December, January, and February, the first three in
+     HUB order. A filter other than All renders every month, so the
+     filter count stays honest across the whole year. */
+  var lazy55 = !yearAllRendered && yearFilter === "all";
+  var rest55 = 0;
+  HUB.forEach(function(m, mi){
+    if(lazy55 && mi >= 3){ rest55++; return; }
     var cells = "";
     for(var d = 1; d <= m.days; d++){
       var cls = "ycell";
@@ -6338,20 +6413,52 @@ function yearViewHtml(){
     }
     html += '<div class="year-month theme-' + m.id + '"><div class="year-month-head"><h3>' + esc(m.label) + '</h3><button type="button" class="btn ghost small" data-year-zoom="' + m.id + '">Zoom in</button></div><p class="muted small" style="margin:0">' + esc(m.theme) + (m.live ? '' : ' &middot; daily list lands in ' + esc(m.lands)) + '</p><div class="year-cells">' + cells + '</div></div>';
   });
+  if(lazy55 && rest55 > 0) html += '<div class="year-rest" id="yearRestSentinel"><p class="muted small">' + rest55 + ' more months below. The Year view opens on the live months first, so it opens fast.</p><button type="button" class="btn" data-year-rest>Show the rest of the year</button></div>';
   if(yearFilter !== "all") html += '<p class="muted small" style="margin:6px 0 0">' + yearFilterCount + ' night' + (yearFilterCount === 1 ? "" : "s") + ' match.</p>';
   return html + catchUpHtml();
+}
+/* ---------- v2 phase 55: the Year mosaic renders lazily (Eff 15) ----------
+   The mosaic opens on the visible months only and renders the rest
+   when the user scrolls to them or taps Show the rest of the year.
+   yearAllRendered resets every time the view opens, so it opens fast
+   every time, and a filter other than All renders every month, so a
+   filtered count is never short. yearObserveRest watches the sentinel
+   below the visible months and loads the rest as it scrolls into
+   view; browsers without IntersectionObserver still get the button. */
+var yearAllRendered = false;
+var yearRestObserver = null;
+function yearRenderRest(){
+  if(yearAllRendered) return false;
+  yearAllRendered = true;
+  renderYearView();
+  return true;
+}
+function yearObserveRest(){
+  try {
+    if(yearRestObserver && yearRestObserver.disconnect) yearRestObserver.disconnect();
+    yearRestObserver = null;
+    var s = $("yearRestSentinel");
+    if(!s || typeof IntersectionObserver !== "function") return;
+    yearRestObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ yearRenderRest(); try { yearRestObserver.disconnect(); } catch(e){} }
+      });
+    }, { rootMargin: "200px" });
+    yearRestObserver.observe(s);
+  } catch(e){}
 }
 function renderYearView(){
   var box = $("yearView");
   if(!box) return;
   box.innerHTML = yearZoomMonth ? yearZoomHtml(yearZoomMonth) : yearViewHtml();
+  yearObserveRest();
 }
 var yearViewOpen = false;
 function toggleYearView(){
   var hub = $("yearHub"), view = $("yearView"), btn = $("yearViewBtn");
   if(!hub || !view) return;
   yearViewOpen = !yearViewOpen;
-  if(yearViewOpen) yearZoomMonth = null;
+  if(yearViewOpen){ yearZoomMonth = null; yearAllRendered = false; }
   if(yearViewOpen){ renderYearView(); startNyeTicker(); } else { stopNyeTicker(); }
   hub.classList.toggle("hidden", yearViewOpen);
   view.classList.toggle("hidden", !yearViewOpen);
@@ -10566,6 +10673,25 @@ function videoSlotHtml(e, pid, set, day){
    with an anchor the page scrolls to, so the where-to-watch line
    is ready instead of buried in the alternate block. */
 var watchAgainTarget = null;
+/* ---------- v2 phase 55: the Diary renders one month per page (Eff 16) ----------
+   Long months stayed slow because every entry rendered at once. The
+   Diary now renders one month at a time: the page defaults to the
+   newest month with entries, the pager above the entries switches
+   months, and a filter that matches only another month moves the page
+   there on its own. diaryPageMonth remembers the picked month until
+   the picked month has no entries, and then it falls back to the
+   newest month with entries. No entry is ever hidden for good: every
+   month with entries is one tap away on the pager. */
+var diaryPageMonth = null;
+function diaryPageFor(items){
+  var months = [];
+  items.forEach(function(it){ if(months.indexOf(it.set) < 0) months.push(it.set); });
+  if(!months.length) return null;
+  if(diaryPageMonth && months.indexOf(diaryPageMonth) >= 0) return diaryPageMonth;
+  var latest = null, latestDate = "";
+  items.forEach(function(it){ if(it.date > latestDate){ latestDate = it.date; latest = it.set; } });
+  return latest;
+}
 function diaryMonthLabel(set){
   return set === "jan" ? "January 2027" : (set === "feb" ? "February 2027" : "December 2026");
 }
@@ -10573,10 +10699,22 @@ function diaryMonthJumpHtml(items){
   var seen = [], sets = [];
   items.forEach(function(it){ if(seen.indexOf(it.set) < 0){ seen.push(it.set); sets.push(it.set); } });
   if(sets.length < 2) return "";
+  /* Phase 55, Eff 16: the jump row is now the pager. It still lists
+     every month with entries, newest first, and the current page
+     wears the on class, the same marker the Year filters use. */
+  var page55 = diaryPageFor(items);
   return '<div class="diary-month-jump" role="group" aria-label="Jump to a month in the diary">' +
-    sets.map(function(s){ return '<button type="button" class="btn ghost small" data-diary-month="' + s + '">' + diaryMonthLabel(s) + '</button>'; }).join("") + '</div>';
+    sets.map(function(s){ return '<button type="button" class="btn ghost small' + (s === page55 ? " on" : "") + '" data-diary-month="' + s + '"' + (s === page55 ? ' aria-current="true"' : "") + '>' + diaryMonthLabel(s) + '</button>'; }).join("") + '</div>';
 }
 function diaryJumpToMonth(set){
+  /* Phase 55, Eff 16: the jump is now a page switch. The Diary
+     re-renders on the picked month, then scrolls to its heading the
+     same way it used to, so a tap still lands on the month. A month
+     with no entries falls back to the newest month with entries
+     inside renderDiary, and the jump still returns false when there
+     is no scrollable heading, the same soft failure as before. */
+  diaryPageMonth = set;
+  try { renderDiary(); } catch(e){}
   var el = null;
   try { el = document.getElementById("diary-month-" + set); } catch(e){}
   if(!el) return false;
@@ -10639,9 +10777,14 @@ function renderDiary(){
   var box = $("diaryList");
   var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
   if(!items.length){ box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
-  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, items);
+  /* Phase 55, Eff 16: one month per page. The pager above is built
+     from every month with entries, the photo wall and the entries
+     below it are the current page only. */
+  var page55 = diaryPageFor(items);
+  var pageItems55 = page55 ? items.filter(function(it){ return it.set === page55; }) : [];
+  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, pageItems55);
   var lastMonth39 = "";
-  items.forEach(function(it){
+  pageItems55.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
     var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
@@ -11374,7 +11517,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -11540,6 +11683,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-landing-back")){ hideMonthLanding(); return; }
   if(t.hasAttribute("data-year-zoom")){ zoomMonth(t.getAttribute("data-year-zoom")); return; }
   if(t.hasAttribute("data-year-zoom-out")){ zoomOut(); return; }
+  if(t.hasAttribute("data-year-rest")){ yearRenderRest(); return; }
+  if(t.hasAttribute("data-sw-refresh")){ swApplyUpdate(); return; }
   if(t.hasAttribute("data-ambience")){ toggleAmbience(); return; }
   if(t.hasAttribute("data-year-toggle")){ toggleYearView(); return; }
   if(t.hasAttribute("data-year-cell")){ var yc = t.getAttribute("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }

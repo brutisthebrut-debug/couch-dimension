@@ -1336,4 +1336,10 @@ Eff 5: the harness budgets size per screen, not just the whole file, so one heav
 
 Size by section: head 126,141 (18.2%), data 87,373 (12.6%), middle 1 byte, app 478,253 (69.1%), tail 17 bytes, script tags 34 bytes. Total 691,819 bytes, under the 700KB warning line by 24,981 bytes. Phase 54 adds 60 bytes over the previous live file (691,759 bytes).
 
+## Phase 55: Faster everywhere
+
+Eff 10: the service worker caches bonus search results for 24 hours, so a repeat search for the same title is instant. Freshness is judged from the cached response's Date header, and a failed refetch still serves the stale copy rather than an error. Eff 14: the service worker serves Wikimedia posters from an offline cache first, so the check-in sheet poster, the Diary thumbs, and the film page hero appear instantly on a repeat view; tonight's poster still goes through the date-aware tonight cache first. Eff 15: the Year mosaic renders only the visible months on open (the live months: December, January, February) and renders the rest on scroll or on the Show the rest of the year button; a filter other than All renders the whole year so the count stays honest. Eff 16: the Diary renders one month at a time, newest first, with the jump row as the pager; a filter that matches only another month moves the page there. Eff 24: the app detects a stale service worker and offers a one-tap refresh instead of serving old code (the Dec 6 lesson, when an open tab kept running pre-fix code after a push). The counting rule is unchanged. Verified by validate-v2.js section 66. The assembled file is 699529 bytes against the 700KB warning line; the line does not move in this phase (the round 3 plan recommends 800KB, Daniel has not chosen). The first-load budget check still passes.
+
+Size by section: head 127,018 (18.2%), data 87,373 (12.5%), middle 1 byte, app 485,086 (69.3%), tail 17 bytes, script tags 34 bytes. Total 699,529 bytes, under the 700KB warning line by 17,271 bytes. Phase 55 adds 7,710 bytes over the previous live file (691,819 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
