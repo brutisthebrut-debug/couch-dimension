@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 56, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 57, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1196,9 +1196,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Profiles, deeper: each profile now names your favorite film of the month, your longest streak, and your favorite genre, Tonight counts down to the next Mystery Night, and every month landing explains why its films fit the theme.</li>
     <li>Now Playing, honest: the card shows the nearest Alamo house first with a switcher for the other four, flags limited runs that play this weekend only, and the checker now logs which houses it checked and retries Violet Crown once a week.</li>
     <li>Faster everywhere: repeat bonus searches answer instantly, posters load from the offline cache, the Year view and the Diary open one piece at a time, and a new version offers a one-tap refresh.</li>
-    <li>Sync you can see: a bonus photo taken offline shows a Photo pending pill until it lands, and the menu shows the last time everything synced, in plain words.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -7821,6 +7821,84 @@ function profileFiveStars(pid){
 function profileRecent(pid){
   return diaryEntriesFor(pid).slice().sort(function(a, b){ return nightDate(b.set, b.day) - nightDate(a.set, a.day); }).slice(0, 6);
 }
+
+/* ---------- v2 phase 57: profile highlights (Enh 4/5/6) ----------
+   Three values computed from the diary only, no writes anywhere:
+   the highest-rated film of the month, the longest streak of the
+   year so far, and the most-watched genre among the films the
+   player rated. The month follows the current live month and
+   falls back to the month of the latest check-in. The longest
+   streak counts consecutive calendar nights from the same dates
+   the current streak uses, so it never reads lower than the
+   streak the player sees. The genre count skips a hidden Mystery
+   Night for another player, so the 13th never leaks through a
+   genre either. */
+function profileFavoriteMonthSet(pid){
+  var todayKey = monthKeyOfDate(new Date());
+  var sets = ["dec", "jan", "feb"];
+  for(var i = 0; i < sets.length; i++){
+    var m = monthById(sets[i]);
+    if(m && m.live && monthKeyFor(sets[i]) === todayKey) return sets[i];
+  }
+  var all = diaryEntriesFor(pid).slice().sort(function(a, b){ return nightDate(b.set, b.day) - nightDate(a.set, a.day); });
+  return all.length ? all[0].set : null;
+}
+function profileFavoriteOfMonth(pid){
+  var set = profileFavoriteMonthSet(pid);
+  if(!set) return null;
+  var best = null;
+  diaryEntriesFor(pid).forEach(function(it){
+    if(it.set !== set || !it.e.stars) return;
+    if(!best || it.e.stars > best.e.stars || (it.e.stars === best.e.stars && nightDate(it.set, it.day) > nightDate(best.set, best.day))) best = it;
+  });
+  return best ? { set: set, it: best } : null;
+}
+function profileLongestStreak(pid){
+  var dates = streakDates(pid, true);
+  var keys = Object.keys(dates).sort();
+  var best = 0, run = 0, prev = null;
+  keys.forEach(function(k){
+    var d = new Date(k + "T12:00:00");
+    if(prev && (d.getTime() - prev.getTime()) === 86400000) run++;
+    else run = 1;
+    if(run > best) best = run;
+    prev = d;
+  });
+  return best;
+}
+function profileFavoriteGenre(pid){
+  var counts = {};
+  diaryEntriesFor(pid).forEach(function(it){
+    if(!it.e.stars) return;
+    if(mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId()) return;
+    var shown = profileShownFilm(it);
+    var g = shown && shown.genre ? shown.genre : "";
+    if(!g) return;
+    counts[g] = (counts[g] || 0) + 1;
+  });
+  var best = null, bestN = 0;
+  Object.keys(counts).sort().forEach(function(g){
+    if(counts[g] > bestN){ bestN = counts[g]; best = g; }
+  });
+  return best ? { genre: best, count: bestN } : null;
+}
+function profileHighlightsHtml(pid){
+  var fav = profileFavoriteOfMonth(pid);
+  var favSet = fav ? fav.set : profileFavoriteMonthSet(pid);
+  var longest = profileLongestStreak(pid);
+  var fgenre = profileFavoriteGenre(pid);
+  var html = '<h3>Highlights</h3><div class="profile-highlights">';
+  if(fav){
+    html += '<p><b>Favorite of ' + esc(monthLabel(fav.set).split(" ")[0]) + ':</b> ' + esc(profileFilmLabel(fav.it, pid)) + ' ' + starsText(fav.it.e.stars) + '</p>';
+  } else if(favSet){
+    html += '<p><b>Favorite of ' + esc(monthLabel(favSet).split(" ")[0]) + ':</b> No rated films yet.</p>';
+  } else {
+    html += '<p><b>Favorite of the month:</b> No check-ins yet.</p>';
+  }
+  html += '<p><b>Longest streak:</b> ' + (longest ? longest + ' night' + (longest === 1 ? '' : 's') + ' in a row' : 'No streak yet.') + '</p>';
+  html += '<p><b>Favorite genre:</b> ' + (fgenre ? esc(fgenre.genre) + ', ' + fgenre.count + ' film' + (fgenre.count === 1 ? '' : 's') + ' rated' : 'No rated films yet.') + '</p></div>';
+  return html;
+}
 function profileHtml(pid){
   var p = playerById(pid);
   if(!p) return "";
@@ -7833,6 +7911,7 @@ function profileHtml(pid){
     '<div class="profile-stat"><b>' + s.points + '</b>Points</div>' +
     '<div class="profile-stat"><b>' + (s.starCount ? s.avg.toFixed(1) : 'n/a') + '</b>Average stars</div>' +
     '<div class="profile-stat"><b>' + s.streak + '</b>Night streak</div></div>';
+  html += profileHighlightsHtml(pid);
   html += '<h3>Badges, ' + earned.length + ' of ' + BADGES.length + '</h3><div class="profile-badges">';
   BADGES.forEach(function(bd){
     var has = earned.indexOf(bd.id) >= 0;
@@ -9877,6 +9956,27 @@ function keepNoteVisible(){
   var n = $("noteInput");
   if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
 }
+/* ---------- v2 phase 57: Mystery Night countdown (Enh 22) ----------
+   Tonight counts the nights until the next Mystery Night, the
+   13th of a live month, without naming the film. The count runs
+   from today's date, not the night being viewed, so stepping to
+   another night never moves it. Once the last known 13th has
+   passed, the line says so plainly instead of inventing a next
+   one. */
+function mysteryCountdownHtml(){
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var sets = ["dec", "jan", "feb"];
+  var next = null;
+  sets.forEach(function(set){
+    var d = nightDate(set, 13);
+    if(d >= today && !next) next = d;
+  });
+  if(!next) return '<p class="mystery-countdown">No Mystery Night left on the calendar yet. The next month&rsquo;s list lands the month before.</p>';
+  var diff = Math.round((next.getTime() - today.getTime()) / 86400000);
+  if(diff === 0) return '<p class="mystery-countdown">Mystery Movie Night is tonight. The envelope is waiting.</p>';
+  return '<p class="mystery-countdown">Mystery Movie Night in ' + diff + ' night' + (diff === 1 ? '' : 's') + '. The film stays secret until then.</p>';
+}
 function renderTonight(){
   stopProjectorFlicker();
   offlineCacheRefresh();
@@ -9903,6 +10003,7 @@ function renderTonight(){
     '<div class="night-nav"><button class="btn ghost small" data-step="-1" aria-label="Previous night">&#9664;</button>' +
     '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
     '<button class="btn ghost small" data-step="1" aria-label="Next night">&#9654;</button></div>' +
+    mysteryCountdownHtml() +
     swappedNightLabelHtml(v.set, v.day) +
     bothHereHtml() +
     '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
@@ -10571,6 +10672,25 @@ var MONTH_VIBES = {
 };
 var landingMonth = null;
 function monthVibe(id){ return MONTH_VIBES[id] || ""; }
+/* ---------- v2 phase 57: theme explainer (Enh 23) ----------
+   One line per month explaining why these films fit the theme.
+   Copy, not data: true of the list for the live months and of
+   the theme's rule for the months still to land. */
+var MONTH_EXPLAINERS = {
+  dec: "Every film here is set at Christmas, from black-and-white miracles to slashers in Santa hats.",
+  jan: "Every film here is cold, strange, or both, picked to match the bleakest month of the year.",
+  feb: "Every film here is a love story, one a night, from first crush to last dance.",
+  mar: "One small thing with a curse on it, one night at a time, and the trouble that follows.",
+  apr: "Every film here has a liar, a cheat, or a humbug at its center, and none of them can be trusted.",
+  may: "Every film here runs on dream logic, strange and beautiful and impossible to explain the morning after.",
+  jun: "Queer films, loud and proud, one a night all June.",
+  jul: "Every film here has teeth in the water, or at least the fear of them.",
+  aug: "One last summer, one film a night, all sun, dust, and growing up too fast.",
+  sep: "School, rules, and breaking every one of them, one film a night.",
+  oct: "One scare a night, all October. Sleep is optional.",
+  nov: "The people you choose, odd as they come, one found family a night."
+};
+function monthExplainer(id){ return MONTH_EXPLAINERS[id] || ""; }
 /* ---------- v2 phase 37: nights left card (Enh 24) ----------
    The month landing shows how many nights are left and the next
    unwatched night as a big card. Nights left means nights from
@@ -10616,6 +10736,7 @@ function monthLandingHtml(id){
     '<p class="hub-month" style="margin:0">' + esc(m.label) + '</p>' +
     '<p class="landing-theme">' + esc(m.theme) + '</p>' +
     '<p class="landing-vibe">' + esc(monthVibe(m.id)) + '</p>' +
+    '<p class="landing-explainer">' + esc(monthExplainer(m.id)) + '</p>' +
     '<div class="landing-poster">' + posterHtml(m.anchor.title, m.anchor.year, false) + '</div>' +
     '<div class="landing-note"><p style="margin:0"><b>Anchor film:</b> ' + esc(m.anchor.title) + ' (' + m.anchor.year + ')</p>' +
     (live

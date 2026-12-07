@@ -1348,4 +1348,10 @@ Eff 19: the Now Playing checker retries Violet Crown once a week and logs whethe
 
 Size by section: head 127,050 (18.0%), data 87,373 (12.4%), middle 1 byte, app 491,397 (69.6%), tail 17 bytes, script tags 34 bytes. Total 705,872 bytes, under the 700KB warning line by 10,928 bytes. Phase 56 adds 6,343 bytes over the previous live file (699,529 bytes).
 
+## Phase 57: Profiles, deeper
+
+Enh 4: each player's profile names their highest-rated film of the month, computed from check-ins; the month follows the current live month and falls back to the month of the latest check-in, and a tie breaks to the most recent night. Enh 5: the profile shows their longest streak of the year so far, counting consecutive calendar nights from the same dates the current streak uses. Enh 6: the profile names their most-watched genre, computed from the films they rated, ties broken alphabetically. Enh 22: Tonight counts the nights until the next Mystery Night, the 13th of a live month, without naming the film; once the last known 13th has passed, the line says so plainly. Enh 23: each month landing carries one line explaining why its films fit the theme, copy not data, true of the list for the live months and of the theme's rule for the months still to land. A hidden Mystery Night never leaks through any of the three: the favorite line uses the profile's hidden label, and a hidden film never counts toward another player's favorite genre. No new writes of any kind, no new storage key. The counting rule is unchanged. Verified by validate-v2.js section 68. The assembled file is 712140 bytes against the 700KB warning line; the line does not move in this phase (the round 3 plan recommends 800KB, Daniel has not chosen). The first-load budget check still passes.
+
+Size by section: head 127,122 (17.9%), data 87,373 (12.3%), middle 1 byte, app 497,593 (69.9%), tail 17 bytes, script tags 34 bytes. Total 712,140 bytes, under the 700KB warning line by 4,660 bytes. Phase 57 adds 6,268 bytes over the previous live file (705,872 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
