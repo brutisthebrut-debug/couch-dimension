@@ -285,6 +285,8 @@ footer li{margin:4px 0}
   .bonus-pick{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:8px 0;}
   .bonus-tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px;}
   .bonus-thumb{width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--border);vertical-align:middle;}
+  .bonus-poster{width:96px;height:144px;object-fit:cover;border-radius:10px;border:1px solid var(--border);vertical-align:middle;}
+  .bonus-full{margin:10px 0;}
   .bonus-form{border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0;}
   .bonus-stars{display:flex;gap:2px;font-size:30px;line-height:1;margin:8px 0;}
   .bonus-stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:30px;color:var(--muted);}
@@ -952,6 +954,7 @@ body.film-grain #filmGrain{display:block}
     <label for="diaryViewer" class="small" style="margin:0">Viewing diary of</label>
     <select id="diaryViewer"></select>
     <button type="button" class="btn ghost small" data-diary-profile>View profile</button>
+    <button type="button" class="btn ghost small" data-bonus-view>Bonus shelf</button>
     <button class="btn ghost small" id="downloadDiaryBtn">Download diary</button>
     <button class="btn ghost small" data-yearbook-open>Yearbook</button>
   </div>
@@ -999,7 +1002,7 @@ body.film-grain #filmGrain{display:block}
 <div class="screen" id="screen-board">
 <section>
   <h2>Leaderboard</h2>
-  <p class="muted">10 points for every night you check in. That is the whole scoring system.</p>
+  <p class="muted">10 points for every night you check in, and for a bonus watch that fits the month's theme. That is the whole scoring system.</p>
   <div style="overflow-x:auto"><table id="leaderboardTable"></table></div>
 </section>
 <section>
@@ -1024,6 +1027,12 @@ body.film-grain #filmGrain{display:block}
 </section>
 </div>
 
+<div class="screen" id="screen-bonus">
+<section>
+  <div id="bonusBox"></div>
+</section>
+</div>
+
 <div class="screen" id="screen-game">
 <section>
   <h2>Welcome to the Couch Dimension</h2>
@@ -1043,7 +1052,7 @@ body.film-grain #filmGrain{display:block}
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
   <p class="muted small"><b>Player profiles:</b> tap a name on the Scoreboard, in the menu, or in the Diary to see that player: nights watched, points, title, badges, five-star films, and recent check-ins. Badges open the same detail as on the Scoreboard. A hidden Mystery Night stays secret in someone else's profile, the same as in the Diary. Profiles are read only: no logins, no accounts, nothing new is saved.</p>
-  <p class="muted small"><b>Bonus watch:</b> watched something off the list? Log it for the night. The search finds the real film and year, so nothing is invented. The search shows the film's genre tags, and when none of them fit the month's theme it asks before logging, so a wrong-theme pick is your call, never a surprise. Every bonus watch needs a star rating and a photo. A bonus watch never replaces the night's film and never counts for points, streaks, badges, duels, or the verdict wall. It shows in the Diary marked as a bonus watch, off-list. It works on any live night in December, January, or February, for any film that fits that month's theme. It never names the Mystery Night film.</p>
+  <p class="muted small"><b>Bonus watch:</b> watched something off the list? Log it for the night. The search finds the real film and year, so nothing is invented. The search shows the film's genre tags, and when none of them fit the month's theme it asks before logging, so a wrong-theme pick is your call, never a surprise. Every bonus watch needs a star rating and a photo. A bonus watch never replaces the night's film. One whose genre fits the month's theme counts as watched, counts toward the streak, and earns 10 points, the same as a check-in, and shows in the Diary as a full entry. One that does not fit just logs, with no points, no streak, and no watched night. A bonus watch never counts for badges, duels, or the verdict wall. It shows in the Diary marked as a bonus watch, off-list. It works on any live night in December, January, or February, for any film that fits that month's theme. It never names the Mystery Night film.</p>
   <p class="muted small"><b>The after-show:</b> after the end credits roll, one more gag line appears, like a Marvel stinger, for anyone who stays to the end. The check-in sheet lets you pick a gag director credit for the end credits, local only, never saved anywhere. On musical nights, the sheet offers a 10-second singalong through the same recorder as the video reaction, for singing the chorus. On a 7-night streak, a confetti cannon button appears on Tonight: one tap, one glorious mess.</p>
   <p class="muted small"><b>The screening room:</b> a Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights across the top. While a trailer plays, a subtle projector flicker runs over the poster, and it stops the moment the trailer closes. On first open of a night, a little usher greets you with one line tied to the film's genre, then steps aside. Tonight's poster glow takes the film's genre color, so horror nights glow red and romance nights glow pink. The blanket switch softens the colors and lowers the sounds for late nights, never muting the check-in sounds entirely.</p>
   <p class="muted small"><b>Snacks and tickets:</b> after you check in, a Refill the popcorn button rains a second round of the same snacks from the shelf, through the same rain. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. After check-in the night gets a movie night ticket stub with the film, the date, and both players' names, and Save ticket keeps it as a share card. Months shows a candy jar with one candy per checked-in night in the month. In December, a popcorn garland across the top of Tonight grows one kernel per checked-in night.</p>
@@ -1181,9 +1190,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Bonus watch counts: a bonus watch that fits the month's theme now counts as watched, toward the streak, and for 10 points, the same as a check-in. One that does not fit just logs.</li>
     <li>Player profiles: tap a name on the Scoreboard, in the menu, or in the Diary to see that player's nights, points, title, badges, five-star films, and recent check-ins.</li>
-    <li>Bonus watch: log an off-list film for any live night, found through a keyless search. It stays off the list and off the scoreboard.</li>
-    <li>The after-show: after the end credits, one more gag line appears like a Marvel stinger, the check-in sheet lets you pick a gag director credit for the end credits, musical nights offer a 10-second singalong, and a 7-night streak earns a confetti cannon button on Tonight.</li>
+    <li>Bonus watch: log an off-list film for any live night, found through a keyless search, with a star rating and a photo.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3132,14 +3141,29 @@ function badgeEarnedEntry(pid, id){
   if(id === "swap") return first(function(x){ return !!x.e.swapped; });
   if(id === "muppet") return first(function(x){ return entryIsOffSchedule(x.e, x.set, x.day); });
   if(id === "week"){
-    var run = 0, prev = null;
-    for(i = 0; i < all.length; i++){
-      it = all[i];
-      var d = nightDate(it.set, it.day);
-      if(prev && (d - prev) === 86400000) run += 1; else run = 1;
-      prev = d;
-      if(run >= 7) return it;
+    /* Phase 51: the streak can run through a theme-fitting bonus
+       watch, so the seventh night may be a bonus-only night with
+       no diary entry. Walk the counted dates (diary, fitting
+       bonus, repairs) and return the night that completes the
+       run, as a diary entry when one exists or as a bonus
+       pseudo-entry when it does not. */
+    var dates51 = streakDates(pid, true);
+    var keys51 = Object.keys(dates51).sort();
+    var run51 = 0, prev51 = null, hit51 = null;
+    for(var k51 = 0; k51 < keys51.length; k51++){
+      var dd51 = new Date(keys51[k51] + "T12:00:00");
+      if(prev51 && (dd51 - prev51) === 86400000) run51 += 1; else run51 = 1;
+      prev51 = dd51;
+      if(run51 >= 7){ hit51 = keys51[k51]; break; }
     }
+    if(!hit51) return null;
+    for(var j51 = 0; j51 < all.length; j51++){ if(nightDateISO(all[j51].set, all[j51].day) === hit51) return all[j51]; }
+    var b51 = null;
+    Object.keys(bonusCache).forEach(function(bk){
+      var b = bonusCache[bk];
+      if(b.playerId === pid && bonusFitsTheme(b.set, b.genres) && nightDateISO(b.set, b.day) === hit51) b51 = b;
+    });
+    if(b51) return { set: b51.set, day: b51.day, e: { stars: b51.stars || 0, ts: b51.ts || "", note: "", film: b51.title + " (" + b51.year + ")", bonus: true } };
     return null;
   }
   if(id === "fivestar") return first(function(x){ return x.e.stars === 5; });
@@ -3150,7 +3174,9 @@ function badgeEarnedEntry(pid, id){
 }
 function badgeHowLine(pid, id, hit){
   var label = (monthShort(hit.set)) + hit.day;
-  var title = mysteryHiddenFor(hit.set, hit.day) ? "Mystery Movie Night" : (hit.e.film || "");
+  /* Phase 51: a bonus pseudo-entry names the bonus film, never
+     the night's film, so a hidden Mystery Night never masks it. */
+  var title = hit.e.bonus ? (hit.e.film || "") : (mysteryHiddenFor(hit.set, hit.day) ? "Mystery Movie Night" : (hit.e.film || ""));
   if(id === "swap") return "Earned by swapping in " + title + " on " + label + ".";
   if(id === "muppet") return "Earned by watching " + title + " off schedule on " + label + ".";
   if(id === "week") return "Earned on the seventh night in a row, " + label + ", " + title + ".";
@@ -3700,8 +3726,12 @@ function startCouchieCreak(){
 /* ---------- v2 phase 49: Bonus Watch ----------
    Log an off-list film for any live night, found through a
    keyless Wikidata search. A bonus watch never replaces the
-   night's film and never counts for points, streaks, badges,
-   duels, or the verdict wall. The curated list stays the
+   night's film. Dec 6, Phase 51: a bonus watch whose genre
+   fits the month's theme counts as watched, toward the
+   streak, and for 10 points, the same as a check-in. An
+   off-theme bonus watch only logs. Badges, duels, and the
+   verdict wall stay check-in only. A fitting one saves to
+   the Diary as a full entry. The curated list stays the
    product: same film, same night. A bonus watch is a shared
    log, like a night note, in its own Firestore collection
    "bonusWatches", doc id set__day__playerId__millis, with the
@@ -3709,9 +3739,11 @@ function startCouchieCreak(){
    no key: Wikidata's API answers anonymous reads with
    Access-Control-Allow-Origin *, asked for with origin=*.
    Title and year come from the result, never typed freehand,
-   so nothing is invented. No artwork: Wikidata has no poster
-   for most films, and an invented one would be worse than
-   none. Mystery Night stays secret: the bonus box never names
+   so nothing is invented. Artwork: the film's poster comes
+   from the Wikidata P18 image where one exists, as a Commons
+   thumbnail, keyless; most films have none, and then the bonus
+   view and the Diary say so honestly instead of inventing
+   one. Mystery Night stays secret: the bonus box never names
    the night's film, and the film page for a hidden night
    shows no bonus button at all. */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
@@ -3770,6 +3802,72 @@ function bonusParseGenreLabels(json){
   });
   return out;
 }
+/* ---------- v2 phase 51: Bonus Watch counts, posters ----------
+   A theme-fitting bonus watch counts as watched, toward the
+   streak, and for exactly 10 points, the same as a check-in.
+   The poster comes from the Wikidata P18 image where one
+   exists, as a Commons thumbnail built from the file's MD5
+   (first hex digit, first two hex digits), keyless, on
+   upload.wikimedia.org, already allowlisted. Most films have
+   no P18, and then the bonus view and the Diary say so
+   honestly. The MD5 here is the standard RFC 1321 digest
+   over the UTF-8 bytes of the Commons filename with spaces
+   as underscores. */
+function commonsMd5(str){
+  var utf8 = unescape(encodeURIComponent(str || ""));
+  var msg = [];
+  var i;
+  for(i = 0; i < utf8.length; i++) msg.push(utf8.charCodeAt(i));
+  var bitLen = utf8.length * 8;
+  msg.push(0x80);
+  while(msg.length % 64 !== 56) msg.push(0);
+  for(i = 0; i < 8; i++) msg.push((bitLen / Math.pow(2, i * 8)) & 0xff);
+  function rol(v, n){ return (v << n) | (v >>> (32 - n)); }
+  function add32(x, y){ var l = (x & 0xffff) + (y & 0xffff); var m = (x >> 16) + (y >> 16) + (l >> 16); return (m << 16) | (l & 0xffff); }
+  var K = [0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee, 0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501, 0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be, 0x6b901122, 0xfd987193, 0xa679438e, 0x49b40821, 0xf61e2562, 0xc040b340, 0x265e5a51, 0xe9b6c7aa, 0xd62f105d, 0x02441453, 0xd8a1e681, 0xe7d3fbc8, 0x21e1cde6, 0xc33707d6, 0xf4d50d87, 0x455a14ed, 0xa9e3e905, 0xfcefa3f8, 0x676f02d9, 0x8d2a4c8a, 0xfffa3942, 0x8771f681, 0x6d9d6122, 0xfde5380c, 0xa4beea44, 0x4bdecfa9, 0xf6bb4b60, 0xbebfbc70, 0x289b7ec6, 0xeaa127fa, 0xd4ef3085, 0x04881d05, 0xd9d4d039, 0xe6db99e5, 0x1fa27cf8, 0xc4ac5665, 0xf4292244, 0x432aff97, 0xab9423a7, 0xfc93a039, 0x655b59c3, 0x8f0ccc92, 0xffeff47d, 0x85845dd1, 0x6fa87e4f, 0xfe2ce6e0, 0xa3014314, 0x4e0811a1, 0xf7537e82, 0xbd3af235, 0x2ad7d2bb, 0xeb86d391];
+  var S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+  var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+  for(var off = 0; off < msg.length; off += 64){
+    var M = [];
+    for(i = 0; i < 16; i++) M[i] = msg[off + i * 4] | (msg[off + i * 4 + 1] << 8) | (msg[off + i * 4 + 2] << 16) | (msg[off + i * 4 + 3] << 24);
+    var a = a0, b = b0, c = c0, d = d0;
+    for(i = 0; i < 64; i++){
+      var F, gidx;
+      if(i < 16){ F = (b & c) | ((~b) & d); gidx = i; }
+      else if(i < 32){ F = (d & b) | ((~d) & c); gidx = (5 * i + 1) % 16; }
+      else if(i < 48){ F = b ^ c ^ d; gidx = (3 * i + 5) % 16; }
+      else { F = c ^ (b | (~d)); gidx = (7 * i) % 16; }
+      var tmp = d;
+      d = c;
+      c = b;
+      b = add32(b, rol(add32(add32(a, F), add32(K[i], M[gidx])), S[i]));
+      a = tmp;
+    }
+    a0 = add32(a0, a); b0 = add32(b0, b); c0 = add32(c0, c); d0 = add32(d0, d);
+  }
+  function hex(v){ var s = ""; for(var k = 0; k < 4; k++) s += ("0" + ((v >> (k * 8)) & 0xff).toString(16)).slice(-2); return s; }
+  return hex(a0) + hex(b0) + hex(c0) + hex(d0);
+}
+function bonusPosterFromClaims(claims){
+  if(!claims || !claims.P18) return "";
+  var vals = claims.P18;
+  for(var i = 0; i < vals.length; i++){
+    var v = vals[i] && vals[i].mainsnak && vals[i].mainsnak.datavalue && vals[i].mainsnak.datavalue.value;
+    if(typeof v === "string" && v) return v;
+  }
+  return "";
+}
+function bonusPosterUrl(filename, width){
+  if(!filename) return "";
+  var name = String(filename).replace(/ /g, "_");
+  var md5 = commonsMd5(name);
+  var w = width || 300;
+  return "https://upload.wikimedia.org/wikipedia/commons/thumb/" + md5[0] + "/" + md5.slice(0, 2) + "/" + encodeURIComponent(name) + "/" + w + "px-" + encodeURIComponent(name);
+}
+function bonusPosterHtml(b){
+  if(b.poster) return '<img class="bonus-poster" src="' + esc(b.poster) + '" alt="Poster for ' + esc(b.title) + '" loading="lazy">';
+  return '<p class="muted small">No poster on file for this film.</p>';
+}
 function bonusDocId(set, day, pid, millis){ return set + "__" + day + "__" + pid + "__" + millis; }
 function bonusSearchUrl(q){
   return BONUS_SEARCH_URL + "?action=wbsearchentities&search=" + encodeURIComponent(q) + "&language=en&type=item&format=json&limit=8&origin=*";
@@ -3821,7 +3919,7 @@ function bonusParseEntities(json, cands, genreLabels){
       var label = labels[gid];
       if(typeof label === "string" && label && genres.indexOf(label) < 0 && genres.length < 5) genres.push(label);
     });
-    out.push({ qid: c.qid, title: c.label, year: year, desc: c.desc, genres: genres });
+    out.push({ qid: c.qid, title: c.label, year: year, desc: c.desc, genres: genres, poster: bonusPosterUrl(bonusPosterFromClaims(e.claims), 300) });
   });
   return out.slice(0, 5);
 }
@@ -3869,10 +3967,10 @@ function bonusWatchHtml(set, day){
   if(list.length){
     list.forEach(function(b){
       var p = playerById(b.playerId);
-      html += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starsText(b.stars) + '</span>' : '') + ' <span class="muted small">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fmtDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === currentPlayerId() ? ' <button type="button" class="btn ghost small" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+      html += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starsText(b.stars) + '</span>' : '') + (bonusFitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="muted small">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fmtDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === currentPlayerId() ? ' <button type="button" class="btn ghost small" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
     });
   } else {
-    html += '<p class="muted small">No bonus watch logged for this night yet. Watched something off the list? Log it here. It stays off the list and off the scoreboard.</p>';
+    html += '<p class="muted small">No bonus watch logged for this night yet. Watched something off the list? Log it here. A bonus watch whose genre fits the month theme counts as watched, toward the streak, and for 10 points. One that does not fit just logs.</p>';
   }
   if(bonusCtx.set === set && bonusCtx.day === day){
     if(bonusCtx.state === "searching"){
@@ -3894,6 +3992,7 @@ function bonusWatchHtml(set, day){
       html += '<div class="flex"><input type="text" id="bonusSearchInput" maxlength="120" placeholder="Search a film title" value="' + esc(bonusCtx.q) + '"><button class="btn small" data-bonus-search>Search</button><button class="btn ghost small" data-bonus-cancel>Close</button></div>';
     }
   }
+  html += '<div class="actions"><button type="button" class="btn ghost small" data-bonus-view>See all bonus watches</button></div>';
   html += '</div>';
   return html;
 }
@@ -4056,11 +4155,12 @@ function bonusSubmitForm(){
   var r = bonusCtx.picked;
   var stars = bonusCtx.formStars;
   var blob = bonusCtx.photoBlob;
+  var fits51 = bonusFitsTheme(bonusCtx.set, r.genres);
   bonusLogFromResult(bonusCtx.set, bonusCtx.day, r, stars, blob);
-  toast("Bonus watch logged: " + r.title + " (" + r.year + "). Off the list, off the scoreboard.");
+  toast("Bonus watch logged: " + r.title + " (" + r.year + "). " + (fits51 ? "It fits the theme, so it counts: 10 points." : "Off theme, so it just logs, no points."));
 }
 function bonusDocFromFields(bid, pid, set, day, r, stars, photoUrl, ts){
-  return { playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars, photoUrl: photoUrl || "", genres: (r.genres || []).slice(0, 5), ts: ts };
+  return { playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars, photoUrl: photoUrl || "", genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts };
 }
 function bonusLogFromResult(set, day, r, stars, photoBlob){
   var pid = currentPlayerId();
@@ -4068,14 +4168,14 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   var bid = bonusDocId(set, day, pid, millis);
   var ts = new Date().toISOString();
   var doc = bonusDocFromFields(bid, pid, set, day, r, stars || 0, "", ts);
-  bonusCache[bid] = { bid: bid, playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, photoUrl: "", photoPending: !!photoBlob, genres: (r.genres || []).slice(0, 5), ts: ts, pending: true };
+  bonusCache[bid] = { bid: bid, playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, photoUrl: "", photoPending: !!photoBlob, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts, pending: true };
   bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
-  renderBonusWatch(); renderDiary();
+  renderBonusWatch(); renderDiary(); renderBonusView();
   /* The doc goes first, the photo second, in both orders online
      and queued. Both writes use merge, so a photo patch landing
      before the doc set can never be wiped. */
   if(!syncDb){
-    syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), ts: ts });
+    syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
     if(photoBlob){
       idbPut(mediaStoreKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
       syncQueueAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
@@ -4085,12 +4185,12 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   try {
     syncDb.collection("bonusWatches").doc(bid).set(doc, { merge: true }).then(function(){ renderBonusWatch(); renderDiary(); }).catch(function(){
       syncQueueRemove(pid, set, day, "bonus", bid);
-      syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), ts: ts });
+      syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
     });
     if(photoBlob) bonusUploadPhoto(pid, set, day, bid, photoBlob);
   } catch(e){
     syncQueueRemove(pid, set, day, "bonus", bid);
-    syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), ts: ts });
+    syncQueueAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
     if(photoBlob){
       idbPut(mediaStoreKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
       syncQueueAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
@@ -4111,7 +4211,7 @@ function bonusUploadPhoto(pid, set, day, bid, blob){
   }).then(function(url){
     return syncDb.collection("bonusWatches").doc(bid).set({ photoUrl: url }, { merge: true }).then(function(){
       if(bonusCache[bid]){ bonusCache[bid].photoUrl = url; bonusCache[bid].photoPending = false; bonusCache[bid].pending = false; }
-      renderBonusWatch(); renderDiary();
+      renderBonusWatch(); renderDiary(); renderBonusView();
     });
   }).catch(function(){
     syncQueueAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
@@ -4135,7 +4235,7 @@ function syncFlushBonusPhoto(item){
       return syncDb.collection("bonusWatches").doc(bid).set({ photoUrl: url }, { merge: true }).then(function(){
         if(bonusCache[bid]){ bonusCache[bid].photoUrl = url; bonusCache[bid].photoPending = false; }
         syncQueueRemove(pid, set, day, "bonusPhoto", bid);
-        renderBonusWatch(); renderDiary();
+        renderBonusWatch(); renderDiary(); renderBonusView();
       });
     }).catch(function(){});
   }).catch(function(){});
@@ -4148,7 +4248,7 @@ function syncFlushBonus(item){
     }).catch(function(){});
     return;
   }
-  var doc = { playerId: item.pid, set: item.set, day: item.day, qid: item.qid, title: item.title, year: item.year, stars: item.stars || 0, photoUrl: "", genres: (item.genres || []).slice(0, 5), ts: item.ts };
+  var doc = { playerId: item.pid, set: item.set, day: item.day, qid: item.qid, title: item.title, year: item.year, stars: item.stars || 0, photoUrl: "", genres: (item.genres || []).slice(0, 5), poster: item.poster || "", ts: item.ts };
   syncDb.collection("bonusWatches").doc(item.cid).set(doc, { merge: true }).then(function(){
     syncQueueRemove(item.pid, item.set, item.day, "bonus", item.cid);
   }).catch(function(){});
@@ -4158,7 +4258,7 @@ function bonusRemove(bid){
   if(!b || b.playerId !== currentPlayerId()) return;
   var wasPending = !!b.pending;
   delete bonusCache[bid];
-  renderBonusWatch(); renderDiary();
+  renderBonusWatch(); renderDiary(); renderBonusView();
   syncQueueRemove(b.playerId, b.set, b.day, "bonus", bid);
   syncQueueRemove(b.playerId, b.set, b.day, "bonusPhoto", bid);
   idbDel(mediaStoreKey(b.playerId, b.set, b.day, "bonus-" + bid)).catch(function(){});
@@ -4192,12 +4292,12 @@ function syncApplyBonusWatches(docs){
     var old = bonusCache[bid];
     var newStars = c.stars || 0;
     var newPhotoUrl = c.photoUrl || "";
-    if(!old || old.title !== c.title || old.year !== c.year || old.stars !== newStars || old.photoUrl !== newPhotoUrl || old.ts !== c.ts || old.pending){
-      bonusCache[bid] = { bid: bid, playerId: c.playerId, set: c.set, day: c.day, qid: c.qid, title: c.title, year: c.year, stars: newStars, photoUrl: newPhotoUrl, photoPending: !newPhotoUrl, genres: (c.genres || []).slice(0, 5), ts: c.ts || "" };
+    if(!old || old.title !== c.title || old.year !== c.year || old.stars !== newStars || old.photoUrl !== newPhotoUrl || old.ts !== c.ts || old.poster !== (c.poster || "") || old.pending){
+      bonusCache[bid] = { bid: bid, playerId: c.playerId, set: c.set, day: c.day, qid: c.qid, title: c.title, year: c.year, stars: newStars, photoUrl: newPhotoUrl, photoPending: !newPhotoUrl, genres: (c.genres || []).slice(0, 5), poster: c.poster || "", ts: c.ts || "" };
       changed = true;
     }
   });
-  if(changed){ renderBonusWatch(); renderDiary(); }
+  if(changed){ renderBonusWatch(); renderDiary(); renderBonusView(); }
 }
 function syncSubscribeBonusWatches(){
   if(!syncDb) return;
@@ -4215,14 +4315,106 @@ function bonusForNightHtml(set, day, pid){
 function bonusOnlyDiaryHtml(it, pid){
   var f = filmsFor(it.set)[it.day-1];
   var label = monthShort(it.set) + it.day;
-  var hidden = mysteryHiddenFor(it.set, it.day) && pid !== currentPlayerId();
+  /* Phase 51: a hidden Mystery Night stays secret for everyone,
+     including the owner, until it reveals. The Phase 49 code
+     showed the night film to the owner here; that spoiled the
+     owner's own Mystery Night, so the owner exemption is gone. */
+  var hidden = mysteryHiddenFor(it.set, it.day);
+  var list = bonusForNight(it.set, it.day, pid);
+  var fitting = list.filter(function(b){ return bonusFitsTheme(b.set, b.genres); });
+  var rest = list.filter(function(b){ return !bonusFitsTheme(b.set, b.genres); });
   var html = '<div class="diary-entry" id="diary-entry-' + it.set + '-' + it.day + '-bonus">' +
     '<b>' + label + ': bonus watch, no check-in yet</b> ' +
-    (hidden ? "<p class=\"muted small\">The night's film is still a secret.</p>" : '<p class="muted small">The night\u2019s film is still ' + esc(f.title) + ' (' + f.year + ').</p>') +
-    bonusForNightHtml(it.set, it.day, pid) +
-    '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button></div>' +
+    (hidden ? "<p class=\"muted small\">The night's film is still a secret.</p>" : '<p class="muted small">The night\u2019s film is still ' + esc(f.title) + ' (' + f.year + ').</p>');
+  /* Phase 51: a theme-fitting bonus watch is a full Diary entry:
+     poster, stars, and a 10 points pill, because it counts as
+     watched. An off-theme bonus watch stays a compact line that
+     says Logs only. The night counts once however many fitting
+     bonus watches it has, so only the first carries the pill. */
+  fitting.forEach(function(b, idx){
+    var p = playerById(b.playerId);
+    html += '<div class="bonus-full">' + bonusPosterHtml(b) +
+      '<b>' + esc(b.title) + ' (' + b.year + ')</b>' + bonusTagsHtml(b.genres || []) +
+      (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starsText(b.stars) + '</span>' : '') +
+      ' <span class="pill">Bonus watch</span>' +
+      (idx === 0 ? ' <span class="pill">10 pts</span>' : '') +
+      ' <span class="muted small">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fmtDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' +
+      bonusThumbHtml(b) +
+      (b.playerId === currentPlayerId() ? ' <button type="button" class="btn ghost small" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>';
+  });
+  rest.forEach(function(b){
+    html += '<p class="muted small"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starsText(b.stars) + '</span>' : '') + ' <span class="pill">Logs only</span> logged ' + esc(fmtDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === currentPlayerId() ? ' <button type="button" class="btn ghost small" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+  });
+  if(!list.length && it.bonusTitles){
+    html += '<p class="muted small"><span class="pill">Bonus watch</span> <b>' + esc(it.bonusTitles) + '</b></p>';
+  }
+  html += '<div class="actions"><button class="btn ghost small" data-film="' + it.set + '-' + it.day + '">Film page</button></div>' +
     '</div>';
   return html;
+}
+
+/* ---------- v2 phase 51: the bonus shelf ----------
+   A dedicated bonus view for bonus watches, with photos,
+   stars, and posters. It lists both players' bonus watches,
+   newest first, each marked Counts or Logs only. A bonus
+   watch on a hidden Mystery Night shows Mystery Movie Night
+   as the night label, never the night's film. The bonus
+   film itself is off-list, so its own title and poster
+   always show. */
+var bonusReturn = "tonight";
+function bonusAllFor(pid){
+  var out = [];
+  Object.keys(bonusCache).forEach(function(k){
+    var b = bonusCache[k];
+    if(pid && b.playerId !== pid) return;
+    out.push(b);
+  });
+  out.sort(function(a, b){ return (a.ts < b.ts ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  return out;
+}
+function bonusNightLabel(b){
+  if(mysteryHiddenFor(b.set, b.day)) return "Mystery Movie Night";
+  var f = filmsFor(b.set)[b.day - 1];
+  return f ? (f.title + " (" + f.year + ")") : (monthShort(b.set) + b.day);
+}
+function bonusViewHtml(){
+  var list = bonusAllFor(null);
+  var html = '<h2>Bonus shelf</h2><p class="muted">Off-list films logged for a night. A bonus watch that fits the month\u2019s theme counts as watched, toward the streak, and for 10 points. One that does not fit just logs.</p>';
+  if(!list.length){
+    html += '<p class="muted">No bonus watches yet. Log one from Tonight or a film page.</p>';
+  }
+  list.forEach(function(b){
+    var fits = bonusFitsTheme(b.set, b.genres);
+    var p = playerById(b.playerId);
+    html += '<div class="diary-entry" id="bonus-entry-' + esc(b.bid) + '">' +
+      bonusPosterHtml(b) +
+      '<b>' + esc(b.title) + ' (' + b.year + ')</b>' + bonusTagsHtml(b.genres || []) +
+      (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starsText(b.stars) + '</span>' : '') +
+      ' <span class="pill">Bonus watch</span>' +
+      (fits ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') +
+      '<p class="muted small">' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + ' &middot; ' + esc(monthShort(b.set)) + b.day + (b.ts ? ' &middot; ' + esc(fmtDate(b.ts)) : '') + '</p>' +
+      bonusThumbHtml(b) +
+      '<div class="actions"><button class="btn ghost small" data-film="' + b.set + '-' + b.day + '">Film page</button>' + (b.playerId === currentPlayerId() ? ' <button type="button" class="btn ghost small" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>' +
+      '</div>';
+  });
+  html += '<div class="actions"><button type="button" class="btn ghost small" data-bonus-back>Back</button></div>';
+  return html;
+}
+function renderBonusView(){
+  var box = $("bonusBox");
+  if(!box) return;
+  box.innerHTML = bonusViewHtml();
+}
+function showBonusView(from){
+  bonusReturn = from || currentScreen || "tonight";
+  renderBonusView();
+  showScreen("bonus");
+}
+function closeBonusView(){
+  var back = bonusReturn || "tonight";
+  showScreen(back);
+  if(back === "diary") renderDiary();
+  if(back === "board"){ renderLeaderboard(); renderBoardExtras(); }
 }
 
 /* ---------- v2 phase 48: The after-show ----------
@@ -5431,6 +5623,7 @@ function screenDisplayName(name){
   if(name === "game") return "Game (About)";
   if(name === "film") return "Film page";
   if(name === "profile") return "Profile";
+  if(name === "bonus") return "Bonus shelf";
   return name || "Tonight";
 }
 function bugDateStr(){
@@ -7368,13 +7561,47 @@ function idbDel(key){
   }); }).catch(function(){});
 }
 
+/* ---------- v2 phase 51: Bonus Watch counts ----------
+   Daniel, Dec 6, 9:50 PM: a bonus watch whose genre tag fits
+   the current month's theme counts as watched for that night,
+   counts toward the streak, and counts for exactly 10 points,
+   the same as one check-in. An off-theme bonus watch only
+   logs. The diary itself stays check-in only: the counting
+   happens here, in one counted-nights set shared by the
+   stats and the streak, so a night with both a check-in and
+   a fitting bonus watch counts once, never twice. Badges,
+   duels, and the verdict wall read diary entries, not this
+   set, so they stay check-in only. The one badge that can
+   move is Perfect week, through the streak; titles move
+   with the counted nights, because titles are nights. */
+function bonusCountedNightKeys(pid){
+  var out = {};
+  Object.keys(bonusCache).forEach(function(k){
+    var b = bonusCache[k];
+    if(b.playerId !== pid) return;
+    if(!bonusFitsTheme(b.set, b.genres)) return;
+    out[b.set + "-" + b.day] = 1;
+  });
+  return out;
+}
+function countedNightKeys(pid){
+  var out = {};
+  var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
+  Object.keys(d).forEach(function(day){ out["dec-" + day] = 1; });
+  Object.keys(dj).forEach(function(day){ out["jan-" + day] = 1; });
+  Object.keys(df).forEach(function(day){ out["feb-" + day] = 1; });
+  var bonus = bonusCountedNightKeys(pid);
+  Object.keys(bonus).forEach(function(k){ out[k] = 1; });
+  return out;
+}
+
 /* ---------- scoring: 10 points per night checked in, nothing else ---------- */
 function entryPoints(e){ return e ? 10 : 0; }
 function playerStats(pid){
   var d = diaryFor(pid);
   var dj = diaryJanFor(pid);
   var df = diaryFebFor(pid);
-  var nights = Object.keys(d).length + Object.keys(dj).length + Object.keys(df).length;
+  var nights = Object.keys(countedNightKeys(pid)).length;
   var starSum = 0, starCount = 0;
   Object.keys(d).forEach(function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   Object.keys(dj).forEach(function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
@@ -7824,6 +8051,14 @@ function streakDates(pid, withRepairs){
   Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
   Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
   Object.keys(df).forEach(function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
+  /* Phase 51: a theme-fitting bonus watch joins the streak dates,
+     so it extends the streak and fills a missed day the same way
+     a check-in does. An off-theme bonus watch never joins. */
+  var bonus51 = bonusCountedNightKeys(pid);
+  Object.keys(bonus51).forEach(function(k){
+    var parts = k.split("-");
+    dates[nightDateISO(parts[0], Number(parts[1]))] = 1;
+  });
   if(withRepairs){
     var r = lsGet("cd_streak_repair", {}) || {};
     var rec = r[pid] || {};
@@ -10316,7 +10551,11 @@ function renderDiary(){
   Object.keys(bonusNights).forEach(function(nk){
     var b = bonusNights[nk];
     if(seenNights[nk]) return;
-    items.push({ set:b.set, day:b.day, e:{ stars:0, ts:b.ts, note:"" }, bonusOnly:true, bonusTitles:bonusTitlesFor(b.set, b.day, pid), date:nightDateISO(b.set, b.day) });
+    /* Phase 51: the star filter reads the entry stars, so a
+       bonus-only night carries its best bonus stars. */
+    var best51 = 0;
+    bonusForNight(b.set, b.day, pid).forEach(function(bb){ if(bb.stars && bb.stars > best51) best51 = bb.stars; });
+    items.push({ set:b.set, day:b.day, e:{ stars:best51, ts:b.ts, note:"" }, bonusOnly:true, bonusTitles:bonusTitlesFor(b.set, b.day, pid), date:nightDateISO(b.set, b.day) });
   });
   items.forEach(function(it){ if(!it.bonusTitles) it.bonusTitles = bonusTitlesFor(it.set, it.day, pid); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
@@ -11054,12 +11293,13 @@ function renderAll(){
   renderDiary();
   renderRewindStrips();
   if(currentScreen === "profile" && profilePid) renderProfile();
+  if(currentScreen === "bonus") renderBonusView();
   if(currentScreen === "film" && filmSet) renderFilm(filmSet, filmDay);
   updateDrawerDots();
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -11118,6 +11358,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-profile-back")){ closeProfile(); return; }
   if(t.hasAttribute("data-diary-profile")){ var dv = $("diaryViewer"); showProfile((dv && dv.value) || currentPlayerId(), "diary"); return; }
   if(t.hasAttribute("data-profile-to-diary")){ var tp = t.getAttribute("data-profile-to-diary") || currentPlayerId(); var dv2 = $("diaryViewer"); if(dv2) dv2.value = tp; profilePid = null; profileBadge = null; renderDiary(); showScreen("diary"); return; }
+  if(t.hasAttribute("data-bonus-view")){ showBonusView(currentScreen); return; }
+  if(t.hasAttribute("data-bonus-back")){ closeBonusView(); return; }
   if(t.hasAttribute("data-reminder-tonight")){ hideReminder(); showScreen("tonight"); renderTonight(); return; }
   if(t.hasAttribute("data-reminder-dismiss")){ dismissReminder(); return; }
   if(t.hasAttribute("data-marquee-edit")){ marqueeEditing = (t.getAttribute("data-marquee-set") || "dec") + "-" + (t.getAttribute("data-marquee-day") || "1"); renderTonight(); return; }
