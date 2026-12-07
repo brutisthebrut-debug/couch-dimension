@@ -867,6 +867,7 @@ body.film-grain #filmGrain{display:block}
   <p class="muted small" id="pushNote"></p>
   <p class="muted small" id="pendingSyncLine" hidden></p>
   <p class="muted small" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
+  <p class="muted small" id="lastSyncLine" hidden></p>
   <p class="muted small">Tap your name to play as them. Tap Profile to see that player's nights, points, badges, and five-star films. Tap the × next to a name to remove that player.</p>
   <button class="btn ghost small" id="drawerCloseBtn" style="margin-top:14px">Close menu</button>
 </nav>
@@ -1191,9 +1192,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Sync you can see: a bonus photo taken offline shows a Photo pending pill until it lands, and the menu shows the last time everything synced, in plain words.</li>
     <li>Bonus flow, hardened: the bonus search shows five films, bonus photos shrink to 1080px before upload, genre labels are cached so they fetch once, and a failed search offers a retry instead of a blank box.</li>
     <li>Bonus watch counts: a bonus watch that fits the month's theme now counts as watched, toward the streak, and for 10 points, the same as a check-in. One that does not fit just logs.</li>
-    <li>Player profiles: tap a name on the Scoreboard, in the menu, or in the Diary to see that player's nights, points, title, badges, five-star films, and recent check-ins.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -4036,7 +4037,12 @@ function bonusTagsHtml(genres){
 function bonusThumbHtml(b){
   var url = (b && b.photoUrl) || (b && b.photoLocalUrl) || "";
   if(url) return '<img class="bonus-thumb" src="' + esc(url) + '" alt="Bonus watch photo">';
-  if(b && (b.pending || b.photoPending)) return '<span class="muted small">Photo sending.</span>';
+  /* Phase 53, Eff 11: a bonus photo taken offline shows a
+     Photo pending pill until it lands. The queue already
+     exists from the Phase 49 follow-on; this is only the
+     visible pill, and the reconnect path is proven by harness
+     section 64. */
+  if(b && b.photoPending) return '<span class="pill">Photo pending</span>';
   return "";
 }
 function bonusFormHtml(set, day){
@@ -4265,6 +4271,7 @@ function syncFlushBonusPhoto(item){
       return syncDb.collection("bonusWatches").doc(bid).set({ photoUrl: url }, { merge: true }).then(function(){
         if(bonusCache[bid]){ bonusCache[bid].photoUrl = url; bonusCache[bid].photoPending = false; }
         syncQueueRemove(pid, set, day, "bonusPhoto", bid);
+        syncMarkSynced();
         renderBonusWatch(); renderDiary(); renderBonusView();
       });
     }).catch(function(){});
@@ -4275,12 +4282,14 @@ function syncFlushBonus(item){
   if(item.remove){
     syncDb.collection("bonusWatches").doc(item.cid).set({ deleted: true }, { merge: true }).then(function(){
       syncQueueRemove(item.pid, item.set, item.day, "bonus", item.cid);
+      syncMarkSynced();
     }).catch(function(){});
     return;
   }
   var doc = { playerId: item.pid, set: item.set, day: item.day, qid: item.qid, title: item.title, year: item.year, stars: item.stars || 0, photoUrl: "", genres: (item.genres || []).slice(0, 5), poster: item.poster || "", ts: item.ts };
   syncDb.collection("bonusWatches").doc(item.cid).set(doc, { merge: true }).then(function(){
     syncQueueRemove(item.pid, item.set, item.day, "bonus", item.cid);
+    syncMarkSynced();
   }).catch(function(){});
 }
 function bonusRemove(bid){
@@ -4327,7 +4336,7 @@ function syncApplyBonusWatches(docs){
       changed = true;
     }
   });
-  if(changed){ renderBonusWatch(); renderDiary(); renderBonusView(); }
+  if(changed){ renderBonusWatch(); renderDiary(); renderBonusView(); syncMarkSynced(); }
 }
 function syncSubscribeBonusWatches(){
   if(!syncDb) return;
@@ -7131,7 +7140,7 @@ function syncPush(pid, set, day){
   var wasQueued = syncWasQueued(pid, set, day, "set");
   var doc = syncCloudDoc(pid, set, day, e);
   return syncDb.collection("checkins").doc(syncDocId(pid, set, day)).set(doc)
-    .then(function(){ syncQueueRemove(pid, set, day, "set"); if(wasQueued) syncedMark(pid, set, day); return "ok"; })
+    .then(function(){ syncQueueRemove(pid, set, day, "set"); if(wasQueued) syncedMark(pid, set, day); syncMarkSynced(); return "ok"; })
     .catch(function(){ syncQueueAdd(pid, set, day, "set"); showPlainError("sync"); return "failed"; });
 }
 /* Deletes are tombstones now, never erasures: the check-in doc stays
@@ -7231,6 +7240,7 @@ function syncApplyCheckins(docs){
   });
   if(changed){ saveDiaryAll(all); saveDiaryJanAll(allJ); saveDiaryFebAll(allF); renderAll(); }
   syncSettled = true;
+  syncMarkSynced();
   if(liveNote){ toast(liveNote); pushNotifyOther("Couch Dimension", liveNote); }
 }
 /* The players roster, as last seen from the cloud, and the state of our
@@ -9706,7 +9716,41 @@ function updateOfflineBanner(){
   b.hidden = online;
 }
 var lastPendingCount = 0;
+/* ---------- v2 phase 53: last sync time ----------
+   Eff 12: the drawer shows the last successful sync time in
+   plain words, so staleness is visible. The stamp lives in
+   localStorage under cd_last_sync and is written by
+   syncMarkSynced whenever a cloud write lands or a snapshot
+   applies. It is a local-only note: it never leaves the device
+   and never touches Firebase. */
+var LAST_SYNC_KEY = "cd_last_sync";
+function syncLastSyncedText(iso, nowMs){
+  if(!iso) return "";
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
+  var now = nowMs ? new Date(nowMs) : new Date();
+  var time = d.toLocaleString(undefined, {hour:"numeric", minute:"2-digit"});
+  var sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+  if(sameDay) return "Last synced today at " + time;
+  var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if(d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return "Last synced yesterday at " + time;
+  return "Last synced " + d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+}
+function syncMarkSynced(){
+  try { lsSet(LAST_SYNC_KEY, new Date().toISOString()); } catch(e){}
+  updateLastSyncLine();
+}
+function updateLastSyncLine(){
+  var el = $("lastSyncLine");
+  if(!el) return;
+  var iso = "";
+  try { iso = lsGet(LAST_SYNC_KEY, "") || ""; } catch(e){ iso = ""; }
+  var text = syncLastSyncedText(iso);
+  if(text){ el.hidden = false; el.textContent = text; }
+  else { el.hidden = true; el.textContent = ""; }
+}
 function updatePendingSyncLine(){
+  updateLastSyncLine();
   var el = $("pendingSyncLine");
   var tickEl = $("syncCaughtUpLine");
   var n = 0;
