@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 58, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 59, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -725,6 +725,7 @@ body.film-grain #filmGrain{display:block}
 .awards-card p{margin:6px 0}
 /* ---------- v2 phase 6: diary filter, push toggle ---------- */
 #diarySearch,#diaryStars{font:inherit;padding:10px;border:3px solid var(--line);border-radius:10px;background:#fff}
+.top-rated-card{background:#fff8d6;box-shadow:4px 4px 0 #ffd23e}
 #diarySearch{flex:1;min-width:0}
 /* ---------- v2 phase 7: film pages, emoji, month themes ---------- */
 .fx-bit.fx-emoji{font-size:2rem;background:transparent;width:auto;height:auto}
@@ -982,7 +983,9 @@ body.film-grain #filmGrain{display:block}
       <option value="weird">Something weird</option>
       <option value="bleak">Something bleak</option>
     </select>
+    <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="diaryBonusOnly"> Bonus only</label>
   </div>
+  <div id="diaryTopCard"></div>
   <div id="verdictWallBox"></div>
   <div id="diaryList"></div>
   <div id="rewindStripDiary"></div>
@@ -1196,9 +1199,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Diary conversations: after you log a bonus watch you have ten seconds to undo it, the other player can reply once to a night note, you can star one note per film and it pins to the top of the Verdict Wall, the Diary names the month's highest-rated film so far, and a Bonus only filter shows bonus nights.</li>
     <li>Bonus shelves everywhere: bonus watch photos join the Diary photo wall, the Scoreboard carries a separate tally that never touches points, Tonight counts the night's bonus watches, and the month landing, the yearbook, and the Verdict Wall each carry a bonus shelf.</li>
     <li>Profiles, deeper: each profile now names your favorite film of the month, your longest streak, and your favorite genre, Tonight counts down to the next Mystery Night, and every month landing explains why its films fit the theme.</li>
-    <li>Now Playing, honest: the card shows the nearest Alamo house first with a switcher for the other four, flags limited runs that play this weekend only, and the checker now logs which houses it checked and retries Violet Crown once a week.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -4288,8 +4291,8 @@ function bonusSubmitForm(){
   var stars = bonusCtx.formStars;
   var blob = bonusCtx.photoBlob;
   var fits51 = bonusFitsTheme(bonusCtx.set, r.genres);
-  bonusLogFromResult(bonusCtx.set, bonusCtx.day, r, stars, blob);
-  toast("Bonus watch logged: " + r.title + " (" + r.year + "). " + (fits51 ? "It fits the theme, so it counts: 10 points." : "Off theme, so it just logs, no points."));
+  var bid59 = bonusLogFromResult(bonusCtx.set, bonusCtx.day, r, stars, blob);
+  bonusShowUndo(bid59, r.title, r.year, fits51);
 }
 function bonusDocFromFields(bid, pid, set, day, r, stars, photoUrl, ts){
   return { playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars, photoUrl: photoUrl || "", genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts };
@@ -4312,7 +4315,7 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
       idbPut(mediaStoreKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
       syncQueueAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     }
-    return;
+    return bid;
   }
   try {
     syncDb.collection("bonusWatches").doc(bid).set(doc, { merge: true }).then(function(){ renderBonusWatch(); renderDiary(); }).catch(function(){
@@ -4328,6 +4331,56 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
       syncQueueAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     }
   }
+  return bid;
+}
+/* Phase 59, Enh 2: bonus watch undo. Logging a bonus watch opens
+   a ten-second window to take it back, before the sync flush.
+   A new log clears any earlier window, so only the latest log is
+   undoable. Undo reuses the remove path's pieces (cache delete,
+   queue remove, IDB delete) but never returns early on pending:
+   when the doc already landed in Firestore it writes the deleted
+   tombstone so the watch cannot come back on the snapshot, and
+   when the watch is still queued the queued write is removed so
+   the flush never sends it. The counting rule is unchanged: an
+   undone watch never counts. */
+var bonusUndoBid = null;
+var bonusUndoTimer = null;
+function bonusUndoExpire(){
+  if(bonusUndoTimer){ try { clearTimeout(bonusUndoTimer); } catch(e){} bonusUndoTimer = null; }
+  bonusUndoBid = null;
+  var t = $("toast");
+  if(t) t.classList.remove("show");
+}
+function bonusShowUndo(bid, title, year, fits){
+  bonusUndoExpire();
+  bonusUndoBid = bid;
+  var msg = "Bonus watch logged: " + title + " (" + year + "). " + (fits ? "It fits the theme, so it counts: 10 points." : "Off theme, so it just logs, no points.");
+  var t = $("toast");
+  if(!t) return;
+  /* The text goes in twice on purpose: textContent is the toast
+     text the rest of the app reads, and innerHTML adds the Undo
+     button. Calling toast() here would be wrong: it hides the
+     toast after 2.6 seconds, and the undo window is ten. */
+  t.textContent = msg;
+  t.classList.add("show");
+  t.innerHTML = esc(msg) + ' <button type="button" class="btn small" data-bonus-undo="' + esc(bid) + '">Undo</button>';
+  bonusUndoTimer = setTimeout(function(){ bonusUndoExpire(); }, 10000);
+}
+function bonusUndo(bid){
+  if(!bid || bonusUndoBid !== bid) return;
+  var b = bonusCache[bid];
+  bonusUndoExpire();
+  if(!b) return;
+  var pid = b.playerId, set = b.set, day = b.day;
+  delete bonusCache[bid];
+  renderBonusWatch(); renderDiary(); renderBonusView();
+  syncQueueRemove(pid, set, day, "bonus", bid);
+  syncQueueRemove(pid, set, day, "bonusPhoto", bid);
+  idbDel(mediaStoreKey(pid, set, day, "bonus-" + bid));
+  if(syncDb){
+    syncDb.collection("bonusWatches").doc(bid).set({ deleted: true }, { merge: true }).catch(function(){});
+  }
+  toast("Bonus watch undone.");
 }
 function bonusUploadPhoto(pid, set, day, bid, blob){
   if(!syncStorage){
@@ -5154,7 +5207,10 @@ function scheduleLabel(e, set, day){
    one-liner finds the night, not just the film title. */
 var diaryFilterText = "";
 var diaryFilterStars = 0;
-function diaryFilterMatches(it){
+var diaryFilterBonusOnly = false;
+function diaryFilterMatches(it, pid){
+  pid = pid || currentPlayerId();
+  if(diaryFilterBonusOnly && !bonusForNight(it.set, it.day, pid).length) return false;
   if(diaryFilterStars && (it.e.stars || 0) !== diaryFilterStars) return false;
   if(diaryFilterMood && moodsForShown(it.set, it.day).indexOf(diaryFilterMood) < 0) return false;
   if(diaryFilterText){
@@ -7365,6 +7421,7 @@ function syncFlushPending(){
     if(item.op === "comment"){ syncFlushComment(item); return; }
     if(item.op === "duel"){ syncFlushDuel(item); return; }
     if(item.op === "note"){ syncFlushNote(item); return; }
+    if(item.op === "noteReply"){ syncFlushNoteReply(item); return; }
     if(item.op === "verdict"){ syncFlushVerdict(item); return; }
     if(item.op === "bonus"){ syncFlushBonus(item); return; }
     if(item.op === "bonusPhoto"){ syncFlushBonusPhoto(item); return; }
@@ -8738,8 +8795,11 @@ function syncApplyNightNotes(docs){
     if(typeof c.text !== "string") return;
     if(!playerById(c.playerId)) return;
     var old = notesCache[k];
-    if(!old || old.text !== c.text || old.ts !== c.ts || old.playerId !== c.playerId || old.pending){
+    var oldReply = old && old.reply ? JSON.stringify(old.reply) : "";
+    var newReply = c.reply && typeof c.reply.text === "string" ? JSON.stringify({ playerId: c.reply.playerId || "", text: c.reply.text, ts: c.reply.ts || "" }) : "";
+    if(!old || old.text !== c.text || old.ts !== c.ts || old.playerId !== c.playerId || old.pending || oldReply !== newReply){
       notesCache[k] = { playerId: c.playerId, set: c.set, day: c.day, text: c.text, ts: c.ts || "" };
+      if(c.reply && typeof c.reply.text === "string") notesCache[k].reply = { playerId: c.reply.playerId || "", text: c.reply.text, ts: c.reply.ts || "" };
       changed = true;
     }
   });
@@ -8766,11 +8826,50 @@ function postNightNote(){
     syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); });
   } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
 }
+/* Phase 59, Enh 14: reply to a night note. The other player can
+   reply once to a night note, so the notebook becomes a
+   conversation. One reply per note: the function refuses when a
+   reply already exists, and the author cannot reply to their own
+   note. The reply rides on the shared doc as a reply map, so it
+   syncs through the same queue as the note; the local rules gain
+   the reply field and test-rules.js gains the reply checks, and
+   the deployed rules only change when Daniel pastes them, as
+   with every earlier rules change. The reply text is the
+   player's own words; the thread never prints a film title, and
+   the film page never opens for a hidden 13th, so a reply thread
+   on a hidden night cannot expose the title. */
+function postNoteReply(){
+  var input = $("noteReplyInput");
+  var text = input ? input.value.trim() : "";
+  if(!text) return;
+  if(text.length > 140) text = text.slice(0, 140);
+  var pid = currentPlayerId();
+  var set = filmSet || "dec", day = filmDay || 1;
+  var k = noteKey(set, day);
+  var n = notesCache[k];
+  if(!n || n.reply) return;
+  if(n.playerId === pid) return;
+  var ts = new Date().toISOString();
+  var reply = { playerId: pid, text: text, ts: ts };
+  n.reply = reply;
+  renderNightNotes();
+  if(!syncDb){ syncQueueRemove(pid, set, day, "noteReply"); syncQueueAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); return; }
+  try {
+    syncDb.collection("nightNotes").doc(k).set({ reply: reply }, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "noteReply"); syncQueueAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); });
+  } catch(e){ syncQueueRemove(pid, set, day, "noteReply"); syncQueueAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); }
+}
 function syncFlushNote(item){
   if(!syncDb) return;
   var doc = { playerId: item.pid, set: item.set, day: item.day, text: item.text, ts: item.ts };
   syncDb.collection("nightNotes").doc(noteKey(item.set, item.day)).set(doc, { merge: true }).then(function(){
     syncQueueRemove(item.pid, item.set, item.day, "note");
+  }).catch(function(){});
+}
+function syncFlushNoteReply(item){
+  if(!syncDb) return;
+  var reply = { playerId: item.replyPlayer, text: item.text, ts: item.ts };
+  syncDb.collection("nightNotes").doc(noteKey(item.set, item.day)).set({ reply: reply }, { merge: true }).then(function(){
+    syncQueueRemove(item.pid, item.set, item.day, "noteReply");
   }).catch(function(){});
 }
 function nightNotesHtml(set, day){
@@ -8779,17 +8878,27 @@ function nightNotesHtml(set, day){
   if(n){
     var p = playerById(n.playerId);
     html += '<p class="note-line">&ldquo;' + esc(n.text) + '&rdquo; <span class="muted small">- ' + esc(p ? p.name : n.playerId) + (n.ts ? ' ' + esc(fmtDate(n.ts)) : '') + (n.pending ? ' <span class="pill">sending</span>' : '') + '</span></p>';
+    if(n.reply){
+      var rp = playerById(n.reply.playerId);
+      html += '<p class="note-line note-reply">&ldquo;' + esc(n.reply.text) + '&rdquo; <span class="muted small">- ' + esc(rp ? rp.name : n.reply.playerId) + (n.reply.ts ? ' ' + esc(fmtDate(n.reply.ts)) : '') + '</span></p>';
+    }
   } else {
     html += '<p class="muted small">No note yet. One shared line for this film, either of you can write it.</p>';
   }
-  html += '<div class="flex"><input type="text" id="nightNoteInput" maxlength="140" placeholder="One line for this film (140 characters max)"><button class="btn small" data-note-save>Save note</button></div><p class="muted small" id="nightNoteCount">140 characters left</p></div>';
+  var canReply59 = n && !n.reply && n.playerId !== currentPlayerId();
+  html += '<div class="flex"><input type="text" id="nightNoteInput" maxlength="140" placeholder="One line for this film (140 characters max)"><button class="btn small" data-note-save>Save note</button></div><p class="muted small" id="nightNoteCount">140 characters left</p>';
+  if(canReply59) html += '<div class="flex"><input type="text" id="noteReplyInput" maxlength="140" placeholder="Reply to this note (140 characters max)"><button class="btn small" data-note-reply>Reply</button></div>';
+  html += '</div>';
   return html;
 }
 function updateNightNoteCount(){
   var input = $("nightNoteInput");
+  var reply = $("noteReplyInput");
   var c = $("nightNoteCount");
   if(!c) return;
-  var len = input ? (input.value || "").length : 0;
+  var len = 0;
+  if(reply && reply.value) len = reply.value.length;
+  else if(input) len = (input.value || "").length;
   var left = 140 - len;
   if(left < 0) left = 0;
   c.textContent = left + " characters left";
@@ -8797,6 +8906,8 @@ function updateNightNoteCount(){
 function wireNightNoteCounter(){
   var input = $("nightNoteInput");
   if(input && input.addEventListener) input.addEventListener("input", updateNightNoteCount);
+  var reply = $("noteReplyInput");
+  if(reply && reply.addEventListener) reply.addEventListener("input", updateNightNoteCount);
   updateNightNoteCount();
 }
 function renderNightNotes(){
@@ -8805,9 +8916,14 @@ function renderNightNotes(){
   var draft = "";
   var input = $("nightNoteInput");
   if(input) draft = input.value;
+  var replyDraft = "";
+  var replyInput = $("noteReplyInput");
+  if(replyInput) replyDraft = replyInput.value;
   box.innerHTML = nightNotesHtml(filmSet || "dec", filmDay || 1);
   var input2 = $("nightNoteInput");
   if(input2 && draft) input2.value = draft;
+  var replyInput2 = $("noteReplyInput");
+  if(replyInput2 && replyDraft) replyInput2.value = replyDraft;
   wireNightNoteCounter();
 }
 
@@ -9119,6 +9235,24 @@ function entryFilmTitle(en){
   return f.title;
 }
 function verdictEntryId(en){ return en.pid + "__" + en.set + "__" + en.day; }
+/* Phase 59, Enh 15: favorite a night note. */
+var NOTE_STARS_KEY = "cd_note_stars";
+function noteStarsMap(){ return lsGet(NOTE_STARS_KEY, {}) || {}; }
+function noteStarFor(set, day){ var m = noteStarsMap(); var p = m[currentPlayerId()]; return (p && p[set + "__" + day]) || ""; }
+function toggleNoteStar(entryId){
+  if(!entryId) return;
+  var parts = entryId.split("__");
+  if(parts.length !== 3) return;
+  var set = parts[1], day = parts[2];
+  var me = currentPlayerId();
+  var m = noteStarsMap();
+  if(!m[me]) m[me] = {};
+  var k = set + "__" + day;
+  if(m[me][k] === entryId) delete m[me][k];
+  else m[me][k] = entryId;
+  lsSet(NOTE_STARS_KEY, m);
+  renderDiary();
+}
 function verdictVotesFor(month){
   var counts = {};
   Object.keys(verdictVotesMap).forEach(function(id){
@@ -9146,6 +9280,15 @@ function isVerdictWinner(set, day, pid){
 function verdictWallHtml(){
   var month = verdictMonth || tonightSet().set;
   var entries = verdictWallEntries(month);
+  /* Phase 59, Enh 15: the current player's starred note pins to
+     the top of the wall, ahead of the day order. The star is per
+     film, so at most one entry per film can pin. */
+  entries.sort(function(a, b){
+    var sa = noteStarFor(a.set, a.day) === verdictEntryId(a) ? 0 : 1;
+    var sb = noteStarFor(b.set, b.day) === verdictEntryId(b) ? 0 : 1;
+    if(sa !== sb) return sa - sb;
+    return a.day - b.day;
+  });
   var counts = verdictVotesFor(month);
   var me = currentPlayerId();
   var myVote = verdictVotesMap[month + "__" + me];
@@ -9162,7 +9305,8 @@ function verdictWallHtml(){
     var id = verdictEntryId(en);
     var n = counts[id] || 0;
     var mine = myVote && myVote.entry === id;
-    html += '<div class="verdict-line"><p>&ldquo;' + esc(en.e.note) + '&rdquo;</p><p class="muted small">' + esc(en.name) + ', ' + esc(entryFilmTitle(en)) + ' ' + starsText(en.e.stars || 0) + ' &middot; ' + n + ' vote' + (n === 1 ? '' : 's') + (mine ? ' &middot; your vote' : '') + '</p><div class="actions"><button type="button" class="btn ghost small" data-verdict-vote="' + esc(id) + '" data-verdict-month="' + month + '"' + (mine ? ' disabled' : '') + '>' + (mine ? 'Voted' : 'Vote for this line') + '</button></div></div>';
+    var starred59 = noteStarFor(en.set, en.day) === id;
+    html += '<div class="verdict-line"><p>&ldquo;' + esc(en.e.note) + '&rdquo;</p><p class="muted small">' + esc(en.name) + ', ' + esc(entryFilmTitle(en)) + ' ' + starsText(en.e.stars || 0) + ' &middot; ' + n + ' vote' + (n === 1 ? '' : 's') + (mine ? ' &middot; your vote' : '') + (starred59 ? ' &middot; Starred' : '') + '</p><div class="actions"><button type="button" class="btn ghost small" data-verdict-vote="' + esc(id) + '" data-verdict-month="' + month + '"' + (mine ? ' disabled' : '') + '>' + (mine ? 'Voted' : 'Vote for this line') + '</button><button type="button" class="btn ghost small" data-note-star="' + esc(id) + '">' + (starred59 ? 'Starred' : 'Star this line') + '</button></div></div>';
   });
   html += '</div>';
   return html;
@@ -11091,6 +11235,22 @@ function watchItAgain(set, day){
   openFilm(set, day);
   return true;
 }
+/* Phase 59, Enh 18: highest rated this month card. */
+function topRatedCardHtml(pid, set){
+  if(!set) return "";
+  var d = diarySetFor(set, pid);
+  var best = null;
+  Object.keys(d).forEach(function(day){
+    var e = d[day];
+    if(!e) return;
+    var stars = e.stars || 0;
+    if(!best || stars > best.stars || (stars === best.stars && Number(day) > best.day)) best = { day: Number(day), stars: stars, e: e };
+  });
+  if(!best) return "";
+  var f = filmsFor(set)[best.day - 1];
+  var title = f ? (best.e.swapped ? f.alt.title : (mysteryHiddenFor(set, best.day) ? "Mystery Movie Night" : f.title)) : (best.e.film || "");
+  return '<div class="diary-entry top-rated-card"><h3>Highest rated so far</h3><p><b>' + esc(title) + '</b> ' + starsText(best.stars) + ' <span class="muted small">' + esc(MONTH_LABELS[set] || set) + ' ' + best.day + '</span></p></div>';
+}
 function renderDiary(){
   var viewer = $("diaryViewer");
   var players = allPlayers();
@@ -11128,16 +11288,18 @@ function renderDiary(){
   });
   items.forEach(function(it){ if(!it.bonusTitles) it.bonusTitles = bonusTitlesFor(it.set, it.day, pid); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
-  items = items.filter(diaryFilterMatches);
+  items = items.filter(function(it){ return diaryFilterMatches(it, pid); });
   renderDiaryExtras();
   var box = $("diaryList");
   var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
-  if(!items.length){ box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood ? 'No check-ins match that filter. Clear the search, pick Any stars, or pick All moods.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
+  if(!items.length){ var topCardEmpty = $("diaryTopCard"); if(topCardEmpty) topCardEmpty.innerHTML = ""; box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood || diaryFilterBonusOnly ? 'No check-ins match that filter. Clear the search, pick Any stars, pick All moods, or turn off Bonus only.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
   /* Phase 55, Eff 16: one month per page. The pager above is built
      from every month with entries, the photo wall and the entries
      below it are the current page only. */
   var page55 = diaryPageFor(items);
   var pageItems55 = page55 ? items.filter(function(it){ return it.set === page55; }) : [];
+  var topCard = $("diaryTopCard");
+  if(topCard) topCard.innerHTML = topRatedCardHtml(pid, page55);
   var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, pageItems55, bonusWallFor(pid, page55));
   var lastMonth39 = "";
   pageItems55.forEach(function(it){
@@ -11873,7 +12035,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-remove],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -11975,6 +12137,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-bonus-cancel")){ bonusClose(); return; }
   if(t.hasAttribute("data-bonus-pick")){ bonusLogPicked(t.getAttribute("data-bonus-pick")); return; }
   if(t.hasAttribute("data-bonus-remove")){ bonusRemove(t.getAttribute("data-bonus-remove")); return; }
+  if(t.hasAttribute("data-bonus-undo")){ bonusUndo(t.getAttribute("data-bonus-undo")); return; }
   if(t.hasAttribute("data-bonus-star")){ bonusSetStars(t.getAttribute("data-bonus-star")); return; }
   if(t.hasAttribute("data-bonus-photo")){ bonusPickPhoto(); return; }
   if(t.hasAttribute("data-bonus-log")){ bonusSubmitForm(); return; }
@@ -12006,6 +12169,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-bingo")){ toggleBingo(currentPlayerId(), filmSet, filmDay, Number(t.getAttribute("data-bingo") || 0)); renderFilm(filmSet, filmDay); return; }
   if(t.hasAttribute("data-cry-toggle")){ toggleCry(currentPlayerId(), filmSet, filmDay); renderFilm(filmSet, filmDay); return; }
   if(t.hasAttribute("data-note-save")){ postNightNote(); return; }
+  if(t.hasAttribute("data-note-reply")){ postNoteReply(); return; }
+  if(t.hasAttribute("data-note-star")){ toggleNoteStar(t.getAttribute("data-note-star")); return; }
   if(t.hasAttribute("data-month-toy")){ monthToy(); return; }
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
   if(t.hasAttribute("data-wheel-two")){ spinWheelForTwo(); return; }
@@ -12223,6 +12388,7 @@ $("diaryViewer").addEventListener("change", renderDiary);
 $("diarySearch").addEventListener("input", function(){ diaryFilterText = $("diarySearch").value.trim().toLowerCase(); renderDiary(); });
 $("diaryStars").addEventListener("change", function(){ diaryFilterStars = Number($("diaryStars").value || 0); renderDiary(); });
 $("diaryMood").addEventListener("change", function(){ diaryFilterMood = $("diaryMood").value || ""; renderDiary(); });
+$("diaryBonusOnly").addEventListener("change", function(){ diaryFilterBonusOnly = !!$("diaryBonusOnly").checked; renderDiary(); });
 $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){

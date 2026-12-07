@@ -1360,4 +1360,10 @@ Enh 1: bonus watch photos join the Diary photo wall beside the check-in photos, 
 
 Size by section: head 127,193 (17.7%), data 87,373 (12.2%), middle 1 byte, app 502,866 (70.1%), tail 17 bytes, script tags 34 bytes. Total 717,484 bytes, under the 800KB warning line by 101,716 bytes. Phase 58 adds 5,344 bytes over the previous live file (712,140 bytes).
 
+## Phase 59: Diary conversations
+
+Enh 2: after you log a bonus watch, a ten-second undo toast lets you take it back before it syncs; undo pulls the watch out of the cache and the queue, and when the watch already landed online it writes the deleted tombstone so it cannot come back. Enh 14: the other player can reply once to a night note, so the notebook becomes a conversation; the reply rides on the shared night note doc, and the local rules gain the reply field (the deployed rules only change when Daniel pastes them). Enh 15: each player can star one night note per film, local only, and the starred note pins to the top of the Verdict Wall. Enh 18: the Diary pins a card at the top naming the month's highest-rated film so far; most stars wins, ties go to the most recent night, and a hidden 13th always reads Mystery Movie Night. Enh 19: the Diary gains a Bonus only filter that shows only nights with bonus watches, including bonus-only nights with no check-in. A reply thread on a hidden night never names the film, and a starred hidden note pins masked. No new writes except the reply and the undo tombstone; the star is local only. One new storage key: cd_note_stars. The counting rule is unchanged: an undone watch never counts. Verified by validate-v2.js section 73. The assembled file is 726738 bytes against the 800KB warning line. The first-load budget check still passes.
+
+Size by section: head 127,494 (17.5%), data 87,373 (12.0%), middle 1 byte, app 511,819 (70.4%), tail 17 bytes, script tags 34 bytes. Total 726,738 bytes, under the 800KB warning line by 92,462 bytes. Phase 59 adds 9,254 bytes over the previous live file (717,484 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
