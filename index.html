@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 60, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 61, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -39,7 +39,7 @@ header{padding:22px 0 4px;text-align:center;position:relative}
 @font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:swap}
 h1,.hero-title{font-family:"Couch Display","Arial Black",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:.52}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
-h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)} h1 .w3{color:var(--purple)}
+h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)}
 .sub{color:var(--muted);margin:8px 0 0;font-size:1.05rem}
 .deco-star{position:absolute;font-size:1.6rem;line-height:1;animation:twinkle 2.4s ease-in-out infinite}
 .deco-star.s1{color:var(--pink);left:2%;top:6%}
@@ -167,12 +167,11 @@ footer li{margin:4px 0}
 .sw-update-bar.hidden{display:none}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
-/* .poster-blurup (Phase 33, Eff 3): the same img, with a 20px Wikimedia thumb of the same poster as its inline background, stretched to fill, which reads as a soft blur while the full poster loads. No extra rule: the inline style does the work, and the box is already reserved by width, height, and aspect-ratio. */
+/* .poster-blurup: no rule on purpose. The inline 20px-thumb background is the blur while the full poster loads. */
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
 .hero .poster-wrap{flex:0 0 260px;max-width:40%}
 .hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(225,6,0,.45)}
-.hero .hero-body{flex:1;min-width:0}
 .hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
 @media (max-width:600px){ .hero{flex-direction:column} .hero .poster-wrap{flex:none;max-width:260px;width:100%;margin:0 auto} }
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:12px}
@@ -441,7 +440,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .checkin-as{font-size:1.1rem;font-weight:800;margin:6px 0 10px}
 .checkin-as .btn{margin-left:8px}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
-.fx-bit.fx-pop{width:auto;height:auto;background:transparent;font-size:1.5rem;line-height:1}
 
 /* ---------- v2 phase 14: Now Playing Locally ----------
    A compact card on Tonight listing matched films with their next
@@ -1199,9 +1197,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
-    <li>Film pages, richer: every film page now links its JustWatch page, shows the trailer length before you press play, and collects every night the film was logged as a bonus watch, and Guess the Still offers the film's year as a hint after one wrong guess.</li>
-    <li>Diary conversations: after you log a bonus watch you have ten seconds to undo it, the other player can reply once to a night note, you can star one note per film and it pins to the top of the Verdict Wall, the Diary names the month's highest-rated film so far, and a Bonus only filter shows bonus nights.</li>
-    <li>Bonus shelves everywhere: bonus watch photos join the Diary photo wall, the Scoreboard carries a separate tally that never touches points, Tonight counts the night's bonus watches, and the month landing, the yearbook, and the Verdict Wall each carry a bonus shelf.</li>
+    <li>Finding bonus watches, and the race: bonus watches in search, a bonus spin, genre calibration and a monthly average on the sheet, and race and first-check-in lines on the Scoreboard.</li>
+    <li>Film pages, richer: JustWatch links, trailer lengths, bonus-watch history on every film page, and a year hint in Guess the Still.</li>
+    <li>Diary conversations: undo a bonus watch for ten seconds, reply once to a night note, star one note per film, see the month's highest-rated film, and filter bonus nights.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1238,6 +1236,8 @@ body.film-grain #filmGrain{display:block}
     <label for="noteInput">One line on it <span class="muted">(140 characters max)</span></label>
     <textarea id="noteInput" maxlength="140" placeholder="What did you think?"></textarea>
     <p class="muted small" id="otherNoteLine" hidden></p>
+    <p class="muted small" id="genreCalibLine" hidden></p>
+    <p class="muted small" id="monthlyAvgLine" hidden></p>
     <p class="muted small" id="draftNote" hidden></p>
     <button type="button" class="btn ghost small hidden" id="clearDraftBtn">Clear draft</button>
     <p class="muted small rewatch-line"><label><input type="checkbox" id="rewatchInput"> Watched this one before, a rewatch.</label></p>
@@ -3026,7 +3026,40 @@ function lastSpinHtml(){
   var s = lastSpinGet();
   if(!s) return '<p class="muted small last-spin">The Wheel has not spun yet on this device.</p>';
   var label = (monthShort(s.set)) + s.day;
-  return '<p class="last-spin">Last spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fmtDate(s.ts)) + '.</p>';
+  return '<p class="last-spin">Last ' + (s.bonus ? 'bonus ' : '') + 'spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fmtDate(s.ts)) + '.</p>';
+}
+/* Phase 61, Enh 10: the bonus spin. The pool is nights with neither a check-in nor a bonus watch, never hidden. */
+function bonusSpinPool(pid){
+  var p = [];
+  ["dec", "jan", "feb"].forEach(function(set){
+    var d = diarySetFor(set, pid);
+    filmsFor(set).forEach(function(f){
+      if(d[f.day]) return;
+      if(bonusForNight(set, f.day, pid).length) return;
+      if(mysteryHiddenFor(set, f.day)) return;
+      p.push({ set: set, day: f.day });
+    });
+  });
+  return p;
+}
+function recordLastBonusSpin(pick){
+  var f = filmsFor(pick.set)[pick.day-1];
+  lsSet("cd_last_spin", { set: pick.set, day: pick.day, title: f.title, bonus: true, ts: new Date().toISOString() });
+}
+function spinWheelBonus(){
+  var pid = currentPlayerId();
+  var pl = bonusSpinPool(pid);
+  if(!pl.length){ toast("Every night already has your check-in or a bonus watch."); return; }
+  var pk = pl[Math.floor(Math.random() * pl.length)];
+  recordLastBonusSpin(pk);
+  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "wheel", pid, true);
+  var lb = monthShort(pk.set) + pk.day;
+  openFilm(pk.set, pk.day);
+  bonusOpen(pk.set, pk.day);
+  toast("Bonus spin: " + lb + ".");
+  sfx("sparkle");
+  emojiStorm("\uD83C\uDFAC", 16);
+  confetti();
 }
 function spinWheel(){
   var pid = currentPlayerId();
@@ -5148,9 +5181,35 @@ function monthRaceHtml(set){
   }
   return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p>' + esc(line) + '</p><p class="muted small">' + esc(tally) + '.</p></div>';
 }
+/* Phase 61, Enh 20: the race line. Points come in 10s, so a margin under five is always a tie. */
+function closestRaceHtml(){
+  var ps = allPlayers().filter(function(p){ return !p.imported; });
+  if(ps.length < 2) return "";
+  var a = playerStats(ps[0].id), b = playerStats(ps[1].id);
+  if(a.nights === 0 && b.nights === 0) return "";
+  if(a.points !== b.points) return "";
+  return '<p class="race-line"><b>Closest race:</b> Dead heat: ' + esc(ps[0].name) + ' and ' + esc(ps[1].name) + ' are tied on ' + a.points + ' points.</p>';
+}
+/* Phase 61, Enh 21: the first-check-in badge. Most first check-ins wins; ties go to the most recent contested night. */
+function firstCheckinLeaderHtml(set){
+  var ps = allPlayers().filter(function(p){ return !p.imported; });
+  if(ps.length < 2) return "";
+  var d0 = diarySetFor(set, ps[0].id), d1 = diarySetFor(set, ps[1].id);
+  var w0 = 0, w1 = 0, l0 = 0, l1 = 0;
+  filmsFor(set).forEach(function(f){
+    var a = d0[f.day], b = d1[f.day];
+    if(!a || !a.ts || !b || !b.ts) return;
+    if(a.ts <= b.ts){ w0++; l0 = f.day; } else { w1++; l1 = f.day; }
+  });
+  var lead = null, lw = 0;
+  if(w0 > w1 || (w0 === w1 && l0 > l1)){ lead = ps[0]; lw = w0; }
+  else if(w1 > w0 || (w1 === w0 && l1 > l0)){ lead = ps[1]; lw = w1; }
+  if(!lead) return "";
+  return '<p class="first-checkin"><b>First to the couch:</b> ' + esc(lead.name) + ' checked in first on ' + lw + (lw === 1 ? ' night' : ' nights') + ' this month.</p>';
+}
 function boardExtrasHtml(){
   var t43 = tonightSet();
-  var html = goodbyeWaveHtml() + (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml();
+  var html = goodbyeWaveHtml() + (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "") + monthRaceHtml() + closestRaceHtml() + firstCheckinLeaderHtml(t43.set);
   allPlayers().forEach(function(p){
     if(p.imported) return;
     var s = playerStats(p.id);
@@ -9156,8 +9215,9 @@ function renderWheelBox(){
   box.innerHTML = '<p>This month the Wheel is wearing its <b>' + esc(costume.label) + '</b> costume.</p>' +
     lastSpinHtml() +
     '<div class="actions"><button type="button" class="btn" data-wheel>Spin the Wheel</button>' +
-    '<button type="button" class="btn" data-wheel-two>Spin for both</button></div>' +
-    '<p class="muted small">Spin for both picks one night neither of you has watched yet.</p>';
+    '<button type="button" class="btn" data-wheel-two>Spin for both</button>' +
+    '<button type="button" class="btn" data-wheel-bonus>Bonus spin</button></div>' +
+    '<p class="muted small">Spin for both picks one night neither of you has watched yet. Bonus spin picks an unwatched night for a bonus watch.</p>';
 }
 var boothMode = false;
 var boothShots = [];
@@ -9680,6 +9740,21 @@ function searchFilms(q){
       if(label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
     });
   });
+  /* Phase 61, Enh 9: bonus watches in search. A bonus watch on a hidden night, or one matching a hidden title, reads Mystery Movie Night. */
+  var hid61 = ["dec", "jan", "feb"].filter(function(s){ return mysteryHiddenFor(s, 13); }).map(function(s){ return filmsFor(s)[12].title.toLowerCase(); });
+  var sn61 = {};
+  Object.keys(bonusCache).forEach(function(k){
+    var b = bonusCache[k];
+    if(!b.title) return;
+    var t = b.title.toLowerCase();
+    var mk61 = mysteryHiddenFor(b.set, b.day) || hid61.indexOf(t) >= 0;
+    var lb61 = mk61 ? "Mystery Movie Night" : b.title;
+    var lo61 = lb61.toLowerCase();
+    var k61 = b.set + "-" + b.day + "-" + lo61;
+    if(sn61[k61]) return;
+    sn61[k61] = true;
+    if(lo61.indexOf(q) >= 0) out.push({ kind: "bonus", set: b.set, day: b.day, title: lb61 });
+  });
   HUB.forEach(function(m){
     var hay = (m.label + " " + m.theme + " " + m.id).toLowerCase();
     if(hay.indexOf(q) >= 0) out.push({ kind: "month", set: m.id, title: m.label + ": " + m.theme });
@@ -9701,6 +9776,7 @@ function renderFilmSearch(){
     if(h.kind === "month") return '<button type="button" class="film-search-result search-month" data-month="' + h.set + '">' + esc(h.title) + '</button>';
     if(h.kind === "screen" && h.goto === "about") return '<button type="button" class="film-search-result search-screen" data-goto-about>' + esc(h.title) + '</button>';
     if(h.kind === "screen") return '<button type="button" class="film-search-result search-screen" data-screen="' + h.screen + '">' + esc(h.title) + '</button>';
+    if(h.kind === "bonus") return '<button type="button" class="film-search-result" data-film="' + h.set + '-' + h.day + '">' + esc(monthShort(h.set)) + h.day + ': ' + esc(h.title) + ' (bonus)</button>';
     return '<button type="button" class="film-search-result" data-film="' + h.set + '-' + h.day + '">' + esc(monthShort(h.set)) + h.day + ': ' + esc(h.title) + '</button>';
   }).join("");
 }
@@ -11615,6 +11691,40 @@ var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 var confessionalMode = false;
 var recMaxMs = 30000;
 
+/* Phase 61, Enh 16: genre calibration. Your last three ratings in the film's genre, most recent first. Swaps count under the alternate's genre. */
+function genreCalibrationHtml(set, day, pid, genre){
+  if(!genre) return "";
+  var m = [];
+  diaryEntriesFor(pid).forEach(function(it){
+    if(it.set === set && it.day === day) return;
+    var e = it.e;
+    if(!e.stars) return;
+    if(mysteryHiddenFor(it.set, it.day)) return;
+    var f = filmsFor(it.set)[it.day-1];
+    if(!f) return;
+    var s = e.swapped && f.alt ? f.alt : f;
+    if((s.genre || f.genre) !== genre) return;
+    m.push({ ts: e.ts || "", text: starsText(e.stars) + " " + s.title });
+  });
+  m.sort(function(a, b){ return a.ts < b.ts ? 1 : -1; });
+  var last = m.slice(0, 3);
+  if(!last.length) return "No earlier " + genre + " ratings yet, so this one sets the bar.";
+  return "Your last three " + genre + " ratings: " + last.map(function(r){ return r.text; }).join(", ") + ".";
+}
+/* Phase 61, Enh 17: their monthly average. The other player's average stars this month; hidden nights never count. */
+function monthlyAverageHtml(set, pid){
+  var o = otherPlayerFor(pid);
+  if(!o) return "";
+  var sum = 0, n = 0;
+  var d = diarySetFor(set, o.id);
+  Object.keys(d).forEach(function(day){
+    if(!d[day].stars) return;
+    if(mysteryHiddenFor(set, Number(day))) return;
+    sum += d[day].stars; n++;
+  });
+  if(!n) return "";
+  return o.name + " averages " + (sum / n).toFixed(1) + " stars this month (" + n + (n === 1 ? " rating" : " ratings") + ").";
+}
 function openCheckin(set, day, mediaFocus){
   try { sheetReturnFocus = (typeof document !== "undefined" && document.activeElement && document.activeElement !== document.body) ? document.activeElement : null; } catch(e){ sheetReturnFocus = null; }
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
@@ -11654,6 +11764,11 @@ function openCheckin(set, day, mediaFocus){
     if(otherNote43){ onl40.hidden = false; onl40.textContent = (other40 ? other40.name : "The other player") + " wrote: \u201c" + otherNote43 + "\u201d"; }
     else { onl40.hidden = true; onl40.textContent = ""; }
   }
+  /* Phase 61, Enh 16 and Enh 17: the sheet lines. */
+  var gcl61 = $("genreCalibLine"), mal61 = $("monthlyAvgLine");
+  var cal61 = genreCalibrationHtml(set, day, pid, shown.genre || f.genre || ""), avg61 = monthlyAverageHtml(set, pid);
+  if(gcl61){ gcl61.hidden = !cal61; gcl61.textContent = cal61 || ""; }
+  if(mal61){ mal61.hidden = !avg61; mal61.textContent = avg61 || ""; }
   $("rewatchInput").checked = !!(entry && entry.rewatch);
   var draft45 = checkinSecond ? null : loadSheetDraft(set, day, pid);
   if(!entry && draft45){
@@ -12131,7 +12246,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -12270,6 +12385,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-month-toy")){ monthToy(); return; }
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
   if(t.hasAttribute("data-wheel-two")){ spinWheelForTwo(); return; }
+  if(t.hasAttribute("data-wheel-bonus")){ spinWheelBonus(); return; }
   if(t.hasAttribute("data-booth")){ startBooth(); return; }
   if(t.hasAttribute("data-daily-game")){ playDailyGame(t.getAttribute("data-daily-game") || "guess"); return; }
   if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }
