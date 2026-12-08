@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 61, built Dec 7, 2026 -->
+<!-- Couch Dimension build: Phase 62a, built Dec 7, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -170,8 +170,6 @@ footer li{margin:4px 0}
 /* .poster-blurup: no rule on purpose. The inline 20px-thumb background is the blur while the full poster loads. */
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
-.hero .poster-wrap{flex:0 0 260px;max-width:40%}
-.hero .poster-wrap .poster,.hero .poster-wrap .poster-fallback{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(225,6,0,.45)}
 .hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
 @media (max-width:600px){ .hero{flex-direction:column} .hero .poster-wrap{flex:none;max-width:260px;width:100%;margin:0 auto} }
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:12px}
@@ -246,10 +244,13 @@ footer li{margin:4px 0}
 @keyframes kernel-pop{0%{transform:scale(.6)}50%{transform:scale(1.5) rotate(12deg)}100%{transform:scale(1)}}
 .cushion{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
 .cushion.squeak{animation:icon-wiggle .6s ease-in-out}
-.couch-pet-btn{background:none;border:none;cursor:pointer;padding:2px}
+.couch-pet-btn{position:relative;background:none;border:none;cursor:pointer;padding:2px}
 .couch-pet.trick-roll{animation:trick-roll 1.2s ease}
 .couch-pet.trick-dead{animation:trick-dead 1.2s ease}
 .couch-pet.trick-shake{animation:trick-shake .8s ease}
+.couchie-outfit{position:absolute;top:-.55rem;left:50%;transform:translateX(-50%);font-size:1.25rem;line-height:1}
+.couchie-dream{margin:8px auto 0;max-width:240px;text-align:center}
+.couchie-dream img{width:100%;border:3px solid var(--line);border-radius:12px;display:block}
 @keyframes trick-roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 @keyframes trick-dead{0%{transform:rotate(0);opacity:1}50%{transform:rotate(90deg) translateY(6px);opacity:.7}100%{transform:rotate(0);opacity:1}}
 @keyframes trick-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
@@ -470,7 +471,6 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
   .deco-star.s2{right:1%;top:2%}
   .deco-star.s3,.deco-star.s4,.deco-star.s6,.deco-tri{display:none}
   .deco-star.s5{left:48%;top:0}
-  .hero .poster-wrap{margin:0 auto}
 }
 .year-toggle-row{text-align:center}
 .month-landing{border:4px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;background:var(--m-bg);box-shadow:6px 6px 0 rgba(36,19,53,.9)}
@@ -1197,9 +1197,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
-    <li>Finding bonus watches, and the race: bonus watches in search, a bonus spin, genre calibration and a monthly average on the sheet, and race and first-check-in lines on the Scoreboard.</li>
-    <li>Film pages, richer: JustWatch links, trailer lengths, bonus-watch history on every film page, and a year hint in Guess the Still.</li>
-    <li>Diary conversations: undo a bonus watch for ten seconds, reply once to a night note, star one note per film, see the month's highest-rated film, and filter bonus nights.</li>
+    <li>Couchie, dressed and dreaming, part 1: a monthly outfit, Santa hat in December, raincoat in January, rose in February, and a dream bubble after midnight.</li>
+    <li>Finding bonus watches, and the race: bonus watches in search, a bonus spin, sheet calibration and average, and race and first-check-in lines.</li>
+    <li>Film pages, richer: JustWatch links, trailer lengths, bonus-watch history, and a year hint in Guess the Still.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3514,22 +3514,15 @@ function openSecondCheckin(set, day){
    Fun 1 starting soon countdown, Fun 2 lights down mode, Fun 4
    the remote control, Fun 26 the pause button, Fun 24 reel
    change. One shared pause state, screeningPaused, freezes the
-   same three countdowns everywhere: the starting soon countdown,
-   the intermission countdown, and the New Year's Eve countdown.
-   The big pause button and the remote pause button both write
-   that one state, never their own. Every new sound goes through
-   sfx under the global mute, and sfx also stays quiet while
-   paused, so the pause silences the sounds. Every new animation
-   is instant under reduced motion: the countdown jumps straight
-   to the end, the reel change never shows, the rewind jumps
-   straight to the first watched night. Lights down dims the
-   page but never hides the check-in controls: the poster, the
-   check-in row, the pause button, the remote, and the countdown
-   card all sit above the dim overlay, and the overlay never
-   takes pointer events. The reel change is a 600ms overlay on
-   top of the new screen, so the navigation itself is instant,
-   and a tap on it skips it at once. No new storage key, no new
-   Firebase write, no film data change. */
+   starting soon, intermission, and New Year's Eve countdowns;
+   both pause buttons write that one state, never their own. sfx
+   stays quiet while paused. Under reduced motion the countdown
+   jumps to the end, the reel change never shows, the rewind
+   jumps to the first watched night. Lights down dims the page
+   but never hides the check-in controls, and the overlay never
+   takes pointer events. The reel change is a 600ms overlay, so
+   navigation stays instant, and a tap skips it. No new storage
+   key, no new Firebase write, no film data change. */
 var screeningPaused = false;
 var lightsDown = false;
 var screeningCount = 0;
@@ -3785,26 +3778,19 @@ function startCouchieCreak(){
 /* ---------- v2 phase 49: Bonus Watch ----------
    Log an off-list film for any live night, found through a
    keyless Wikidata search. A bonus watch never replaces the
-   night's film. Dec 6, Phase 51: a bonus watch whose genre
-   fits the month's theme counts as watched, toward the
-   streak, and for 10 points, the same as a check-in. An
-   off-theme bonus watch only logs. Badges, duels, and the
-   verdict wall stay check-in only. A fitting one saves to
-   the Diary as a full entry. The curated list stays the
-   product: same film, same night. A bonus watch is a shared
-   log, like a night note, in its own Firestore collection
-   "bonusWatches", doc id set__day__playerId__millis, with the
-   same offline queue and optimistic render. The search needs
-   no key: Wikidata's API answers anonymous reads with
-   Access-Control-Allow-Origin *, asked for with origin=*.
-   Title and year come from the result, never typed freehand,
-   so nothing is invented. Artwork: the film's poster comes
-   from the Wikidata P18 image where one exists, as a Commons
-   thumbnail, keyless; most films have none, and then the bonus
-   view and the Diary say so honestly instead of inventing
-   one. Mystery Night stays secret: the bonus box never names
-   the night's film, and the film page for a hidden night
-   shows no bonus button at all. */
+   night's film. Phase 51: a theme-fitting bonus watch counts
+   as watched, toward the streak, and for 10 points; off-theme
+   only logs. Badges, duels, and the verdict wall stay
+   check-in only. A bonus watch is a shared log in its own
+   Firestore collection "bonusWatches", doc id
+   set__day__playerId__millis, with the same offline queue.
+   The search needs no key: Wikidata answers anonymous reads
+   with origin=*. Title and year come from the result, never
+   typed freehand. The poster comes from the Wikidata P18
+   image where one exists, as a Commons thumbnail; most films
+   have none, and then the view says so honestly. Mystery
+   Night stays secret: the bonus box never names the night's
+   film, and a hidden night's film page shows no bonus button. */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
 var bonusCache = {};
 var bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
@@ -4647,21 +4633,20 @@ function closeBonusView(){
 }
 
 /* ---------- v2 phase 48: The after-show ----------
-   Fun 15 the after-credits scene, Fun 22 director for a night,
-   Fun 13 singalong mode, Fun 21 confetti cannon. All four read
-   state that already exists or live only in memory. No new
-   Firebase write, no film data touched, no new storage key. The
-   stinger is one gag line, stable per night, that appears after
+   Fun 15 the after-credits scene, Fun 22 director for a
+   night, Fun 13 singalong mode, Fun 21 confetti cannon. All
+   four read state that already exists or live only in memory.
+   No new Firebase write, no film data touched, no new storage
+   key. The stinger is one gag line, stable per night, after
    the end credits roll, never before. The director credit is an
    in-memory pick from the check-in sheet, never saved anywhere:
    it resets every time the sheet opens. Singalong is a 10-second
-   take through the existing capture path, offered only on
-   musical nights. The confetti cannon fires only on a 7-night
-   streak, one tap, through the existing confetti and emoji
-   storm, with its sound through sfx under the global mute.
-   Reduced motion stays quiet everywhere: the stinger appears
-   at once with no animation, and the cannon fires a quiet toast
-   instead of a mess. */
+   take through the existing capture path, offered only on musical
+   nights. The confetti cannon fires only on a 7-night streak, one tap, through the existing
+   confetti and emoji storm, with its sound through sfx under
+   the global mute. Reduced motion stays quiet: the stinger
+   appears at once with no animation, and the cannon fires a
+   quiet toast instead of a mess. */
 var STINGER_LINES = [
   "The couch has seen things. It will never tell.",
   "Somewhere, a popcorn kernel is still popping.",
@@ -4713,19 +4698,18 @@ function fireConfettiCannon(){
 /* ---------- v2 phase 47: The screening room ----------
    Fun 9 couch fort mode, Fun 11 projector flicker, Fun 12 the
    usher, Fun 19 genre glow, Fun 16 the blanket. All five read
-   state that already exists or local-only device settings. No new
-   Firebase write, no film data touched. The fort frame and fairy
-   lights are CSS and emoji only, no new assets. The flicker runs
-   only while the Tonight trailer embed is in the page, and stops
-   the moment the trailer closes: play adds the class, the facade
-   and any Tonight re-render remove it. The usher greets once per
-   night per device from the shown film's genre, then steps aside;
-   a hidden Mystery Night gets the plain greeting, which names no
-   film and no genre. The genre glow reads the shown film's genre;
-   a film with no mapped genre keeps the default blue glow, never
-   an invented color. The blanket softens the palette through CSS
-   variables and halves sfx volume, never muting check-in sounds.
-   Three new local-only keys: cd_fort, cd_blanket, cd_usher. */
+   state that already exists or local-only device settings. No
+   new Firebase write, no film data touched. The fort frame
+   and fairy lights are CSS and emoji only, no new assets. The
+   flicker runs only while the Tonight trailer embed is in the
+   page. The usher greets once per night per device from the
+   shown film's genre; a hidden Mystery Night gets the plain
+   greeting, which names no film and no genre. The genre glow
+   reads the shown film's genre; a film with no mapped genre
+   keeps the default blue glow. The blanket softens the palette
+   through CSS variables and halves sfx volume, never muting
+   check-in sounds. Three new local-only keys: cd_fort,
+   cd_blanket, cd_usher. */
 function genreGlowColor(genre){
   var g = (genre || "").toLowerCase();
   if(g.indexOf("horror") >= 0) return "#e10600";
@@ -8356,20 +8340,54 @@ function birthdayBannerHtml(d){
   if(!who) return "";
   return '<p class="birthday-banner">&#127874; Happy birthday, ' + esc(who) + '! The couch throws a party.</p>';
 }
-function petRowHtml(pid, set, day){
+/* Phase 62a, Fun 1: Couchie gets a monthly outfit. A Santa hat in December, a raincoat in January, a rose in February, read off the month, never stored. */
+var COUCHIE_OUTFITS = { 12:["\uD83C\uDF85", "a Santa hat"], 1:["\uD83E\uDDE5", "a raincoat"], 2:["\uD83C\uDF39", "a rose"] };
+function couchieOutfitHtml(d){
+  var o = COUCHIE_OUTFITS[(d || new Date()).getMonth() + 1];
+  if(!o) return "";
+  return '<span class="couchie-outfit" role="img" aria-label="Couchie wears ' + o[1] + '">' + o[0] + '</span>';
+}
+/* Phase 62a, Fun 11: Couchie's dream. After midnight a thought bubble shows a still from a watched film. The pool is check-ins only: a hidden night never counts, and a swapped night does not count either, because the player watched the alternate. */
+function couchieDreaming(d){
+  return (d || new Date()).getHours() < 6;
+}
+function watchedDreamStills(){
+  var out = [], seen = {};
+  allPlayers().forEach(function(p){
+    if(p.imported) return;
+    diaryEntriesFor(p.id).forEach(function(it){
+      var k = it.set + "-" + it.day;
+      if(seen[k] || mysteryHiddenFor(it.set, it.day)) return;
+      var f = filmsFor(it.set)[it.day-1];
+      if(!f || !f.still || it.e.swapped) return;
+      seen[k] = 1;
+      out.push(f.still);
+    });
+  });
+  return out;
+}
+function couchieDreamHtml(d){
+  if(!couchieDreaming(d)) return "";
+  var s = watchedDreamStills();
+  if(!s.length) return "";
+  var pick = s[Math.floor(Math.random() * s.length)];
+  return '<div class="couchie-dream"><img src="' + esc(pick) + '" alt="Couchie dreams of a film you watched"' + stillImgAttrs(pick) + ' loading="lazy"><p class="muted small">Couchie is dreaming of a film you watched.</p></div>';
+}
+function petRowHtml(pid, set, day, d){
+  var outfit62 = couchieOutfitHtml(d);
   var entry = diarySetFor(set, pid)[day];
   var trick = couchieTrickFor(new Date());
   var taxed = lsGet("cd_snack_tax", "") === couchieTodayKey();
   var pet = entry
     ? (taxed
-      ? '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is awake and ready for the movie. Couchie stole a snack. Who, me?</p>'
-      : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is awake and ready for the movie.</p>')
-    : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet napping ' + trick.cls + '" role="img" aria-label="Couchie, napping">\uD83E\uDDF8</span></button><p class="pet-say">Couchie is napping. No rush.</p>';
+      ? '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span>' + outfit62 + '</button><p class="pet-say">Couchie is awake and ready for the movie. Couchie stole a snack. Who, me?</p>'
+      : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet awake ' + trick.cls + '" role="img" aria-label="Couchie, awake and ready">\uD83E\uDDF8</span>' + outfit62 + '</button><p class="pet-say">Couchie is awake and ready for the movie.</p>')
+    : '<button type="button" class="couch-pet-btn" data-couch-pet aria-label="Couchie. Tap to toss a pillow."><span class="couch-pet napping ' + trick.cls + '" role="img" aria-label="Couchie, napping">\uD83E\uDDF8</span>' + outfit62 + '</button><p class="pet-say">Couchie is napping. No rush.</p>';
   var kernel = entry
     ? '<button type="button" class="kernel" data-kernel aria-label="The kernel popped into popcorn">\uD83C\uDF7F</button>'
     : '<button type="button" class="kernel" data-kernel aria-label="A popcorn kernel, waiting to pop">\uD83C\uDF3D</button>';
   var cushion = '<button type="button" class="cushion" data-cushion aria-label="A hidden cushion. Tap it." title="A cushion">\uD83D\uDDE7</button>';
-  return '<div class="pet-row">' + pet + kernel + cushion + '</div>' + couchieTrickHtml();
+  return '<div class="pet-row">' + pet + kernel + cushion + '</div>' + couchieDreamHtml(d) + couchieTrickHtml();
 }
 function petBounce(){
   try {
@@ -11324,26 +11342,21 @@ function videoSlotHtml(e, pid, set, day){
   return "";
 }
 /* ---------- v2 phase 39: The Diary, deeper ----------
-   Enh 6 edit from the diary: the Edit check-in button on your own
-   diary entry opens the same check-in sheet, and saving runs the
-   same saveCheckin as the sheet, so the stars and note land through
-   the one write path, never a second one. The button only renders
-   on your own diary, and editDiaryCheckin refuses anyone else's
-   entry, so you can never edit the other player's check-in.
-   Enh 9 diary month jump: month headings group the entries, and
-   the jump row at the top taps straight to a month's heading.
-   Enh 10 diary search finds notes: the filter haystack includes
-   the note text (see diaryFilterMatches above).
-   Enh 26 genre tags in the diary: each entry shows the shown
-   film's genre from the film data already in the file, main or
-   alternate, never invented. A hidden Mystery Night shows no
-   genre, because it shows no title either.
-   Enh 29 watch it again: the shortcut jumps to the film's page,
-   and for a swapped night that is the film actually watched, the
-   alternate, which is already the hero on that page. The film page
-   then shows the watched film's stream line as the stream line,
-   with an anchor the page scrolls to, so the where-to-watch line
-   is ready instead of buried in the alternate block. */
+   Enh 6 edit from the diary: the Edit button on your own entry
+   opens the same check-in sheet, and saving runs the same
+   saveCheckin, so the stars and note land through the one
+   write path. The button only renders on your own diary, and
+   editDiaryCheckin refuses anyone else's entry. Enh 9 diary
+   month jump: headings group the entries, and the jump row
+   taps straight to a month's heading. Enh 10 diary search
+   finds notes: the filter haystack includes the note text.
+   Enh 26 genre tags: each entry shows the shown film's genre
+   from the film data, main or alternate, never invented. A
+   hidden Mystery Night shows no genre, because it shows no
+   title either. Enh 29 watch it again: the shortcut jumps to
+   the film's page, and for a swapped night that is the film
+   actually watched, the alternate, whose stream line the page
+   shows ready with an anchor. */
 var watchAgainTarget = null;
 /* ---------- v2 phase 55: the Diary renders one month per page (Eff 16) ----------
    Long months stayed slow because every entry rendered at once. The
@@ -11508,26 +11521,20 @@ function renderDiary(){
 }
 
 /* ---------- v2 phase 35: sheet drafts, delete confirm, auto Lite, focus trap ----------
-   Eff 8 sheet drafts: an unfinished note lives in cd_checkin_draft,
-   localStorage only, one draft at a time. It is never passed to any
-   sync call, so it can never reach Firebase or the other player. It
-   restores only for the same player, set, and day, and only when no
-   saved check-in exists for that night; a saved entry wins and a
-   stale draft for that night is cleared. Saving the check-in
-   discards the draft. Closing the sheet mid-note saves it; closing
-   with nothing in it clears only a draft that matches this night.
-   Eff 7 confirm before you delete: requestDeleteCheckin only asks.
-   Nothing is deleted until confirmDeleteCheckin runs, and the ask
-   names the player, the night, and the film. Removing a player
-   already had its confirm (removePlayer); it is unchanged here.
-   Eff 9 auto Lite mode: autoLiteCheck turns Lite mode on once per
-   device, guarded by cd_lite_auto, only when the measured load is
-   over 3 seconds, and only from the window load event, when the
-   timing is real. The manual toggle still works after it fires.
-   Eff 11 focus trap: tab order is the DOM order on every screen
-   (no positive tabindex anywhere). The sheet takes focus when it
-   opens, traps Tab while it is open, and returns focus to the
-   element that opened it when it closes. */
+   Eff 8 sheet drafts: an unfinished note lives in
+   cd_checkin_draft, localStorage only, one draft at a time,
+   never passed to any sync call. It restores only for the same
+   player, set, and day, and only when no saved check-in exists;
+   a saved entry wins and a stale draft is cleared. Saving
+   discards the draft. Eff 7 confirm before you delete:
+   requestDeleteCheckin only asks; nothing is deleted until
+   confirmDeleteCheckin runs, and the ask names the player, the
+   night, and the film. Eff 9 auto Lite: autoLiteCheck turns
+   Lite on once per device, guarded by cd_lite_auto, only when
+   the measured load is over 3 seconds, and only from the
+   window load event. Eff 11 focus trap: tab order is the DOM
+   order, the sheet takes focus when it opens, traps Tab while
+   open, and returns focus to the opener when it closes. */
 var SHEET_DRAFT_KEY = "cd_checkin_draft";
 function loadSheetDraft(set, day, pid){
   var d = lsGet(SHEET_DRAFT_KEY, null);
