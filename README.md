@@ -1385,5 +1385,14 @@ Fun 1: Couchie gets a monthly outfit, drawn from the month theme: a Santa hat in
 Trims: 2125 bytes in all, six over-long comments shortened to their load-bearing rules (Phases 44, 49, 35, 39, 47, 48), three dead .poster-wrap CSS rules removed (no element uses the class), and the whatsNew list shortened.
 
 Size by section: head 126,947 (16.9%), data 99,899 (13.3%), middle 1 byte, app 522,217 (69.7%), tail 17 bytes, script tags 34 bytes. Total 749,115 bytes, under the 800KB warning line by 70,085 bytes. Phase 62a removes 40 bytes from the previous live file (749,155 bytes).
+## Phase 62b: Couchie, dressed and dreaming, part 2
+
+Fun 27: Couchie's nap timer. Tonight shows how long Couchie has napped today, counting from local midnight, and the timer resets with a stretch when you check in. The stretch is local only, in cd_nap; nothing about the nap syncs. Fun 30: Couchie's fan mail. Once a month a tiny letter appears in the drawer from a fictional fan of the couch, with a one-line joke tied to the month theme only, never to a specific film, plainly labeled made up. Fun 14: Couchie versus the vacuum. Once a week, when the site sits idle on Tonight, a little robot vacuum chases Couchie across the screen and he hides behind the poster. The week key is the Monday of the week, local only in cd_vacuum, so the chase fires at most once a week. Reduced motion means no chase at all. The vacuum shows no film info, the nap timer never names a film, and the fan mail joke is month theme only, so none of the three can leak the hidden 13th. No new Firebase write, no film data changes. Verified by validate-v2.js section 77. The assembled file is 747391 bytes against the 800KB warning line. Eff 2 first-load budget: transfer 1993ms at 3 Mbps, render 1ms, total 1994ms of 2000ms.
+
+The Dec 8 Now Playing refresh is carried in: checkedAt 2026-12-08T08:45:52-06:00, checkedDate Dec 8, 9 matches (Romeo + Juliet dropped), NOW_PLAYING_CHECKED "Dec 8", +693 bytes, paid for by the trims below.
+
+Trims: 6379 bytes in all, twenty-nine over-long comments shortened to their load-bearing rules (Phases 38, 23, 46, 24, 9, 33 offline, 43, 51, 59 Enh 14, 10, 31, 58, 6, 57, 11, media upload, 33 blur-up, live sync, 49, 39, 48, 35, 47, 44, 45, 56, 36, 22, 40), plus the whatsNew list shortened.
+
+Size by section: head 127,449 (17.1%), data 100,592 (13.5%), middle 1 byte, app 519,298 (69.5%), tail 17 bytes, script tags 34 bytes. Total 747,391 bytes, under the 800KB warning line by 71,809 bytes. Phase 62b removes 1,724 bytes from the previous live file (749,115 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

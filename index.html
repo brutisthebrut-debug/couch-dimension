@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Couch Dimension build: Phase 62b, built Dec 8, 2026 -->
 <!-- Couch Dimension build: Phase 62a, built Dec 7, 2026 -->
 <html lang="en">
 <head>
@@ -248,6 +249,11 @@ footer li{margin:4px 0}
 .couch-pet.trick-roll{animation:trick-roll 1.2s ease}
 .couch-pet.trick-dead{animation:trick-dead 1.2s ease}
 .couch-pet.trick-shake{animation:trick-shake .8s ease}
+.vacuum{display:none}
+body.vacuum-chase .vacuum{display:inline-block;animation:vacuum-run 8s linear}
+body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
+@keyframes vacuum-run{from{transform:translateX(-40px)}to{transform:translateX(120px)}}
+.fan-mail{margin:12px 0;padding:10px;border:2px solid var(--line);border-radius:12px}
 .couchie-outfit{position:absolute;top:-.55rem;left:50%;transform:translateX(-50%);font-size:1.25rem;line-height:1}
 .couchie-dream{margin:8px auto 0;max-width:240px;text-align:center}
 .couchie-dream img{width:100%;border:3px solid var(--line);border-radius:12px;display:block}
@@ -348,6 +354,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
   .bulb-strip{animation:none}
   .media-section.flash{animation:none}
   .hint-pulse{animation:none}
+  .vacuum{animation:none}
   .fx-bit{animation:none}
   .presence-dot{animation:none}
   .couch-pet.awake{animation:none}
@@ -868,6 +875,7 @@ body.film-grain #filmGrain{display:block}
   </div>
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
+  <div id="fanMailBox"></div>
   <p class="muted small" id="pendingSyncLine" hidden></p>
   <p class="muted small" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
   <p class="muted small" id="lastSyncLine" hidden></p>
@@ -1197,18 +1205,18 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Couchie, dressed and dreaming, part 2: the vacuum chases Couchie when the site sits idle, a nap timer, and a monthly fan letter in the drawer.</li>
     <li>Couchie, dressed and dreaming, part 1: a monthly outfit, Santa hat in December, raincoat in January, rose in February, and a dream bubble after midnight.</li>
     <li>Finding bonus watches, and the race: bonus watches in search, a bonus spin, sheet calibration and average, and race and first-check-in lines.</li>
-    <li>Film pages, richer: JustWatch links, trailer lengths, bonus-watch history, and a year hint in Guess the Still.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 7, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 8, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%207%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%208%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </section>
 </div>
@@ -2650,8 +2658,8 @@ var CONFLICT_NOTES = {
   "jan-3": "JustWatch US listed rent only on Dec 2, while earlier checks list HBO Max and AMC+, and one aggregator lists Philo only. Verify on the night.",
   "jan-1-alt": "JustWatch US says rent only. Other listings claim HBO Max and AMC+."
 };
-var NOW_PLAYING = {"checkedAt": "2026-12-07T01:29:26-06:00", "checkedDate": "2026-12-07", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 7, 7:00 PM", "Dec 9, 3:30 PM", "Dec 9, 7:00 PM", "Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 8, 4:10 PM", "Dec 9, 1:20 PM", "Dec 9, 7:00 PM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 8, 3:30 PM", "Dec 12, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 7, 7:00 PM", "Dec 8, 7:15 PM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 9, 12:40 PM", "Dec 9, 7:00 PM", "Dec 13, 12:00 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 8, 7:00 PM", "Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 9, 7:30 PM", "Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 7, 7:00 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "The Holiday", "month": "dec", "day": 20, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 11, 1:00 PM", "Dec 12, 12:20 PM", "Dec 13, 12:20 PM", "Dec 14, 3:30 PM", "Dec 15, 2:40 PM", "Dec 16, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 11, 12:30 PM", "Dec 12, 1:00 PM", "Dec 13, 12:30 PM", "Dec 14, 12:00 PM", "Dec 15, 12:00 PM", "Dec 16, 3:00 PM"], "note": null}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 12:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 12, 10:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "Romeo + Juliet", "month": "feb", "day": 14, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 7, 12:15 PM", "Dec 7, 3:40 PM", "Dec 7, 10:40 PM"], "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 10};
-var NOW_PLAYING_CHECKED = "Dec 7";
+var NOW_PLAYING = {"checkedAt": "2026-12-08T08:45:52-06:00", "checkedDate": "2026-12-08", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-07"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 9, 3:30 PM", "Dec 9, 7:00 PM", "Dec 10, 5:40 PM", "Dec 11, 5:15 PM", "Dec 12, 11:45 AM", "Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 15, 10:30 PM", "Dec 16, 10:30 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 8, 4:10 PM", "Dec 9, 1:20 PM", "Dec 9, 7:00 PM", "Dec 10, 4:10 PM", "Dec 11, 11:00 AM", "Dec 13, 11:15 AM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 8, 3:30 PM", "Dec 11, 3:30 PM", "Dec 12, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 8, 7:15 PM", "Dec 14, 11:45 AM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 9, 12:40 PM", "Dec 9, 7:00 PM", "Dec 10, 10:10 PM", "Dec 13, 12:00 PM", "Dec 14, 4:00 PM", "Dec 15, 4:15 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 10, 8:45 PM", "Dec 12, 11:00 PM", "Dec 13, 10:45 PM", "Dec 14, 10:15 PM", "Dec 15, 10:45 PM", "Dec 16, 11:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 8, 7:00 PM", "Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 9, 7:30 PM", "Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 10, 4:10 PM", "Dec 13, 2:50 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "The Holiday", "month": "dec", "day": 20, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 11, 1:00 PM", "Dec 11, 4:20 PM", "Dec 12, 12:20 PM", "Dec 12, 1:30 PM", "Dec 13, 12:20 PM", "Dec 13, 1:15 PM", "Dec 14, 3:30 PM", "Dec 14, 7:40 PM", "Dec 15, 1:30 PM", "Dec 15, 2:45 PM", "Dec 16, 12:00 PM", "Dec 16, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 11, 12:30 PM", "Dec 12, 1:00 PM", "Dec 12, 5:00 PM", "Dec 13, 12:30 PM", "Dec 14, 12:00 PM", "Dec 15, 12:00 PM", "Dec 16, 3:00 PM"], "note": null}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 12:00 PM", "Dec 13, 7:15 PM", "Dec 15, 2:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 12, 5:15 PM", "Dec 12, 10:00 PM", "Dec 13, 10:10 PM", "Dec 15, 9:40 PM", "Dec 16, 12:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 12, 8:30 PM", "Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 11, 3:25 PM", "Dec 14, 9:25 PM", "Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 9};
+var NOW_PLAYING_CHECKED = "Dec 8";
 
 /* Phase 60, Enh 26: verified JustWatch links for the main films, baked Dec 7, 2026. Every URL was fetched and its page title and year checked against the film; a film whose page could not be verified gets no entry and no link. The four hand-verified alt links stay in the film entries. */
 var JW_LINKS = {"dec-1": "https://www.justwatch.com/us/movie/frank-capras-its-a-wonderful-life", "dec-10": "https://www.justwatch.com/us/movie/the-nightmare-before-christmas", "dec-11": "https://www.justwatch.com/us/movie/national-lampoons-christmas-vacation", "dec-12": "https://www.justwatch.com/us/movie/carol", "dec-13": "https://www.justwatch.com/us/movie/home-alone", "dec-14": "https://www.justwatch.com/us/movie/krampus", "dec-15": "https://www.justwatch.com/us/movie/edward-scissorhands", "dec-16": "https://www.justwatch.com/us/movie/scrooged", "dec-17": "https://www.justwatch.com/us/movie/the-shop-around-the-corner", "dec-18": "https://www.justwatch.com/us/movie/batman-returns", "dec-19": "https://www.justwatch.com/us/movie/happiest-season", "dec-2": "https://www.justwatch.com/us/movie/die-hard-1988", "dec-20": "https://www.justwatch.com/us/movie/the-holiday", "dec-21": "https://www.justwatch.com/us/movie/tokyo-godfathers", "dec-22": "https://www.justwatch.com/us/movie/white-christmas", "dec-23": "https://www.justwatch.com/us/movie/miracle-on-34th-street", "dec-24": "https://www.justwatch.com/us/movie/scrooge", "dec-25": "https://www.justwatch.com/us/movie/the-santa-clause", "dec-26": "https://www.justwatch.com/us/movie/tangerine", "dec-27": "https://www.justwatch.com/us/movie/violent-night", "dec-28": "https://www.justwatch.com/us/movie/trading-places", "dec-29": "https://www.justwatch.com/us/movie/single-all-the-way-2021", "dec-3": "https://www.justwatch.com/us/movie/the-muppet-christmas-carol", "dec-30": "https://www.justwatch.com/us/movie/eyes-wide-shut", "dec-31": "https://www.justwatch.com/us/movie/when-harry-met-sally", "dec-4": "https://www.justwatch.com/us/movie/gremlins-1", "dec-5": "https://www.justwatch.com/us/movie/elf", "dec-6": "https://www.justwatch.com/us/movie/klaus", "dec-7": "https://www.justwatch.com/us/movie/a-christmas-story-1983", "dec-8": "https://www.justwatch.com/us/movie/black-christmas-1974", "dec-9": "https://www.justwatch.com/us/movie/love-actually", "feb-1": "https://www.justwatch.com/us/movie/moonstruck", "feb-10": "https://www.justwatch.com/us/movie/bbm", "feb-11": "https://www.justwatch.com/us/movie/call-me-by-your-name", "feb-12": "https://www.justwatch.com/us/movie/the-notebook-2004", "feb-13": "https://www.justwatch.com/us/movie/eternal-sunshine-of-the-spotless-mind", "feb-14": "https://www.justwatch.com/us/movie/titanic-1997", "feb-15": "https://www.justwatch.com/us/movie/groundhog-day", "feb-16": "https://www.justwatch.com/us/movie/la-la-land", "feb-17": "https://www.justwatch.com/us/movie/amelie", "feb-18": "https://www.justwatch.com/us/movie/her", "feb-19": "https://www.justwatch.com/us/movie/moonrise-kingdom", "feb-2": "https://www.justwatch.com/us/movie/pride-and-prejudice-2005", "feb-20": "https://www.justwatch.com/us/movie/crazy-rich-asians", "feb-21": "https://www.justwatch.com/us/movie/portrait-of-a-lady-on-fire", "feb-22": "https://www.justwatch.com/us/movie/gods-own-country-2017", "feb-23": "https://www.justwatch.com/us/movie/the-way-we-were", "feb-24": "https://www.justwatch.com/us/movie/roman-holiday", "feb-25": "https://www.justwatch.com/us/movie/harold-and-maude", "feb-26": "https://www.justwatch.com/us/movie/the-apartment", "feb-27": "https://www.justwatch.com/us/movie/moulin-rouge-2001", "feb-28": "https://www.justwatch.com/us/movie/before-sunset", "feb-3": "https://www.justwatch.com/us/movie/the-princess-bride", "feb-4": "https://www.justwatch.com/us/movie/danse-lascive", "feb-5": "https://www.justwatch.com/us/movie/before-sunrise", "feb-6": "https://www.justwatch.com/us/movie/pretty-woman", "feb-7": "https://www.justwatch.com/us/movie/casablanca", "feb-8": "https://www.justwatch.com/us/movie/say-anything", "feb-9": "https://www.justwatch.com/us/movie/notting-hill", "jan-1": "https://www.justwatch.com/us/movie/thing-the", "jan-10": "https://www.justwatch.com/us/movie/persona", "jan-11": "https://www.justwatch.com/us/movie/stalker-1979", "jan-12": "https://www.justwatch.com/us/movie/under-the-skin", "jan-13": "https://www.justwatch.com/us/movie/enemy-2013", "jan-14": "https://www.justwatch.com/us/movie/coherence", "jan-15": "https://www.justwatch.com/us/movie/the-killing-of-a-sacred-deer", "jan-16": "https://www.justwatch.com/us/movie/the-lobster", "jan-17": "https://www.justwatch.com/us/movie/mother-2017", "jan-18": "https://www.justwatch.com/us/movie/it-comes-at-night", "jan-19": "https://www.justwatch.com/us/movie/annihilation", "jan-2": "https://www.justwatch.com/us/movie/fargo", "jan-20": "https://www.justwatch.com/us/movie/synecdoche-new-york", "jan-21": "https://www.justwatch.com/us/movie/im-thinking-of-ending-things", "jan-22": "https://www.justwatch.com/us/movie/the-banshees-of-inisherin", "jan-23": "https://www.justwatch.com/us/movie/ravenous", "jan-24": "https://www.justwatch.com/us/movie/border", "jan-25": "https://www.justwatch.com/us/movie/wind-river-2017", "jan-26": "https://www.justwatch.com/us/movie/prisoners", "jan-27": "https://www.justwatch.com/us/movie/the-revenant", "jan-28": "https://www.justwatch.com/us/movie/the-lighthouse-2019", "jan-29": "https://www.justwatch.com/us/movie/titane", "jan-3": "https://www.justwatch.com/us/movie/the-shining", "jan-30": "https://www.justwatch.com/us/movie/melancholia", "jan-31": "https://www.justwatch.com/us/movie/a-ghost-story-2017", "jan-4": "https://www.justwatch.com/us/movie/winters-bone", "jan-5": "https://www.justwatch.com/us/movie/let-the-right-one-in", "jan-6": "https://www.justwatch.com/us/movie/the-witch-2016", "jan-7": "https://www.justwatch.com/us/movie/the-ice-storm", "jan-8": "https://www.justwatch.com/us/movie/possession-1981", "jan-9": "https://www.justwatch.com/us/movie/eraserhead"};
@@ -2672,15 +2680,14 @@ function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {mon
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
 /* ---------- v2 phase 33: blur-up posters (Eff 3) ----------
-   The placeholder is the same poster at 20 pixels wide from the
-   same Wikimedia host, set as the img's inline background and
-   stretched to fill, which reads as a soft blur while the full
-   poster loads. The box is already reserved by the width and height
-   attributes plus aspect-ratio, so nothing moves. Only Tonight's
-   front poster and the film page hero ask for one (blurUp true):
-   every other poster stays a single request. A poster with no
-   derivable thumb, or no poster at all, renders exactly as before.
-   No new host: the thumb lives on upload.wikimedia.org or
+   The placeholder is the same poster at 20 pixels wide, set as
+   the img's inline background, which reads as a soft blur while
+   the full poster loads. The box is already reserved by width
+   and height plus aspect-ratio, so nothing moves. Only Tonight's
+   front poster and the film page hero ask for one: every other
+   poster stays a single request. A poster with no derivable
+   thumb, or no poster at all, renders exactly as before. No new
+   host: the thumb lives on upload.wikimedia.org or
    thumb.wikimedia.org, both already allowlisted. */
 function thumbUrlFor(url){
   if(!url) return null;
@@ -3117,16 +3124,14 @@ function revealMystery(set, day){
   renderTonight(); renderCalendar(); renderJanuary(); renderFebruary();
 }
 /* ---------- Phase 31: flip overflow fix ----------
-   The flip-back face used to carry the alternate's stream line and
-   Check JustWatch link as well as the poster and title cap. The back
-   face is absolutely positioned inside the flip box, so its box is
-   exactly the front face's height (poster plus one caption line),
-   and the two extra lines overflowed visibly below the flip: the
-   stream line landed on the flip hint and the JustWatch link landed
-   on the hero title. The back face now holds only poster plus title
-   cap, the same shape as the front, and the stream and JustWatch
-   link render in a normal-flow line below the flip, only while
-   swapped, so nothing can overlap at any width. */
+   The flip-back face used to carry the alternate's stream line
+   and Check JustWatch link as well as the poster and title cap.
+   The back face is absolutely positioned, so its box is exactly
+   the front face's height, and the two extra lines overflowed
+   below the flip. The back face now holds only poster plus
+   title cap, the same shape as the front, and the stream and
+   JustWatch link render in a normal-flow line below the flip,
+   only while swapped, so nothing can overlap at any width. */
 function mysteryPosterHtml(set, day, f, swapped){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
     return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
@@ -3468,13 +3473,11 @@ function duelHtml(set, day){
    On Saturdays, Tonight offers the alternate as a second showing
    with its own check-in card. The second check-in is a record on
    the same diary entry (entry.second), saved through the same
-   saveCheckin and syncPush path as the main check-in, on the same
-   Firestore doc, never a second write shape. playerStats counts
-   diary entries, so the night still counts once for points and
-   streaks: the points and the streak come from the main check-in.
+   saveCheckin and syncPush path, same doc, never a second write
+   shape. The night still counts once for points and streaks.
    The second showing is the film not being watched as the main
-   one: the alternate on a normal night, the main film on a swapped
-   night. A hidden Mystery Night never gets a second showing card,
+   one.
+   A hidden Mystery Night never gets a second showing card,
    because the card would name the other film. */
 function secondFilmFor(set, day, pid){
   var f = filmsFor(set)[day-1];
@@ -3511,18 +3514,7 @@ function openSecondCheckin(set, day){
 }
 
 /* ---------- v2 phase 44: Tonight comes alive ----------
-   Fun 1 starting soon countdown, Fun 2 lights down mode, Fun 4
-   the remote control, Fun 26 the pause button, Fun 24 reel
-   change. One shared pause state, screeningPaused, freezes the
-   starting soon, intermission, and New Year's Eve countdowns;
-   both pause buttons write that one state, never their own. sfx
-   stays quiet while paused. Under reduced motion the countdown
-   jumps to the end, the reel change never shows, the rewind
-   jumps to the first watched night. Lights down dims the page
-   but never hides the check-in controls, and the overlay never
-   takes pointer events. The reel change is a 600ms overlay, so
-   navigation stays instant, and a tap skips it. No new storage
-   key, no new Firebase write, no film data change. */
+   Fun 1 countdown, Fun 2 lights down, Fun 4 remote, Fun 26 pause, Fun 24 reel change. One shared pause state, screeningPaused, freezes the countdowns; both pause buttons write that one state. Under reduced motion the countdown jumps to the end and the reel change never shows. Lights down dims the page but never hides the check-in controls, and the overlay never takes pointer events. No new key, no new write, no film data change. */
 var screeningPaused = false;
 var lightsDown = false;
 var screeningCount = 0;
@@ -3676,16 +3668,7 @@ function hideReelChange(){
 }
 
 /* ---------- v2 phase 45: Couchie plays ----------
-   Fun 5 pillow fight, Fun 20 snack tax, Fun 25 Couchie learns a
-   trick, Fun 30 goodbye wave, Fun 18 the couch creak. Couchie
-   stays local and read-only, same as Phase 21: no new Firebase
-   write, no Snackdex count ever changes for the snack tax, no
-   score anywhere. One new local-only key, cd_snack_tax, the date
-   of the last stolen snack. Every new animation is still under
-   reduced motion, every new sound goes through sfx under the
-   global mute, and the creak never fires while a countdown is
-   running, while a trailer is playing, or while the site has been
-   used in the last minute. */
+   Fun 5 pillow fight, Fun 20 snack tax, Fun 25 Couchie learns a trick, Fun 30 goodbye wave, Fun 18 the couch creak. Couchie stays local, read-only: no new Firebase write, no Snackdex count changes, no score. One new local-only key, cd_snack_tax. New animation is under reduced motion, new sound goes through sfx, and the creak never fires while a countdown runs, a trailer plays, or the site was used in the last minute. */
 var COUCHIE_TRICKS = [
   { id:"roll", label:"roll over", cls:"trick-roll" },
   { id:"dead", label:"play dead", cls:"trick-dead" },
@@ -3778,19 +3761,18 @@ function startCouchieCreak(){
 /* ---------- v2 phase 49: Bonus Watch ----------
    Log an off-list film for any live night, found through a
    keyless Wikidata search. A bonus watch never replaces the
-   night's film. Phase 51: a theme-fitting bonus watch counts
-   as watched, toward the streak, and for 10 points; off-theme
-   only logs. Badges, duels, and the verdict wall stay
-   check-in only. A bonus watch is a shared log in its own
-   Firestore collection "bonusWatches", doc id
-   set__day__playerId__millis, with the same offline queue.
-   The search needs no key: Wikidata answers anonymous reads
-   with origin=*. Title and year come from the result, never
-   typed freehand. The poster comes from the Wikidata P18
-   image where one exists, as a Commons thumbnail; most films
-   have none, and then the view says so honestly. Mystery
-   Night stays secret: the bonus box never names the night's
-   film, and a hidden night's film page shows no bonus button. */
+   night's film.
+   Phase 51: a theme-fitting bonus watch counts as watched,
+   toward the streak, and for 10 points; off-theme only logs.
+   Badges, duels, and the verdict wall stay check-in only. A
+   bonus watch is a shared log in "bonusWatches", doc id
+   set__day__playerId__millis, same offline queue. The search
+   needs no key, and title and year come from the result, never
+   typed freehand. The poster comes from the P18 image where one
+   exists; most films have none, and then the view says so
+   honestly. Mystery Night stays secret: the bonus box never
+   names the night's film, and a hidden night's film page shows
+   no bonus button. */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
 var bonusCache = {};
 var bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
@@ -3862,16 +3844,12 @@ function bonusParseGenreLabels(json){
   return out;
 }
 /* ---------- v2 phase 51: Bonus Watch counts, posters ----------
-   A theme-fitting bonus watch counts as watched, toward the
-   streak, and for exactly 10 points, the same as a check-in.
-   The poster comes from the Wikidata P18 image where one
-   exists, as a Commons thumbnail built from the file's MD5
-   (first hex digit, first two hex digits), keyless, on
-   upload.wikimedia.org, already allowlisted. Most films have
-   no P18, and then the bonus view and the Diary say so
-   honestly. The MD5 here is the standard RFC 1321 digest
-   over the UTF-8 bytes of the Commons filename with spaces
-   as underscores. */
+   A theme-fitting bonus watch
+   counts as watched, toward the streak, and for exactly 10 points,
+   the same as a check-in. The poster comes from the Wikidata P18
+   image where one exists, as a Commons thumbnail from the file's
+   MD5, keyless, on upload.wikimedia.org, already allowlisted.
+   Most films have no P18, and then the view says so honestly. */
 function commonsMd5(str){
   var utf8 = unescape(encodeURIComponent(str || ""));
   var msg = [];
@@ -4089,16 +4067,14 @@ function bonusThumbHtml(b){
   return "";
 }
 /* ---------- v2 phase 58: bonus shelves everywhere (Enh 1/3/7/11/12/13) ----------
-   Bonus watches get their own shelves across the site: their
-   photos join the Diary photo wall, the Scoreboard carries a
-   separate tally that never touches points, Tonight counts them
-   for the night, the month landing and the yearbook each carry a
-   shelf, and the Verdict Wall names the month's top bonus watch.
-   All six read bonusCache only; nothing here writes. A hidden
-   13th never appears on any shelf: a bonus watch is an off-list
-   film the player chose, and its night is named through
-   bonusNightLabel, which says Mystery Movie Night while the 13th
-   stays hidden. */
+   Bonus watches get their own shelves across the site: photos on
+   the Diary wall, a Scoreboard tally that never touches points,
+   a count on Tonight, shelves on the month landing and the
+   yearbook, and the top bonus watch on the Verdict Wall. All six
+   read bonusCache only; nothing here writes. A hidden 13th never
+   appears on any shelf: a bonus watch is an off-list film the
+   player chose, and its night is named through bonusNightLabel,
+   which says Mystery Movie Night while the 13th stays hidden. */
 function bonusCountFor(pid){
   var n = 0;
   Object.keys(bonusCache).forEach(function(k){ if(bonusCache[k].playerId === pid) n++; });
@@ -4633,20 +4609,16 @@ function closeBonusView(){
 }
 
 /* ---------- v2 phase 48: The after-show ----------
-   Fun 15 the after-credits scene, Fun 22 director for a
-   night, Fun 13 singalong mode, Fun 21 confetti cannon. All
-   four read state that already exists or live only in memory.
-   No new Firebase write, no film data touched, no new storage
-   key. The stinger is one gag line, stable per night, after
-   the end credits roll, never before. The director credit is an
-   in-memory pick from the check-in sheet, never saved anywhere:
-   it resets every time the sheet opens. Singalong is a 10-second
-   take through the existing capture path, offered only on musical
-   nights. The confetti cannon fires only on a 7-night streak, one tap, through the existing
-   confetti and emoji storm, with its sound through sfx under
-   the global mute. Reduced motion stays quiet: the stinger
-   appears at once with no animation, and the cannon fires a
-   quiet toast instead of a mess. */
+   Fun 15 the after-credits scene, Fun 22 director for a night,
+   Fun 13 singalong mode, Fun 21 confetti cannon. All four read
+   state that already exists or live only in memory. No new
+   Firebase write, no film data touched, no new storage key.
+   The stinger is one gag line, stable per night, after the
+   credits roll, never before. The director credit is an
+   in-memory pick from the check-in sheet, never saved anywhere.
+   Singalong is a 10-second take, musical nights only. The
+   confetti cannon fires only on a 7-night streak, one tap.
+   Reduced motion stays quiet. */
 var STINGER_LINES = [
   "The couch has seen things. It will never tell.",
   "Somewhere, a popcorn kernel is still popping.",
@@ -4696,20 +4668,7 @@ function fireConfettiCannon(){
 }
 
 /* ---------- v2 phase 47: The screening room ----------
-   Fun 9 couch fort mode, Fun 11 projector flicker, Fun 12 the
-   usher, Fun 19 genre glow, Fun 16 the blanket. All five read
-   state that already exists or local-only device settings. No
-   new Firebase write, no film data touched. The fort frame
-   and fairy lights are CSS and emoji only, no new assets. The
-   flicker runs only while the Tonight trailer embed is in the
-   page. The usher greets once per night per device from the
-   shown film's genre; a hidden Mystery Night gets the plain
-   greeting, which names no film and no genre. The genre glow
-   reads the shown film's genre; a film with no mapped genre
-   keeps the default blue glow. The blanket softens the palette
-   through CSS variables and halves sfx volume, never muting
-   check-in sounds. Three new local-only keys: cd_fort,
-   cd_blanket, cd_usher. */
+   Fun 9 fort, Fun 11 flicker, Fun 12 usher, Fun 19 genre glow, Fun 16 blanket, all from existing state. No new write, no film data touched. The flicker runs only while the Tonight trailer embed is in the page. The usher greets once per night per device; a hidden Mystery Night gets the plain greeting, which names no film and no genre. The blanket halves sfx volume, never muting check-in sounds. Local-only keys: cd_fort, cd_blanket, cd_usher. */
 function genreGlowColor(genre){
   var g = (genre || "").toLowerCase();
   if(g.indexOf("horror") >= 0) return "#e10600";
@@ -4772,19 +4731,17 @@ function stopProjectorFlicker(){
 }
 
 /* ---------- v2 phase 46: Snacks and tickets ----------
-   Fun 3 popcorn refill, Fun 14 popcorn bucket meter, Fun 6 movie
-   night ticket, Fun 7 the candy jar, Fun 29 popcorn string
-   garland. All five read state that already exists: the snack
-   counter (cd_snack_rain), the diaries, the shown film. No new
-   storage key, no new Firebase write, no film data touched. The
-   bucket counts every snack rained on this device, overflows with
-   a party at 100, then starts again from the remainder. The
-   ticket names the film actually watched, the real date, and both
-   players' real names, and saves through the existing canvas
-   share-card path. The jar and the garland count checked-in
-   nights from the diaries, never invented. Every new sound goes
-   through sfx under the global mute, and the overflow party stays
-   quiet under reduced motion, the same as the snack tax. */
+   Fun 3 refill, Fun 14 bucket meter, Fun 6 movie night ticket,
+   Fun 7 candy jar, Fun 29 popcorn string garland. All five read
+   state that already exists: cd_snack_rain, the diaries, the
+   shown film. No new key, no new Firebase write, no film data
+   touched. The bucket counts snacks rained on this device,
+   overflows with a party at 100, then starts from the remainder.
+   The ticket names the film actually watched, the real date, and
+   both players' real names, through the canvas share-card path.
+   The jar and garland count checked-in nights, never invented.
+   Sounds go through sfx under the global mute; the overflow
+   party stays quiet under reduced motion. */
 var BUCKET_SIZE = 100;
 function bucketFill(){
   return (snackRainCount().total % BUCKET_SIZE);
@@ -5277,15 +5234,14 @@ function diaryFilterMatches(it, pid){
 }
 
 /* ---------- v2 phase 6: push notifications, renamed phase 16 ----------
-   Check-in alerts, local only for now: a notification when the other
-   player's check-in arrives while this site is open, plus the opt-in
-   toggle. The VAPID key is a Firebase console step Daniel does once;
-   until it is set, nothing here registers and the toggle says so
-   honestly. Phase 16 adds token registration (pushTokens collection,
-   additive, one document per device token) and the sender code lives
-   in functions/ in the build folder, not deployed yet, so a
-   notification while the site is fully closed cannot arrive until
-   the VAPID key is set and the sender is deployed. */
+   Check-in alerts, local only for now: a notification when the
+   other player's check-in arrives while this site is open, plus
+   the opt-in toggle. The VAPID key is a Firebase console step
+   Daniel does once; until it is set, nothing registers and the
+   toggle says so honestly. Phase 16 adds token registration
+   (pushTokens); the sender lives in functions/, not deployed
+   yet, so a notification while the site is fully closed cannot
+   arrive until both are done. */
 var pushRegistration = null;
 var pushMessaging = null;
 function pushSupported(){
@@ -5331,17 +5287,16 @@ function pushInit(){
   } catch(e){}
 }
 /* ---------- v2 phase 33: tonight works offline (Eff 4) ----------
-   The push worker is registered only after the VAPID key is set, so
-   offline caching gets its own registration of the same file here,
-   which is idempotent: a second register call returns the same
-   registration. At boot the page posts tonight's poster and still
-   to the worker, which caches them offline-first under a cache
-   named for tonight's date. A hidden Mystery Night is never posted:
-   its poster URL would name the film. renderTonight re-posts if the
-   date rolled over while the page was open. The worker itself
-   refuses to serve the cache after midnight, so a stale film can
-   never show. No Firebase is touched: this is the page talking to
-   its own service worker, and no new storage key is added. */
+   The push worker registers only after the VAPID key is set, so
+   offline caching registers the same file itself, idempotent: a
+   second register returns the same registration. At boot the
+   page posts tonight's poster and still to the worker, cached
+   offline-first under tonight's date. A hidden Mystery Night is
+   never posted:
+   its poster URL would name the film. renderTonight re-posts if
+   the date rolled over while the page was open. The worker
+   refuses the cache after midnight, so a stale film can never
+   show. No Firebase is touched, no new storage key. */
 var offlineCacheReg = null;
 var lastTonightCachePost = "";
 function tonightCacheDate(d){
@@ -6249,17 +6204,15 @@ function rewindGo(suffix){
 }
 
 /* ---------- v2 phase 9: hero stills and official trailers ----------
-   Stills live in the film data (still:), HEAD-checked at build time.
-   Four films keep Wikimedia Commons public domain frames; the other
-   58 carry TMDB backdrops (w1280), pulled Dec 2 with Daniel's free
-   TMDB key and HEAD-checked 200 before they were baked in, so every
-   film on the list now has a still. Trailers live
-   in the film data too (trailer, trailerChannel, trailerName), official
-   studio or distributor channel only, re-verified through YouTube
-   oEmbed at build time. The facade reuses the film poster as its art
-   so no new image host is needed; the embed is youtube-nocookie.com.
-   Films with no official trailer get an honest note, never a fan
-   upload. Alternates carry no trailer in this phase. */
+   Stills live in the film data (still:), HEAD-checked at build
+   time: four Wikimedia Commons public domain frames, the other
+   58 TMDB backdrops (w1280), HEAD-checked 200 before baking, so
+   every film has a still. Trailers live in the film data too
+   (trailer, trailerChannel, trailerName), official studio or
+   distributor channel only, re-verified through YouTube oEmbed.
+   The facade reuses the poster as its art; the embed is
+   youtube-nocookie.com. No official trailer means an honest
+   note, never a fan upload. Alternates carry no trailer. */
 function filmStillHtml(f){
   if(!f || !f.still) return "";
   return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
@@ -6531,14 +6484,14 @@ function catchUpHtml(){
 }
 
 /* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
-   One square per night, colored by its month theme, on the Months screen
-   under a "See the whole year" switch. Watched means any non-imported
-   player checked in, the shared couch reading, the same as couchNights.
-   Tonight's night is ringed. Nights still ahead are dim. Future months
-   show dim squares in their theme color with a plain lands-in note, no
-   films invented. Tap a live night to jump to its film page; tap a future
-   night and it says when that month lands, the same message showMonth
-   gives. Cells are day numbers only, never posters, so 365 stay fast. */
+   One square per night, colored by its month theme, on the Months
+   screen under a "See the whole year" switch. Watched means any
+   non-imported player checked in, the same as couchNights.
+   Tonight's night is ringed. Nights still ahead are dim. Future
+   months show dim squares with a plain lands-in note, no films
+   invented. Tap a live night to jump to its film page; tap a
+   future night and it says when that month lands. Cells are day
+   numbers only, never posters, so 365 stay fast. */
 function yearWatched(set, day){
   var hit = false;
   allPlayers().forEach(function(p){
@@ -6670,15 +6623,14 @@ function toggleYearView(){
 }
 
 /* ---------- v2 phase 10: coming attractions reel, guess the still ----------
-   The reel plays the week's trailers back to back, tap to start, tap to
-   skip, and ends by landing on Tonight. The week is tonight plus the
-   next six nights, across the Dec to Jan boundary; nights with no
-   official trailer are skipped, never faked. reelNights takes the
-   start night as arguments so the harness can pin the week; reelStart
-   calls it from tonight. Guess the still uses the Phase 9 stills: one
-   frame, four film titles, wrong guesses just show the answer. No
-   score anywhere, because a score would punish. Every December and
-   January film now has a verified still, so rounds draw from all 62 frames. */
+   The reel plays the week's trailers back to back, tap to start,
+   tap to skip, and ends by landing on Tonight. The week is
+   tonight plus the next six nights, across the Dec to Jan
+   boundary; nights with no official trailer are skipped, never
+   faked. reelNights takes the start night as arguments. Guess
+   the still uses the Phase 9 stills: one frame, four film
+   titles, wrong guesses just show the answer. No score anywhere,
+   because a score would punish. */
 var reelList = [], reelIdx = 0;
 function reelNights(fromSet, fromDay){
   var list = [];
@@ -6889,6 +6841,7 @@ function updateDrawerDots(){
     badge.textContent = m > 0 ? ("+" + m) : "";
     badge.classList.toggle("show", m > 0);
   }
+  renderFanMail();
 }
 
 /* ---------- tonight view: swipe nights, flip poster to swap ---------- */
@@ -6935,23 +6888,13 @@ function flipPoster(){
 
 /* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4,
    5, 28) ----------
-   Enh 4 swap preview: before you swap, a card shows the film you
-   are swapping into, its poster, its real stream line, and its
-   trailer button when one exists on file. No alternate in the
-   verified data has an official trailer on file, so the card says
-   so honestly instead of faking a button; the button renders only
-   when the target film carries a trailer, which today means the
-   flip-back to a main film that has one. A hidden Mystery Night
-   never gets a preview, because the preview would name the film.
-   The preview gate lives in the click path, which is what a tap
-   hits: flipPoster, filmSwap, and filmWatchAlt stay direct commits,
-   so existing callers keep working, and the confirm button calls
-   the same commit. Phase 31's text labels are kept everywhere:
-   Flip to the alternate / Flip to the main film, Swap to the
-   alternate / Back to the main film, Back to tonight.
-   Enh 5 swapped night label: Tonight says so plainly at the top,
-   with the alternate's name and its real stream line from the
-   verified data, never invented, never buried in a toast. */
+   Enh 4 swap preview: a card shows the film you are swapping
+   into, its poster, its real stream line, and its trailer button
+   when one exists.
+   A hidden Mystery Night never gets a preview, because the
+   preview would name the film. Enh 5: Tonight labels a swapped
+   night at the top, with the alternate's name and its real
+   stream line, never invented. */
 var swapPreview = null;
 function swapTargetFor(set, day){
   var f = filmsFor(set)[day-1];
@@ -7366,20 +7309,17 @@ function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
 /* ---------- live sync: Firestore diary sync + Storage media sync ----------
-   Diary entries, stars, and notes sync live so both players see
-   each other on any device. Photo and video reactions upload to Firebase Storage and
-   their download URLs land on the check-in document as photoUrl/videoUrl,
-   so both players see the same reactions on any device. Data model: a
-   "checkins" collection, one document per check-in, id
-   "{playerId}__{set}__{day}" (set is "dec", "jan", or a month id), fields
-   playerId, set, day, title, year, stars, note, swapped, ts, photoUrl,
-   videoUrl (and snack on older check-ins only, from the retired
-   concession stand). Storage paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
-   for photos and ".webm" for videos. A "players" collection holds one doc
-   per player id with a name field. Writes and uploads that fail (offline)
-   are queued in localStorage and retried on load and on the browser online
-   event. The page renders immediately from the local cache, then the live
-   snapshot replaces it with the merged cloud data when it arrives. */
+   Diary entries, stars, and notes sync live. Photo and video
+   reactions upload to Storage; their URLs land on the check-in
+   document as photoUrl/videoUrl. Data model: a "checkins"
+   collection, one document per check-in, id
+   "{playerId}__{set}__{day}", fields playerId, set, day, title,
+   year, stars, note, swapped, ts, photoUrl, videoUrl. Storage
+   paths are "reactions/{playerId}/{set}/{day}/{tsMillis}.jpg"
+   for photos and ".webm" for videos. A "players" collection
+   holds one doc per player id. Failed writes and uploads queue
+   in localStorage and retry on load and online. The page renders
+   from the local cache, then the live snapshot replaces it. */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -7769,14 +7709,13 @@ function syncInit(){
 /* ---------- media upload: Firebase Storage ----------
    Photo and video reactions upload to Storage at
    reactions/{playerId}/{set}/{day}/{tsMillis}.jpg for photos and
-   .webm for videos. The download URL lands on the check-in document as
-   photoUrl/videoUrl and on the local entry, so both players see the same
-   reaction on any device. Uploads happen after the local save, so a
-   check-in still works offline: a failed upload is queued in
-   cd_pending_sync (op "media") and retried on load and on the browser
-   online event. Deleting a check-in removes the Firestore doc and the
-   local media; the Storage files themselves are not deleted (they are
-   small, and the game is two players). */
+   .webm for videos. The download URL lands on the check-in
+   document as photoUrl/videoUrl and on the local entry. Uploads
+   happen after the local save, so a check-in still works
+   offline: a failed upload is queued in cd_pending_sync (op
+   "media") and retried on load and online. Deleting a check-in
+   removes the Firestore doc and the local media; the Storage
+   files themselves are not deleted. */
 function storagePath(pid, set, day, kind, tsMillis){
   return "reactions/" + pid + "/" + set + "/" + day + "/" + tsMillis + (kind === "photo" ? ".jpg" : ".webm");
 }
@@ -8049,16 +7988,14 @@ function profileRecent(pid){
 }
 
 /* ---------- v2 phase 57: profile highlights (Enh 4/5/6) ----------
-   Three values computed from the diary only, no writes anywhere:
-   the highest-rated film of the month, the longest streak of the
+   Three values computed from the diary only, no writes: the
+   highest-rated film of the month, the longest streak of the
    year so far, and the most-watched genre among the films the
-   player rated. The month follows the current live month and
-   falls back to the month of the latest check-in. The longest
-   streak counts consecutive calendar nights from the same dates
-   the current streak uses, so it never reads lower than the
-   streak the player sees. The genre count skips a hidden Mystery
-   Night for another player, so the 13th never leaks through a
-   genre either. */
+   player rated. The month follows the current live month,
+   falling back to the latest check-in. The longest streak counts
+   consecutive calendar nights. The genre count skips a hidden
+   Mystery Night for another player, so the 13th never leaks
+   through a genre either. */
 function profileFavoriteMonthSet(pid){
   var todayKey = monthKeyOfDate(new Date());
   var sets = ["dec", "jan", "feb"];
@@ -8373,6 +8310,69 @@ function couchieDreamHtml(d){
   var pick = s[Math.floor(Math.random() * s.length)];
   return '<div class="couchie-dream"><img src="' + esc(pick) + '" alt="Couchie dreams of a film you watched"' + stillImgAttrs(pick) + ' loading="lazy"><p class="muted small">Couchie is dreaming of a film you watched.</p></div>';
 }
+/* Phase 62b, Fun 27: Couchie's nap timer. The nap runs from local midnight to now while Couchie naps; the check-in stretches him and resets the timer, stored local only in cd_nap. */
+function napMinsToday(d){
+  var n = d || new Date();
+  return Math.floor((n.getTime() - new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime()) / 60000);
+}
+function napMinsText(m){ return m > 0 ? formatRuntime(m) : "less than a minute"; }
+function napStretch(){
+  lsSet("cd_nap", {day: couchieTodayKey(), mins: napMinsToday()});
+}
+function napTimerHtml(pid, set, day, d){
+  var entry = diarySetFor(set, pid)[day];
+  if(entry){
+    var s = lsGet("cd_nap", null);
+    if(!s || s.day !== couchieTodayKey()) return "";
+    return '<p class="muted small">Couchie stretched after a ' + napMinsText(s.mins) + ' nap.</p>';
+  }
+  return '<p class="muted small">Couchie has napped ' + napMinsText(napMinsToday(d)) + ' today.</p>';
+}
+/* Phase 62b, Fun 30: Couchie's fan mail. One made-up letter a month, tied to the month theme only, never to a film, rendered into the drawer. */
+var COUCHIE_FAN_MAIL = {
+  12: {from: "a fan in Toledo", line: "Dear Couch, you held me through every Christmas movie and never once squeaked. You are the real star."},
+  1: {from: "a fan in Duluth", line: "Dear Couch, you are the only warm thing in this bleak month and I trust you with my weirdest nights."},
+  2: {from: "a fan in Fresno", line: "Dear Couch, I fell in love on you twice this month and you kept both secrets. You are my favorite date."}
+};
+function fanMailHtml(d){
+  var m = COUCHIE_FAN_MAIL[(d || new Date()).getMonth() + 1];
+  if(!m) return "";
+  return '<div class="fan-mail"><p><b>Fan mail (made up)</b></p><p>&ldquo;' + esc(m.line) + '&rdquo;</p><p class="muted small">Love, ' + esc(m.from) + ', a fictional fan of the couch.</p></div>';
+}
+function renderFanMail(){
+  var box = $("fanMailBox");
+  if(box) box.innerHTML = fanMailHtml();
+}
+/* Phase 62b, Fun 14: Couchie versus the vacuum. Once a week, when the site sits idle on Tonight, a little robot vacuum chases Couchie and he hides behind the poster. The week key is the Monday of the week, stored local only in cd_vacuum. */
+var VACUUM_IDLE_MS = 60000;
+var vacuumChaseStarted = false;
+function vacuumWeekKey(d){
+  var n = d || new Date();
+  var day = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  day.setDate(day.getDate() - ((day.getDay() + 6) % 7));
+  return day.getFullYear() + "-" + String(day.getMonth() + 1).padStart(2, "0") + "-" + String(day.getDate()).padStart(2, "0");
+}
+function vacuumHtml(){
+  return '<span class="vacuum" role="img" aria-label="A little robot vacuum">&#129302;</span>';
+}
+function vacuumTick(now){
+  if(!motionOK()) return false;
+  if(currentScreen !== "tonight") return false;
+  if(couchieFilmPlaying()) return false;
+  var t = now || Date.now();
+  if(t - couchieLastActivity < VACUUM_IDLE_MS) return false;
+  var wk = vacuumWeekKey(new Date(t));
+  if(lsGet("cd_vacuum", "") === wk) return false;
+  lsSet("cd_vacuum", wk);
+  try { document.body.classList.add("vacuum-chase"); setTimeout(function(){ document.body.classList.remove("vacuum-chase"); }, 8000); } catch(e){}
+  return true;
+}
+function startVacuumWatch(){
+  if(vacuumChaseStarted) return;
+  vacuumChaseStarted = true;
+  if(typeof setInterval !== "function") return;
+  setInterval(function(){ vacuumTick(Date.now()); }, 60000);
+}
 function petRowHtml(pid, set, day, d){
   var outfit62 = couchieOutfitHtml(d);
   var entry = diarySetFor(set, pid)[day];
@@ -8387,7 +8387,7 @@ function petRowHtml(pid, set, day, d){
     ? '<button type="button" class="kernel" data-kernel aria-label="The kernel popped into popcorn">\uD83C\uDF7F</button>'
     : '<button type="button" class="kernel" data-kernel aria-label="A popcorn kernel, waiting to pop">\uD83C\uDF3D</button>';
   var cushion = '<button type="button" class="cushion" data-cushion aria-label="A hidden cushion. Tap it." title="A cushion">\uD83D\uDDE7</button>';
-  return '<div class="pet-row">' + pet + kernel + cushion + '</div>' + couchieDreamHtml(d) + couchieTrickHtml();
+  return '<div class="pet-row">' + pet + kernel + cushion + vacuumHtml() + '</div>' + napTimerHtml(pid, set, day, d) + couchieDreamHtml(d) + couchieTrickHtml();
 }
 function petBounce(){
   try {
@@ -8417,15 +8417,7 @@ function cushionSqueak(el){
 
 
 /* ---------- v2 phase 22: check-in becomes a ceremony ----------
-   Fun 9 soundboard, Fun 11 end credits, Fun 13 quote of the night,
-   Fun 14 the alternate's revenge, Fun 18 Mystery Night envelope,
-   Fun 25 do-over token, Enh 3 Mystery Night stays secret, Enh 9
-   streak repair, plus the Couch Confessional branch idea. Enh 3 is
-   the rule everything else respects: a 13th film stays hidden
-   everywhere until it is revealed on Tonight, and only until its
-   date passes. New storage keys are local only: cd_doover and
-   cd_streak_repair, one use per month per player. Nothing else is
-   stored, nothing is renamed, no Firebase writes change. */
+   Fun 9 soundboard, Fun 11 end credits, Fun 13 quote of the night, Fun 14 the alternate's revenge, Fun 18 Mystery Night envelope, Fun 25 do-over token, Enh 3 Mystery Night stays secret, Enh 9 streak repair. Enh 3 rules all: a 13th film stays hidden everywhere until it is revealed on Tonight. New keys are local only: cd_doover and cd_streak_repair, one use per month per player. */
 function mysteryHiddenFor(set, day){
   if(!isMysteryNight(set, day)) return false;
   if(mysteryRevealed(set, day)) return false;
@@ -8719,20 +8711,15 @@ function startConfessional(){
 
 
 /* ---------- v2 phase 23: film pages get deeper ----------
-   Fun 12 couch selfie frame, Fun 16 movie bingo, Fun 17 "Did you
-   cry?" toggle, Fun 27 more genre toys, Enh 14 film page one-tap
-   swap, Enh 24 Stump Keller, Enh 25 night notes. Fun 15 snack
-   pairing is NOT here: it needs Daniel's 62 picks, so nothing
-   about it is invented or shown. Bingo marks and the cry toggle
-   are local only, stored in cd_bingo and cd_cry, one entry per
-   player per film. Night notes are shared: one line per film in a
-   new Firestore collection "nightNotes", doc id set__day, the same
-   pattern comments and duels already set, with the same offline
-   queue (op "note"). A note never deletes anything and never
-   touches a check-in. Every toy respects the Mystery Night secret:
-   renderFilm already guards hidden 13ths before any of this runs,
-   so no bingo card, cry toggle, note, stump, or selfie can leak
-   the hidden film. */
+   Fun 12 selfie frame, Fun 16 bingo, Fun 17 "Did you cry?"
+   toggle, Fun 27 genre toys, Enh 14 one-tap swap, Enh 24 Stump
+   Keller, Enh 25 night notes. Fun 15 snack pairing is NOT here:
+   it needs Daniel's 62 picks, so nothing about it is invented
+   or shown. Bingo and the cry toggle are local only, in cd_bingo
+   and cd_cry, one entry per player per film. Night notes are
+   shared, one line per film in "nightNotes", doc id set__day.
+   Every toy respects the Mystery Night secret: renderFilm guards
+   hidden 13ths first. */
 var BINGO_POOLS = {
   horror: ["Someone says do not go in there", "The phone does not work", "A jump scare right after a calm moment", "Someone investigates a noise alone", "The lights go out", "Someone hides in a closet", "The killer is not dead yet", "A creepy doll or creepy kid", "Blood where it should not be"],
   romance: ["A meet cute", "A big misunderstanding", "A grand gesture", "Someone runs to the airport", "A kiss in the rain or the snow", "The ex shows up", "A makeover moment", "Someone says I love you first", "A dance scene out of nowhere"],
@@ -8935,17 +8922,15 @@ function postNightNote(){
   } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
 }
 /* Phase 59, Enh 14: reply to a night note. The other player can
-   reply once to a night note, so the notebook becomes a
-   conversation. One reply per note: the function refuses when a
-   reply already exists, and the author cannot reply to their own
-   note. The reply rides on the shared doc as a reply map, so it
-   syncs through the same queue as the note; the local rules gain
-   the reply field and test-rules.js gains the reply checks, and
-   the deployed rules only change when Daniel pastes them, as
-   with every earlier rules change. The reply text is the
-   player's own words; the thread never prints a film title, and
-   the film page never opens for a hidden 13th, so a reply thread
-   on a hidden night cannot expose the title. */
+   reply once to a night note. One reply per note: the function
+   refuses when a reply already exists.
+   The author cannot reply to their own note. The reply rides
+   on the shared doc as a reply map, so it syncs through the
+   same queue as the note; the local rules gain the reply field,
+   and the deployed rules only change when Daniel pastes them.
+   The thread never prints a film title, and the film page never
+   opens for a hidden 13th, so a hidden night's thread cannot
+   expose the title. */
 function postNoteReply(){
   var input = $("noteReplyInput");
   var text = input ? input.value.trim() : "";
@@ -9037,18 +9022,16 @@ function renderNightNotes(){
 
 
 /* ---------- v2 phase 24: the Games screen earns a daily visit ----------
-   Fun 29 photo booth mode, Fun 30 the Wheel gets costumes, Enh 22
-   Wheel for two, Enh 23 duel season score, Enh 27 daily game
-   prompt. Everything new is local and read-only except the photo
-   booth strip, which saves as tonight's photo reaction through the
-   existing capture path. No new storage keys: the daily game is
-   date-derived, the costumes come from the month, the season score
-   is computed from the duels and diaries, and the booth holds its
-   shots in memory only. The Wheel pool fix is in here too: the
-   Phase 4 Wheel only spun December and January nights, February
-   was never in the pool, and now it is. Mystery Night secrecy
-   holds: both Wheel spins skip hidden 13ths, and the daily game
-   never names a hidden film. */
+   Fun 29 photo booth, Fun 30 Wheel costumes, Enh 22 Wheel for
+   two, Enh 23 duel season score, Enh 27 daily game prompt. All
+   local and read-only except the booth strip, which saves as
+   tonight's photo reaction. No new storage keys: the daily game
+   is date-derived, costumes come from the month, the season
+   score is computed, booth shots live in memory only. The Wheel
+   pool fix is here too: the Phase 4 Wheel only spun December
+   and January, February was never in the pool, and now it is.
+   Mystery Night secrecy holds: both Wheel spins skip hidden
+   13ths, and the daily game never names a hidden film. */
 var WHEEL_COSTUMES = {
   dec: { label: "Christmas", emoji: "🎄🎅❄️" },
   jan: { label: "Bleak and Weird", emoji: "🌧️🕳️👁️" },
@@ -9730,15 +9713,7 @@ function setYearFilter(f){
   renderYearView();
 }
 /* ---------- v2 phase 36: drawer search finds screens (Eff 10) ----------
-   The drawer search used to match film titles only. It now matches
-   month names and themes (December, Christmas, Bleak and Weird) and
-   screen names (Diary, Wheel, Scoreboard), not just film titles.
-   A hit carries a kind: "film" opens the film page, "month" opens
-   that month (the landing view for a month whose list has not
-   landed yet), "screen" opens that screen. The Wheel lives on The
-   Game screen, so a Wheel hit opens The Game; About opens The Game
-   scrolled to About. Film hits keep their exact old shape plus the
-   kind, so the Phase 26 checks still hold. */
+   The drawer search matches month names and themes (December, Christmas, Bleak and Weird) and screen names (Diary, Wheel, Scoreboard). A hit carries a kind: "film" opens the film page, "month" opens that month, "screen" opens that screen. The Wheel lives on The Game screen, so a Wheel hit opens The Game. Film hits keep their old shape plus the kind. */
 var DRAWER_SCREENS = [
   { screen: "tonight", label: "Tonight", aliases: ["tonight"] },
   { screen: "months", label: "Months", aliases: ["months", "month"] },
@@ -10503,15 +10478,7 @@ function filmToyEffect(key, set, day){
   emojiBurst(filmEmojis(set, day, false));
 }
 /* ---------- v2 phase 40: film pages, deeper ----------
-   Enh 17 up next tomorrow: the film page ends with a card for the
-   next night's film, with a tap to its page. A hidden Mystery Night
-   stays secret: the card says only Mystery Movie Night, never the
-   title, and offers no tap to a page that does not open. The last
-   night of the year says so plainly instead of inventing a next
-   night. Enh 30 verdicts side by side: once both players have
-   checked in for the night, the film page shows their stars and
-   one-liners side by side. Before both have checked in it shows
-   nothing, so nobody's half of the night is shown alone. */
+   Enh 17 up next tomorrow: the film page ends with a card for the next night's film, with a tap to its page. A hidden Mystery Night stays secret: the card says only Mystery Movie Night, never the title, and offers no tap. The last night of the year says so plainly instead of inventing one. Enh 30 verdicts side by side: once both players have checked in, their stars and one-liners show side by side. */
 function upNextHtml(set, day){
   var n = nextNight(set, day);
   if(!n) return '<div class="up-next"><h3>Up next tomorrow</h3><p class="muted small">That is the last night of the year. The next list lands soon.</p></div>';
@@ -10952,15 +10919,7 @@ function nowPlayingSectionHtml(){
 }
 
 /* ---------- v2 phase 56: nearest Alamo house first (Enh 27) ----------
-   The five Alamo houses with geocoded coordinates (Dec 7, 2026), so
-   the card can show the nearest house by default. The default before
-   any location is South Lamar, the house closest to South 1st
-   Street. A picked house is remembered on the device in cd_np_house;
-   a tap on another house switches the card to it. The card still
-   orders films by soonest showtime anywhere, so the order never
-   hides a film that plays sooner at another house; the time shown
-   is the next one at the picked house, or the soonest anywhere when
-   the picked house does not have the film. */
+   The five Alamo houses, so the card shows the nearest house by default. The default before any location is South Lamar, the house closest to South 1st Street. A picked house is remembered on the device in cd_np_house. The card still orders films by soonest showtime anywhere, so a film playing sooner elsewhere is never hidden. */
 var ALAMO_HOUSES = [
   { slug: "south-lamar", name: "Alamo Drafthouse South Lamar", short: "South Lamar", lat: 30.25582, lon: -97.76358 },
   { slug: "mueller", name: "Alamo Drafthouse Mueller", short: "Mueller", lat: 30.29844, lon: -97.70454 },
@@ -11344,19 +11303,15 @@ function videoSlotHtml(e, pid, set, day){
 /* ---------- v2 phase 39: The Diary, deeper ----------
    Enh 6 edit from the diary: the Edit button on your own entry
    opens the same check-in sheet, and saving runs the same
-   saveCheckin, so the stars and note land through the one
-   write path. The button only renders on your own diary, and
-   editDiaryCheckin refuses anyone else's entry. Enh 9 diary
-   month jump: headings group the entries, and the jump row
-   taps straight to a month's heading. Enh 10 diary search
-   finds notes: the filter haystack includes the note text.
-   Enh 26 genre tags: each entry shows the shown film's genre
-   from the film data, main or alternate, never invented. A
-   hidden Mystery Night shows no genre, because it shows no
-   title either. Enh 29 watch it again: the shortcut jumps to
-   the film's page, and for a swapped night that is the film
-   actually watched, the alternate, whose stream line the page
-   shows ready with an anchor. */
+   saveCheckin. The button only renders on your own diary. Enh 9
+   month jump: headings group the entries, and the jump row taps
+   straight to a month's heading. Enh 10 search finds notes: the
+   filter haystack includes the note text. Enh 26 genre tags:
+   each entry shows the shown film's genre, main or alternate,
+   never invented. A hidden Mystery Night shows no genre, because
+   it shows no title either. Enh 29 watch it again: the shortcut
+   jumps to the film's page, and for a swapped night that is the
+   film actually watched. */
 var watchAgainTarget = null;
 /* ---------- v2 phase 55: the Diary renders one month per page (Eff 16) ----------
    Long months stayed slow because every entry rendered at once. The
@@ -11521,20 +11476,7 @@ function renderDiary(){
 }
 
 /* ---------- v2 phase 35: sheet drafts, delete confirm, auto Lite, focus trap ----------
-   Eff 8 sheet drafts: an unfinished note lives in
-   cd_checkin_draft, localStorage only, one draft at a time,
-   never passed to any sync call. It restores only for the same
-   player, set, and day, and only when no saved check-in exists;
-   a saved entry wins and a stale draft is cleared. Saving
-   discards the draft. Eff 7 confirm before you delete:
-   requestDeleteCheckin only asks; nothing is deleted until
-   confirmDeleteCheckin runs, and the ask names the player, the
-   night, and the film. Eff 9 auto Lite: autoLiteCheck turns
-   Lite on once per device, guarded by cd_lite_auto, only when
-   the measured load is over 3 seconds, and only from the
-   window load event. Eff 11 focus trap: tab order is the DOM
-   order, the sheet takes focus when it opens, traps Tab while
-   open, and returns focus to the opener when it closes. */
+   Drafts live in cd_checkin_draft, local only, never synced; a saved check-in wins. Delete only asks until confirmDeleteCheckin runs, naming player, night, and film. Auto Lite fires once per device (cd_lite_auto), only on a load over 3 seconds from the window load event. The sheet takes focus, traps Tab, returns focus. */
 var SHEET_DRAFT_KEY = "cd_checkin_draft";
 function loadSheetDraft(set, day, pid){
   var d = lsGet(SHEET_DRAFT_KEY, null);
@@ -12089,6 +12031,7 @@ function saveCheckin(){
   if(pendingVideo) mediaBlobs.video = pendingVideo;
   Promise.all(jobs).then(function(){
     d[checkinDay] = entry;
+    napStretch();
     saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
@@ -12113,6 +12056,7 @@ function saveCheckin(){
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     d[checkinDay] = entry;
+    napStretch();
     saveDiarySetFor(checkinSet, pid, d);
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
@@ -12675,6 +12619,7 @@ setFort(fortOn());
 setBlanket(blanketOn());
 if(typeof window !== "undefined" && window.addEventListener){ window.addEventListener("load", function(){ autoLiteCheck(autoLiteLoadMs()); }); }
 startCouchieCreak();
+startVacuumWatch();
 try { if(document.readyState === "complete") autoLiteCheck(autoLiteLoadMs()); } catch(e){}
 updateOfflineBanner();
 updatePendingSyncLine();
