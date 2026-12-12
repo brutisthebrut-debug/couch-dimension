@@ -3239,7 +3239,10 @@ function badgeEarnedEntry(pid, id){
   if(id === "swap") return first(function(x){ return !!x.e.swapped; });
   if(id === "muppet") return first(function(x){ return entryIsOffSchedule(x.e, x.set, x.day); });
   if(id === "week"){
-    /* Phase 51: the streak can run through a theme-fitting bonus watch, so the seventh night may have no diary entry. Walk the counted dates and return the night completing the run, as a diary entry or a bonus pseudo-entry. */
+    /* Phase 51: the streak can run through a theme-fitting
+   bonus watch, so the seventh night may have no diary
+   entry. Walk counted dates; return the completing night
+   as a diary entry or bonus pseudo-entry. */
     var dates51 = streakDates(pid, true);
     var keys51 = Object.keys(dates51).sort();
     var run51 = 0, prev51 = null, hit51 = null;
@@ -4537,10 +4540,11 @@ function bonusIsFilm(claims){
 }
 function bonusParseSearch(json){
   var out = [];
-  var list = (json && json.search) || [];
+  var list = (json && json.search) || (json && json.query && json.query.search) || [];
   for(var i = 0; i < list.length; i++){
     var r = list[i];
     if(r && r.id && r.label) out.push({ qid: r.id, label: r.label, desc: r.description || "" });
+    else if(r && /^Q[0-9]+$/.test(r.title || "")) out.push({ qid: r.title, label: "", desc: "" });
   }
   return out;
 }
@@ -4559,11 +4563,12 @@ function bonusParseEntities(json, cands, genreLabels){
       var label = labels[gid];
       if(typeof label === "string" && label && genres.indexOf(label) < 0 && genres.length < 5) genres.push(label);
     });
-    out.push({ qid: c.qid, title: c.label, year: year, desc: c.desc, genres: genres, poster: bonusPosterUrl(bonusPosterFromClaims(e.claims), 300) });
+    out.push({ qid: c.qid, title: c.label || ((e.labels || {}).en || {}).value || c.qid, year: year, desc: c.desc, genres: genres, poster: bonusPosterUrl(bonusPosterFromClaims(e.claims), 300) });
   });
   return out.slice(0, 5);
 }
-/* Forgiving retries: label search is exact-ish, so a miss */
+/* Forgiving retries, then one full-text search: label search
+   is exact-ish and short queries miss entirely (pee wee). */
 function bonusQueryVariants(q){
   var out = [q], bare = q.replace(/['’]s\b/gi, "").replace(/['’]/g, "");
   [bare, q.replace(/-/g, " "), bare.replace(/-/g, " ")].forEach(function(v){
@@ -4578,13 +4583,13 @@ function bonusSearch(q){
   var variants = bonusQueryVariants(query);
   function attempt(i){
     return bonusSearchOnce(variants[i]).then(function(r){
-      return (r.length || i + 1 >= variants.length) ? r : attempt(i + 1);
+      return r.length ? r : i + 1 < variants.length ? attempt(i + 1) : bonusSearchOnce(query, true);
     });
   }
   return attempt(0);
 }
-function bonusSearchOnce(query){
-  return fetch(bonusSearchUrl(query)).then(function(r){ return r.json(); }).then(function(j){
+function bonusSearchOnce(query, full){
+  return fetch(full ? BONUS_SEARCH_URL + "?action=query&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=20&format=json&origin=*" : bonusSearchUrl(query)).then(function(r){ return r.json(); }).then(function(j){
     var cands = bonusParseSearch(j);
     if(!cands.length) return [];
     var ids = cands.map(function(c){ return c.qid; });
@@ -4636,7 +4641,7 @@ function bonusWatchHtml(set, day){
     if(bonusCtx.state === "searching"){
       html += '<p class="muted small">Searching...</p>';
     } else if(bonusCtx.state === "none"){
-      html += '<p class="muted small">No films found for that title, even with looser spellings tried. Try the full title.</p>';
+      html += '<p class="muted small">No films found for that title, even with looser spellings and a deeper search tried. Try the full title.</p>';
     } else if(bonusCtx.state === "error"){
       html += '<p class="muted small">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
     } else if(bonusCtx.state === "results" && bonusCtx.results.length){
@@ -4860,7 +4865,9 @@ function bonusPhotoToJpegBlob(file){
     var url = URL.createObjectURL(file);
     img.onload = function(){
       try { URL.revokeObjectURL(url); } catch(e){}
-      var max = 1080; /* Phase 52, Eff 2: bonus photos shrink to 1080px before upload, so Storage stays small. This is an intentional tightening from the approved list (the follow-on re-encoded to 1200px). The check-in encoders keep 1200px. */
+      var max = 1080; /* Phase 52, Eff 2: bonus photos shrink to 1080px before
+   upload, an intentional tightening; check-in encoders
+   keep 1200px. */
       var w = img.naturalWidth || img.width;
       var h = img.naturalHeight || img.height;
       if(!w || !h){ reject(new Error("no size")); return; }
@@ -8568,7 +8575,9 @@ function couchieOutfitHtml(d){
   if(!o) return "";
   return '<span class="couchie-outfit" role="img" aria-label="Couchie wears ' + o[1] + '">' + o[0] + '</span>';
 }
-/* Phase 62a, Fun 11: Couchie's dream. After midnight a thought bubble shows a still from a watched film. The pool is check-ins only: a hidden night never counts, and a swapped night does not count either, because the player watched the alternate. */
+/* Phase 62a, Fun 11: Couchie's dream. After midnight a
+   thought bubble shows a still from a watched film. Pool is
+   check-ins only: hidden and swapped nights never count. */
 function couchieDreaming(d){
   return (d || new Date()).getHours() < 6;
 }
@@ -8594,7 +8603,8 @@ function couchieDreamHtml(d){
   var pick = s[Math.floor(Math.random() * s.length)];
   return '<div class="couchie-dream"><img src="' + esc(pick) + '" alt="Couchie dreams of a film you watched"' + stillImgAttrs(pick) + ' loading="lazy"><p class="muted small">Couchie is dreaming of a film you watched.</p></div>';
 }
-/* Phase 62b, Fun 27: Couchie's nap timer. The nap runs from local midnight to now while Couchie naps; the check-in stretches him and resets the timer, stored local only in cd_nap. */
+/* Phase 62b, Fun 27: Couchie's nap timer (cd_nap), local
+   midnight to now; check-in stretches him and resets it. */
 function napMinsToday(d){
   var n = d || new Date();
   return Math.floor((n.getTime() - new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime()) / 60000);
@@ -8627,7 +8637,9 @@ function renderFanMail(){
   var box = $("fanMailBox");
   if(box) box.innerHTML = fanMailHtml();
 }
-/* Phase 62b, Fun 14: Couchie versus the vacuum. Once a week, when the site sits idle on Tonight, a little robot vacuum chases Couchie and he hides behind the poster. The week key is the Monday of the week, stored local only in cd_vacuum. */
+/* Phase 62b, Fun 14: Couchie versus the vacuum (cd_vacuum).
+   Once a week, idle on Tonight, a robot vacuum chases
+   Couchie and he hides behind the poster. Week key Monday. */
 var VACUUM_IDLE_MS = 60000;
 var vacuumChaseStarted = false;
 function vacuumWeekKey(d){
@@ -9181,12 +9193,11 @@ function postNightNote(){
     syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); });
   } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
 }
-/* Phase 59, Enh 14: reply to a night note. One reply per
-   note; refuses when one exists. Author cannot reply to
-   their own note. Reply rides the shared doc as a reply map,
-   syncs through the note's queue; local rules gain the field,
-   deployed rules change only when Daniel pastes them. The
-   thread never prints a film title. */
+/* Phase 59, Enh 14: one reply per night note; refuses when
+   one exists, author cannot reply to their own. Reply rides
+   the shared doc, syncs through the note's queue; deployed
+   rules change only when Daniel pastes them. Thread never
+   prints a film title. */
 function postNoteReply(){
   var input = $("noteReplyInput");
   var text = input ? input.value.trim() : "";
@@ -11462,7 +11473,10 @@ function diaryMonthJumpHtml(items){
     sets.map(function(s){ return '<button type="button" class="btn ghost small' + (s === page55 ? " on" : "") + '" data-diary-month="' + s + '"' + (s === page55 ? ' aria-current="true"' : "") + '>' + diaryMonthLabel(s) + '</button>'; }).join("") + '</div>';
 }
 function diaryJumpToMonth(set){
-  /* Phase 55, Eff 16: the jump is now a page switch. The Diary re-renders on the picked month, then scrolls to its heading. A month with no entries falls back to the newest month with entries; no scrollable heading returns false, the same soft failure as before. */
+  /* Phase 55, Eff 16: the jump is a page switch. Diary
+   re-renders on the picked month, scrolls to its heading.
+   Empty month falls back to newest with entries; no
+   scrollable heading returns false, same soft failure. */
   diaryPageMonth = set;
   try { renderDiary(); } catch(e){}
   var el = null;
