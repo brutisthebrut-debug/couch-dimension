@@ -2701,12 +2701,12 @@ function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {mon
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
 /* ---------- v2 phase 33: blur-up posters (Eff 3) ----------
-   The placeholder is the same poster at 20 pixels wide as the
+   Placeholder is the same poster at 20 pixels wide as the
    img's inline background, a soft blur while the full poster
-   loads; the box is reserved, so nothing moves. Only Tonight's
-   front poster and the film page hero ask for one. No derivable
-   thumb renders exactly as before. Thumbs live on the two
-   allowlisted Wikimedia hosts. */
+   loads; box reserved, so nothing moves. Only Tonight's
+   front poster and the film page hero ask for one. No
+   derivable thumb renders exactly as before. Thumbs live on
+   the two allowlisted Wikimedia hosts. */
 function thumbUrlFor(url){
   if(!url) return null;
   var m = url.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(?:en|commons)\/)(.*)$/);
@@ -3142,11 +3142,11 @@ function revealMystery(set, day){
   renderTonight(); renderCalendar(); renderJanuary(); renderFebruary();
 }
 /* ---------- Phase 31: flip overflow fix ----------
-   The back face is absolutely positioned to the front face's
-   height, so it holds only poster plus title cap, the same
-   shape as the front. The alternate's stream and JustWatch
-   link render below the flip in normal flow, only while
-   swapped, so nothing overlaps at any width. */
+   Back face is absolutely positioned to the front face's
+   height, holds only poster plus title cap, same shape as
+   the front. Alternate's stream and JustWatch link render
+   below the flip in normal flow, only while swapped, so
+   nothing overlaps at any width. */
 function mysteryPosterHtml(set, day, f, swapped){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
     return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
@@ -3489,14 +3489,14 @@ function duelHtml(set, day){
 }
 
 /* ---------- Phase 63: Snacks, voted and reviewed ----------
-   Fun 15 menu board, Fun 2 snack vote, Fun 5 crumb trail, Fun 18
-   Couchie's snack review, Fun 28 snack duel. The board is the
-   ballot: kernel prices move with the month theme, one snack a
-   night is half price. Votes sync in "snackVotes" (set__day, one
-   field per player, same offline queue as duels). Everyone
-   voted: winner rains; tie rains both; lone vote rains at
-   check-in. Crumbs and review are local only. Nothing here
-   reads film data, so a hidden 13th shows snacks only. */
+   Fun 15 menu board, Fun 2 snack vote, Fun 5 crumb trail,
+   Fun 18 Couchie's snack review, Fun 28 snack duel. The board
+   is the ballot: kernel prices move with the month theme, one
+   snack a night half price. Votes sync in "snackVotes"
+   (set__day, one field per player, duel offline queue).
+   Everyone voted: winner rains; tie rains both; lone vote
+   rains at check-in. Crumbs and review local only. Nothing
+   reads film data; a hidden 13th shows snacks only. */
 var SNACK_PRICES = { popcorn:12, candy:9, drink:8, reel:15, star:20 };
 var SNACK_MONTH_ADJ = { dec:3, jan:-2, feb:1 };
 var SNACK_REVIEWS = { popcorn:"crunchy", candy:"sweet", drink:"fizzy", reel:"suspicious", star:"sparkly", petal:"fancy", golden:"legendary", mystery:"suspicious" };
@@ -3662,12 +3662,12 @@ function snackDuelHtml(set, day){
 /* ---------- Phase 64: Tonight, the theater ----------
    Fun 3 curtain call, Fun 9 midnight premiere, Fun 17 marquee
    chase lights, Fun 25 snow globe, Fun 26 usher's flashlight.
-   Local only: cd_curtain (once a night per device) and cd_globe
-   are the only new keys; nothing syncs and nothing reads film
-   data, so a hidden Mystery Night gets the same dressing and no
-   tell. The curtain and globe shake check motionOK; chase
-   bulbs, premiere flash, and snow carry reduced-motion rules.
-   The flashlight follows the pointer directly, never a tap. */
+   Local only: cd_curtain (once a night per device) and
+   cd_globe the only new keys; nothing syncs, nothing reads
+   film data, so a hidden Mystery Night gets the same dressing
+   and no tell. Curtain and globe shake check motionOK; chase
+   bulbs, premiere flash, snow carry reduced-motion rules.
+   Flashlight follows the pointer directly, never a tap. */
 var curtainTimers = [];
 function curtainFired(set, day){
   var m = lsGet("cd_curtain", {}) || {};
@@ -3748,10 +3748,9 @@ function usherPointer(e){
 /* ---------- v2 phase 43: Saturday double features, Fun 17 ----------
    Saturdays offer the alternate as a second showing. Its
    check-in rides the same diary entry (entry.second) through
-   saveCheckin and syncPush, never a second write shape, and the
-   night counts once.
-   A hidden Mystery Night never gets a second showing card,
-   because the card would name the other film. */
+   saveCheckin and syncPush, never a second write shape; the
+   night counts once. A hidden Mystery Night never gets a
+   second showing card: it would name the other film. */
 function secondFilmFor(set, day, pid){
   var f = filmsFor(set)[day-1];
   if(!f) return null;
@@ -4039,14 +4038,14 @@ function startCouchieCreak(){
 }
 
 /* ---------- v2 phase 49: Bonus Watch ----------
-   Log an off-list film for any live night via keyless Wikidata
-   search; it never replaces the night's film. Phase 51: a
-   theme-fitting bonus watch counts as watched, toward the
-   streak, and for 10 points; off-theme only logs. Badges,
-   duels, and the verdict wall stay check-in only. Shared log
-   in "bonusWatches", doc id set__day__playerId__millis, same
-   offline queue. Title and year come from the result, never
-   typed freehand. A hidden night shows no bonus button. */
+   Log an off-list film via keyless Wikidata search; never
+   replaces the night's film. Theme-fitting counts as
+   watched, toward the streak, and for 10 points; off-theme
+   only logs. Badges, duels, verdict wall stay check-in
+   only. Shared log "bonusWatches", doc id
+   set__day__playerId__millis, same offline queue. Title and
+   year come from the result, never typed freehand. A hidden
+   night shows no bonus button. */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
 var bonusCache = {};
 var bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
@@ -4112,7 +4111,11 @@ function bonusParseGenreLabels(json){
   return out;
 }
 /* ---------- v2 phase 51: Bonus Watch counts, posters ----------
-   A theme-fitting bonus watch counts as watched, toward the streak, and for exactly 10 points, same as a check-in. The poster is the Wikidata P18 image as a Commons thumbnail from the file's MD5, keyless, on allowlisted upload.wikimedia.org. Most films have no P18; then the view says so honestly. */
+   Theme-fitting: watched, streak, exactly 10 points, same
+   as a check-in. Poster is the Wikidata P18 image as a
+   Commons thumbnail from the file's MD5, keyless, on
+   allowlisted upload.wikimedia.org. Most films have no
+   P18; then the view says so honestly. */
 function commonsMd5(str){
   var utf8 = unescape(encodeURIComponent(str || ""));
   var msg = [];
@@ -4169,11 +4172,10 @@ function bonusPosterHtml(b){
   return '<p class="muted small">No poster on file for this film.</p>';
 }
 function bonusDocId(set, day, pid, millis){ return set + "__" + day + "__" + pid + "__" + millis; }
-/* Bonus fix, Dec 11, 2026: twenty candidates, not five.
-   Common titles surface franchise, game, and TV entries
-   first, which the film filter drops (Home Alone and Elf
-   found zero at five). One batched entities lookup;
-   bonusParseEntities caps shown picks at five. */
+/* Bonus fix, Dec 11, 2026: twenty candidates, not five;
+   common titles surface franchise, game, and TV entries
+   first (Home Alone and Elf found zero at five). Shown
+   picks still cap at five. */
 function bonusSearchUrl(q){
   return BONUS_SEARCH_URL + "?action=wbsearchentities&search=" + encodeURIComponent(q) + "&language=en&type=item&format=json&limit=20&origin=*";
 }
@@ -4192,11 +4194,16 @@ function bonusYearFromClaims(claims){
   });
   return year;
 }
+/* Search forgiveness, Dec 11, 2026: loggable types are film
+   and its close kin. Pee-wee's Playhouse Christmas Special
+   is a television special, not a film; the film-only filter
+   dropped it. A plain episode stays out; it would flood. */
+var BONUS_TYPES = { Q11424: 1, Q202866: 1, Q24862: 1, Q93204: 1, Q506240: 1, Q1261214: 1 };
 function bonusIsFilm(claims){
   var inst = (claims && claims.P31) || [];
   for(var i = 0; i < inst.length; i++){
     var v = inst[i] && inst[i].mainsnak && inst[i].mainsnak.datavalue && inst[i].mainsnak.datavalue.value;
-    if(v && v.id === "Q11424") return true;
+    if(v && BONUS_TYPES[v.id]) return true;
   }
   return false;
 }
@@ -4228,25 +4235,45 @@ function bonusParseEntities(json, cands, genreLabels){
   });
   return out.slice(0, 5);
 }
+/* Forgiving retries: label search is exact-ish, so a miss
+   retries without possessives/apostrophes, hyphens as
+   spaces. Deduped, four tries max, first hit wins. */
+function bonusQueryVariants(q){
+  var out = [q], bare = q.replace(/['’]s\b/gi, "").replace(/['’]/g, "");
+  [bare, q.replace(/-/g, " "), bare.replace(/-/g, " ")].forEach(function(v){
+    v = v.replace(/\s+/g, " ").trim();
+    if(v && out.indexOf(v) < 0) out.push(v);
+  });
+  return out.slice(0, 4);
+}
 function bonusSearch(q){
   var query = (q || "").trim();
   if(!query) return Promise.resolve([]);
+  var variants = bonusQueryVariants(query);
+  function attempt(i){
+    return bonusSearchOnce(variants[i]).then(function(r){
+      return (r.length || i + 1 >= variants.length) ? r : attempt(i + 1);
+    });
+  }
+  return attempt(0);
+}
+function bonusSearchOnce(query){
   return fetch(bonusSearchUrl(query)).then(function(r){ return r.json(); }).then(function(j){
     var cands = bonusParseSearch(j);
     if(!cands.length) return [];
     var ids = cands.map(function(c){ return c.qid; });
     return fetch(bonusEntitiesUrl(ids)).then(function(r2){ return r2.json(); }).then(function(j2){
-      /* The labels prop returns the films' own labels, not genre labels: a P136 value is only a Q id until looked up. One batched call resolves every genre id, never one per film. If the lookup fails, films return with no genre tags and the theme check asks. */
+      /* A P136 value is only a Q id until looked up; one
+         batched labels call resolves them all. If it fails,
+         films return tagless and the theme check asks. */
       var genreIds = [];
       cands.forEach(function(c){
         var e = (j2.entities || {})[c.qid];
         if(e && e.claims) bonusGenresFromClaims(e.claims).forEach(function(gid){ if(genreIds.indexOf(gid) < 0) genreIds.push(gid); });
       });
       if(!genreIds.length) return bonusParseEntities(j2, cands, {});
-      /* Phase 52, Eff 3: only the ids the cache does not know
-         are fetched; the fresh labels join the cache before the
-         picks are built. A failed labels fetch still returns
-         the films with the labels the cache already knows. */
+      /* Phase 52, Eff 3: fetch only uncached genre ids; a
+         failed fetch still returns films with cached labels. */
       var labels52 = bonusGenreLabelCache();
       var missing52 = genreIds.filter(function(id){ return !labels52[id]; });
       if(!missing52.length) return bonusParseEntities(j2, cands, labels52);
@@ -4286,7 +4313,7 @@ function bonusWatchHtml(set, day){
     if(bonusCtx.state === "searching"){
       html += '<p class="muted small">Searching...</p>';
     } else if(bonusCtx.state === "none"){
-      html += '<p class="muted small">No films found for that title. Try another spelling.</p>';
+      html += '<p class="muted small">No films found for that title, even with looser spellings tried. Try the full title.</p>';
     } else if(bonusCtx.state === "error"){
       html += '<p class="muted small">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
     } else if(bonusCtx.state === "results" && bonusCtx.results.length){
@@ -4325,12 +4352,11 @@ function bonusThumbHtml(b){
   return "";
 }
 /* ---------- v2 phase 58: bonus shelves everywhere (Enh 1/3/7/11/12/13) ----------
-   Bonus shelves across the site: Diary wall photos, a Scoreboard
-   tally that never touches points, a Tonight count, month and
-   yearbook shelves, top bonus watch on the Verdict Wall. All
-   read bonusCache only; nothing writes. A hidden 13th is named
-   through bonusNightLabel, which says Mystery Movie Night while
-   the 13th stays hidden. */
+   Diary wall photos, a Scoreboard tally that never touches
+   points, a Tonight count, month and yearbook shelves, top
+   bonus watch on the Verdict Wall. All read bonusCache only;
+   nothing writes. A hidden 13th is named through
+   bonusNightLabel: Mystery Movie Night while it stays hidden. */
 function bonusCountFor(pid){
   var n = 0;
   Object.keys(bonusCache).forEach(function(k){ if(bonusCache[k].playerId === pid) n++; });
@@ -4859,11 +4885,11 @@ function closeBonusView(){
 /* ---------- v2 phase 48: The after-show ----------
    Fun 15 after-credits scene, Fun 22 director for a night,
    Fun 13 singalong, Fun 21 confetti cannon. All read existing
-   state or live in memory: no Firebase write, no new key. The
-   stinger is one gag line after the credits, never before. The
-   director credit is an
-   in-memory pick from the check-in sheet, never saved anywhere. Singalong is musical nights only; the
-   cannon fires only on a 7-night streak. Reduced motion quiet. */
+   state or live in memory: no Firebase write, no new key.
+   Stinger is one gag line after the credits, never before.
+   Director credit is an in-memory check-in sheet pick, never
+   saved anywhere. Singalong musical nights only; cannon only
+   on a 7-night streak. Reduced motion quiet. */
 var STINGER_LINES = [
   "The couch has seen things. It will never tell.",
   "Somewhere, a popcorn kernel is still popping.",
@@ -4913,10 +4939,10 @@ function fireConfettiCannon(){
 }
 
 /* ---------- v2 phase 47: The screening room ----------
-   Fun 9 fort, Fun 11 flicker, Fun 12 usher, Fun 19 genre glow,
-   Fun 16 blanket, all from existing state. Flicker runs only
-   with the trailer embed in the page. The usher greets once a
-   night per device; a hidden 13th gets the plain greeting,
+   Fun 9 fort, Fun 11 flicker, Fun 12 usher, Fun 19 genre
+   glow, Fun 16 blanket, all from existing state. Flicker
+   only with the trailer embed in the page. Usher greets once
+   a night per device; hidden 13th gets the plain greeting,
    naming no film. Keys: cd_fort, cd_blanket, cd_usher. */
 function genreGlowColor(genre){
   var g = (genre || "").toLowerCase();
@@ -4981,12 +5007,12 @@ function stopProjectorFlicker(){
 
 /* ---------- v2 phase 46: Snacks and tickets ----------
    Fun 3 refill, Fun 14 bucket meter, Fun 6 ticket, Fun 7 candy
-   jar, Fun 29 garland. All read existing state: no new key, no
-   Firebase write. The bucket counts snacks rained on this
-   device, parties at 100, then starts from the remainder. The
-   ticket names the film actually watched, the real date, and
-   both real names. Jar and garland count checked-in nights,
-   never invented. Reduced motion stays quiet. */
+   jar, Fun 29 garland. All read existing state: no new key,
+   no Firebase write. Bucket counts snacks rained on this
+   device, parties at 100, then starts from the remainder.
+   Ticket names the film actually watched, the real date, both
+   real names. Jar and garland count checked-in nights, never
+   invented. Reduced motion stays quiet. */
 var BUCKET_SIZE = 100;
 function bucketFill(){
   return (snackRainCount().total % BUCKET_SIZE);
@@ -5529,12 +5555,12 @@ function pushInit(){
   } catch(e){}
 }
 /* ---------- v2 phase 33: tonight works offline (Eff 4) ----------
-   Offline caching registers the worker itself, idempotent. At
-   boot the page posts tonight's poster and still to the worker,
-   cached offline-first under tonight's date. A hidden Mystery
-   Night is never posted: its poster URL would name the film.
-   The worker refuses the cache after midnight, so a stale film
-   can never show. No Firebase, no new storage key. */
+   Offline caching registers the worker itself, idempotent.
+   At boot the page posts tonight's poster and still to the
+   worker, cached offline-first under tonight's date. A hidden
+   Mystery Night is never posted: its poster URL would name
+   the film. Worker refuses the cache after midnight, so a
+   stale film can never show. No Firebase, no new key. */
 var offlineCacheReg = null;
 var lastTonightCachePost = "";
 function tonightCacheDate(d){
@@ -6089,11 +6115,11 @@ function showScreen(name){
 }
 
 /* ---------- v2 phase 34: report a bug (Eff 5) ----------
-   The Report a bug link is a plain mailto to Daniel, never a
-   form or fetch. The static href is the About fallback; this
-   refreshes it from the current screen and today's Chicago
-   date. showScreen() calls it on every change, boot once. No
-   new key, no Firebase write. */
+   Report a bug link is a plain mailto to Daniel, never a form
+   or fetch. Static href is the About fallback; this refreshes
+   it from the current screen and today's Chicago date.
+   showScreen() calls it on every change, boot once. No new
+   key, no Firebase write. */
 function screenDisplayName(name){
   if(name === "tonight") return "Tonight";
   if(name === "months") return "Months";
@@ -6418,9 +6444,9 @@ function rewindGo(suffix){
 /* ---------- v2 phase 9: hero stills and official trailers ----------
    Stills live in the film data, HEAD-checked before baking:
    four Commons public domain frames, 58 TMDB backdrops.
-   Trailers are official channel only, re-verified through
+   Trailers official channel only, re-verified through
    oEmbed, embedded via youtube-nocookie.com. No official
-   trailer means an honest note, never a fan upload. */
+   trailer: honest note, never a fan upload. */
 function filmStillHtml(f){
   if(!f || !f.still) return "";
   return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
@@ -6474,10 +6500,10 @@ function playTonightTrailer(set, day){
 }
 
 /* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ----------
-   Year to month to night as one move; the pin marks tonight.
-   The catch-up shelf lists unchecked past nights, no shaming,
-   one tap to check in late. Couch sounds are synthesized
-   WebAudio ambience per month, no files. Key cd_ambience. */
+   Year to month to night as one move; pin marks tonight.
+   Catch-up shelf lists unchecked past nights, no shaming, one
+   tap to check in late. Couch sounds synthesized WebAudio
+   ambience per month, no files. Key cd_ambience. */
 var AMBIENCE = {
   dec: { name: "Fireplace crackle", icon: "🔥", kind: "fire" },
   jan: { name: "Bleak rain", icon: "🌧️", kind: "rain" },
@@ -6768,11 +6794,10 @@ function yearViewHtml(){
   return html + catchUpHtml();
 }
 /* ---------- v2 phase 55: the Year mosaic renders lazily (Eff 15) ----------
-   The mosaic opens on visible months only; the rest render on
-   scroll or Show the rest of the year. yearAllRendered resets
-   on open, and any filter but All renders every month, so a
-   filtered count is never short. No IntersectionObserver still
-   gets the button. */
+   Mosaic opens on visible months only; rest render on scroll
+   or Show the rest of the year. yearAllRendered resets on
+   open; any filter but All renders every month, so a filtered
+   count is never short. No IntersectionObserver: button. */
 var yearAllRendered = false;
 var yearRestObserver = null;
 function yearRenderRest(){
@@ -7066,12 +7091,11 @@ function flipPoster(){
   }, 450);
 }
 
-/* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4,
-   5, 28) ----------
-   Enh 4 swap preview: the film you are swapping into, poster,
-   real stream line, trailer button when one exists.
-   A hidden Mystery Night never gets a preview, because the
-   preview would name the film. Enh 5 labels a swapped night up top. */
+/* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4, 5, 28) ----------
+   Enh 4 swap preview: film you are swapping into, poster,
+   real stream line, trailer button when one exists. Hidden
+   Mystery Night never gets a preview: it would name the
+   film. Enh 5 labels a swapped night up top. */
 var swapPreview = null;
 function swapTargetFor(set, day){
   var f = filmsFor(set)[day-1];
@@ -7485,12 +7509,12 @@ function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
 /* ---------- live sync: Firestore diary sync + Storage media sync ----------
-   Diary entries sync live; reactions upload to Storage and
-   their URLs land on the check-in doc. "checkins" is one doc
-   per check-in, id "{playerId}__{set}__{day}"; "players" one
-   per player. Storage: reactions/{playerId}/{set}/{day}/
-   {tsMillis}.jpg or .webm. Failed writes queue and retry on
-   load and online. Local cache renders first. */
+   Diary entries sync live; reactions upload to Storage, URLs
+   land on the check-in doc. "checkins" one doc per check-in,
+   id "{playerId}__{set}__{day}"; "players" one per player.
+   Storage: reactions/{playerId}/{set}/{day}/{tsMillis}.jpg
+   or .webm. Failed writes queue, retry on load and online.
+   Local cache renders first. */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -7870,10 +7894,10 @@ function syncInit(){
 
 /* ---------- media upload: Firebase Storage ----------
    Reactions upload to reactions/{playerId}/{set}/{day}/
-   {tsMillis}.jpg or .webm; the URL lands on the check-in doc
-   and local entry. Uploads run after the local save, so
-   check-in works offline; failures queue (op "media") and
-   retry. Storage files are never deleted. */
+   {tsMillis}.jpg or .webm; URL lands on the check-in doc and
+   local entry. Uploads run after the local save, so check-in
+   works offline; failures queue (op "media") and retry.
+   Storage files are never deleted. */
 function storagePath(pid, set, day, kind, tsMillis){
   return "reactions/" + pid + "/" + set + "/" + day + "/" + tsMillis + (kind === "photo" ? ".jpg" : ".webm");
 }
@@ -8033,7 +8057,11 @@ function idbDel(key){
 }
 
 /* ---------- v2 phase 51: Bonus Watch counts ----------
-   Daniel, Dec 6: a theme-fitting bonus watch counts as watched, toward the streak, and for exactly 10 points, same as one check-in; off-theme only logs. One counted-nights set is shared by stats and streak, so check-in plus fitting bonus counts once, never twice. Badges, duels, and the verdict wall stay check-in only. */
+   Daniel, Dec 6: theme-fitting counts as watched, toward the
+   streak, and for exactly 10 points, same as one check-in;
+   off-theme only logs. One counted-nights set shared by stats
+   and streak: check-in plus fitting bonus counts once, never
+   twice. Badges, duels, verdict wall stay check-in only. */
 function bonusCountedNightKeys(pid){
   var out = {};
   Object.keys(bonusCache).forEach(function(k){
@@ -8132,9 +8160,9 @@ function profileRecent(pid){
 /* ---------- v2 phase 57: profile highlights (Enh 4/5/6) ----------
    Three diary-only values, no writes: highest-rated film of
    the month, longest streak, most-watched genre among rated
-   films. The month follows the live month, falling back to the
-   latest check-in. The genre count skips a hidden Mystery
-   Night, so the 13th never leaks through a genre. */
+   films. Month follows the live month, falling back to the
+   latest check-in. Genre count skips a hidden Mystery Night,
+   so the 13th never leaks through a genre. */
 function profileFavoriteMonthSet(pid){
   var todayKey = monthKeyOfDate(new Date());
   var sets = ["dec", "jan", "feb"];
@@ -8846,11 +8874,11 @@ function startConfessional(){
 
 
 /* ---------- v2 phase 23: film pages get deeper ----------
-   Fun 12 selfie frame, Fun 16 bingo, Fun 17 cry toggle, Fun 27
-   genre toys, Enh 14 one-tap swap, Enh 24 Stump Keller, Enh 25
-   night notes. Fun 15 snack pairing is NOT here: it needs
-   Daniel's picks, so nothing is invented. Bingo and cry are
-   local only (cd_bingo, cd_cry). Night notes are shared in
+   Fun 12 selfie frame, Fun 16 bingo, Fun 17 cry toggle,
+   Fun 27 genre toys, Enh 14 one-tap swap, Enh 24 Stump
+   Keller, Enh 25 night notes. Fun 15 snack pairing NOT here:
+   needs Daniel's picks, nothing invented. Bingo and cry
+   local only (cd_bingo, cd_cry). Night notes shared in
    "nightNotes", doc id set__day. renderFilm guards hidden
    13ths first. */
 var BINGO_POOLS = {
@@ -9054,12 +9082,12 @@ function postNightNote(){
     syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); });
   } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
 }
-/* Phase 59, Enh 14: reply to a night note. One reply per note;
-   the function refuses when a reply already exists.
-   The author cannot reply to their own note. The reply rides the shared
-   doc as a reply map and syncs through the note's queue; local
-   rules gain the field, deployed rules change only when Daniel
-   pastes them. The thread never prints a film title. */
+/* Phase 59, Enh 14: reply to a night note. One reply per
+   note; refuses when one exists. Author cannot reply to
+   their own note. Reply rides the shared doc as a reply map,
+   syncs through the note's queue; local rules gain the field,
+   deployed rules change only when Daniel pastes them. The
+   thread never prints a film title. */
 function postNoteReply(){
   var input = $("noteReplyInput");
   var text = input ? input.value.trim() : "";
@@ -9151,11 +9179,11 @@ function renderNightNotes(){
 
 
 /* ---------- v2 phase 24: the Games screen earns a daily visit ----------
-   Fun 29 photo booth, Fun 30 Wheel costumes, Enh 22 Wheel for
-   two, Enh 23 duel season score, Enh 27 daily game. Local and
-   read-only except the booth strip, tonight's photo reaction.
-   The Wheel pool includes February. Spins skip hidden 13ths;
-   the daily game never names a hidden film. */
+   Fun 29 photo booth, Fun 30 Wheel costumes, Enh 22 Wheel
+   for two, Enh 23 duel season score, Enh 27 daily game.
+   Local, read-only except the booth strip, tonight's photo
+   reaction. Wheel pool includes February. Spins skip hidden
+   13ths; daily game never names a hidden film. */
 var WHEEL_COSTUMES = {
   dec: { label: "Christmas", emoji: "🎄🎅❄️" },
   jan: { label: "Bleak and Weird", emoji: "🌧️🕳️👁️" },
