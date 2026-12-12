@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 69, built Dec 11, 2026 -->
+<!-- Couch Dimension build: Phase 70, built Dec 11, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
   radial-gradient(circle at 78% 88%, rgba(255,230,0,.45) 0 60px, transparent 61px),
   repeating-linear-gradient(45deg, rgba(36,19,53,.03) 0 14px, transparent 14px 28px)}
 a{color:var(--purple)}
-.wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
+.wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
 /* ---------- v2 phase 33: fonts without shift (Eff 20) ---------- */
 @font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:swap}
@@ -59,13 +59,10 @@ button{font-family:inherit}
 .btn{background:var(--yellow);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:3px 3px 0 var(--line),0 0 14px rgba(255,230,0,.55);min-height:44px}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .btn.ghost{background:#fff;color:var(--ink);border:3px solid var(--line)}
-.btn.pink{background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(255,10,138,.55)}
+.btn.pink{background:var(--pink);color:var(--ink);box-shadow:3px 3px 0 var(--line),0 0 16px rgba(255,10,138,.55)}
 .btn.blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(0,87,255,.55)}
 .btn.small{padding:8px 12px;font-size:.85rem;min-height:44px}
 .btn:disabled{opacity:.5;cursor:default}
-/* ---------- v2 phase 37: Tonight, one tap away ---------- */
-.sticky-tonight-btn{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer;min-height:44px;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(225,6,0,.55);max-width:170px;font-family:inherit}
-.sticky-tonight-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .tonight-glance{position:sticky;top:8px;z-index:10;background:#fff;border:4px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 14px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
 .tonight-glance .glance-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .tonight-glance .glance-film{font-size:1.15rem;margin:4px 0}
@@ -93,7 +90,7 @@ p{margin:6px 0}
 .alt{margin-top:10px;border-top:2px dashed var(--line);padding-top:8px;font-size:.9rem}
 .alt b{color:var(--pink)}
 .badge{display:inline-block;background:var(--green);color:#0d2b18;border:2px solid var(--line);border-radius:999px;padding:2px 8px;font-size:.75rem;font-weight:800;margin-top:6px}
-.badge.swap{background:var(--pink);color:#fff}
+.badge.swap{background:var(--pink);color:var(--ink)}
 .card .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
 th,td{padding:8px 6px;border-bottom:2px solid #ead9ff;text-align:left;vertical-align:top}
@@ -116,7 +113,7 @@ tr.leader td{font-weight:700}
 .swap-preview{border:3px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff;box-shadow:4px 4px 0 var(--line)}
 .swap-preview img.poster{width:140px;height:210px;object-fit:cover;margin:6px auto}
 .swap-preview .poster-fallback{width:140px;height:210px;margin:6px auto;font-size:.85rem}
-input[type=text],textarea{width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
+input[type=text],input[type=search],textarea{width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
 select{min-height:44px;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:64px;resize:vertical}
 label{display:block;font-weight:700;margin:12px 0 4px}
@@ -187,7 +184,7 @@ footer li{margin:4px 0}
 .media-section .media-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .media-section .media-big{flex:1}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.night-view .tonight-cta{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
+.night-view .tonight-cta{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:3px solid var(--line);border-radius:16px;padding:10px;margin-top:12px;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .night-nav .btn{min-width:44px;min-height:44px}
 .marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:var(--red);text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
 .bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
@@ -314,7 +311,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .credits-tap{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;opacity:.8}
 .slot-spin .flip-inner{animation:slot-shake .13s linear infinite}
 @keyframes slot-shake{0%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}100%{transform:translateX(0)}}
-.first-hint{background:var(--red);color:#fff;border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.first-hint{background:var(--red);color:var(--ink);border:3px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:800;box-shadow:0 0 18px rgba(225,6,0,.6);margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .hint-pulse{animation:hint-pulse 1.2s ease-in-out infinite}
 @keyframes hint-pulse{0%,100%{box-shadow:3px 3px 0 var(--line),0 0 8px rgba(255,10,138,.4)}50%{box-shadow:3px 3px 0 var(--line),0 0 26px rgba(255,10,138,.9)}}
 @media (prefers-reduced-motion: reduce){
@@ -357,7 +354,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .deco-tri.t2{right:6%;top:30%;border-bottom-color:var(--blue);transform:rotate(14deg)}
 /* ---------- v2 phase 1: hamburger drawer + mobile first ---------- */
 .burger{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:60;width:48px;height:48px;border:3px solid var(--line);border-radius:12px;background:var(--pink);box-shadow:3px 3px 0 var(--line),0 0 14px rgba(255,10,138,.55);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:rotate(-2deg)}
-.burger span{display:block;width:24px;height:4px;background:#fff;border-radius:2px}
+.burger span{display:block;width:24px;height:4px;background:var(--ink);border-radius:2px}
 .burger:active{transform:rotate(-2deg) translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:70;display:none}
 .drawer-backdrop.open{display:block}
@@ -371,7 +368,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .drawer-row .d-shape{margin-left:auto;width:18px;height:18px;border:3px solid var(--line);border-radius:50%;flex:none}
 .drawer-dot{margin-left:auto;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--line);display:none;flex:none}
 .drawer-dot.show{display:block}
-.drawer-badge{margin-left:auto;background:var(--red);color:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.85rem;font-weight:800;display:none;flex:none}
+.drawer-badge{margin-left:auto;background:var(--red);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.85rem;font-weight:800;display:none;flex:none}
 .drawer-badge.show{display:inline-block}
 .drawer-sec{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
 .drawer .versus{flex-direction:column;align-items:stretch;margin:4px 0}
@@ -379,7 +376,10 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .drawer .player-wrap{width:100%}
 .drawer .player-chip{flex:1}
 .drawer .flex{margin-top:10px}
-.tabs{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:6px;background:var(--yellow);border-top:4px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(20,20,20,.18)}
+.tabs button{flex:1;min-width:0;min-height:52px;border:3px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:.72rem;padding:4px 2px;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
+.tabs button.active{background:var(--pink);color:var(--ink)}
+.tab-ico{display:block;font-size:1rem;line-height:1.1}
 @media (max-width:700px){ header{padding-top:56px} }
 @media (max-width:600px){
   section{padding:16px}
@@ -563,7 +563,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .trailer-box{margin:14px 0}
 .trailer-facade{position:relative;display:block;width:100%;padding:0;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#111;cursor:pointer;min-height:44px}
 .trailer-facade img{width:100%;height:auto;display:block;opacity:.85}
-.trailer-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pink);color:#fff;font-weight:800;font-size:1.1rem;padding:12px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:nowrap}
+.trailer-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pink);color:var(--ink);font-weight:800;font-size:1.1rem;padding:12px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.5);white-space:nowrap}
 .trailer-meta{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:rgba(0,0,0,.65);color:#fff;font-size:.85rem;text-align:center}
 .trailer-frame{position:relative;width:100%;padding-top:56.25%;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#000}
 .trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -575,7 +575,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 @media (prefers-reduced-motion: reduce){ #staticFlicker.on{animation:none} }
 .mood-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .mood-btn{min-height:44px}
-.mood-btn.active{background:var(--pink);color:#fff}
+.mood-btn.active{background:var(--pink);color:var(--ink)}
 .mood-dim{opacity:.22;filter:grayscale(1)}
 .rewind-strip{margin:14px 0;text-align:center}
 .rewind-strip input[type="range"]{width:100%;min-height:44px}
@@ -583,7 +583,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 /* ---------- v2 phase 3: camera filters and movie overlays ---------- */
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
-.filter-btn.on{background:var(--pink);color:#fff}
+.filter-btn.on{background:var(--pink);color:var(--ink)}
 /* ---------- v2 phase 4: bigger poster, vibe line, snack counter, photo wall, wrap-up, presence, wheel, lightbox ---------- */
 .night-view .hero-title{font-size:1.9rem;font-weight:900;color:var(--red);text-shadow:0 0 14px rgba(225,6,0,.55)}
 .flip{max-width:400px}
@@ -625,7 +625,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .title-progress .tp-label{font-weight:800;font-size:.92rem;margin:0}
 .other-thought{border:3px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
 .tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}
-/* Phase 30 Eff 13: one alignment system per screen. Tonight is centered; Months, Diary, Scoreboard, Game, and About are left-aligned. Centered exceptions are deliberate: hero art, banners, the year filter row, the diary rewind strip. The film page keeps its own left-aligned stream and alternate lines. */
+/* Phase 30 Eff 13: Tonight centered, other screens left. */
 #screen-tonight .stream,#screen-tonight .alt,#screen-tonight .note,#screen-tonight .df-line{text-align:center}
 #screen-tonight .ratings{justify-content:center}
 #screen-tonight .hero-title{text-align:center}
@@ -633,7 +633,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .leaving-flag{margin:4px 0;font-size:.9rem;font-weight:800}
 .conflict-box{margin:6px 0}
 .conflict-note{margin:6px 0;font-size:.92rem}
-.reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));z-index:60;border:3px solid var(--line);border-radius:14px;background:var(--yellow);padding:12px;box-shadow:4px 4px 0 var(--line)}
+.reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom, 0px));z-index:60;border:3px solid var(--line);border-radius:14px;background:var(--yellow);padding:12px;box-shadow:4px 4px 0 var(--line)}
 .offline-banner{position:fixed;top:calc(0px + env(safe-area-inset-top, 0px));left:0;right:0;z-index:65;background:var(--yellow);border-bottom:3px solid var(--line);padding:10px 12px;text-align:center;font-weight:800}
 .intermission-card{border:3px solid var(--line);border-radius:14px;background:#141414;color:#ffe600;padding:16px;margin:12px 0;text-align:center;box-shadow:4px 4px 0 var(--line)}
 .intermission-card h3{margin:0 0 4px;font-size:1.5rem;letter-spacing:.12em;color:#ffe600}
@@ -664,7 +664,7 @@ body.film-grain #filmGrain{display:block}
 .duel-panel h3{margin:0 0 6px}
 .duel-panel .btn.on{background:var(--yellow)}
 .df-line{font-weight:800;color:var(--red);margin:8px 0 0}
-.badge.df{background:var(--red);color:#fff}
+.badge.df{background:var(--red);color:var(--ink)}
 .snackdex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:10px 0}
 .snackdex-item{border:3px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:#fff;box-shadow:3px 3px 0 var(--line)}
 .snackdex-item.locked{opacity:.4}
@@ -754,7 +754,7 @@ body.film-grain #filmGrain{display:block}
 .snack-menu-row{display:flex;justify-content:space-between;gap:8px;width:100%;min-height:44px;align-items:center;background:transparent;color:#fff8d6;border:2px dashed rgba(255,248,214,.65);border-radius:10px;padding:6px 10px;margin:6px 0;font:inherit;font-weight:700;cursor:pointer;text-align:left}
 .snack-menu-row.on{background:#ffe600;color:#241335;border-style:solid}
 .snack-menu-row:disabled{opacity:.75;cursor:default}
-.snack-special{background:#ff0a8a;color:#fff;border-radius:999px;padding:1px 8px;font-size:.75rem}
+.snack-special{background:#ff0a8a;color:var(--ink);border-radius:999px;padding:1px 8px;font-size:.75rem}
 .snack-who{opacity:.85;font-size:.85rem}
 .snack-price{white-space:nowrap}
 .crumbs{margin:6px 0;letter-spacing:2px}
@@ -821,13 +821,11 @@ body.film-grain #filmGrain{display:block}
   h2{font-size:1.2rem}
   section{padding:16px}
   .hero .poster-wrap{max-width:200px}
-  .tabs button{font-size:.68rem;min-height:52px}
   .drawer{width:min(300px,92vw)}
   .btn{padding:8px 12px}
   .stars button{padding:4px 8px}
   .month-strip button{padding:6px 10px}
   .landing-theme{font-size:1.6rem}
-  .sticky-tonight-btn{right:8px;bottom:calc(88px + env(safe-area-inset-bottom));padding:8px 12px;font-size:.85rem}
 }
 .reaction-frame{border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#ffe9f6;margin:8px 0;max-width:100%}
 .reaction-frame img,.reaction-frame video{width:100%;height:auto;display:block}
@@ -851,7 +849,14 @@ section{scroll-margin-top:76px}
 .badge-pill{min-height:44px}
 .bonus-stars button{min-width:44px;min-height:44px}
 .couch-pet-btn{min-width:44px;min-height:44px}
-@media (max-width:700px){header{padding-top:52px;padding-bottom:0}h1{font-size:2.1rem}.sub{font-size:.95rem;margin-top:4px}.zigzag{margin:8px auto 2px;height:10px}.memphis-strip{margin-top:6px;height:14px}.poster-stage{max-width:min(300px,72vw)}}
+@media (max-width:700px){header{padding-top:48px;padding-bottom:0}h1{font-size:1.9rem}.sub{font-size:.85rem;margin-top:2px}.zigzag{margin:6px auto 2px;height:8px}.memphis-strip{margin-top:4px;height:10px}.poster-stage{max-width:min(260px,68vw)}}
+/* Phase 70: thumb-first tune-up */
+:focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--yellow)}
+button:active{transform:translate(2px,2px)}
+button:disabled{cursor:not-allowed}
+#drawerCloseBtn{position:sticky;bottom:0;background:var(--yellow)}
+@media (max-height:700px){.poster-stage{max-width:240px}.sub{display:none}}
+@media (prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -869,6 +874,7 @@ section{scroll-margin-top:76px}
   <h2>Couch Dimension</h2>
   <div class="drawer-zig" aria-hidden="true"></div>
   <p class="muted small">One movie a night. All year. Two people, one couch, zero excuses.</p>
+  <p class="drawer-sec">Navigate</p>
   <button class="drawer-row" data-screen="tonight"><span class="d-ico" aria-hidden="true">★</span>Tonight<span class="drawer-dot" id="dotTonight"></span><span class="d-shape" style="background:var(--red)"></span></button>
   <button class="drawer-row" data-screen="months"><span class="d-ico" aria-hidden="true">▦</span>Months<span class="d-shape" style="background:var(--blue)"></span></button>
   <button class="drawer-row" data-screen="diary"><span class="d-ico" aria-hidden="true">✎</span>Diary<span class="drawer-dot" id="dotDiary"></span><span class="d-shape" style="background:var(--pink)"></span></button>
@@ -882,6 +888,7 @@ section{scroll-margin-top:76px}
   <p class="drawer-sec">Players</p>
   <div class="versus" id="versus"></div>
   <p class="muted small" id="presenceLine"></p>
+  <p class="drawer-sec">Modes</p>
   <div class="flex">
     <button class="btn ghost small" id="addPlayerBtn">Add a player</button>
     <button class="btn ghost small" id="muteBtn">Sound on</button>
@@ -894,6 +901,7 @@ section{scroll-margin-top:76px}
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
   <div id="fanMailBox"></div>
+  <p class="drawer-sec">Sync</p>
   <p class="muted small" id="pendingSyncLine" hidden></p>
   <p class="muted small" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
   <p class="muted small" id="lastSyncLine" hidden></p>
@@ -916,14 +924,13 @@ section{scroll-margin-top:76px}
 </header>
 
 <nav class="tabs" id="screenNav" aria-label="Sections">
-  <button data-screen="tonight" class="active"><span class="tab-ico" aria-hidden="true">★</span>Tonight</button>
+  <button data-screen="tonight" class="active" aria-current="page"><span class="tab-ico" aria-hidden="true">★</span>Tonight</button>
   <button data-screen="months"><span class="tab-ico" aria-hidden="true">▦</span>Months</button>
   <button data-screen="diary"><span class="tab-ico" aria-hidden="true">✎</span>Diary</button>
-  <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Scoreboard</button>
+  <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Board</button>
   <button data-screen="playhouse"><span class="tab-ico" aria-hidden="true">&#127914;</span>Playhouse</button>
-  <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>The Game</button>
+  <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>Game</button>
 </nav>
-<button type="button" class="sticky-tonight-btn hidden" id="stickyTonightBtn" data-screen="tonight" aria-label="Go to Tonight">&#9733; Tonight</button>
 
 <div class="screen active" id="screen-tonight">
 <section id="tonightSection">
@@ -1099,7 +1106,7 @@ section{scroll-margin-top:76px}
   <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card; a hidden Mystery Night shows only Mystery Movie Night there. Once both players check in, the film page shows both verdicts side by side, stars and one-liners, and nothing until both are in. The check-in sheet shows the other player's one-liner for that night once they check in. Guess the Still opens full screen after you guess. Night notes show a 140-character counter as you type.</p>
   <p class="muted small"><b>The Diary, deeper:</b> any entry of yours has an Edit check-in button opening the same sheet, saved through the same save, and you can never edit the other player's entry. Month names jump to that month's entries, grouped under month headings. Diary search covers note text and one-liners, not just titles. Every entry shows the film's genre tag; a hidden Mystery Night shows no genre and no title. Watch it again jumps to that film's page with the stream line ready, the alternate for a swapped night.</p>
   <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top, one tap and no scroll, with the poster small above them so you never rate the wrong night. Before you swap, a preview card shows the alternate, its poster, stream line, and trailer button when one exists; no alternate has an official trailer on file, so the card says so honestly, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight. Once you have rated a night, a row under the stars lets you attach a photo late.</p>
-  <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight, above the tab bar. The coming attractions reel has a Tonight only shortcut when tonight has a real trailer. The trailer button on Tonight plays in a small inline player, tap to play, nothing auto-plays. Months pins a tonight at a glance card with tonight's film, stream line, and both check-in states. The month landing shows nights left and the next unwatched night, skipping hidden Mystery Nights it never names.</p>
+  <p class="muted small"><b>Tonight, one tap away:</b> the bottom bar keeps Tonight one tap away on every screen. The coming attractions reel has a Tonight only shortcut when tonight has a real trailer. The trailer button on Tonight plays in a small inline player, tap to play, nothing auto-plays. Months pins a tonight at a glance card with tonight's film, stream line, and both check-in states. The month landing shows nights left and the next unwatched night, skipping hidden Mystery Nights it never names.</p>
   <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, and writes new matches only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
   <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only and offers it back next time. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the sheet keeps focus inside while open.</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
@@ -1206,9 +1213,9 @@ section{scroll-margin-top:76px}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Thumb-first tune-up: the six rooms sit in a bottom bar now, every tap answers, and Tonight fits the first screen.</li>
     <li>Scroll, spacing, first viewport: screens start at the top, quirky buttons show their effect, buttons get breathing room, and tonight's poster leads the page on phones.</li>
     <li>The tightening: the games moved to the Playhouse, About is about the players now, and first-time visitors get a welcome.</li>
-    <li>Little delights: applause meter, sneak preview Sundays, remote batteries, monthly superlatives, Kernel in the Diary.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1398,7 +1405,7 @@ section{scroll-margin-top:76px}
 <div id="fx" aria-hidden="true"></div>
 <div id="staticFlicker" aria-hidden="true"></div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sw-update-bar hidden" id="swUpdateBar" role="status">A new version of Couch Dimension is ready. <button type="button" class="btn small" data-sw-refresh>Refresh now</button></div>
 <div class="reminder-banner" id="reminderBanner" hidden></div>
 <div class="offline-banner" id="offlineBanner" hidden role="status">You are offline. Check-ins save on this device and will sync later.</div>
@@ -4525,10 +4532,8 @@ function bonusYearFromClaims(claims){
   });
   return year;
 }
-/* Search forgiveness, Dec 11, 2026: loggable types are film
-   and its close kin. Pee-wee's Playhouse Christmas Special
-   is a television special, not a film; the film-only filter
-   dropped it. A plain episode stays out; it would flood. */
+/* Search forgiveness: film and close kin log; plain
+   episodes stay out, they would flood. */
 var BONUS_TYPES = { Q11424: 1, Q202866: 1, Q24862: 1, Q93204: 1, Q506240: 1, Q1261214: 1 };
 function bonusIsFilm(claims){
   var inst = (claims && claims.P31) || [];
@@ -4639,11 +4644,11 @@ function bonusWatchHtml(set, day){
   }
   if(bonusCtx.set === set && bonusCtx.day === day){
     if(bonusCtx.state === "searching"){
-      html += '<p class="muted small">Searching...</p>';
+      html += '<p class="muted small" role="status">Searching...</p>';
     } else if(bonusCtx.state === "none"){
-      html += '<p class="muted small">No films found for that title, even with looser spellings and a deeper search tried. Try the full title.</p>';
+      html += '<p class="muted small" role="status">No films found for that title, even with looser spellings and a deeper search tried. Try the full title.</p>';
     } else if(bonusCtx.state === "error"){
-      html += '<p class="muted small">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
+      html += '<p class="muted small" role="status">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
     } else if(bonusCtx.state === "results" && bonusCtx.results.length){
       html += '<div class="bonus-results">';
       bonusCtx.results.forEach(function(r){
@@ -4654,7 +4659,7 @@ function bonusWatchHtml(set, day){
     if(bonusCtx.state === "form" && bonusCtx.picked){
       html += bonusFormHtml(set, day);
     } else {
-      html += '<div class="flex"><input type="text" id="bonusSearchInput" maxlength="120" placeholder="Search a film title" value="' + esc(bonusCtx.q) + '"><button class="btn small" data-bonus-search>Search</button><button class="btn ghost small" data-bonus-cancel>Close</button></div>';
+      html += '<div class="flex"><input type="search" id="bonusSearchInput" maxlength="120" placeholder="Search a film title" aria-label="Search a film title" enterkeyhint="search" value="' + esc(bonusCtx.q) + '"><button class="btn small" data-bonus-search>Search</button><button class="btn ghost small" data-bonus-cancel>Close</button></div>';
     }
   }
   html += '<div class="actions"><button type="button" class="btn ghost small" data-bonus-view>See all bonus watches</button></div>';
@@ -6345,10 +6350,7 @@ function showScreen(name){
   var screens = document.querySelectorAll(".screen");
   for(var i = 0; i < screens.length; i++){ screens[i].classList.toggle("active", screens[i].id === "screen-" + name); }
   var tabs = document.querySelectorAll("#screenNav [data-screen]");
-  for(var j = 0; j < tabs.length; j++){ tabs[j].classList.toggle("active", tabs[j].getAttribute("data-screen") === name); }
-  /* Phase 37 (Enh 1): the sticky Tonight button follows every */
-  var stb = $("stickyTonightBtn");
-  if(stb && stb.classList) stb.classList.toggle("hidden", name === "tonight");
+  for(var j = 0; j < tabs.length; j++){ var on = tabs[j].getAttribute("data-screen") === name; tabs[j].classList.toggle("active", on); if(on) tabs[j].setAttribute("aria-current", "page"); else tabs[j].removeAttribute("aria-current"); }
   if(name === "diary") lsSet("cd_dot_diary", false);
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
@@ -7901,7 +7903,8 @@ function syncApplyPlayers(docs){
     if(lastCheckinsDocs.length) syncApplyCheckins(lastCheckinsDocs);
     if(lastCommentsDocs.length) syncApplyComments(lastCommentsDocs);
   }
-  /* A player removed on another device disappears from the cloud roster; mirror that locally so they do not come back. Only after our own push finishes, never from an empty roster, and players with a queued offline add are exempt. */
+  /* Mirror cloud roster removals locally, only after our
+     push, never from empty, queued adds exempt. */
   if(playersPushDone && docs.length){
     var cloudIds = {};
     docs.forEach(function(doc){ var dd = doc.data ? doc.data() : null; if(dd && !dd.deleted) cloudIds[doc.id] = true; });
@@ -10472,7 +10475,7 @@ function syncLastSyncedText(iso, nowMs){
   if(sameDay) return "Last synced today at " + time;
   var y = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
   if(d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate()) return "Last synced yesterday at " + time;
-  return "Last synced " + d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+  return "Last synced " + d.toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) + ". It may be stale until you are back online.";
 }
 function syncMarkSynced(){
   try { lsSet(LAST_SYNC_KEY, new Date().toISOString()); } catch(e){}
@@ -12450,7 +12453,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-remote")){ remotePress(t.getAttribute("data-remote") || "play"); return; }
   if(t.hasAttribute("data-reel-change-skip")){ hideReelChange(); return; }
   if(t.hasAttribute("data-couch-pet")){ pillowFight(); return; }
-  if(t.hasAttribute("data-refill")){ snackRain(12); if(motionOK()) toast("Refill rained. The first bucket never stood a chance."); return; }
+  if(t.hasAttribute("data-refill")){ snackRain(12); toast("Refill rained. The first bucket never stood a chance."); return; }
   if(t.hasAttribute("data-confetti-cannon")){ fireConfettiCannon(); return; }
   if(t.hasAttribute("data-bonus-open")){ bonusOpen(t.getAttribute("data-set") || "dec", parseInt(t.getAttribute("data-day") || "1", 10)); return; }
   if(t.hasAttribute("data-bonus-search")){ bonusRunSearch(); return; }

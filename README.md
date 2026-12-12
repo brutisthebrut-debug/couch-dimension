@@ -1458,4 +1458,15 @@ Trims: 788 bytes in all (dead tab bar CSS).
 
 Size by section: head 125,530 (16.8%), data 100,009 (13.4%), middle 1 byte, app 522,960 (69.9%), tail 17 bytes, script tags 34 bytes. Total 748,551 bytes, under the 800KB warning line by 70,649 bytes. Phase 69 adds 1,388 bytes over the previous live file (747,163 bytes).
 
+
+## Phase 70: Thumb-first tune-up
+
+Daniel approved the UX pass Dec 11, 2026, bottom nav first, from the study brief. The six rooms now sit in a visible bottom bar (Tonight, Months, Diary, Board, Playhouse, Game), yellow and black bordered like a sticker, safe-area padded, aria-current following the screen; the drawer keeps search, players, modes, and About, now grouped Navigate, Find, Players, Modes, Sync with a sticky Close. The sticky Tonight floater is removed because the bar keeps Tonight one tap away everywhere. Every tap answers: a black and yellow focus ring, pressed feedback with a reduced-motion guard, the toast as a polite live region, and the refill outcome spoken even when motion is reduced. White-on-neon small text swaps to ink on pink and red, same loud colors, better pairing. Tonight compresses on phones so poster, title, and next action share the first viewport, 240px poster and no subtitle on short screens. Bonus search gets a real label, search keyboard, and status announcements. An old last-synced line says it may be stale. Verified by validate-v2.js section 85. The assembled file is 748,479 bytes against the 800KB warning line. The first-load budget check still passes.
+
+No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11") was already in the live file. No Firebase data, config, rules, storage keys, or film data were touched.
+
+Trims: 1,476 bytes in all (sticky Tonight button removed, comment trims, oldest whatsNew line dropped).
+
+Size by section: head 125,641, data 100,009, middle 1, app 522,777, tail 17, script tags 34 bytes. Total 748,479 bytes, under the 800KB warning line. Phase 70 net -96 bytes over the previous live file (748,575 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
