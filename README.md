@@ -1439,5 +1439,14 @@ No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11
 Trims: 11056 bytes in all. Over-long comments shortened to their headers, pinned rule sentences kept; the full record stays here and in the v2 plan.
 
 Size by section: head 129,909 (17.3%), data 100,009 (13.4%), middle 1 byte, app 518,885 (69.3%), tail 17 bytes, script tags 34 bytes. Total 748,855 bytes, under the 800KB warning line by 70,345 bytes. Phase 67 adds 206 bytes over the previous live file (748,649 bytes).
+## Phase 68: The tightening
+
+Daniel's organization pass. About and Games merge into one coherent Game screen: welcome, About the players (Daniel Marlin and Keller Davis, plus a play-along call to action that is honest about the two-player shape and no accounts yet), share and compare, How this works, and the fine print. What the game is gets a first-visit pop-up; existing players are recognized by their check-ins and never see it, a brand-new visitor sees it once and cd_welcome remembers the dismissal, and the permanent How this works section carries the full explanation. The outlandish games move to a new Playhouse nav area: today's game, Snackdex, genre charades, Guess the still, the Wheel, duel season, and the photo booth, state and storage keys intact. A theme banner re-dresses the room per month: December is bingo season with tonight's bingo card one tap away, January bleak and weird, February romance. Profiles gain a season-so-far line (duel wins, swaps, bonus watches) so accomplishments persist in one place. The duplicated feature prose in Share and compare condensed to its load-bearing facts to pay for the new structure; the phase is size-neutral or smaller. Push notifications verified wired (service worker, opt-in toggle, token save, foreground toast, sender code in functions/) but the VAPID key is still empty and the sender is not deployed; both remain Daniel's console steps. Verified by validate-v2.js section 83, including a before/after reachability inventory and hidden Dec 13 cleanliness on the reorganized screens. The assembled file is 747163 bytes against the 800KB warning line. Eff 2 first-load budget: transfer 1992ms at 3 Mbps, render 1ms, total 1993ms of 2000ms.
+
+No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11") was already in the live file. No live Firebase data, config, or deployed rules were touched; the Phase 59 reply and Phase 63 snackVotes rule shapes still wait on Daniel's Firebase console paste.
+
+Trims: 792 bytes in all (condensed duplicated prose, minus the new structure added back).
+
+Size by section: head 125,592 (16.8%), data 100,009 (13.4%), middle 1 byte, app 521,510 (69.8%), tail 17 bytes, script tags 34 bytes. Total 747,163 bytes, under the 800KB warning line by 72,037 bytes. Phase 68 removes 1,692 bytes from the previous live file (748,855 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

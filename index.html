@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 67, built Dec 11, 2026 -->
+<!-- Couch Dimension build: Phase 68, built Dec 11, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -868,6 +868,7 @@ body.film-grain #filmGrain{display:block}
   <button class="drawer-row" data-screen="months"><span class="d-ico" aria-hidden="true">▦</span>Months<span class="d-shape" style="background:var(--blue)"></span></button>
   <button class="drawer-row" data-screen="diary"><span class="d-ico" aria-hidden="true">✎</span>Diary<span class="drawer-dot" id="dotDiary"></span><span class="d-shape" style="background:var(--pink)"></span></button>
   <button class="drawer-row" data-screen="board"><span class="d-ico" aria-hidden="true">♛</span>Scoreboard<span class="drawer-badge" id="dotBoard"></span><span class="d-shape" style="background:var(--yellow)"></span></button>
+  <button class="drawer-row" data-screen="playhouse"><span class="d-ico" aria-hidden="true">&#127914;</span>Playhouse<span class="d-shape" style="background:var(--cyan)"></span></button>
   <button class="drawer-row" data-screen="game"><span class="d-ico" aria-hidden="true">✦</span>The Game<span class="d-shape" style="background:var(--purple)"></span></button>
   <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
   <p class="drawer-sec">Find a film, a month, or a screen</p>
@@ -914,6 +915,7 @@ body.film-grain #filmGrain{display:block}
   <button data-screen="months"><span class="tab-ico" aria-hidden="true">▦</span>Months</button>
   <button data-screen="diary"><span class="tab-ico" aria-hidden="true">✎</span>Diary</button>
   <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Scoreboard</button>
+  <button data-screen="playhouse"><span class="tab-ico" aria-hidden="true">&#127914;</span>Playhouse</button>
   <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>The Game</button>
 </nav>
 <button type="button" class="sticky-tonight-btn hidden" id="stickyTonightBtn" data-screen="tonight" aria-label="Go to Tonight">&#9733; Tonight</button>
@@ -1069,31 +1071,32 @@ body.film-grain #filmGrain{display:block}
   <p>December is Christmas. January is bleak and weird. February is romance. Every month after that lands the month before, with its streaming checked the month before. Grab the remote. Press play. See you on the couch.</p>
   <p class="muted small"><a href="#about">About the game: sync, ratings, posters, and the fine print.</a></p>
 </section>
+
 <section>
-  <h2>Today's game</h2>
-  <p class="muted small">One game a day, on rotation. Saturdays are duel nights.</p>
-  <div id="dailyGameBox"></div>
+  <h2>About the players</h2>
+  <p>Two people, one couch: <b>Daniel Marlin</b> and <b>Keller Davis</b>. Daniel picks the films, Keller keeps him honest, and both of them have to actually watch. The site was built by Finch for Daniel and Keller, December 2026, and it grows a little every week the streak survives.</p>
+  <p><b>Play along:</b> this couch seats two, and there are no accounts yet, so you cannot join this exact game. But the shape is yours to steal: pick a theme, list a film a night, find one person who will hold you to it, and check in with stars and proof. If a bigger, many-couches version ever opens, this is where it will be announced.</p>
 </section>
 <section>
   <h2>Share and compare</h2>
   <p>Your diary syncs live through the cloud, so both players see each other's check-ins, stars, and notes on any device, as they happen. No account needed. Photos and videos sync live through the cloud too, so both players see each other's reactions on any device, as they happen. The export file still does not include the photos and videos themselves.</p>
   <p class="muted small" id="syncStatus">Connecting to live sync...</p>
-  <p class="muted small"><b>Player profiles:</b> tap a name on the Scoreboard, in the menu, or in the Diary to see that player: nights watched, points, title, badges, five-star films, and recent check-ins. Badges open the same detail as on the Scoreboard. A hidden Mystery Night stays secret in someone else's profile, the same as in the Diary. Profiles are read only: no logins, no accounts, nothing new is saved.</p>
-  <p class="muted small"><b>Bonus watch:</b> watched something off the list? Log it for the night. The search finds the real film and year, so nothing is invented. The search shows the film's genre tags, and when none of them fit the month's theme it asks before logging, so a wrong-theme pick is your call, never a surprise. Every bonus watch needs a star rating and a photo. A bonus watch never replaces the night's film. One whose genre fits the month's theme counts as watched, counts toward the streak, and earns 10 points, the same as a check-in, and shows in the Diary as a full entry. One that does not fit just logs, with no points, no streak, and no watched night. A bonus watch never counts for badges, duels, or the verdict wall. It shows in the Diary marked as a bonus watch, off-list. It works on any live night in December, January, or February, for any film that fits that month's theme. It never names the Mystery Night film.</p>
-  <p class="muted small"><b>The after-show:</b> after the end credits roll, one more gag line appears, like a Marvel stinger, for anyone who stays to the end. The check-in sheet lets you pick a gag director credit for the end credits, local only, never saved anywhere. On musical nights, the sheet offers a 10-second singalong through the same recorder as the video reaction, for singing the chorus. On a 7-night streak, a confetti cannon button appears on Tonight: one tap, one glorious mess.</p>
-  <p class="muted small"><b>The screening room:</b> a Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights across the top. While a trailer plays, a subtle projector flicker runs over the poster, and it stops the moment the trailer closes. On first open of a night, a little usher greets you with one line tied to the film's genre, then steps aside. Tonight's poster glow takes the film's genre color, so horror nights glow red and romance nights glow pink. The blanket switch softens the colors and lowers the sounds for late nights, never muting the check-in sounds entirely.</p>
-  <p class="muted small"><b>Snacks and tickets:</b> after you check in, a Refill the popcorn button rains a second round of the same snacks from the shelf, through the same rain. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. After check-in the night gets a movie night ticket stub with the film, the date, and both players' names, and Save ticket keeps it as a share card. Months shows a candy jar with one candy per checked-in night in the month. In December, a popcorn garland across the top of Tonight grows one kernel per checked-in night.</p>
-  <p class="muted small"><b>Couchie plays:</b> tap Couchie on Tonight and a pillow flies across the screen, tap again and one flies back, no score, just a pillow fight. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent, and the Snackdex never loses a snack over it. Every week Couchie learns a new trick on Tonight, roll over, play dead, or shake, the same trick for both players all week. When both players have checked in for the night, Couchie waves goodnight from the Scoreboard. While the site sits idle, a gentle couch creak sounds now and then, never while a film is playing or a countdown is running, and never when sound is muted.</p>
-  <p class="muted small"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong, like a screening. Lights down dims the whole page to near black except the poster, and a second tap brings the lights back up, with the check-in controls still in reach. A fake remote offers play, pause, and rewind: play starts the countdown or resumes, pause freezes the countdowns and silences the sounds, rewind plays the VHS strip backwards through the nights you have already watched. A big pause button does the same pause while somebody goes for more popcorn. Moving between a film page and Tonight plays a quick reel-change animation you can tap to skip, and it never plays at all when motion is reduced.</p>
-  <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in as the main film, so the night still counts once for points and streaks. One Saturday a month the duel becomes the Couch Olympics, a three-event games night with a combined tally on the Scoreboard that is computed from the games and never stored. The intermission card asks one trivia question from tonight's film and offers one surprise snack from the Snackdex, and after the end credits a big clap button plays applause and shows both players clapping.</p>
-  <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge on the Scoreboard to see what it is, how it was earned, and the date it was earned, read from the check-in that earned it. The Wheel shows what it picked last time and when, so a re-spin is a choice, not a mystery. A stream line more than 30 days old gets a check again nudge, computed from its checked date. A check-in that was queued offline gets a visible Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
-  <p class="muted small"><b>Both on the couch:</b> when both players have the site open at the same time, Tonight shows a both here badge with a green dot, read from the presence heartbeat. When the other player opens the site, a gentle toast says they are on the couch, once per page load, and never while sound is muted. On a film page with an official trailer, a banner says the other player has the site open too and offers to watch the trailer together, never saying what they are doing or watching. The Scoreboard shows who leads this month, computed from that month's check-ins, next to the season totals. In the Year mosaic, nights you swapped glow orange, so swaps are visible at a glance.</p>
-  <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card for the next night's film, with a tap to its page; a hidden Mystery Night stays secret there, showing only Mystery Movie Night, never the title. Once both players have checked in for a night, the film page shows both verdicts side by side, stars and one-liners, and shows nothing until both are in. The check-in sheet shows the other player's one-liner for that same night once they check in, so you can read it while writing yours. After you guess in Guess the Still, the still opens full screen in the lightbox, with a plain Close button and a button to open it again. Night notes show a 140-character counter that counts down as you type, so the cap never surprises you.</p>
-  <p class="muted small"><b>The Diary, deeper:</b> any diary entry of yours has an Edit check-in button that opens the same check-in sheet, so you change your stars and note there and save through the same save as the sheet, never a second write path, and you can never edit the other player's entry. Month names at the top of the Diary jump straight to that month's entries, and the entries are grouped under month headings. Diary search covers your note text and one-liners now, not just film titles. Every diary entry shows the film's genre tag next to the title, taken from the film data already in the file, main or alternate, and a hidden Mystery Night shows no genre, because it shows no title either. Any diary entry has a Watch it again shortcut that jumps to that film's page with the stream line ready; for a swapped night that is the film actually watched, the alternate, and its stream line is the one shown.</p>
-  <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top of the check-in sheet, so rating takes one tap and no scroll, and the film's poster sits small at the top of the sheet, so you never rate the wrong night. Before you swap, a preview card shows the film you are swapping into, its poster, its real stream line, and its trailer button when one exists on file; no alternate in the verified data has an official trailer on file, so the card says so honestly instead of faking one, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight, with the alternate's name and stream line, not buried in a toast. Once you have rated a night, a row right under the stars lets you attach a photo to that check-in, so a late photo still lands on the right night through the same photo capture as before.</p>
-  <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight itself, where it would point at the screen you are already on. It rides above the tab bar, so it never covers the tabs. The coming attractions reel has a Tonight only shortcut that jumps straight to tonight's trailer, and it only shows when tonight has a real official trailer. The trailer button on Tonight plays the trailer in a small inline player right there, through the same tap-to-play facade as the film page, so nothing auto-plays and a night with no trailer shows no player at all. Months pins a tonight at a glance card at the top with tonight's film, stream line, and both players' check-in state. The month landing shows a nights left card with how many nights are left and the next unwatched night, skipping hidden Mystery Nights, which it never names.</p>
-  <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, so a stale showtime never shows. It writes the new matches into the site only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
-  <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong, in plain words, instead of failing silently. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only, never synced, and offers it back the next time you open that night. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the check-in sheet keeps focus inside it while it is open.</p>
+  <p class="muted small"><b>Player profiles:</b> tap a name on the Scoreboard, in the menu, or in the Diary to see that player: nights, points, title, badges, five-star films, recent check-ins, and the season so far. A hidden Mystery Night stays secret in someone else's profile. Profiles are read only: no logins, no accounts, nothing new is saved.</p>
+  <p class="muted small"><b>Bonus watch:</b> watched something off the list? Log it for the night. The search finds the real film, year, and genre tags; when none fit the month's theme it asks before logging, so a wrong-theme pick is your call. Every bonus watch needs a star rating and a photo, and never replaces the night's film. A theme-fitting one counts as watched, counts toward the streak, and earns 10 points, the same as a check-in. One that does not fit just logs. It never counts for badges, duels, or the verdict wall, and it never names the Mystery Night film.</p>
+  <p class="muted small"><b>The after-show:</b> after the end credits, one more gag line appears, like a Marvel stinger. The check-in sheet lets you pick a gag director credit for the credits, local only, never saved anywhere. Musical nights offer a 10-second singalong through the same recorder as the video reaction. On a 7-night streak, a confetti cannon button appears on Tonight.</p>
+  <p class="muted small"><b>The screening room:</b> the Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights. A projector flicker runs over the poster while a trailer plays. On first open of a night, a little usher greets you with one line tied to the film's genre. Tonight's poster glow takes the genre color. The blanket switch softens colors and lowers sounds for late nights, never muting check-in sounds entirely.</p>
+  <p class="muted small"><b>Snacks and tickets:</b> after check-in, Refill the popcorn rains a second round of the same snacks. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. Each checked-in night gets a movie night ticket stub with the film, the date, and both names. Months shows a candy jar, one candy per checked-in night, and December grows a popcorn garland across Tonight.</p>
+  <p class="muted small"><b>Couchie plays:</b> tap Couchie on Tonight for a pillow fight, no score. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent; the Snackdex never loses a snack over it. Every week Couchie learns a new trick, the same for both players. When both players have checked in, Couchie waves goodnight from the Scoreboard. Idle, a gentle couch creak sounds now and then, never while a film plays or sound is muted.</p>
+  <p class="muted small"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong. Lights down dims the page to near black except the poster, check-in controls still in reach. A fake remote offers play, pause, and rewind through the nights you have watched. A big pause button does the same pause while somebody gets popcorn. Moving between a film page and Tonight plays a reel-change animation you can tap to skip, never when motion is reduced.</p>
+  <p class="muted small"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in, so the night counts once. One Saturday a month the duel becomes the Couch Olympics, three events with a combined tally on the Scoreboard, computed and never stored. The intermission card asks one trivia question and offers one surprise snack, and after the credits a big clap button plays applause and shows both players clapping.</p>
+  <p class="muted small"><b>Scoreboard, badges, and the honest nudge:</b> tap any badge to see what it is, how it was earned, and the date it was earned. The Wheel shows what it picked last time and when. A stream line more than 30 days old gets a check again nudge. A check-in queued offline gets a Synced tick in the Diary once it lands. The 7 PM reminder fires again at 8 PM if tonight is still unwatched and the site is open.</p>
+  <p class="muted small"><b>Both on the couch:</b> when both players have the site open, Tonight shows a both here badge with a green dot, from the presence heartbeat. A gentle toast says the other player is on the couch when they arrive, once per page load, never while sound is muted. On a film page with a trailer, a banner offers to watch it together, never saying what they are doing. The Scoreboard shows who leads this month next to the season totals. In the Year mosaic, swapped nights glow orange.</p>
+  <p class="muted small"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card; a hidden Mystery Night shows only Mystery Movie Night there. Once both players check in, the film page shows both verdicts side by side, stars and one-liners, and nothing until both are in. The check-in sheet shows the other player's one-liner for that night once they check in. Guess the Still opens full screen after you guess. Night notes show a 140-character counter as you type.</p>
+  <p class="muted small"><b>The Diary, deeper:</b> any entry of yours has an Edit check-in button opening the same sheet, saved through the same save, and you can never edit the other player's entry. Month names jump to that month's entries, grouped under month headings. Diary search covers note text and one-liners, not just titles. Every entry shows the film's genre tag; a hidden Mystery Night shows no genre and no title. Watch it again jumps to that film's page with the stream line ready, the alternate for a swapped night.</p>
+  <p class="muted small"><b>The check-in sheet, better:</b> the five stars are big at the top, one tap and no scroll, with the poster small above them so you never rate the wrong night. Before you swap, a preview card shows the alternate, its poster, stream line, and trailer button when one exists; no alternate has an official trailer on file, so the card says so honestly, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight. Once you have rated a night, a row under the stars lets you attach a photo late.</p>
+  <p class="muted small"><b>Tonight, one tap away:</b> a sticky Tonight button follows you on every screen except Tonight, above the tab bar. The coming attractions reel has a Tonight only shortcut when tonight has a real trailer. The trailer button on Tonight plays in a small inline player, tap to play, nothing auto-plays. Months pins a tonight at a glance card with tonight's film, stream line, and both check-in states. The month landing shows nights left and the next unwatched night, skipping hidden Mystery Nights it never names.</p>
+  <p class="muted small"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, and writes new matches only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
+  <p class="muted small"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only and offers it back next time. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the sheet keeps focus inside while open.</p>
   <p class="muted small">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
   <div class="flex">
     <button class="btn" id="exportBtn">Export the diary</button>
@@ -1101,6 +1104,129 @@ body.film-grain #filmGrain{display:block}
     <input type="file" id="importFile" accept=".json,application/json" class="hidden">
   </div>
   <p class="muted small" id="importStatus"></p>
+</section>
+
+
+
+
+
+
+<section id="how-it-works">
+  <h2>How this works</h2>
+  <ul>
+    <li>Pick your profile with the name button at the top right, or in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
+    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big photo and video icons on Tonight open the check-in with the camera ready.</li>
+    <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
+    <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
+    <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
+    <li>Save any reaction to your device, or share it to your apps from the share sheet.</li>
+  </ul>
+</section>
+<section class="card" id="about">
+  <h3>About the game</h3>
+  <p>The fine print for the challenge: how it syncs, where the ratings and posters come from, and what happens when things get deleted.</p>
+  <h3>Sync</h3>
+  <p>Diary entries, stars, notes, comments, and quick reactions sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photo and video reactions sync live through the cloud too (Firebase Storage, same project), so both players see each other's reactions on any device. Export your diary now and then as a backup.</p>
+  <p>The page loads the Firebase app, Firestore, and Storage libraries from Google's CDN (gstatic.com) so the diary and reactions can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</p>
+  <h3>Ratings</h3>
+  <p>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</p>
+  <h3>Streaming</h3>
+  <p>December streaming was verified live on JustWatch US on Nov 30, 2026, and the whole December list was checked again Dec 2. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. February streaming is still to be verified in January 2027. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. Catalogs rotate, so re-check close to Jan 1.</p>
+  <h3>Honest freshness and reminders</h3>
+  <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight, and it fires again at 8 PM if tonight is still unwatched. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
+  <h3>Sound and motion</h3>
+  <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
+  <h3>Fast and thumb-friendly</h3>
+  <p>Only tonight's poster loads eagerly; every other poster and still waits until you scroll to it. Lite mode in the menu turns off emoji storms and sounds. Offline, a banner says so plainly and the menu counts check-ins waiting to sync. Posters reserve their space before loading, the layout tightens at 360 pixels, controls are at least 44 pixels tall (Year view dots are 28 pixels, the zoomed month view uses full-size cards), and the notch and home indicator have room. Tonight's poster and still are cached on this device for tonight only. Titles swap in over a size-matched fallback, so nothing shifts.</p>
+  <h3>Posters</h3>
+  <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
+  <h3>Recording</h3>
+  <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
+    <p>Pick a filter and a frame before you shoot and the saved photo or video keeps it. On an older browser the preview shows the effect but the saved file comes out plain, and the sheet says so.</p>
+  <h3>Presence</h3>
+  <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list. When both of you have the site open, Tonight shows a both here badge, and a gentle toast says the other player is on the couch when they arrive. It still never says what anyone is doing.</p>
+  <h3>Wrap-up and the Wheel</h3>
+  <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide. The Wheel dresses up for the month now, and the Game screen has a Spin for both that picks a night neither of you has watched.</p>
+  <h3>Badges, titles, and the Couch</h3>
+  <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
+  <h3>Scoreboard, badges, and titles</h3>
+  <p>On the Scoreboard, every badge you have not earned yet shows a progress bar with the next step, and your title shows how many nights and points stand between you and the next one, Couch Potato to Couch Legend. On Tonight, once the other player checks in, you see what they thought, their stars and their one-liner, and a ten-second summary you can copy straight into a text message.</p>
+  <h3>Trivia, Mystery night, duels, and double features</h3>
+  <p>Check in and a trivia card unlocks, built only from facts already on the page. The 13th is Mystery Movie Night: the poster stays hidden until you tap it, and the calendar hides the film too. Saturdays are duel and double-feature nights: guess your stars before you watch, closest wins, main plus alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
+  <h3>The check-in ceremony</h3>
+  <p>Checking in is a ceremony: end credits naming both players as cast and crew, the film's famous line as quote of the night, a soundboard (air horn, sad trombone, record scratch), a grumpy alternate one-liner on swaps, a monthly do-over token, a monthly streak repair with an honest label, the 13th as a black envelope to tap open, and the Confessional, a 60-second vertical hot take that saves as your video reaction to post yourself.</p>
+  <h3>Film pages get deeper</h3>
+  <p>Every film page is a little world: movie bingo, nine tropes, middle square free; a "Did you cry?" toggle after the sad ones, this device only; a second toy per genre; the Couch selfie frame; "Watch the alternate tonight"; Stump the other player; shared night notes showing who wrote last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
+  <h3>The Games screen earns a daily visit</h3>
+  <p>The Playhouse shows today's game at the top, one mini-game a day on rotation through Guess the still, the Wheel, tonight's trivia, and movie bingo; Saturdays are duel nights. The Wheel dresses up for the month, named in the spin toast. Spin for both picks one night neither of you has watched yet. The duel season score keeps the tally of every decided Saturday. The photo booth takes three shots and makes one strip with tonight's film as the frame, saved as tonight's photo reaction.</p>
+  <h3>The Diary becomes a keepsake</h3>
+  <p>The Diary reads like a yearbook. The Verdict Wall collects every one-liner from the month in big type, one vote per player per month, winner badged with a share card. Swap history and Watched together list those nights with both ratings side by side. The streak calendar dots checked-in nights on a tiny month grid, the rewind strip plays the last week as a slideshow, and the Yearbook button opens a printable year, local only. Every entry has a copy entry link, and a rewatched night wears a rewatch badge.</p>
+  <h3>Share cards and awards</h3>
+  <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
+  <h3>Coming attractions, Guess the still, and share cards</h3>
+  <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, tap to start, tap to skip, nights with no official trailer skipped, never faked. Guess the still lives in the Playhouse: one frame, four film titles, wrong guesses just show the answer. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
+  <h3>The Year view</h3>
+  <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic of dots, colored by each month's theme. Watched nights glow, tonight is ringed, dim dots are still ahead. Tap any live night to jump to its film page; future months show dim dots and say when their list lands.</p>
+  <h3>The Months and Year screens get smarter</h3>
+  <p>The Year view is dots, not squares with numbers, and zooms the same as before. Filter by watched, unwatched, or tonight; a countdown to New Year's Eve ticks at the top. The drawer search jumps to film pages, the Mystery Night staying secret. Each month has a calendar view with poster thumbnails. When tonight's main film is a big one, its alternate gets a spotlight on Months. A big film is the month's anchor, rated 8.0 or higher on IMDb, or with an official trailer.</p>
+  <h3>The zoom, the pin, the shelf, and couch sounds</h3>
+  <p>Zoom in on any month in the Year view to see its nights bigger, tap a night for its film page, zoom back out. A pin marks where you are tonight. The catch-up shelf lists nights that slipped by, no judgment, one tap to check in late. Couch sounds play a little ambience for the month you are looking at, fireplace crackle for December, bleak rain for January, all synthesized, no files. The toggle sits by the month toy and respects the global mute.</p>
+  <h3>Month landing views, brighter colors, readable text</h3>
+  <p>Every month has its own landing view now. Tap any month card on the year hub and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The colors went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings now, so the text stays readable, comments included.</p>
+  <h3>Stills and trailers</h3>
+  <p>Film pages show a still when one is verified and an official trailer when one exists, studio or distributor only, tap to play. Films with no official trailer say so plainly instead of showing a fan upload.</p>
+  <h3>Now Playing Locally</h3>
+  <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Alerts for local screenings need the Phase 16 sender deployed. The sender code is written (functions/ in the build folder) and the deploy is still open.</p>
+  <h3>Check-in alerts</h3>
+  <p>Check-in alerts are per device and opt-in: tap Alerts in the menu on each device you want pinged. While this site is open, the other player's check-in shows a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so alerts cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs the sender deployed: the Cloud Function code is written and ready (functions/ in the build folder), it watches check-ins and sends through Firebase Cloud Messaging, but it is not deployed yet, so nothing arrives while the site is closed.</p>
+  <h3>Add to Home Screen</h3>
+  <p>Put Couch Dimension on your phone like an app. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home Screen. It opens full screen, no browser chrome. On iPhone this is also the step web alerts need: push alerts only arrive when the site is installed on the home screen first.</p>
+  <h3>Watched early and watched late</h3>
+  <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
+  <h3>Diary filter</h3>
+  <p>On the Diary screen, search by film title or note, or filter by stars. The player picker still switches whose diary you are reading. The month cards on the Months screen show how many nights are watched so far.</p>
+  <h3>Film pages and emoji</h3>
+  <p>Every film has its own page: big poster, ratings, the alternate with its own stream, trivia, and both players' diary entries. Open one from Tonight, a calendar card, the Diary, a month card, or a link like #/film/dec-5. Each film has 3 to 5 emojis that fit it, each alternate a smaller set; they rain when you open a film page, check in, flip the poster, or tap the poster. Every film page has one dumb trick tied to its genre. Tap it and see.</p>
+  <h3>Month themes</h3>
+  <p>Every month has its own look. December is Christmas, January is bleak and weird, February is romance, June is Pride Month with rainbows everywhere, October goes dark with fog and bats. The look changes with the month, the same loud Memphis language underneath. The month toy button on the Months screen does one goofy thing for the current month.</p>
+  <h3>Deleting and removing players</h3>
+  <p>Deleting a check-in removes the diary entry and the local media. The cloud copy of the check-in is kept, marked deleted, so the other device sees it go too and nothing is ever truly erased. The cloud copies of a photo or video stay in Storage.</p>
+  <p>Tap the × next to a player to remove them. That removes them from the game and marks their check-ins, comments, and reactions deleted everywhere. Their photos and videos stay in cloud storage.</p>
+  <h3>Safety and storage</h3>
+  <p>The cloud rules are still open right now: anyone with the project ID can read and write the diary and upload files, and the Storage bill has no budget alert yet. The locked rules are written and ready (firestore.rules and storage.rules in the build folder) and the app already follows them: deleting a check-in or a player now marks the cloud copy deleted instead of erasing it, so nothing is ever truly wiped. The rules go live when they are pasted into the Firebase console, and the budget alert is set in the Cloud console billing page. Until then, do not share the link beyond the two players.</p>
+  <p>Imported diary entries live only on the device that imported them. They do not sync to the cloud, and the Diary says so when you are viewing one. A player added while offline stays marked offline in the menu until their add reaches the cloud.</p>
+  <p><button class="btn small" id="orphanBtn">Check for orphaned files</button></p>
+  <p class="muted small" id="orphanStatus">Orphaned files are photos and videos in cloud storage with no diary entry pointing at them, usually left over from a deleted check-in. This check only lists them, it deletes nothing.</p>
+  <div id="orphanList"></div>
+<h3>What is new</h3>
+  <p class="muted small">The last three changes, in plain words.</p>
+  <ul id="whatsNewList">
+    <li>The tightening: the games moved to the Playhouse, About is about the players now, and first-time visitors get a welcome.</li>
+    <li>Little delights: applause meter, sneak preview Sundays, remote batteries, monthly superlatives, Kernel in the Diary.</li>
+    <li>Games and gags: genre charades, an alternate fan club, a film-strip photo border, fake director commentary, and film birthdays.</li>
+  </ul>
+  <h3>Site health</h3>
+  <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
+  <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
+  <h3>Last verified</h3>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 11, 2026.</p>
+  <h3>Report a bug</h3>
+  <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2011%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
+</section>
+</div>
+
+<div class="screen" id="screen-playhouse">
+<section>
+  <h2>The Playhouse</h2>
+  <p class="muted small">The outlandish games live here. The room re-dresses itself for the month.</p>
+  <div id="playhouseTheme"></div>
+</section>
+<section>
+  <h2>Today's game</h2>
+  <p class="muted small">One game a day, on rotation. Saturdays are duel nights.</p>
+  <div id="dailyGameBox"></div>
 </section>
 <section>
   <h2>Snackdex</h2>
@@ -1132,110 +1258,6 @@ body.film-grain #filmGrain{display:block}
   <p class="muted small">Three shots, one strip, tonight's film as the frame. It saves as tonight's photo reaction.</p>
   <div class="actions"><button type="button" class="btn" data-booth>Open the photo booth</button></div>
 </section>
-<section id="how-it-works">
-  <h2>How this works</h2>
-  <ul>
-    <li>Pick your profile with the name button at the top right, or in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
-    <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big photo and video icons on Tonight open the check-in with the camera ready.</li>
-    <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
-    <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
-    <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
-    <li>Save any reaction to your device, or share it to your apps from the share sheet.</li>
-  </ul>
-</section>
-<section class="card" id="about">
-  <h3>About the game</h3>
-  <p>The fine print for the challenge: how it syncs, where the ratings and posters come from, and what happens when things get deleted.</p>
-  <h3>Sync</h3>
-  <p>Diary entries, stars, notes, comments, and quick reactions sync live through the cloud (Firebase Firestore, project couch-dimension), so both players see each other on any device. No account needed. Photo and video reactions sync live through the cloud too (Firebase Storage, same project), so both players see each other's reactions on any device. Export your diary now and then as a backup.</p>
-  <p>The page loads the Firebase app, Firestore, and Storage libraries from Google's CDN (gstatic.com) so the diary and reactions can sync live. The Firebase config in the page is a public client key; the data is just movie ratings and reactions.</p>
-  <h3>Ratings</h3>
-  <p>Ratings are a Nov 30, 2026 snapshot: IMDb out of 10, Rotten Tomatoes critics and audience percent, Letterboxd out of 5, Metacritic. Where a film has no Metacritic score the card says No score.</p>
-  <h3>Streaming</h3>
-  <p>December streaming was verified live on JustWatch US on Nov 30, 2026, and the whole December list was checked again Dec 2. January main-film streaming was verified live on JustWatch US on Dec 2, 2026. February streaming is still to be verified in January 2027. A Christmas Carol (1951) is listed as "Scrooge" on JustWatch. Tokyo Godfathers has no US subscription home, it is free on Hoopla with a library card or $3.99 to rent. Catalogs rotate, so re-check close to Jan 1.</p>
-  <h3>Honest freshness and reminders</h3>
-  <p>Every where-to-watch line carries its checked date: December and January say Checked Dec 2, 2026 on JustWatch US, and February says its streaming is still to be verified in January 2027. A Leaving soon flag marks the titles one listing says will leave, with the date it runs out. When the guides disagree, the stream line says so and a Sources disagree button explains why. At 7 PM, while the site is open and tonight is still unwatched, a gentle banner reminds you what is on tonight, with a button to jump straight to Tonight, and it fires again at 8 PM if tonight is still unwatched. No sender, no push, just the page itself, and it never reminds you about a night you already checked in.</p>
-  <h3>Sound and motion</h3>
-  <p>After you check in, Tonight shows an intermission card with a countdown to the next night. The menu has a film grain switch that makes everything look like a rental tape. The marquee board on Tonight carries a message you write for the night, stored only on this device, never shared. Snack rain changes with the holidays: a popcorn blizzard on Christmas, a candy shower on Halloween, petals on Valentine's Day. Every animation respects your device's reduced-motion setting: storms and wiggles stay quiet, the marquee message sits still instead of scrolling, and the intermission card never moves.</p>
-  <h3>Fast and thumb-friendly</h3>
-  <p>Only tonight's poster loads eagerly; every other poster and still waits until you scroll to it, so the page opens fast on a slow connection. Lite mode in the menu turns off emoji storms and sounds. When you are offline, a banner at the top says so plainly, and the menu shows how many check-ins are still waiting to sync. Posters and stills carry their size now, so the space they need is reserved before they load. On a small phone the layout tightens up at 360 pixels wide, every control is at least 44 pixels tall to tap, the check-in note field stays visible when the keyboard opens, and the notch and home indicator have room on every screen. The Year view dots are the one exception to the 44 pixel rule: 365 dots cannot be that big on a phone, so they are 28 pixels, and the zoomed month view you actually navigate with uses full-size night cards. Tonight's poster and still are cached on this device for tonight only, so a flaky connection still shows the film. Posters show a soft preview of themselves while the full image loads, so the layout never jumps. The big titles use a display face that swaps in over a size-matched fallback, so the title never shifts when the font arrives.</p>
-  <h3>Posters</h3>
-  <p>Posters come from Wikipedia. Thumbnails are served by Wikimedia (upload.wikimedia.org, with some scaled thumbs from thumb.wikimedia.org).</p>
-  <h3>Recording</h3>
-  <p>Video recording needs a camera and microphone permission, and works best on a phone or a laptop with a camera. If recording is not available on your device, a photo reaction still counts as proof.</p>
-    <p>Pick a filter and a frame before you shoot and the saved photo or video keeps it. On an older browser the preview shows the effect but the saved file comes out plain, and the sheet says so.</p>
-  <h3>Presence</h3>
-  <p>A small green dot next to a name means that player has the site open right now. It never says what they are doing, only that they are here. Presence is a heartbeat, not a watch list. When both of you have the site open, Tonight shows a both here badge, and a gentle toast says the other player is on the couch when they arrive. It still never says what anyone is doing.</p>
-  <h3>Wrap-up and the Wheel</h3>
-  <p>The Months screen has a wrap-up card for the current month: nights checked in, average stars, and the best night so far, with a share button that makes a picture of it. The Wheel on Tonight picks a random night you have not checked in yet, for the nights you cannot decide. The Wheel dresses up for the month now, and the Game screen has a Spin for both that picks a night neither of you has watched.</p>
-  <h3>Badges, titles, and the Couch</h3>
-  <p>Badges are earned, never bought, and they never punish. First swap, the Muppet rule for watching a film off schedule, a perfect week, giving five stars, checking in after 11 PM, and your first photo and video reactions. Titles grow with your nights: Couch Potato, Couch Regular, Couch Loyalist, Couch Devotee, Couch Royalty, Couch Legend. The Couch on the Scoreboard fills with pillows, a blanket, popcorn, and cats as the month's nights get watched by anyone. One couch per month, shared by both players.</p>
-  <h3>Scoreboard, badges, and titles</h3>
-  <p>On the Scoreboard, every badge you have not earned yet shows a progress bar with the next step, and your title shows how many nights and points stand between you and the next one, Couch Potato to Couch Legend. On Tonight, once the other player checks in, you see what they thought, their stars and their one-liner, and a ten-second summary you can copy straight into a text message.</p>
-  <h3>Trivia, Mystery night, duels, and double features</h3>
-  <p>Check in and a trivia card unlocks for that film, built only from facts already on the page: the year, the ratings, and the notes. The 13th of each month is Mystery Movie Night: on Tonight the poster stays hidden until you tap it. The calendar hides the film now, so the surprise stays secret until you reveal it on Tonight. Saturdays are duel nights and double-feature nights: guess the stars you will give before you watch, closest guess wins the duel, and the main film plus the alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
-  <h3>The check-in ceremony</h3>
-  <p>Checking in is a little ceremony now. After you check in, the end credits roll, naming both players as cast and crew, and the film&rsquo;s famous line shows as the quote of the night. The soundboard on Tonight plays an air horn, a sad trombone, or a record scratch. Swap in the alternate and it gets a grumpy face and a one-liner. Once a month you can spend a do-over token to re-roll a night to the alternate, and once a month a streak repair keeps the flame alive when life happened, with an honest label that says so. The 13th is a black envelope on Tonight: tap it to open it and reveal the film. The Confessional in the check-in sheet records a 60-second vertical hot take with the Memphis frame burned in; it saves as your video reaction and you post it yourself.</p>
-  <h3>Film pages get deeper</h3>
-  <p>Every film page is a little world now. Movie bingo: a card of nine tropes for the film, tap a square when it happens, no score, and the middle square is free because you showed up. After the sad ones there is a "Did you cry?" toggle, just for you, on this device only. Every genre gets a second toy: horror gets a jump scare, romance gets a hearts burst, and the rest get their own second trick. The Couch selfie button opens the camera with the night's poster as a frame, using the same capture path as the other reactions. "Watch the alternate tonight" swaps the film in and jumps straight to Tonight. Stump the other player sends them a trivia question about the film as a local notification while the site is open, and shows it to you as a toast. Night notes are one shared line per film: either of you can write it, and the page shows who wrote it last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
-  <h3>The Games screen earns a daily visit</h3>
-  <p>The top of the Game screen now shows today's game, one mini-game a day on rotation through Guess the still, the Wheel, tonight's trivia, and movie bingo, and Saturdays are duel nights. The Wheel dresses up for the month: Christmas in December, bleak and weird in January, romance in February, and a new costume for every month after that, named in the spin toast. Spin for both picks one night neither of you has watched yet. The duel season score keeps the tally of every decided Saturday duel, who leads, and whether it is dead even. The photo booth takes three shots and makes one strip with tonight's film as the frame, and the strip saves as tonight's photo reaction.</p>
-  <h3>The Diary becomes a keepsake</h3>
-  <p>The Diary reads like a yearbook of the year you spent together now, not a log. The Verdict Wall collects every one-liner from the month in big type, and you each vote for the best line with one vote per player per month; the winner gets a badge on the diary entry and a share card. Swap history lists the nights you swapped and what you watched instead. Watched together lists the nights you both checked in, with both star ratings side by side. The streak calendar shows checked-in nights as dots on a tiny month grid. The rewind strip plays the last week's check-ins as a slideshow, and the Yearbook button opens a printable page of the whole year, local only, nothing uploaded. Every diary entry has a copy entry link that opens that one check-in straight from the Diary. The check-in sheet has a rewatch checkbox, and a rewatched night wears a small rewatch badge in the diary.</p>
-  <h3>Share cards and awards</h3>
-  <p>Every check-in can become a share card, a picture of the film, your stars, and your one-liner, made for Instagram and Threads. The Months screen has a season finale awards card: best reaction, boldest take, most on-time, and best one-liner, all computed from your own check-ins.</p>
-  <h3>Coming attractions, Guess the still, and share cards</h3>
-  <p>Coming attractions on Tonight plays the trailers for the next seven nights back to back, like a cinema pre-show. Tap to start, tap to skip, and it ends back on Tonight. Nights with no official trailer are skipped, never faked. Guess the still lives on the game screen: one frame, four film titles, wrong guesses just show the answer. No score, no shame. Share cards draw the film's still behind the Memphis frame when the film has one; films without a still keep the plain card.</p>
-  <h3>The Year view</h3>
-  <p>A See the whole year switch on the Months screen opens the Year view: all 365 nights as one mosaic of dots, colored by each month's theme. Watched nights glow, tonight is ringed, dim dots are still ahead. Tap any live night to jump to its film page; future months show dim dots and say when their list lands.</p>
-  <h3>The Months and Year screens get smarter</h3>
-  <p>The Year view is dots now, not squares with numbers, and it zooms in the same as before. Filter the mosaic by watched, unwatched, or tonight, and a countdown to New Year's Eve sits at the top of the Year view, ticking down to midnight on December 31. The drawer has a film search: type a title and jump straight to its film page, with the Mystery Movie Night on the 13th staying secret until you reveal it. Each month has a calendar view with poster thumbnails, and you can flip back to the night list whenever you like. When tonight's main film is a big one, its alternate gets a spotlight on the Months screen. A big film is the month's anchor, a film rated 8.0 or higher on IMDb, or one with an official trailer.</p>
-  <h3>The zoom, the pin, the shelf, and couch sounds</h3>
-  <p>Zoom in on any month in the Year view to see its nights bigger, then tap a night to jump to its film page, then zoom back out to the whole year. A pin marks where you are tonight. The catch-up shelf at the bottom of the Year view lists nights that slipped by, with no judgment, and one tap jumps to a night so you can check in late. Couch sounds play a little ambience for the month you are looking at, fireplace crackle for December, bleak rain for January, crickets for July, and a playful sound for every other month, all made with the same synthesized audio as the other sounds, no files. The toggle sits next to the month toy button and it respects the global mute.</p>
-  <h3>Month landing views, brighter colors, readable text</h3>
-  <p>Every month has its own landing view now. Tap any month card on the year hub and you land on that month's theme, vibe, and anchor film, with a jump to the nights for live months and an honest lands date for the rest. The colors went brighter and candy, Nickelodeon bright, and the Memphis shapes sit behind solid backings now, so the text stays readable, comments included.</p>
-  <h3>Stills and trailers</h3>
-  <p>Film pages show a still when one is verified and an official trailer when one exists, studio or distributor only, tap to play. Films with no official trailer say so plainly instead of showing a fan upload.</p>
-  <h3>Now Playing Locally</h3>
-  <p>Now Playing Locally checks Austin theater listings against every film on the list, mains and alternates alike: the five Alamo Drafthouse houses through their public schedule feed and the <a href="https://austinfilm.org/screenings/" target="_blank" rel="noopener">AFS Cinema screenings page</a>, checked daily by a scheduled job. Violet Crown listings cannot be read automatically yet, so they are not in the check; check the <a href="https://austin.violetcrown.com/" target="_blank" rel="noopener">Violet Crown site</a> directly. Showtimes come from the theaters, so confirm on the theater page before you go. Alerts for local screenings need the Phase 16 sender deployed. The sender code is written (functions/ in the build folder) and the deploy is still open.</p>
-  <h3>Check-in alerts</h3>
-  <p>Check-in alerts are per device and opt-in: tap Alerts in the menu on each device you want pinged. While this site is open, the other player's check-in shows a notification here. Each person allows it on their own device; on iPhone, web push needs the site added to the home screen first. The VAPID key step in the Firebase console is still open, so alerts cannot register yet; the menu says so plainly until the key is in. A notification while the site is fully closed needs the sender deployed: the Cloud Function code is written and ready (functions/ in the build folder), it watches check-ins and sends through Firebase Cloud Messaging, but it is not deployed yet, so nothing arrives while the site is closed.</p>
-  <h3>Add to Home Screen</h3>
-  <p>Put Couch Dimension on your phone like an app. On iPhone, open the site in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome, tap the menu, then Add to Home Screen. It opens full screen, no browser chrome. On iPhone this is also the step web alerts need: push alerts only arrive when the site is installed on the home screen first.</p>
-  <h3>Watched early and watched late</h3>
-  <p>A check-in on a night other than the real date is labeled plainly: Watched early if the check-in came before the night, Watched late if it came after. The label shows in the Diary and on the night view, next to the checkmark. It is a fact, not a judgment.</p>
-  <h3>Diary filter</h3>
-  <p>On the Diary screen, search by film title or note, or filter by stars. The player picker still switches whose diary you are reading. The month cards on the Months screen show how many nights are watched so far.</p>
-  <h3>Film pages and emoji</h3>
-  <p>Every film has its own page. Tap the Film page button on Tonight, on any calendar card, in the Diary, or on a live month card, or open a film link like #/film/dec-5, and you get the big poster, the ratings, the alternate with its own stream, the trivia, and that film's diary entries for both players. Each film has its own emoji set, 3 to 5 emojis that fit the film, and each alternate has its own smaller set. The emojis rain down when you open a film page, when you check in, when you flip the poster, and when you tap the poster on the film page. Every film page has one dumb trick tied to its genre: lights out for horror, sing along for musicals, a boom for action, and so on. Tap it and see.</p>
-  <h3>Month themes</h3>
-  <p>Every month has its own look. December is Christmas, January is bleak and weird, February is romance, June is Pride Month with rainbows everywhere, October goes dark with fog and bats. The look changes with the month, the same loud Memphis language underneath. The month toy button on the Months screen does one goofy thing for the current month.</p>
-  <h3>Deleting and removing players</h3>
-  <p>Deleting a check-in removes the diary entry and the local media. The cloud copy of the check-in is kept, marked deleted, so the other device sees it go too and nothing is ever truly erased. The cloud copies of a photo or video stay in Storage.</p>
-  <p>Tap the × next to a player to remove them. That removes them from the game and marks their check-ins, comments, and reactions deleted everywhere. Their photos and videos stay in cloud storage.</p>
-  <h3>Safety and storage</h3>
-  <p>The cloud rules are still open right now: anyone with the project ID can read and write the diary and upload files, and the Storage bill has no budget alert yet. The locked rules are written and ready (firestore.rules and storage.rules in the build folder) and the app already follows them: deleting a check-in or a player now marks the cloud copy deleted instead of erasing it, so nothing is ever truly wiped. The rules go live when they are pasted into the Firebase console, and the budget alert is set in the Cloud console billing page. Until then, do not share the link beyond the two players.</p>
-  <p>Imported diary entries live only on the device that imported them. They do not sync to the cloud, and the Diary says so when you are viewing one. A player added while offline stays marked offline in the menu until their add reaches the cloud.</p>
-  <p><button class="btn small" id="orphanBtn">Check for orphaned files</button></p>
-  <p class="muted small" id="orphanStatus">Orphaned files are photos and videos in cloud storage with no diary entry pointing at them, usually left over from a deleted check-in. This check only lists them, it deletes nothing.</p>
-  <div id="orphanList"></div>
-<h3>What is new</h3>
-  <p class="muted small">The last three changes, in plain words.</p>
-  <ul id="whatsNewList">
-    <li>Little delights: applause meter, sneak preview Sundays, remote batteries, monthly superlatives, Kernel in the Diary.</li>
-    <li>Games and gags: genre charades, an alternate fan club, a film-strip photo border, fake director commentary, and film birthdays.</li>
-    <li>The couch itself: claim your cushion, a cushion lottery, the usher's lost and found, a Saturday after-party, and a fort password.</li>
-  </ul>
-  <h3>Site health</h3>
-  <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
-  <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
-  <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 11, 2026.</p>
-  <h3>Report a bug</h3>
-  <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2011%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
-  <p class="muted small">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
-</section>
 </div>
 
 <div class="screen" id="screen-film">
@@ -1247,6 +1269,18 @@ body.film-grain #filmGrain{display:block}
 <footer>
   <p class="muted small">Couch Dimension, 2026.</p>
 </footer>
+</div>
+
+<div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="modal-card">
+    <h2 id="welcomeTitle">Welcome to the Couch Dimension</h2>
+    <p>One movie a night, all year long. Two people, one couch, zero excuses. Watch tonight's film, check in with stars, one line, and a photo or video reaction. Ten points a night. Not feeling the pick? Flip the poster to the alternate. It still counts.</p>
+    <p class="muted small">December is Christmas. January is bleak and weird. February is romance. The 13th of every month is a secret.</p>
+    <div class="flex" style="margin-top:14px">
+      <button class="btn" data-welcome-close>To the couch</button>
+      <button class="btn ghost" data-welcome-how>How it works</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal" id="checkinModal" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
@@ -6306,7 +6340,8 @@ function screenDisplayName(name){
   if(name === "months") return "Months";
   if(name === "diary") return "Diary";
   if(name === "board") return "Scoreboard";
-  if(name === "game") return "Game (About)";
+  if(name === "game") return "The Game";
+  if(name === "playhouse") return "Playhouse";
   if(name === "film") return "Film page";
   if(name === "profile") return "Profile";
   if(name === "bonus") return "Bonus shelf";
@@ -8302,6 +8337,7 @@ function profileHighlightsHtml(pid){
   }
   html += '<p><b>Longest streak:</b> ' + (longest ? longest + ' night' + (longest === 1 ? '' : 's') + ' in a row' : 'No streak yet.') + '</p>';
   html += '<p><b>Favorite genre:</b> ' + (fgenre ? esc(fgenre.genre) + ', ' + fgenre.count + ' film' + (fgenre.count === 1 ? '' : 's') + ' rated' : 'No rated films yet.') + '</p></div>';
+  html += profileSeasonHtml(pid);
   return html;
 }
 function profileHtml(pid){
@@ -9356,7 +9392,7 @@ function playOlympicsGuess(set, day){
   olympicsNightCtx = { set: set, day: day };
   guessNewRound();
   renderGuess();
-  showScreen("game");
+  showScreen("playhouse");
   var gb = $("guessBox");
   if(gb && gb.scrollIntoView) gb.scrollIntoView();
 }
@@ -9392,7 +9428,7 @@ function dailyGameHtml(){
 function renderDailyGame(){ var box = $("dailyGameBox"); if(box) box.innerHTML = dailyGameHtml(); }
 function playDailyGame(key){
   var t = tonightSet();
-  if(key === "guess"){ guessNewRound(); renderGuess(); showScreen("game"); var gb = $("guessBox"); if(gb && gb.scrollIntoView) gb.scrollIntoView(); return; }
+  if(key === "guess"){ guessNewRound(); renderGuess(); showScreen("playhouse"); var gb = $("guessBox"); if(gb && gb.scrollIntoView) gb.scrollIntoView(); return; }
   if(key === "wheel"){ spinWheel(); return; }
   if(key === "olympics"){ showScreen("tonight"); renderTonight(); return; }
   if(key === "duel"){ showScreen("tonight"); renderTonight(); return; }
@@ -9897,8 +9933,9 @@ var DRAWER_SCREENS = [
   { screen: "months", label: "Months", aliases: ["months", "month"] },
   { screen: "diary", label: "Diary", aliases: ["diary"] },
   { screen: "board", label: "Scoreboard", aliases: ["scoreboard", "board"] },
-  { screen: "game", label: "The Game", aliases: ["game", "the game"] },
-  { screen: "game", label: "Wheel", aliases: ["wheel"] },
+  { screen: "playhouse", label: "Playhouse", aliases: ["playhouse", "games", "bingo"] },
+  { screen: "game", label: "The Game", aliases: ["game", "the game", "how it works"] },
+  { screen: "playhouse", label: "Wheel", aliases: ["wheel"] },
   { screen: "game", label: "About the game", aliases: ["about"], goto: "about" }
 ];
 function searchFilms(q){
@@ -12207,6 +12244,43 @@ function importDiaryFile(file){
 }
 
 /* ---------- render all ---------- */
+/* ---------- Phase 68: The tightening ----------
+   Playhouse theme banner, first-visit welcome, profile season
+   line. None of these read a film title. */
+function playhouseThemeHtml(set){
+  if(set === "jan") return '<p><b>January in the Playhouse: bleak and weird.</b> The games stay, the lights go colder. Guess the still if you dare.</p><div class="actions"><button type="button" class="btn" data-daily-game="guess">Guess the still</button></div>';
+  if(set === "feb") return '<p><b>February in the Playhouse: romance.</b> The Wheel is feeling lovestruck this month. Spin it and take what it gives you.</p><div class="actions"><button type="button" class="btn" data-wheel>Spin the Wheel</button></div>';
+  return '<p><b>December in the Playhouse: bingo season.</b> Tonight\'s bingo card lives on tonight\'s film page, nine tropes, middle square free because you showed up.</p><div class="actions"><button type="button" class="btn" data-daily-game="bingo">Tonight\'s bingo card</button></div>';
+}
+function renderPlayhouse(){
+  var box = $("playhouseTheme");
+  if(box) box.innerHTML = playhouseThemeHtml(tonightSet().set);
+}
+function welcomeShouldShow(){
+  if(lsGet("cd_welcome", false)) return false;
+  return !allPlayers().some(function(p){ return diaryEntriesFor(p.id).length > 0; });
+}
+function welcomeShow(){
+  if(!welcomeShouldShow()){ lsSet("cd_welcome", true); return false; }
+  var m = $("welcomeModal");
+  if(!m) return false;
+  m.classList.add("open");
+  var b = m.querySelector("[data-welcome-close]");
+  if(b && b.focus) b.focus();
+  return true;
+}
+function welcomeClose(){
+  lsSet("cd_welcome", true);
+  var m = $("welcomeModal");
+  if(m) m.classList.remove("open");
+  return true;
+}
+function profileSeasonHtml(pid){
+  var wins = duelSeason().wins[pid] || 0;
+  var swaps = diaryEntriesFor(pid).filter(function(it){ return it.e.swapped; }).length;
+  return '<p><b>Season so far:</b> ' + wins + ' duel win' + (wins === 1 ? '' : 's') + ', ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ', ' + bonusCountFor(pid) + ' bonus watch' + (bonusCountFor(pid) === 1 ? '' : 'es') + '.</p>';
+}
+
 function renderAll(){
   renderProfiles();
   renderPlayerToggle();
@@ -12231,6 +12305,7 @@ function renderAll(){
   renderCharades();
   renderWheelBox();
   renderDuelSeason();
+  renderPlayhouse();
   renderAwards();
   renderDiary();
   renderRewindStrips();
@@ -12241,7 +12316,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -12412,6 +12487,8 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-rewind-go")){ rewindGo(t.getAttribute("data-rewind-go") || "Hub"); return; }
   if(t.hasAttribute("data-month-step")){ monthStep(Number(t.getAttribute("data-month-step"))); return; }
   if(t.hasAttribute("data-jump-night")){ var j = (t.getAttribute("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
+  if(t.hasAttribute("data-welcome-close")){ welcomeClose(); return; }
+  if(t.hasAttribute("data-welcome-how")){ welcomeClose(); showScreen("game"); var hw = $("how-it-works"); if(hw && hw.scrollIntoView) hw.scrollIntoView(); return; }
   if(t.hasAttribute("data-goto-about")){ showScreen("game"); var ab = $("about"); if(ab && ab.scrollIntoView) ab.scrollIntoView(); return; }
   if(t.hasAttribute("data-screen")){ showScreen(t.getAttribute("data-screen")); return; }
   if(t.hasAttribute("data-month")){ showMonth(t.getAttribute("data-month")); return; }
@@ -12613,7 +12690,7 @@ $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
   if(e.key === "Tab" && checkinDay != null){ sheetTrapTab(e); return; }
-  if(e.key === "Escape"){ closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; cancelDeleteCheckin(); var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if(e.key === "Escape"){ welcomeClose(); closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; cancelDeleteCheckin(); var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);
@@ -12625,6 +12702,7 @@ if(!routedFilm) applyNightHash();
 loadPlayers();
 renderAll();
 premiereCheck();
+welcomeShow();
 holidayEggs();
 if(routedFilm) openFilm(filmSet, filmDay);
 refreshBugReportLink();
