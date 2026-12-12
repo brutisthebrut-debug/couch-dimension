@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 68, built Dec 11, 2026 -->
+<!-- Couch Dimension build: Phase 69, built Dec 11, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -49,7 +49,7 @@ h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)}
 .versus{display:flex;gap:12px;justify-content:center;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
 .vs{font-weight:800;color:var(--red)}
 .player-chip{border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;font-size:1rem;cursor:pointer;box-shadow:3px 3px 0 var(--line);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px}
-.player-wrap{display:inline-flex;align-items:center;gap:4px}
+.player-wrap{display:inline-flex;align-items:center;gap:10px}
 .player-remove{min-width:44px;min-height:44px;border:3px solid var(--line);background:#fff;color:var(--pink);border-radius:50%;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);line-height:1;padding:0}
 .player-remove:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .player-chip.active{border-color:var(--red);background:var(--yellow)}
@@ -63,10 +63,6 @@ button{font-family:inherit}
 .btn.blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(0,87,255,.55)}
 .btn.small{padding:8px 12px;font-size:.85rem;min-height:44px}
 .btn:disabled{opacity:.5;cursor:default}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:6px;justify-content:space-around;background:#fff;border-top:3px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));margin:0;box-shadow:0 -4px 0 rgba(36,19,53,.12),0 -8px 26px rgba(255,10,138,.20)}
-.tabs button{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:56px;padding:6px 2px;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
-.tabs button .tab-ico{font-size:1.3rem;line-height:1}
-.tabs button.active{background:var(--red);color:#fff;box-shadow:0 0 14px rgba(225,6,0,.6),2px 2px 0 var(--line)}
 /* ---------- v2 phase 37: Tonight, one tap away ---------- */
 .sticky-tonight-btn{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer;min-height:44px;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(225,6,0,.55);max-width:170px;font-family:inherit}
 .sticky-tonight-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
@@ -98,12 +94,12 @@ p{margin:6px 0}
 .alt b{color:var(--pink)}
 .badge{display:inline-block;background:var(--green);color:#0d2b18;border:2px solid var(--line);border-radius:999px;padding:2px 8px;font-size:.75rem;font-weight:800;margin-top:6px}
 .badge.swap{background:var(--pink);color:#fff}
-.card .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.card .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
 th,td{padding:8px 6px;border-bottom:2px solid #ead9ff;text-align:left;vertical-align:top}
 th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
 tr.leader td{font-weight:700}
-.stars{display:flex;gap:4px;margin:6px 0}
+.stars{display:flex;gap:8px;margin:6px 0}
 .stars button{background:#fff;border:2px solid var(--line);color:var(--muted);border-radius:8px;font-size:1.15rem;padding:4px 10px;cursor:pointer;min-width:44px;min-height:44px}
 .stars button.on{background:var(--yellow);color:var(--ink);border-color:var(--line)}
 /* Phase 38, Enh 2: one-tap stars. The check-in sheet shows the five */
@@ -136,7 +132,7 @@ footer{margin-top:24px;color:var(--muted);font-size:.88rem}
 footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
 /* .sw-update-bar (Phase 55, Eff 24): one-tap refresh for a stale service worker, hidden until a waiting worker is found. The .hidden override beats this rule's display:flex. */
 .sw-update-bar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:12px;padding:10px 14px;z-index:99;box-shadow:4px 4px 0 var(--line);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
 .sw-update-bar.hidden{display:none}
@@ -153,9 +149,9 @@ footer li{margin:4px 0}
 .hub-month{font-size:.8rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .hub-theme{font-size:1.15rem;font-weight:800;margin:2px 0}
 .diary-thumb{width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
-.diary-month-jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.diary-month-jump{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}
 .diary-month{margin:18px 0 4px}
-.ratings{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ratings{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .rate{background:#fff;border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:700}
 .rate b{color:var(--purple)}
 .checks{margin:8px 0;font-size:.92rem}
@@ -173,12 +169,12 @@ footer li{margin:4px 0}
 .flip-back{position:absolute;inset:0;transform:rotateY(180deg)}
 .flip-cap{text-align:center;font-weight:800;margin:8px 0 0}
 .flip-hint{text-align:center}
-.reactions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.reactions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .react-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:.95rem;cursor:pointer;font-weight:700;min-height:44px}
 .react-btn.on{background:var(--yellow)}
 .comment{border:3px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--panel2)}
 .comment p{margin:4px 0 0}
-.media-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .landing-big{font-size:1.15rem;font-weight:700}
 .landing-stars{text-align:center;font-size:1.6rem;letter-spacing:.35em}
 .landing-stars .s1{color:var(--pink)} .landing-stars .s2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4{color:var(--purple)} .landing-stars .s5{color:var(--green)}
@@ -272,7 +268,7 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
   .bonus-poster{width:96px;height:144px;object-fit:cover;border-radius:10px;border:1px solid var(--border);vertical-align:middle;}
   .bonus-full{margin:10px 0;}
   .bonus-form{border:1px solid var(--border);border-radius:14px;padding:12px;margin:8px 0;}
-  .bonus-stars{display:flex;gap:2px;font-size:30px;line-height:1;margin:8px 0;}
+  .bonus-stars{display:flex;gap:8px;font-size:30px;line-height:1;margin:8px 0;}
   .bonus-stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:30px;color:var(--muted);}
   .bonus-stars button.on{color:#f5b301;}
 #fairyLights{display:none;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;text-align:center;font-size:1.1rem;letter-spacing:8px;line-height:1.4;padding:2px 0}
@@ -386,7 +382,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .tabs{display:none}
 @media (max-width:700px){ header{padding-top:56px} }
 @media (max-width:600px){
-  section{padding:14px}
+  section{padding:16px}
   .sheet{padding:16px}
   .modal{padding:8px 8px calc(16px + env(safe-area-inset-bottom))}
   .bulb-strip{max-width:280px}
@@ -401,13 +397,13 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 /* ---------- v2 phase 2: snack rain, month strip, night picker ---------- */
 .fx-bit.fx-fall{width:auto;height:auto;background:transparent;font-size:1.6rem;line-height:1;left:var(--x,50%);top:-8%;animation:fx-fall 2.8s ease-in forwards}
 @keyframes fx-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(112vh) rotate(var(--rot,200deg));opacity:.85}}
-.month-strip{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.month-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .month-strip::-webkit-scrollbar{display:none}
 .month-strip button{flex:none;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--line);min-height:44px;font-family:inherit}
 .month-strip button.active{background:var(--blue);color:#fff}
 .month-strip button.soon{opacity:.75}
 .month-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px}
-.night-picker{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.night-picker{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
 .night-picker button{border:2px solid var(--line);background:#fff;border-radius:10px;min-width:44px;min-height:44px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
 .night-picker button.done{background:var(--green);color:#141414}
 .night-picker button.today{border-color:var(--red);background:var(--yellow)}
@@ -484,7 +480,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .legend-dot{display:inline-block;width:18px;min-height:18px;aspect-ratio:auto}
 .year-month{margin-top:16px;border:3px solid var(--ink);border-radius:14px;padding:10px;background:var(--m-bg);border-color:var(--m-acc)}
 .year-month h3{margin:0 0 2px}
-.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:6px;margin-top:8px}
+.year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:8px;margin-top:8px}
 .ycell{aspect-ratio:1/1;min-height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--m-acc);color:#fff;font-weight:700;font-size:.8rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .ycell-dot{display:block;width:8px;height:8px;border-radius:50%;background:#fff}
 .ycell.dim{opacity:.28}
@@ -585,7 +581,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .rewind-strip input[type="range"]{width:100%;min-height:44px}
 .rewind-preview{margin-top:6px}
 /* ---------- v2 phase 3: camera filters and movie overlays ---------- */
-.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
 .filter-btn.on{background:var(--pink);color:#fff}
 /* ---------- v2 phase 4: bigger poster, vibe line, snack counter, photo wall, wrap-up, presence, wheel, lightbox ---------- */
@@ -744,7 +740,7 @@ body.film-grain #filmGrain{display:block}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
 /* ---------- Phase 31: text-first check-in buttons, flip overflow fix ---------- */
-.night-view .tonight-cta .actions{display:flex;gap:8px;flex-wrap:wrap}
+.night-view .tonight-cta .actions{display:flex;gap:10px;flex-wrap:wrap}
 .night-view .tonight-cta .actions .cta-text{flex:1 1 auto}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
 .concession-shelf{display:flex;gap:8px;border:3px solid var(--line);border-radius:16px;padding:10px;margin:12px 0;background:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);box-shadow:4px 4px 0 rgba(36,19,53,.85)}
@@ -823,7 +819,7 @@ body.film-grain #filmGrain{display:block}
 @media (max-width:360px){
   h1{font-size:2rem}
   h2{font-size:1.2rem}
-  section{padding:12px}
+  section{padding:16px}
   .hero .poster-wrap{max-width:200px}
   .tabs button{font-size:.68rem;min-height:52px}
   .drawer{width:min(300px,92vw)}
@@ -847,6 +843,15 @@ body.film-grain #filmGrain{display:block}
 .comment img,.comment video{max-width:100%;height:auto;display:block}
 #photoPreview img{width:100%;height:auto;display:block;border:3px solid var(--line);border-radius:12px}
 #recPreview,#recPlayback{width:100%;max-width:100%;height:auto;border:3px solid var(--line);border-radius:12px}
+/* Phase 69: scroll, spacing, first viewport */
+html{scroll-padding-top:76px;scroll-padding-bottom:110px}
+section{scroll-margin-top:76px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kernel,.cushion{min-width:44px;min-height:44px}
+.badge-pill{min-height:44px}
+.bonus-stars button{min-width:44px;min-height:44px}
+.couch-pet-btn{min-width:44px;min-height:44px}
+@media (max-width:700px){header{padding-top:52px;padding-bottom:0}h1{font-size:2.1rem}.sub{font-size:.95rem;margin-top:4px}.zigzag{margin:8px auto 2px;height:10px}.memphis-strip{margin-top:6px;height:14px}.poster-stage{max-width:min(300px,72vw)}}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1201,9 +1206,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Scroll, spacing, first viewport: screens start at the top, quirky buttons show their effect, buttons get breathing room, and tonight's poster leads the page on phones.</li>
     <li>The tightening: the games moved to the Playhouse, About is about the players now, and first-time visitors get a welcome.</li>
     <li>Little delights: applause meter, sneak preview Sundays, remote batteries, monthly superlatives, Kernel in the Diary.</li>
-    <li>Games and gags: genre charades, an alternate fan club, a film-strip photo border, fake director commentary, and film birthdays.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2729,6 +2734,8 @@ var TMDB_DETAILS = {"dec-1": {"director": "Frank Capra", "runtime": 131}, "dec-1
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+/* Phase 69: reveal scrolls an in-place effect into view so a tap never looks like nothing happened. */
+function reveal(el){ if(el && el.scrollIntoView){ try { el.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
 function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return iso; } }
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
@@ -3431,6 +3438,7 @@ function predictDuel(set, day, stars){
   if(!duelsMap[key]) duelsMap[key] = {};
   duelsMap[key][pid] = { stars: stars, ts: new Date().toISOString() };
   renderAll();
+  toast("Duel pick in: " + stars + " stars. Closest guess wins.");
   syncPushDuel(pid, set, day, stars);
 }
 function duelResult(set, day){
@@ -3577,6 +3585,7 @@ function castSnackPick(set, day, field, id){
   snackVotesMap[key][pid] = entry;
   if(field === "snack") maybeSnackVoteRain(set, day, false);
   renderAll();
+  toast(field === "snack" ? snackVoteStatus(set, day) : "Snack round pick in. The Snackdex crowns the rarer snack.");
   syncPushSnackVote(pid, set, day, field);
 }
 function snackVoteStatus(set, day){
@@ -4066,6 +4075,7 @@ function toggleGlobe(){
   var on = !globeOn();
   lsSet("cd_globe", on);
   renderTonight();
+  try { reveal(document.querySelector(".poster-stage")); } catch(e){}
   if(on){ shakeGlobe(); sfx("sparkle"); toast("Snow globe on. Shake it like you mean it."); }
   else toast("Snow globe off. The poster thaws.");
   return on;
@@ -4159,6 +4169,7 @@ function toggleLightsDown(){
   try { if(document.body && document.body.classList) document.body.classList.toggle("lights-down", lightsDown); } catch(e){}
   var b = $("lightsDownBtn");
   if(b) b.textContent = lightsDown ? "Lights up" : "Lights down";
+  if(lightsDown){ try { reveal(document.querySelector(".poster-stage")); } catch(e){} }
   toast(lightsDown ? "Lights down. The poster stays lit, the check-in stays in reach." : "Lights up. Welcome back.");
   if(!lightsDown) usherHide();
   return lightsDown;
@@ -4183,11 +4194,13 @@ function startScreeningCountdown(set, day){
     screeningCountDone = true;
     sfx("gong");
     renderTonight();
+    reveal($("screeningCountdownCard"));
     toast("Enjoy the film.");
     return true;
   }
   screeningCount = 5;
   renderTonight();
+  reveal($("screeningCountdownCard"));
   if(typeof setInterval !== "function") return true;
   screeningCountTimer = setInterval(screeningCountdownStep, 1000);
   if(screeningCountTimer && screeningCountTimer.unref) screeningCountTimer.unref();
@@ -5517,7 +5530,7 @@ function snackRainRare(type, n){
   if(!found) return;
   for(var i = 0; i < n; i++) logSnackdex(type);
   leaveCrumbs(found.icon + found.icon + found.icon, type);
-  if(!motionOK()) return;
+  if(!motionOK()){ toast("Snacks rained quietly. Motion is reduced on this device."); return; }
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
@@ -6070,13 +6083,13 @@ function mysteryTap(){
     if(!motionOK()){ toast("The mystery icon wiggled quietly."); return; }
     var shelf = null;
     try { shelf = document.querySelector(".concession-shelf"); } catch(err){}
-    if(shelf && shelf.classList){ shelf.classList.add("wiggle"); setTimeout(function(){ shelf.classList.remove("wiggle"); }, 700); }
+    if(shelf && shelf.classList){ reveal(shelf); shelf.classList.add("wiggle"); setTimeout(function(){ shelf.classList.remove("wiggle"); }, 700); }
     buzz(12);
   }
 }
-function delight(el){
+function delight(el, quiet){
   if(!motionOK()){
-    toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
+    if(!quiet) toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
     return;
   }
   var pick = Math.floor(Math.random() * 4);
@@ -6084,6 +6097,8 @@ function delight(el){
   else if(pick === 1){ emojiBurst(["\uD83C\uDF7F", "\uD83C\uDF6C", "\uD83E\uDD64", "\uD83C\uDFAC", "\u2b50"][Math.floor(Math.random() * 5)]); }
   else if(pick === 2){
     if(el && el.classList){ el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650); }
+  } else if(quiet && el && el.classList){
+    el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650);
   } else {
     toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
   }
@@ -6291,7 +6306,7 @@ function emojiParts(emojis){
   return parts;
 }
 function emojiStorm(emojis, n){
-  if(liteOn()) return;
+  if(liteOn()){ toast("Emojis rained quietly. Lite mode is on."); return; }
   var parts = emojiParts(emojis);
   if(!parts.length) return;
   var count = n || 16;
@@ -6330,6 +6345,9 @@ function showScreen(name){
   if(name === "diary") lsSet("cd_dot_diary", false);
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
+  /* Phase 69: every screen switch starts at the top. Callers
+     that scroll to a target after switching still land there. */
+  try { if(typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); } catch(e){}
   updateDrawerDots();
   refreshBugReportLink();
 }
@@ -7152,6 +7170,8 @@ function guessPick(title){
     if(guessRound.wrong.indexOf(title) === -1) guessRound.wrong.push(title);
     if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "guess", currentPlayerId(), false);
     renderGuess();
+    toast("Not that one. The hint is on the card, guess again.");
+    reveal($("guessBox"));
     return false;
   }
   guessResult = { title: title, right: true };
@@ -10520,16 +10540,16 @@ function renderTonight(){
     mysteryCountdownHtml() +
     swappedNightLabelHtml(v.set, v.day) +
     bothHereHtml() +
-    '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
-    '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
-    marqueeBoardHtml(v.set, v.day, mysteryHidden) +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
-    '<div class="memphis-zig" aria-hidden="true"></div>' +
-    premiereHtml(v.set, v.day) +
     '<div class="poster-stage">' + mysteryPosterHtml(v.set, v.day, f, swapped) + snowLayerHtml(v.set) + '</div>' +
     snowGlobeHtml(v.set) +
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
+    '<div class="progress-row"><div class="progress-wrap">' + progressRingHtml() + '<p class="progress-text">Day ' + gameDayNumber(new Date()) + ' of 365</p></div>' +
+    '<div class="progress-wrap">' + monthRingHtml(v.set, v.day) + '<p class="progress-text">' + monthRingText(v.set, v.day) + '</p></div></div>' +
+    marqueeBoardHtml(v.set, v.day, mysteryHidden) +
+    '<div class="memphis-zig" aria-hidden="true"></div>' +
+    premiereHtml(v.set, v.day) +
     swapPreviewHtml(v.set, v.day) +
     screeningCountdownHtml(v.set, v.day) +
     pauseRowHtml() +
@@ -12539,7 +12559,10 @@ document.addEventListener("touchmove", usherPointer, { passive: true });
 document.addEventListener("click", function(e){
   if(!e || !e.target || !e.target.closest) return;
   var b = e.target.closest(".icon-btn[data-delight]");
-  if(b) delight(b);
+  /* Phase 69: every delight button also carries a primary
+     action, so delight stays visual-only and never
+     overwrites that action's toast. */
+  if(b) delight(b, true);
 });
 $("addPlayerBtn").addEventListener("click", function(){
   var name = prompt("Player name?");

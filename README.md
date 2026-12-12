@@ -1448,5 +1448,14 @@ No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11
 Trims: 792 bytes in all (condensed duplicated prose, minus the new structure added back).
 
 Size by section: head 125,592 (16.8%), data 100,009 (13.4%), middle 1 byte, app 521,510 (69.8%), tail 17 bytes, script tags 34 bytes. Total 747,163 bytes, under the 800KB warning line by 72,037 bytes. Phase 68 removes 1,692 bytes from the previous live file (748,855 bytes).
+## Phase 69: Scroll, spacing, first viewport
+
+Daniel approved the Dec 11 audit route. Display-only mobile UX pass, zero data risk, no feature shelved or demoted. showScreen resets scroll to the top on every screen switch, so arriving mid-page is over. A reveal helper scrolls in-place quirky effects into view: the Start the film countdown card, the poster for lights-down and the snow globe, the concession shelf wiggle, the Guess the Still card. Silent paths now toast: Lite-mode emoji storm, reduced-motion snack rain, duel pick, snack vote status while waiting, wrong Guess the Still guess. Delight on primary-action buttons stays visual-only, so its toast never overwrites the action's toast. Scroll padding and section scroll margin clear the fixed burger and player toggle; the toast rises above the sticky check-in CTA with a capped width. One .actions rule spaces all 72 button rows (flex, 10px gap, wrap); the gap scale floors at 10px with stars at 8px; section padding floors at 16px on small phones; kernel, cushion, badge pills, bonus stars, and Couchie's button reach 44px; year cells keep 28px density with an 8px gap. Tonight's poster and title render before the progress rings and marquee board, the mobile header compacts, and the poster stage caps at min(300px, 72vw) so the poster leads the first phone viewport. Dead tab bar CSS trimmed to pay for the new rules; the hidden guard and markup stay. Verified by validate-v2.js section 84. The assembled file is 748551 bytes against the 800KB warning line. Eff 2 first-load budget: transfer 1996ms at 3 Mbps, render 1ms, total 1997ms of 2000ms.
+
+No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11") was already in the live file. No Firebase data, config, rules, storage keys, export format, or offline queue were touched.
+
+Trims: 788 bytes in all (dead tab bar CSS).
+
+Size by section: head 125,530 (16.8%), data 100,009 (13.4%), middle 1 byte, app 522,960 (69.9%), tail 17 bytes, script tags 34 bytes. Total 748,551 bytes, under the 800KB warning line by 70,649 bytes. Phase 69 adds 1,388 bytes over the previous live file (747,163 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
