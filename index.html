@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 65, built Dec 11, 2026 -->
+<!-- Couch Dimension build: Phase 66, built Dec 11, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,11 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 a{color:var(--purple)}
 .wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
-/* ---------- v2 phase 33: fonts without shift (Eff 20) ----------
-   No webfont is fetched. The display face resolves from device
-   fonts through local() with font-display: swap, and titles
-   carry font-size-adjust 0.52 so the fallback holds the same
-   box and the title never shifts. */
+/* ---------- v2 phase 33: fonts without shift (Eff 20) ---------- */
 @font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:swap}
 h1,.hero-title{font-family:"Couch Display","Arial Black",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:.52}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
@@ -71,10 +67,7 @@ button{font-family:inherit}
 .tabs button{flex:1;min-width:0;border:3px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:56px;padding:6px 2px;font-size:.78rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .tabs button .tab-ico{font-size:1.3rem;line-height:1}
 .tabs button.active{background:var(--red);color:#fff;box-shadow:0 0 14px rgba(225,6,0,.6),2px 2px 0 var(--line)}
-/* ---------- v2 phase 37: Tonight, one tap away ----------
-   Sticky Tonight button above the tab bar, hidden on Tonight.
-   Glance card pins sticky to Months; nights-left is a big
-   yellow block; inline trailer reuses the film page facade. */
+/* ---------- v2 phase 37: Tonight, one tap away ---------- */
 .sticky-tonight-btn{position:fixed;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:45;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.95rem;cursor:pointer;min-height:44px;box-shadow:3px 3px 0 var(--line),0 0 16px rgba(225,6,0,.55);max-width:170px;font-family:inherit}
 .sticky-tonight-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .tonight-glance{position:sticky;top:8px;z-index:10;background:#fff;border:4px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 14px;box-shadow:6px 6px 0 rgba(36,19,53,.9)}
@@ -440,19 +433,14 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .checkin-as .btn{margin-left:8px}
 @media (prefers-reduced-motion: reduce){ .player-toggle.switch-spin{animation:none} }
 
-/* ---------- v2 phase 14: Now Playing Locally ----------
-   A compact Tonight card: matched films, next showtime, theater,
-   ticket link, plus one bold line on Tonight and film pages. */
+/* ---------- v2 phase 14: Now Playing Locally ---------- */
 .now-playing{border:4px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 rgba(36,19,53,.9)}
 .now-playing h3{margin:0 0 6px;font-size:1.2rem}
 .now-playing ul{margin:6px 0 4px;padding-left:20px}
 .now-playing li{margin:6px 0;line-height:1.45}
 .now-playing-line{border:3px solid var(--line);border-radius:12px;background:#fff9ec;padding:8px 12px;margin:10px 0;font-weight:700}
 
-/* ---------- v2 phase 13: brighter candy palette, readable text, month landing views ----------
-   Candy bright, Memphis loud, text always on a solid backing.
-   Month landing is a theme banner, anchor film front and
-   center. */
+/* ---------- v2 phase 13: brighter candy palette, readable text, month landing views ---------- */
 header{position:relative}
 h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .sub{display:inline-block;background:rgba(255,255,255,.82);border:2px solid var(--line);border-radius:999px;padding:4px 14px;box-shadow:2px 2px 0 var(--line)}
@@ -477,10 +465,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 .month-landing.theme-oct .muted{color:#c9a8e8}
 .month-landing.theme-oct .landing-note{background:#2c1a45;color:#f5e6ff}
 
-/* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ----------
-   The pin rides on tonight's square; the shelf is a dashed,
-   gentle box; the zoom is a quick scale and fade, instant under
-   reduced motion. */
+/* ---------- v2 phase 12: the zoom, you are here, the catch-up shelf, couch sounds ---------- */
 .year-cells .ycell{position:relative}
 .ycell.pin::after{content:"📍";position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;pointer-events:none}
 .year-month-head{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
@@ -500,10 +485,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 @keyframes yearZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.year-view-anim{animation:none}}
 
-/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
-   One small square per night, colored by month theme. Watched
-   nights glow, tonight is ringed, ahead is dim. Day numbers
-   only, never posters, so 365 stay fast. */
+/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ---------- */
 .year-toggle-row{margin-top:12px}
 #yearView{margin-top:12px}
 .year-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -583,17 +565,12 @@ body.reel-change #reelChangeOverlay{display:flex}
 .alt-spotlight{border:3px solid var(--ink);border-radius:14px;padding:12px;margin:12px 0;background:var(--m-bg)}
 .alt-spotlight h3{margin:4px 0}
 
-/* ---------- v2 phase 10: coming attractions reel, guess the still ----------
-   The reel sheet is a touch wider than the check-in sheet so the 16:9
-   trailer has room. The guess game reuses the film-still figure. */
+/* ---------- v2 phase 10: coming attractions reel, guess the still ---------- */
 .reel-sheet{max-width:680px}
 .reel-sheet .trailer-frame{margin-top:10px}
 #guessBox .film-still img{max-width:100%}
 
-/* ---------- v2 phase 9: hero stills and trailer facades ----------
-   The still sits under the poster. The trailer facade reuses
-   the poster (no new image host); tapping swaps in the
-   youtube-nocookie embed, 16:9. */
+/* ---------- v2 phase 9: hero stills and trailer facades ---------- */
 .film-still{margin:12px 0;text-align:center}
 .film-still img{max-width:100%;height:auto;border-radius:10px;border:3px solid var(--pink);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .film-still figcaption{margin-top:6px}
@@ -605,9 +582,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .trailer-frame{position:relative;width:100%;padding-top:56.25%;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#000}
 .trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* ---------- v2 phase 8: channel surf static, mood rows, rewind strip ----------
-   Static is pure CSS. Mood rows sit above the calendar grids;
-   dimmed nights stay visible at low opacity. */
+/* ---------- v2 phase 8: channel surf static, mood rows, rewind strip ---------- */
 #staticFlicker{position:fixed;inset:0;z-index:80;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,#141414 0 2px,#f5f5f5 2px 4px,#0057ff 4px 6px,#ff0a8a 6px 8px)}
 #staticFlicker.on{display:block;animation:staticFlicker .12s steps(2) infinite}
 @keyframes staticFlicker{0%{opacity:.85;transform:translateY(0)}50%{opacity:.6;transform:translateY(-3px)}100%{opacity:.9;transform:translateY(2px)}}
@@ -780,10 +755,7 @@ body.film-grain #filmGrain{display:block}
 .icon-btn.small{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
-/* ---------- Phase 31: text-first check-in buttons, flip overflow fix ----------
-   Text buttons grow to fill the wrapping actions row at 360
-   pixels. The flip-back holds only poster plus title cap; the
-   alternate's stream line lives below the flip. */
+/* ---------- Phase 31: text-first check-in buttons, flip overflow fix ---------- */
 .night-view .tonight-cta .actions{display:flex;gap:8px;flex-wrap:wrap}
 .night-view .tonight-cta .actions .cta-text{flex:1 1 auto}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
@@ -815,6 +787,12 @@ body.film-grain #filmGrain{display:block}
 .lost-found{border-style:dashed;background:#fff7d6}
 .afterparty{background:#ffe5ec}
 @media (prefers-reduced-motion: reduce){.seat.wiggle{animation:none}}
+/* Phase 66: games and gags. Charades, fan club, commentary, birthday. */
+.charades-clock{font-weight:900;font-size:1.2rem;margin:6px 0}
+.charades-choices{flex-wrap:wrap}
+.fanclub{background:var(--yellow);color:#241335}
+.fake-comm{margin:8px 0}
+.film-bday{font-weight:800;margin:8px 0}
 /* Phase 64: Tonight, the theater. Curtain, premiere carpet,
    chase bulbs, snow globe, usher flashlight. */
 .curtain-overlay{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
@@ -1127,6 +1105,11 @@ body.film-grain #filmGrain{display:block}
   <div id="snackdexBox"></div>
 </section>
 <section>
+  <h2>Genre charades</h2>
+  <p class="muted small">One of you acts out tonight's genre, the other guesses. Timed, no score.</p>
+  <div id="charadesBox"></div>
+</section>
+<section>
   <h2>Guess the still</h2>
   <p class="muted small">One frame, name the film. Wrong guesses just show the answer. No score, no shame, just a good eye.</p>
   <div id="guessBox"></div>
@@ -1236,9 +1219,9 @@ body.film-grain #filmGrain{display:block}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Games and gags: genre charades, an alternate fan club, a film-strip photo border, fake director commentary, and film birthdays.</li>
     <li>The couch itself: claim your cushion, a cushion lottery, the usher's lost and found, a Saturday after-party, and a fort password.</li>
     <li>Tonight, the theater: a curtain call when both of you check in, Friday marquee chase lights, a December snow globe, and the usher's flashlight.</li>
-    <li>Snacks, voted and reviewed: vote for tonight's snack, crumbs, Couchie's review, and a snack duel round.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1303,7 +1286,7 @@ body.film-grain #filmGrain{display:block}
     <div class="filter-row" role="group" aria-label="Movie overlay">
       <button type="button" class="filter-btn on" data-overlay="">None</button>
       <button type="button" class="filter-btn" data-overlay="clapper">Clapperboard</button>
-      <button type="button" class="filter-btn" data-overlay="strip">Film strip</button>
+      <button type="button" class="filter-btn" data-overlay="strip">Film-strip border</button>
       <button type="button" class="filter-btn" data-overlay="marquee">Marquee</button>
       <button type="button" class="filter-btn" data-overlay="selfie">Couch Selfie</button>
       <button type="button" class="filter-btn" data-overlay="booth">Photo Booth</button>
@@ -2755,9 +2738,7 @@ function ratingsHtml(set, day){
     '<span class="rate"><b>Metacritic</b> ' + meta + '</span></div>';
 }
 
-/* ---------- v2 phase 4: tonight's vibe line ----------
-   One sentence under each film, derived from the genre already in the
-   film data. No new data, no invented facts. */
+/* ---------- v2 phase 4: tonight's vibe line ---------- */
 var VIBES = [
   ["romantic comedy", "Sweet, funny, and easy to love."],
   ["horror comedy", "Funny until it is not, then funny again."],
@@ -3111,9 +3092,7 @@ function spinWheel(){
   confetti();
 }
 
-/* ---------- v2 phase 5: dates, Saturdays, Mystery night ----------
-   nightDate gives the real calendar date of a night. Saturdays are duel
-   nights and double-feature nights. The 13th is Mystery Movie Night. */
+/* ---------- v2 phase 5: dates, Saturdays, Mystery night ---------- */
 function nightDate(set, day){ return monthDate(set, day); }
 function nightDateISO(set, day){
   var d = nightDate(set, day);
@@ -3162,9 +3141,7 @@ function mysteryPosterHtml(set, day, f, swapped){
     '<p class="flip-hint muted small">Tap the poster to flip to the alternate. The flip is the swap.</p>';
 }
 
-/* ---------- v2 phase 5: badges and titles ----------
-   Badges are computed from the diary, never stored, never bought, and
-   they never punish. Titles grow with nights watched. */
+/* ---------- v2 phase 5: badges and titles ---------- */
 var BADGES = [
   { id:"swap", icon:"\ud83d\udd04", label:"Swapper", desc:"Swapped in an alternate." },
   { id:"muppet", icon:"\ud83d\udc38", label:"Muppet rule", desc:"Watched a film off schedule." },
@@ -3304,10 +3281,7 @@ function titleProgressHtml(pid){
     '<p class="muted small">' + ladder + '</p></div>';
 }
 
-/* ---------- v2 phase 5: the Couch ----------
-   One shared couch per month. Every night watched by anyone adds to it.
-   It fills with pillows, a blanket, popcorn, and cats, and by the end of
-   the month the couch is full. */
+/* ---------- v2 phase 5: the Couch ---------- */
 var COUCH_ITEMS = [
   { n:1, icon:"\ud83d\udfe6", label:"a pillow" },
   { n:3, icon:"\ud83d\udfe7", label:"a blanket" },
@@ -3344,10 +3318,7 @@ function couchHtml(){
     '</div>';
 }
 
-/* ---------- v2 phase 5: trivia ----------
-   One card per film, unlocked by checking in. Assembled only from facts
-   already in the file: the year, the ratings snapshot, the verified note,
-   and the alternate. Nothing invented. */
+/* ---------- v2 phase 5: trivia ---------- */
 function triviaFor(set, day){
   var f = filmsFor(set)[day-1];
   if(!f) return "";
@@ -3650,12 +3621,125 @@ function snackDuelHtml(set, day){
   return html;
 }
 
-/* ---------- Phase 65: The couch itself ----------
-   Fun 4 cushion claim, Fun 21 cushion lottery, Fun 7 lost
-   and found, Fun 16 after-party with duel topics, Fun 24
-   fort password. Local only (cd_cushions, cd_lottery,
-   cd_fort_pass); nothing syncs, nothing reads film data,
-   so a hidden Mystery Night gets the same couch, no tell. */
+/* ---------- Phase 66: Games and gags ----------
+   Fun 12 charades, Fun 13 fan club, Fun 19 film-strip
+   border, Fun 22 fake commentary, Fun 29 film birthday.
+   Charades sits out a hidden night; film page gags sit
+   behind renderFilm's mystery guard. */
+var FAKE_COMMENTARY = { dec:"Bell budget doubled, angel union approved.|Elevator shoes were not in the script.|Frog wore the scarf better than everyone.|Never feed the props after midnight.|Syrup goes on everything, including this scene.|Postman delivers plot and excellent posture.|Lamp had one job and chose chaos.|Phone calls were cheaper before caller ID.|Airport sprint counts as cardio and romance.|Pumpkin king discovers tinsel, loses composure.|Squirrel deserved hazard pay and a trailer.|Gloves carried more longing than dialogue.|Paint cans were union, traps were not.|Snow globe warned us, nobody listened.|Topiary giraffe stole the whole rehearsal.|Ghosts billed overtime for haunting management.|Letters beat swiping, fight the mailbox.|Penguin army unionized around tiny umbrellas.|Closet door had better timing than us.|Cottage swap, feelings included at no charge.|Snow, baby, three dads, zero chill.|Snow is fake, harmonies are extremely real.|Santa passed the vibe check, legally.|Chains rattled in perfect iambic pentameter.|Hot cocoa clause remains legally binding.|Taxi meter ran on pure Christmas chaos.|Santa brought receipts and a sledgehammer.|Duke jokes still owe rent money.|Fake boyfriend, real feelings, classic paperwork.|Masked ball, password is awkward silence.|Sandwich order changed two lives forever.", jan:"Dog knew first, humans argued paperwork.|Wood chipper scene needs no garnish.|Hotel carpet has seen things, man.|Squirrel stew is not a metaphor.|Snow vampire, invitation rules still apply.|Goat entered chat, family exited peace.|Ice cracks louder than parental denial.|Subway tentacle, Berlin has questions.|Hair baby, radiator, industrial lullaby time.|Two faces, one extremely haunted closeup.|Zone grants wishes, paperwork remains cursed.|Van rides should never feel this quiet.|Spider web, double life, triple dread.|Comet split reality, dinner party fractured.|Beard curse, hospital lighting, moral invoice.|Lobster or death, dating pool rules.|House guests weaponized passive aggressive hospitality.|Red door, grief, trust absolutely nobody.|Lighthouse shimmer rewrote the lighthouse keeper.|Play inside play inside existential paperwork.|Basement stairs lead directly to dread.|Donkey grief, island grudges, tiny sweaters.|Stew mystery, fort morale, terrible menu.|Customs nose detects secrets and trolls.|Snow tracks, silence, justice walks cold.|Maze walls, rain, fatherhood at full volume.|Bear scene, river scene, survival receipts.|Seagull had main character energy, unfortunately.|Titanium plate, fire station, body horror ballet.|Planet approaches, wedding toast goes sideways.|Pie scene lasts longer than grief.", feb:"Moon, bakery, slap heard round Brooklyn.|Rain proposal, pride soaked, prejudice melted.|As you wish, farm boy supremacy.|Lift rehearsal, watermelon carried, boundaries respected.|Train platform, sunrise deadline, feelings sprinting.|Rodeo Drive snub, revenge shopping montage.|Piano, fog, goodbye in perfect tailoring.|Boombox raised, arms tired, heart loud.|Bookshop meet cute, travel section destiny.|Shirts on mountain, love in silence.|Peach scene, summer heat, first heartbreak.|Rain kiss, notebook pages, memory tide.|Memory eraser, blue hair, love persists.|Ship, iceberg, door debate forever.|Groundhog loop, piano lessons, kindness speedrun.|Traffic jam musical, dreams tap dance.|Garden gnome travels, kindness boomerangs home.|Operating system, feelings updated, heart glitched.|Cove, tent, first love in plaid.|Mahjong table, family approval, wedding sparkle.|Portrait sitting, glances painted in fire.|Lambing season, mud, tenderness learns language.|Campus romance, radio static, choices ache.|Vespa ride, Rome glows, duty calls.|Hearse joyride, banjo, love defies age.|Apartment key, office ladder, heart wins.|Windmill lights, tango, love goes big.|Paris walk, sunset deadline, sequel feelings." };
+/* Fun 22 source note: all 90 commentary lines are goofy fakes,
+   written for Couch Dimension in this build, never real quotes
+   and never attributed to a real person. */
+var charades = null, charadesTimer = null;
+function charadesGenres(){
+  var out = [];
+  ["dec", "jan", "feb"].forEach(function(set){ filmsFor(set).forEach(function(f){ if(f.genre && out.indexOf(f.genre) < 0) out.push(f.genre); }); });
+  return out;
+}
+function charadesGenreFor(set, day){
+  if(mysteryHiddenFor(set, day)) return "";
+  var f = filmsFor(set)[day-1];
+  if(!f) return "";
+  var shown = swappedFor(set, currentPlayerId(), day) ? f.alt : f;
+  return shown.genre || f.genre || "";
+}
+function charadesChoices(answer){
+  var pool = charadesGenres().filter(function(g){ return g !== answer; });
+  var picks = [];
+  while(picks.length < 3 && pool.length) picks.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  picks.splice(Math.floor(Math.random() * (picks.length + 1)), 0, answer);
+  return picks;
+}
+function charadesStop(){ if(charadesTimer && typeof clearInterval === "function"){ try { clearInterval(charadesTimer); } catch(e){} } charadesTimer = null; }
+function charadesStart(set, day){
+  var t = (set && day) ? { set:set, day:day } : tonightSet();
+  var genre = charadesGenreFor(t.set, t.day);
+  if(!genre){ charades = null; renderCharades(); return false; }
+  var me = currentPlayer(), other = otherPlayerFor(currentPlayerId());
+  charades = { set:t.set, day:t.day, stage:"reveal", actor:me ? me.name : "Player one", guesser:other ? other.name : "the other player", genre:genre, choices:charadesChoices(genre), left:60, result:"" };
+  renderCharades();
+  return true;
+}
+function charadesReveal(){ if(charades && charades.stage === "reveal"){ charades.stage = "act"; renderCharades(); } }
+function charadesGo(){
+  if(!charades || charades.stage !== "act") return;
+  charades.stage = "guess"; charades.left = 60;
+  charadesStop();
+  if(typeof setInterval === "function") charadesTimer = setInterval(function(){ charadesTick(1); }, 1000);
+  renderCharades();
+}
+function charadesTick(sec){
+  if(!charades || charades.stage !== "guess") return;
+  charades.left -= sec;
+  if(charades.left <= 0){ charades.left = 0; charades.stage = "done"; charades.result = "time"; charadesStop(); renderCharades(); return; }
+  var el = $("charadesClock");
+  if(el) el.textContent = charades.left + " seconds";
+}
+function charadesGuess(g){
+  if(!charades || charades.stage !== "guess") return;
+  charades.stage = "done";
+  charades.result = (g === charades.genre) ? "right" : "wrong";
+  charadesStop();
+  if(charades.result === "right"){ sfx("fanfare"); buzz(30); }
+  renderCharades();
+}
+function charadesHtmlFor(set, day){
+  if(mysteryHiddenFor(set, day)) return '<p class="muted small">Genre charades sits out Mystery Movie Night. No genre tells, no spoilers.</p>';
+  if(!charades || charades.set !== set || charades.day !== day){
+    var me = currentPlayer(), other = otherPlayerFor(currentPlayerId());
+    return '<p class="muted small"><b>' + esc(me ? me.name : "Player one") + '</b> acts out tonight\'s genre, <b>' + esc(other ? other.name : "the other player") + '</b> guesses from four choices in 60 seconds. No score, just the moment.</p><div class="actions"><button type="button" class="btn" data-charades="start">Start charades</button></div>';
+  }
+  if(charades.stage === "reveal") return '<p><b>Actor only:</b> ' + esc(charades.actor) + ', tap to see tonight\'s genre. ' + esc(charades.guesser) + ', look away.</p><div class="actions"><button type="button" class="btn" data-charades="reveal">Show the actor</button></div>';
+  if(charades.stage === "act") return '<p><b>' + esc(charades.actor) + ', act out: ' + esc(charades.genre) + '</b></p><p class="muted small">No talking, no pointing at the poster. When you are ready, hand the phone over and start the clock.</p><div class="actions"><button type="button" class="btn" data-charades="go">Start the clock</button></div>';
+  if(charades.stage === "guess"){
+    var html = '<p><b>' + esc(charades.guesser) + ', what genre is ' + esc(charades.actor) + ' acting?</b></p><p class="charades-clock" id="charadesClock">' + charades.left + ' seconds</p><div class="actions charades-choices">';
+    charades.choices.forEach(function(g){ html += '<button type="button" class="btn ghost" data-charades-guess="' + esc(g) + '">' + esc(g) + '</button>'; });
+    return html + '</div>';
+  }
+  var line = charades.result === "right" ? "Got it. Oscar-worthy mime work." : (charades.result === "time" ? "Time. The genre was " + charades.genre + "." : "Not quite. It was " + charades.genre + ".");
+  return '<p><b>' + esc(line) + '</b></p><p class="muted small">No score, nothing stored. Swap roles and go again?</p><div class="actions"><button type="button" class="btn" data-charades="start">Play again</button></div>';
+}
+function charadesHtml(){ var t = tonightSet(); return charadesHtmlFor(t.set, t.day); }
+function renderCharades(){ var box = $("charadesBox"); if(box) box.innerHTML = charadesHtml(); }
+function altFanCount(set, day){
+  var records = playablePlayers().filter(function(p){ return swappedFor(set, p.id, day); }).length;
+  var events = (lsGet("cd_alt_fans", {}) || {})[set + "-" + day] || 0;
+  return Math.max(records, events);
+}
+function noteAltFan(set, day, was, val){
+  if(!val || was) return;
+  var m = lsGet("cd_alt_fans", {}) || {};
+  var k = set + "-" + day;
+  m[k] = (m[k] || 0) + 1;
+  lsSet("cd_alt_fans", m);
+}
+function altFanHtml(set, day){
+  if(mysteryHiddenFor(set, day) || altFanCount(set, day) < 3) return "";
+  return '<p><span class="badge fanclub">&#127881; Alternate fan club: this alternate has fans (' + altFanCount(set, day) + ' swaps)</span></p>';
+}
+function commentaryFor(set, day){
+  var lines = (FAKE_COMMENTARY[set] || "").split("|");
+  return lines[day-1] || "";
+}
+function commentaryHtml(set, day){
+  if(mysteryHiddenFor(set, day)) return "";
+  var on = !!lsGet("cd_commentary", false);
+  var html = '<div class="fake-comm"><button type="button" class="btn ghost small" data-commentary aria-pressed="' + (on ? "true" : "false") + '">Fake director commentary: ' + (on ? "on" : "off") + '</button>';
+  if(on) html += '<p class="muted small"><b>Fake commentary (made up):</b> &ldquo;' + esc(commentaryFor(set, day)) + '&rdquo;</p>';
+  return html + '</div>';
+}
+function toggleCommentary(){
+  lsSet("cd_commentary", !lsGet("cd_commentary", false));
+  if(filmSet) renderFilm(filmSet, filmDay);
+}
+function filmBirthdayHtml(set, day, today, shown){
+  if(mysteryHiddenFor(set, day) || !shown || !shown.year) return "";
+  var when = monthDate(set, day);
+  var t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if(Math.abs(Math.round((t - when) / 86400000)) > 7) return "";
+  return '<p class="film-bday">&#127874; <b>Happy birthday week!</b> ' + esc(shown.title) + ' turns ' + (when.getFullYear() - shown.year) + ' this year.</p>';
+}
+/* ---------- Phase 65: The couch itself ---------- */
 var LOST_ITEMS = ["one umbrella, still damp", "one left shoe, no right shoe in sight", "one rubber chicken, squeak intact", "one sock that swears it was a pair", "one remote with no batteries", "one popcorn kernel in a tiny crown", "one blanket fort flag", "one glow stick, retired"];
 var DUEL_TOPICS = ["The Star Guess Showdown", "Closest Call Cup", "The Couch Cushion Classic", "Popcorn Prediction Bowl", "The Blanket Fort Final", "Squeaky Cushion Stakes"];
 var FORT_WORDS = { dec:["christmas", "xmas", "december"], jan:["bleak", "weird", "bleak and weird", "january"], feb:["romance", "romantic", "love", "february"] };
@@ -3821,11 +3905,7 @@ function usherPointer(e){
 }
 
 /* ---------- v2 phase 43: Saturday double features, Fun 17 ----------
-   Saturdays offer the alternate as a second showing. Its
-   check-in rides the same diary entry (entry.second) through
-   saveCheckin and syncPush, never a second write shape; the
-   night counts once. A hidden Mystery Night never gets a
-   second showing card: it would name the other film. */
+   second showing card: it would name the other film */
 function secondFilmFor(set, day, pid){
   var f = filmsFor(set)[day-1];
   if(!f) return null;
@@ -3860,11 +3940,7 @@ function openSecondCheckin(set, day){
   openCheckin(set, day);
 }
 
-/* ---------- v2 phase 44: Tonight comes alive ----------
-   Fun 1 countdown, Fun 2 lights down, Fun 4 remote, Fun 26
-   pause, Fun 24 reel change. screeningPaused freezes the
-   countdowns. Reduced motion: countdown jumps to the end, no
-   reel change. Lights down never hides check-in controls. */
+/* ---------- v2 phase 44: Tonight comes alive ---------- */
 var screeningPaused = false;
 var lightsDown = false;
 var screeningCount = 0;
@@ -4018,11 +4094,7 @@ function hideReelChange(){
   try { if(document.body && document.body.classList) document.body.classList.remove("reel-change"); } catch(e){}
 }
 
-/* ---------- v2 phase 45: Couchie plays ----------
-   Fun 5 pillow fight, Fun 20 snack tax, Fun 25 trick, Fun 30
-   goodbye wave, Fun 18 couch creak. Local and read-only: no
-   Firebase write, no score. Key cd_snack_tax. The creak never
-   fires during a countdown, a trailer, or recent use. */
+/* ---------- v2 phase 45: Couchie plays ---------- */
 var COUCHIE_TRICKS = [
   { id:"roll", label:"roll over", cls:"trick-roll" },
   { id:"dead", label:"play dead", cls:"trick-dead" },
@@ -4113,14 +4185,7 @@ function startCouchieCreak(){
 }
 
 /* ---------- v2 phase 49: Bonus Watch ----------
-   Log an off-list film via keyless Wikidata search; never
-   replaces the night's film. Theme-fitting counts as
-   watched, toward the streak, and for 10 points; off-theme
-   only logs. Badges, duels, verdict wall stay check-in
-   only. Shared log "bonusWatches", doc id
-   set__day__playerId__millis, same offline queue. Title and
-   year come from the result, never typed freehand. A hidden
-   night shows no bonus button. */
+   Theme-fitting counts as */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
 var bonusCache = {};
 var bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
@@ -4162,8 +4227,7 @@ function bonusGenresFromClaims(claims){
   });
   return out;
 }
-/* ---------- v2 phase 52: genre labels cache ----------
-   Eff 3: a genre label fetched once never fetches again. The cache is cd_bonus_genres, a flat map from Wikidata Q id to English label, through lsGet and lsSet, so broken localStorage falls back to memory like every other key. */
+/* ---------- v2 phase 52: genre labels cache ---------- */
 var BONUS_GENRE_CACHE_KEY = "cd_bonus_genres";
 function bonusGenreLabelCache(){
   var cached = lsGet(BONUS_GENRE_CACHE_KEY, {});
@@ -4185,12 +4249,7 @@ function bonusParseGenreLabels(json){
   });
   return out;
 }
-/* ---------- v2 phase 51: Bonus Watch counts, posters ----------
-   Theme-fitting: watched, streak, exactly 10 points, same
-   as a check-in. Poster is the Wikidata P18 image as a
-   Commons thumbnail from the file's MD5, keyless, on
-   allowlisted upload.wikimedia.org. Most films have no
-   P18; then the view says so honestly. */
+/* ---------- v2 phase 51: Bonus Watch counts, posters ---------- */
 function commonsMd5(str){
   var utf8 = unescape(encodeURIComponent(str || ""));
   var msg = [];
@@ -4426,9 +4485,7 @@ function bonusThumbHtml(b){
   if(b && b.photoPending) return '<span class="pill">Photo pending</span>';
   return "";
 }
-/* ---------- v2 phase 58: bonus shelves everywhere (Enh 1/3/7/11/12/13) ----------
-   All read bonusCache only; a hidden 13th is named through
-   bonusNightLabel as Mystery Movie Night. */
+/* ---------- v2 phase 58: bonus shelves everywhere (Enh 1/3/7/11/12/13) ---------- */
 function bonusCountFor(pid){
   var n = 0;
   Object.keys(bonusCache).forEach(function(k){ if(bonusCache[k].playerId === pid) n++; });
@@ -4952,9 +5009,7 @@ function closeBonusView(){
 }
 
 /* ---------- v2 phase 48: The after-show ----------
-   Stinger, director pick, singalong, confetti cannon. No
-   Firebase write, no new key. Director credit is an
-   in-memory pick from the check-in sheet, never saved anywhere. */
+   in-memory pick from the check-in sheet, never saved anywhere. Director credit is an */
 var STINGER_LINES = [
   "The couch has seen things. It will never tell.",
   "Somewhere, a popcorn kernel is still popping.",
@@ -5003,9 +5058,7 @@ function fireConfettiCannon(){
   toast("Confetti cannon fired. One glorious mess.");
 }
 
-/* ---------- v2 phase 47: The screening room ----------
-   Fort, flicker, usher, genre glow, blanket. Keys: cd_fort,
-   cd_blanket, cd_usher. Hidden 13th gets the plain greeting. */
+/* ---------- v2 phase 47: The screening room ---------- */
 function genreGlowColor(genre){
   var g = (genre || "").toLowerCase();
   if(g.indexOf("horror") >= 0) return "#e10600";
@@ -5147,10 +5200,7 @@ function garlandHtml(set){
     '<p class="muted small">Popcorn garland: one kernel per checked-in December night. ' + n + ' so far.</p></div>';
 }
 
-/* ---------- v2 phase 5: share cards ----------
-   A canvas-drawn Memphis card for a check-in: film, stars, one-liner,
-   night, player, title. No poster image (CORS), shapes and text only.
-   Same share/download pattern as the wrap-up. */
+/* ---------- v2 phase 5: share cards ---------- */
 function wrapCanvasText(ctx, text, maxWidth){
   var words = String(text || "").split(/\s+/);
   var lines = [], line = "";
@@ -5287,9 +5337,7 @@ function shareCheckinCard(set, day, pid, verdictMonth, ticket){
   }
 }
 
-/* ---------- v2 phase 5: Snackdex ----------
-   Every snack that rains gets logged to a local-only collection. Golden
-   stars rain on a 7-night streak, mystery masks on a Mystery reveal. */
+/* ---------- v2 phase 5: Snackdex ---------- */
 var SNACKDEX_TYPES = [
   { id:"popcorn", icon:"\ud83c\udf7f", label:"Popcorn" },
   { id:"candy", icon:"\ud83c\udf6c", label:"Candy" },
@@ -5509,9 +5557,7 @@ function renderBoardExtras(){
   if(el) el.innerHTML = boardExtrasHtml();
 }
 
-/* ---------- v2 phase 5: both watched tonight ----------
-   Fires once, when a fresh check-in lands on a night the other player
-   already checked in on. Never for your own check-in, never on load. */
+/* ---------- v2 phase 5: both watched tonight ---------- */
 function bothWatchedTonight(set, day, pid){
   return allPlayers().some(function(p){
     if(p.id === pid || p.imported) return false;
@@ -5520,10 +5566,7 @@ function bothWatchedTonight(set, day, pid){
   });
 }
 
-/* ---------- v2 phase 6: watched early / watched late ----------
-   A check-in landing on a night other than the real date is labeled
-   plainly. Early means the check-in came before the night, late means
-   after. On the night itself the label is empty. */
+/* ---------- v2 phase 6: watched early / watched late ---------- */
 function scheduleLabel(e, set, day){
   if(!e || !e.ts) return "";
   var t = new Date(e.ts);
@@ -5603,12 +5646,7 @@ function pushInit(){
   } catch(e){}
 }
 /* ---------- v2 phase 33: tonight works offline (Eff 4) ----------
-   Offline caching registers the worker itself, idempotent.
-   At boot the page posts tonight's poster and still to the
-   worker, cached offline-first under tonight's date. A hidden
-   Mystery Night is never posted: its poster URL would name
-   the film. Worker refuses the cache after midnight, so a
-   stale film can never show. No Firebase, no new key. */
+   its poster URL would name */
 var offlineCacheReg = null;
 var lastTonightCachePost = "";
 function tonightCacheDate(d){
@@ -5655,10 +5693,7 @@ function offlineCacheRefresh(){
     if(offlineCacheReg) postTonightCache(offlineCacheReg);
   } catch(e){}
 }
-/* ---------- v2 phase 55: stale service worker refresh (Eff 24) ----------
-   Dec 6 lesson: an open tab ran pre-fix code while the new
-   worker waited. A waiting worker shows a one-tap refresh bar;
-   Refresh posts SKIP_WAITING, reloads on handover. No new key. */
+/* ---------- v2 phase 55: stale service worker refresh (Eff 24) ---------- */
 var swUpdateReady = false;
 var swUpdateReg = null;
 function swShowUpdateBar(){
@@ -5800,11 +5835,7 @@ function checkmarksHtml(set, day){
   return html + '</div>';
 }
 
-/* ---------- snack rain: popcorn, candy, drinks, and film reels fall
-   from the sky ----------
-   Joy only, no data: falls on check-in (bigger on a 7-night
-   streak) and on demand. Count lives in localStorage, per
-   month. Old check-ins keep their snack field for snackPill. */
+/* ---------- snack rain: popcorn, candy, drinks, and film reels fall */
 function snackPill(snack){
   var s = snackType(snack);
   if(!s) return "";
@@ -5856,10 +5887,7 @@ function snackRain(n, when){
   buzz(12);
 }
 
-/* ---------- v2 phase 18: icon-first Tonight, concession shelf, mystery ----------
-   Touch a shelf snack and it rains; the mystery tile cycles
-   five delights; icon buttons fire a small delight. Reduced
-   motion turns storms into a toast. No new data or keys. */
+/* ---------- v2 phase 18: icon-first Tonight, concession shelf, mystery ---------- */
 var MYSTERY_QUIPS = [
   "The couch says: watch the weird one.",
   "The couch says: the popcorn knows.",
@@ -6097,10 +6125,7 @@ function confetti(){
   } catch(e){}
 }
 
-/* ---------- v2 phase 7: emoji storms ----------
-   Emojis rain through the same #fx layer as the snack rain. The set is
-   split by grapheme cluster so flag sequences stay whole. Reduced motion
-   respected, same as snack rain. */
+/* ---------- v2 phase 7: emoji storms ---------- */
 function emojiParts(emojis){
   var parts = [];
   try {
@@ -6280,9 +6305,7 @@ function monthToy(){
   buzz(12);
 }
 
-/* ---------- v2 phase 8: channel surf, mood filters, season premiere,
-   holiday easter eggs, VHS rewind strip ----------
-   Moods are vibes, not partitions; genre drives the mapping. */
+/* ---------- v2 phase 8: channel surf, mood filters, season premiere, */
 var MOODS = {
   light: "Something light",
   scary: "Something scary",
@@ -6502,10 +6525,7 @@ function playTrailer(set, day){
 }
 var trailerAuto = null;
 
-/* ---------- v2 phase 37: trailer in place (Enh 16) ----------
-   Tonight's trailer plays inline through the tap-to-play facade:
-   poster first, embed only on tap. No official trailer means no
-   player, never a fake; a hidden 13th stays secret. */
+/* ---------- v2 phase 37: trailer in place (Enh 16) ---------- */
 function tonightTrailerFacadeHtml(f){
   if(!f || !f.trailer) return "";
   return '<div class="trailer-box tonight-trailer" id="tonightTrailerBox"><button type="button" class="trailer-facade" data-tonight-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterHtml(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</span></button></div>';
@@ -7027,10 +7047,7 @@ function renderGuess(){
   box.innerHTML = guessHtml(guessRound);
 }
 
-/* ---------- hamburger drawer (left) ----------
-   Dots: Tonight until the current player checks in; Diary when
-   the other player does; Scoreboard shows the margin on a lead
-   change. Each clears when its screen opens. */
+/* ---------- hamburger drawer (left) ---------- */
 var drawerOpenState = false;
 function openDrawer(){
   var dr = $("drawer"), bd = $("drawerBackdrop"), bg = $("burgerBtn");
@@ -7098,7 +7115,9 @@ function flipPoster(){
     flipBusy = false;
     var v = viewNight();
     var pid = currentPlayerId();
-    setSwappedFor(v.set, pid, v.day, !swappedFor(v.set, pid, v.day));
+    var was66 = swappedFor(v.set, pid, v.day);
+    setSwappedFor(v.set, pid, v.day, !was66);
+    noteAltFan(v.set, v.day, was66, swappedFor(v.set, pid, v.day));
     if(diarySetFor(v.set, pid)[v.day]) syncPush(pid, v.set, v.day);
     var nowSwapped = swappedFor(v.set, pid, v.day);
     if(nowSwapped) revengeToast(v.set, v.day);
@@ -7108,10 +7127,7 @@ function flipPoster(){
 }
 
 /* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4, 5, 28) ----------
-   Enh 4 swap preview: film you are swapping into, poster,
-   real stream line, trailer button when one exists. Hidden
-   Mystery Night never gets a preview: it would name the
-   film. Enh 5 labels a swapped night up top. */
+   Mystery Night never gets a preview */
 var swapPreview = null;
 function swapTargetFor(set, day){
   var f = filmsFor(set)[day-1];
@@ -7188,10 +7204,7 @@ function attachLatePhoto(set, day){
   openCheckin(set, day, "photo");
 }
 
-/* ---------- deep links: #/dec-5, #/jan-12 ----------
-   A link to a night wins over today's date. Opening one jumps straight
-   to that night. In-app moves keep the address bar current with
-   replaceState, so the back button still takes you where you came from. */
+/* ---------- deep links: #/dec-5, #/jan-12 ---------- */
 function nightHash(set, day){ return "#/" + set + "-" + day; }
 function nightLink(set, day){
   try {
@@ -7520,9 +7533,7 @@ function saveSwapsFeb(s){ lsSet("cd_swaps_feb", s); }
 function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
-/* ---------- live sync: Firestore diary sync + Storage media sync ----------
-   "checkins" id "{playerId}__{set}__{day}"; failed writes
-   queue and retry. Local cache renders first. */
+/* ---------- live sync: Firestore diary sync + Storage media sync ---------- */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -7539,10 +7550,7 @@ var FCM_VAPID_KEY = "";
 var syncDb = null;
 var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
-/* ---------- v2 phase 35: plain-word errors (Eff 6) ----------
-   Every failure the player can hit says what happened in plain
-   words, in a toast, instead of failing silently or showing a raw
-   error. plainErrorText is the single source of that copy. */
+/* ---------- v2 phase 35: plain-word errors (Eff 6) ---------- */
 var PLAIN_ERRORS = {
   photo: "The photo did not save, try again.",
   video: "The video did not save, try again.",
@@ -7791,8 +7799,7 @@ function syncPushPlayers(){
   });
 }
 
-/* ---------- remove a player, everywhere ----------
-   Local purge (players, diaries, swaps, imports, queued sync, comment cache, local media) plus cloud tombstones (players doc, check-ins, comments, marked deleted, never erased). Cloud media stays in Storage. */
+/* ---------- remove a player, everywhere ---------- */
 var pendingRemoveId = null;
 function syncQueueRemovePlayer(pid){
   syncSavePending(syncLoadPending().filter(function(item){ return item.pid !== pid; }));
@@ -8062,11 +8069,7 @@ function idbDel(key){
 }
 
 /* ---------- v2 phase 51: Bonus Watch counts ----------
-   Daniel, Dec 6: theme-fitting counts as watched, toward the
-   streak, and for exactly 10 points, same as one check-in;
-   off-theme only logs. One counted-nights set shared by stats
-   and streak: check-in plus fitting bonus counts once, never
-   twice. Badges, duels, verdict wall stay check-in only. */
+   streak, and for exactly 10 points */
 function bonusCountedNightKeys(pid){
   var out = {};
   Object.keys(bonusCache).forEach(function(k){
@@ -8137,10 +8140,7 @@ function renderProfiles(){
   updatePresenceLine();
 }
 
-/* ---------- v2 phase 50: player profiles ----------
-   Read-only profile from data already in the app: nights,
-   points, title, badges, five-star films. No logins, no
-   accounts, no writes; a view, not the gated v3 system. */
+/* ---------- v2 phase 50: player profiles ---------- */
 var profilePid = null;
 var profileReturn = "tonight";
 var profileBadge = null;
@@ -8360,10 +8360,7 @@ function progressRingHtml(){
   return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
 }
 
-/* ---------- Phase 21: Tonight feels alive ----------
-   Fun 4 pet, Fun 5 weather, Fun 6 fortune, Fun 26 wisdom, Fun 8
-   kernel, Fun 7 flame, Fun 20 birthday, Fun 21 squeak, Enh 10
-   ring, Enh 11 couch fill. Local, read-only, no new keys. */
+/* ---------- Phase 21: Tonight feels alive ---------- */
 var FORTUNES = [
   "The couch says: watch the weird one.",
   "The couch says: tonight, the popcorn is on your side.",
@@ -8575,11 +8572,7 @@ function cushionSqueak(el){
 }
 
 
-/* ---------- v2 phase 22: check-in becomes a ceremony ----------
-   Fun 9 soundboard, Fun 11 credits, Fun 13 quote, Fun 14
-   alternate's revenge, Fun 18 envelope, Fun 25 do-over, Enh 3
-   secrecy, Enh 9 streak repair. A 13th stays hidden until
-   revealed on Tonight. Keys cd_doover, cd_streak_repair. */
+/* ---------- v2 phase 22: check-in becomes a ceremony ---------- */
 function mysteryHiddenFor(set, day){
   if(!isMysteryNight(set, day)) return false;
   if(mysteryRevealed(set, day)) return false;
@@ -8650,6 +8643,7 @@ function doOverCommit(set, day, pid){
   if(diarySetFor(set, pid)[day]) return false;
   if(swappedFor(set, pid, day)) return false;
   setSwappedFor(set, pid, day, true);
+  noteAltFan(set, day, false, true);
   recordDoOver(pid, set, day);
   if(diarySetFor(set, pid)[day]) syncPush(pid, set, day);
   return true;
@@ -8872,13 +8866,7 @@ function startConfessional(){
 
 
 /* ---------- v2 phase 23: film pages get deeper ----------
-   Fun 12 selfie frame, Fun 16 bingo, Fun 17 cry toggle,
-   Fun 27 genre toys, Enh 14 one-tap swap, Enh 24 Stump
-   Keller, Enh 25 night notes. Fun 15 snack pairing NOT here:
-   needs Daniel's picks, nothing invented. Bingo and cry
-   local only (cd_bingo, cd_cry). Night notes shared in
-   "nightNotes", doc id set__day. renderFilm guards hidden
-   13ths first. */
+   Fun 15 snack pairing NOT here */
 var BINGO_POOLS = {
   horror: ["Someone says do not go in there", "The phone does not work", "A jump scare right after a calm moment", "Someone investigates a noise alone", "The lights go out", "Someone hides in a closet", "The killer is not dead yet", "A creepy doll or creepy kid", "Blood where it should not be"],
   romance: ["A meet cute", "A big misunderstanding", "A grand gesture", "Someone runs to the airport", "A kiss in the rain or the snow", "The ex shows up", "A makeover moment", "Someone says I love you first", "A dance scene out of nowhere"],
@@ -9019,6 +9007,7 @@ function filmWatchAlt(){
   var wasSwapped = swappedFor(fs, pid, fd);
   if(!wasSwapped){
     setSwappedFor(fs, pid, fd, true);
+    noteAltFan(fs, fd, false, true);
     if(diarySetFor(fs, pid)[fd]) syncPush(pid, fs, fd);
   }
   viewSet = fs; viewDay = fd; syncNightHash(); showScreen("tonight"); renderTonight();
@@ -9029,11 +9018,7 @@ function startSelfie(){
   mediaCta(filmSet || "dec", filmDay || 1, "photo");
   toast("Couch selfie frame on. Smile.");
 }
-/* ---------- Enh 25: night notes, one shared line per film ----------
-   Firestore collection "nightNotes", doc id set__day, fields
-   playerId, set, day, text, ts. Either player can write the line;
-   the page shows who wrote it last. Same offline queue as
-   comments (op "note") and the same optimistic render. */
+/* ---------- Enh 25: night notes, one shared line per film ---------- */
 var notesCache = {};
 function noteKey(set, day){ return set + "__" + day; }
 function syncApplyNightNotes(docs){
@@ -9176,12 +9161,7 @@ function renderNightNotes(){
 }
 
 
-/* ---------- v2 phase 24: the Games screen earns a daily visit ----------
-   Fun 29 photo booth, Fun 30 Wheel costumes, Enh 22 Wheel
-   for two, Enh 23 duel season score, Enh 27 daily game.
-   Local, read-only except the booth strip, tonight's photo
-   reaction. Wheel pool includes February. Spins skip hidden
-   13ths; daily game never names a hidden film. */
+/* ---------- v2 phase 24: the Games screen earns a daily visit ---------- */
 var WHEEL_COSTUMES = {
   dec: { label: "Christmas", emoji: "🎄🎅❄️" },
   jan: { label: "Bleak and Weird", emoji: "🌧️🕳️👁️" },
@@ -9862,8 +9842,7 @@ function setYearFilter(f){
   yearFilter = (f === "watched" || f === "unwatched" || f === "tonight") ? f : "all";
   renderYearView();
 }
-/* ---------- v2 phase 36: drawer search finds screens (Eff 10) ----------
-   Drawer search matches month names, themes, and screen names. A hit carries a kind: "film" opens the film page, "month" that month, "screen" that screen. The Wheel lives on The Game, so a Wheel hit opens The Game. */
+/* ---------- v2 phase 36: drawer search finds screens (Eff 10) ---------- */
 var DRAWER_SCREENS = [
   { screen: "tonight", label: "Tonight", aliases: ["tonight"] },
   { screen: "months", label: "Months", aliases: ["months", "month"] },
@@ -10397,8 +10376,7 @@ function updateOfflineBanner(){
   b.hidden = online;
 }
 var lastPendingCount = 0;
-/* ---------- v2 phase 53: last sync time ----------
-   Eff 12: the drawer shows the last successful sync time in plain words. The stamp lives in cd_last_sync, written by syncMarkSynced when a cloud write lands or a snapshot applies. Local only; it never touches Firebase. */
+/* ---------- v2 phase 53: last sync time ---------- */
 var LAST_SYNC_KEY = "cd_last_sync";
 function syncLastSyncedText(iso, nowMs){
   if(!iso) return "";
@@ -10445,10 +10423,7 @@ function keepNoteVisible(){
   var n = $("noteInput");
   if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
 }
-/* ---------- v2 phase 57: Mystery Night countdown (Enh 22) ----------
-   Nights until the next 13th, without naming the film, counted
-   from today. Once the last known 13th passes, the line says
-   so instead of inventing a next one. */
+/* ---------- v2 phase 57: Mystery Night countdown (Enh 22) ---------- */
 function mysteryCountdownHtml(){
   var now = new Date();
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -10578,11 +10553,7 @@ function renderTonight(){
   startIntermissionTicker();
   renderBonusWatch();
 }
-/* ---------- v2 phase 7: per-movie detail pages ----------
-   One view per film, same file: big poster, ratings, commentary,
-   the alternate, trivia, that film's diary entries, a tappable
-   genre toy, and a check-in button. Deep links #/film/dec-5 and
-   #/film/jan-12 point at them. */
+/* ---------- v2 phase 7: per-movie detail pages ---------- */
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
 function filmEmojis(set, day, alt){
   var f = filmsFor(set)[day-1];
@@ -10623,8 +10594,7 @@ function filmToyEffect(key, set, day){
   if(key === "cheeky"){ emojiStorm("🎭👁️", 8); toast("Grown-ups only. Very much a grown-ups night."); return; }
   emojiBurst(filmEmojis(set, day, false));
 }
-/* ---------- v2 phase 40: film pages, deeper ----------
-   Enh 17 up next tomorrow: a card for the next night's film. A hidden Mystery Night says only Mystery Movie Night, never the title, and offers no tap; the last night of the year says so plainly. Enh 30 verdicts side by side once both players have checked in. */
+/* ---------- v2 phase 40: film pages, deeper ---------- */
 function upNextHtml(set, day){
   var n = nextNight(set, day);
   if(!n) return '<div class="up-next"><h3>Up next tomorrow</h3><p class="muted small">That is the last night of the year. The next list lands soon.</p></div>';
@@ -10726,6 +10696,7 @@ function renderFilm(set, day){
     '<div class="film-hero"><button type="button" class="film-poster-btn" data-film-burst aria-label="Tap the poster for an emoji burst">' + posterHtml(shown.title, shown.year, false, true) + '</button></div>' +
     filmStillHtml(f) +
     '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>' +
+    commentaryHtml(set, day) + filmBirthdayHtml(set, day, new Date(), shown) +
     '<p class="film-emoji" aria-hidden="true">' + esc(f.emoji || "") + '</p>' +
     (swapped ? '<span class="badge swap">Swapped in: the alternate</span>' : '') +
     ratingsHtml(set, day) +
@@ -10740,7 +10711,7 @@ function renderFilm(set, day){
     trailerTogetherHtml(set, day) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener">Every option on JustWatch</a>' : '') +
     '<div class="film-alt-poster">' + posterHtml(f.alt.title, f.alt.year, false) + '</div>' +
-    '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' +
+    '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' + altFanHtml(set, day) +
     '<div class="actions"><button class="btn ghost small" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div>' + swapPreviewHtml(set, day) + '</div>' +
     altExtrasHtml(set, day) +
     '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(triviaFor(set, day)) + '</p></div>' +
@@ -10815,7 +10786,9 @@ function backFromFilm(){
 function filmSwap(){
   var fs = filmSet || "dec", fd = filmDay || 1;
   var pid = currentPlayerId();
-  setSwappedFor(fs, pid, fd, !swappedFor(fs, pid, fd));
+  var was66 = swappedFor(fs, pid, fd);
+  setSwappedFor(fs, pid, fd, !was66);
+  noteAltFan(fs, fd, was66, swappedFor(fs, pid, fd));
   if(diarySetFor(fs, pid)[fd]) syncPush(pid, fs, fd);
   renderFilm(fs, fd);
   toast(swappedFor(fs, pid, fd) ? "Swapped in the alternate. " + revengeLineFor(fs, fd) : "Back to the main film.");
@@ -10982,11 +10955,7 @@ function renderFebruary(){
   });
   $("februaryGrid").innerHTML = html;
 }
-/* ---------- v2 phase 14: Now Playing Locally ----------
-   Helpers over the baked NOW_PLAYING data. Times are baked
-   strings; Dec dates are 2026, Jan dates 2027. AFS ranges sort
-   by range start. The Tonight card dedupes by title and keeps
-   the soonest showtime. */
+/* ---------- v2 phase 14: Now Playing Locally ---------- */
 function nowPlayingMatch(set, day, alt){
   if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return null;
   for(var i = 0; i < NOW_PLAYING.matches.length; i++){
@@ -11056,11 +11025,7 @@ function nowPlayingSectionHtml(){
   return out;
 }
 
-/* ---------- v2 phase 56: nearest Alamo house first (Enh 27) ----------
-   The card defaults to South Lamar, closest to South 1st
-   Street; a picked house is remembered in cd_np_house. Films
-   still order by soonest showtime anywhere, so a sooner film
-   elsewhere is never hidden. */
+/* ---------- v2 phase 56: nearest Alamo house first (Enh 27) ---------- */
 var ALAMO_HOUSES = [
   { slug: "south-lamar", name: "Alamo Drafthouse South Lamar", short: "South Lamar", lat: 30.25582, lon: -97.76358 },
   { slug: "mueller", name: "Alamo Drafthouse Mueller", short: "Mueller", lat: 30.29844, lon: -97.70454 },
@@ -11133,10 +11098,7 @@ function nowPlayingNextAt(m, theater){
   return best;
 }
 
-/* ---------- v2 phase 56: this weekend only flag (Enh 28) ----------
-   This weekend only when every screening falls on this Saturday
-   and Sunday, none after. An AFS range must land both ends
-   inside the weekend. */
+/* ---------- v2 phase 56: this weekend only flag (Enh 28) ---------- */
 function npWeekendDays(){
   var n = new Date();
   var dow = n.getDay();
@@ -11180,11 +11142,7 @@ function npWeekendOnly(m){
   return seen;
 }
 
-/* ---------- v2 phase 13: month landing views ----------
-   Every month gets a landing view, theme front and center.
-   Live months show progress; future months show theme, vibe,
-   anchor film, and the honest line that the daily list lands
-   the month before. No films invented. */
+/* ---------- v2 phase 13: month landing views ---------- */
 var MONTH_VIBES = {
   dec: "Christmas, one a night, all December. Bells, snow, and a miracle or two.",
   jan: "Bleak and weird. Cold films for cold nights, no comfort guaranteed.",
@@ -11201,10 +11159,7 @@ var MONTH_VIBES = {
 };
 var landingMonth = null;
 function monthVibe(id){ return MONTH_VIBES[id] || ""; }
-/* ---------- v2 phase 57: theme explainer (Enh 23) ----------
-   One line per month explaining why these films fit the theme.
-   Copy, not data: true of the list for the live months and of
-   the theme's rule for the months still to land. */
+/* ---------- v2 phase 57: theme explainer (Enh 23) ---------- */
 var MONTH_EXPLAINERS = {
   dec: "Every film here is set at Christmas, from black-and-white miracles to slashers in Santa hats.",
   jan: "Every film here is cold, strange, or both, picked to match the bleakest month of the year.",
@@ -11220,10 +11175,7 @@ var MONTH_EXPLAINERS = {
   nov: "The people you choose, odd as they come, one found family a night."
 };
 function monthExplainer(id){ return MONTH_EXPLAINERS[id] || ""; }
-/* ---------- v2 phase 37: nights left card (Enh 24) ----------
-   Unchecked nights from tonight through month end. A hidden
-   13th is neither counted nor shown as next; once revealed it
-   counts. Only live months get the card. */
+/* ---------- v2 phase 37: nights left card (Enh 24) ---------- */
 function nightsLeftFor(set){
   var pid = currentPlayerId();
   var diary = diarySetFor(set, pid);
@@ -11301,10 +11253,7 @@ function landingNights(id){
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 
-/* ---------- v2 phase 37: tonight at a glance (Enh 8) ----------
-   Months pins tonight's film, stream, and both check-in states.
-   A hidden 13th shows only its name and the states. Set and day
-   arguments let the harness pin a night. */
+/* ---------- v2 phase 37: tonight at a glance (Enh 8) ---------- */
 function tonightGlanceHtml(set, day){
   if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
   var f = filmsFor(set)[day-1];
@@ -11425,16 +11374,9 @@ function videoSlotHtml(e, pid, set, day){
   if(e.video) return '<div class="reaction-frame"><div data-media-slot="' + esc(pid) + ':' + esc(set) + '-' + day + ':video"></div></div>';
   return "";
 }
-/* ---------- v2 phase 39: The Diary, deeper ----------
-   Enh 6 edit from the diary via the same sheet and saveCheckin.
-   Enh 9 month jump, Enh 10 note search, Enh 26 genre tags from
-   the shown film, never invented; a hidden 13th shows no
-   genre. Enh 29 watch it again jumps to the film watched. */
+/* ---------- v2 phase 39: The Diary, deeper ---------- */
 var watchAgainTarget = null;
-/* ---------- v2 phase 55: the Diary renders one month per page (Eff 16) ----------
-   Default newest month with entries; pager switches; a filter
-   matching only another month moves there. No entry is hidden
-   for good. */
+/* ---------- v2 phase 55: the Diary renders one month per page (Eff 16) ---------- */
 var diaryPageMonth = null;
 function diaryPageFor(items){
   var months = [];
@@ -11583,10 +11525,7 @@ function renderDiary(){
   hydrateWallSlots(box);
 }
 
-/* ---------- v2 phase 35: sheet drafts, delete confirm, auto Lite, focus trap ----------
-   Drafts in cd_checkin_draft, local only; a saved check-in
-   wins. Auto Lite fires once per device on a load over 3
-   seconds. The sheet traps Tab and returns focus. */
+/* ---------- v2 phase 35: sheet drafts, delete confirm, auto Lite, focus trap ---------- */
 var SHEET_DRAFT_KEY = "cd_checkin_draft";
 function loadSheetDraft(set, day, pid){
   var d = lsGet(SHEET_DRAFT_KEY, null);
@@ -11929,11 +11868,7 @@ function renderStars(){
     }
   }
 }
-/* ---------- camera filters and movie overlays (v2 phase 3) ----------
-   Five filters, three frames, picked in the sheet. Photos bake
-   them into the JPEG; video records a hidden canvas plus mic.
-   Without canvas filter support the file comes out plain and
-   the sheet says so. */
+/* ---------- camera filters and movie overlays (v2 phase 3) ---------- */
 var FILTERS = {
   noir: { label: "Noir", css: "grayscale(1) contrast(1.25) brightness(1.02)" },
   technicolor: { label: "Technicolor", css: "saturate(1.9) contrast(1.12) brightness(1.05)" },
@@ -11941,7 +11876,7 @@ var FILTERS = {
   vhs: { label: "VHS", css: "saturate(0.65) contrast(1.15) brightness(1.1) hue-rotate(-8deg)" },
   popcorn: { label: "Popcorn Glow", css: "saturate(1.35) brightness(1.12) sepia(0.22)" }
 };
-var OVERLAYS = { clapper: "Clapperboard", strip: "Film strip", marquee: "Marquee", selfie: "Couch Selfie Frame", booth: "Photo Booth Frame" };
+var OVERLAYS = { clapper: "Clapperboard", strip: "Film-strip border", marquee: "Marquee", selfie: "Couch Selfie Frame", booth: "Photo Booth Frame" };
 var mediaFilter = "", mediaOverlay = "";
 var pendingPhotoSrc = null;
 var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
@@ -12011,9 +11946,11 @@ function drawOverlay(ctx, w, h, overlay, title, label){
     var sw = Math.max(22, Math.round(w * 0.07));
     ctx.fillStyle = "rgba(20,20,20,0.92)";
     ctx.fillRect(0, 0, sw, h); ctx.fillRect(w - sw, 0, sw, h);
+    ctx.fillRect(0, 0, w, sw); ctx.fillRect(0, h - sw, w, sw);
     ctx.fillStyle = "#fff";
-    var hole = Math.max(10, Math.round(sw * 0.55)), gap = hole + 8, y;
+    var hole = Math.max(10, Math.round(sw * 0.55)), gap = hole + 8, y, x;
     for(y = 6; y + hole < h; y += gap){ ctx.fillRect((sw - hole) / 2, y, hole, hole * 0.7); ctx.fillRect(w - sw + (sw - hole) / 2, y, hole, hole * 0.7); }
+    for(x = 6; x + hole < w; x += gap){ ctx.fillRect(x, (sw - hole) / 2, hole * 0.7, hole); ctx.fillRect(x, h - sw + (sw - hole) / 2, hole * 0.7, hole); }
   } else if(overlay === "marquee"){
     var mh = Math.max(30, Math.round(h * 0.08));
     ctx.fillStyle = "#e10600"; ctx.fillRect(0, 0, w, mh);
@@ -12184,9 +12121,7 @@ function saveCheckin(){
   });
 }
 
-/* ---------- export / import ----------
-   Export covers every player's diary this device knows about, local and
-   synced. Import merges by newer check-in wins and never deletes. */
+/* ---------- export / import ---------- */
 function exportDiary(){
   var players = allPlayers().filter(function(p){ return !p.imported; });
   var mine = currentPlayer();
@@ -12296,6 +12231,7 @@ function renderAll(){
   renderSnackdex();
   renderGuess();
   renderDailyGame();
+  renderCharades();
   renderWheelBox();
   renderDuelSeason();
   renderAwards();
@@ -12308,7 +12244,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house]");
   if(!t) return;
   if(t.hasAttribute("data-share-media")){
     shareMedia(t.getAttribute("data-share-media") || "", t.getAttribute("data-share-kind") || "photo", t.getAttribute("data-share-name") || "couch-dimension-reaction", t.getAttribute("data-share-pid") || "", t.getAttribute("data-share-set") || "dec", Number(t.getAttribute("data-share-day") || 1));
@@ -12452,6 +12388,9 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-wheel")){ spinWheel(); return; }
   if(t.hasAttribute("data-wheel-two")){ spinWheelForTwo(); return; }
   if(t.hasAttribute("data-wheel-bonus")){ spinWheelBonus(); return; }
+  if(t.hasAttribute("data-charades")){ var ca66 = t.getAttribute("data-charades"); if(ca66 === "reveal") charadesReveal(); else if(ca66 === "go") charadesGo(); else charadesStart(); return; }
+  if(t.hasAttribute("data-charades-guess")){ charadesGuess(t.getAttribute("data-charades-guess") || ""); return; }
+  if(t.hasAttribute("data-commentary")){ toggleCommentary(); return; }
   if(t.hasAttribute("data-booth")){ startBooth(); return; }
   if(t.hasAttribute("data-daily-game")){ playDailyGame(t.getAttribute("data-daily-game") || "guess"); return; }
   if(t.hasAttribute("data-wrap-share")){ shareWrapUp(); return; }
@@ -12510,7 +12449,9 @@ function bindGlobalClicks(e){
   else {
     var pid = currentPlayerId();
     var label = monthShort(set);
-    setSwappedFor(set, pid, day, !swappedFor(set, pid, day));
+    var was66 = swappedFor(set, pid, day);
+    setSwappedFor(set, pid, day, !was66);
+    noteAltFan(set, day, was66, swappedFor(set, pid, day));
     if(diarySetFor(set, pid)[day]) syncPush(pid, set, day);
     renderAll();
     toast(swappedFor(set, pid, day) ? "Swapped in the alternate for " + label + day + ". " + revengeLineFor(set, day) : "Back to the main film for " + label + day + ".");
