@@ -1469,4 +1469,15 @@ Trims: 1,476 bytes in all (sticky Tonight button removed, comment trims, oldest 
 
 Size by section: head 125,641, data 100,009, middle 1, app 522,777, tail 17, script tags 34 bytes. Total 748,479 bytes, under the 800KB warning line. Phase 70 net -96 bytes over the previous live file (748,575 bytes).
 
+
+## Phase 71: Tonight's food run
+
+Daniel approved full steam ahead Dec 11, 2026. First finish-line item from the gathering-platform plan: a manual themed-food tracking card plus memory habits, prototyped in-product for Daniel and Keller, no APIs, no partnerships, no money handling. Tonight gains a ticket-stub food run card under the concession stand: three runner taps (Ordered, Picked up, Home), reversible, each answered by a toast, whoever taps Ordered first is the runner, named and thanked in advance, and a pairing line derived from the snack vote or a generic runner's-call line. No order-link slot this phase; bytes are tight and no link is invented. Home earns a thank-you stamp on the card and a food-runs-handled count in the profile season line. After check-in, one optional Would repeat tap feeds the memory bank. Per-player food notes live in the drawer and show on the card for whoever runs; they are user-authored and never read as allergen safety. All local: cd_food_run keyed by night, cd_repeat, cd_restrictions. The card never reads a film title or genre in any state, so Mystery Night stays generic. Verified by validate-v2.js section 86. The assembled file is 748,588 bytes against the 800KB warning line. The first-load budget check still passes.
+
+No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11") was already in the live file. No Firebase data, config, rules, existing storage keys, or film data were touched.
+
+Trims: 4,739 bytes in all (comment trims keeping first lines, oldest whatsNew line dropped).
+
+Size by section: head 125,412, data 100,009, middle 1, app 523,115, tail 17, script tags 34 bytes. Total 748,588 bytes, under the 800KB warning line. Phase 71 net +109 bytes over the previous live file (748,479 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

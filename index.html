@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 70, built Dec 11, 2026 -->
+<!-- Couch Dimension build: Phase 71, built Dec 11, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -29,7 +29,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple
 a{color:var(--purple)}
 .wrap{max-width:1060px;margin:0 auto;padding:20px max(16px, env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));position:relative}
 header{padding:22px 0 4px;text-align:center;position:relative}
-/* ---------- v2 phase 33: fonts without shift (Eff 20) ---------- */
+/* v2 phase 33: fonts without shift (Eff 20). */
 @font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:swap}
 h1,.hero-title{font-family:"Couch Display","Arial Black",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:.52}
 h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 0 18px rgba(225,6,0,.45),0 0 36px rgba(0,87,255,.35)}
@@ -99,17 +99,17 @@ tr.leader td{font-weight:700}
 .stars{display:flex;gap:8px;margin:6px 0}
 .stars button{background:#fff;border:2px solid var(--line);color:var(--muted);border-radius:8px;font-size:1.15rem;padding:4px 10px;cursor:pointer;min-width:44px;min-height:44px}
 .stars button.on{background:var(--yellow);color:var(--ink);border-color:var(--line)}
-/* Phase 38, Enh 2: one-tap stars. The check-in sheet shows the five */
+/* Phase 38, Enh 2: one-tap stars. */
 #starRow button{font-size:2rem;min-width:52px;min-height:52px;padding:6px 10px}
-/* Phase 38, Enh 3: poster on the sheet. The film's poster, small at */
+/* Phase 38, Enh 3: poster on the sheet. */
 .checkin-poster{text-align:center;margin:2px 0 4px}
 .checkin-poster img.poster{width:120px;height:180px;object-fit:cover;margin:0 auto}
 .checkin-poster .poster-fallback{width:120px;height:180px;margin:0 auto;font-size:.85rem}
-/* Phase 38, Enh 28: attach a late photo. The row sits right under */
+/* Phase 38, Enh 28: attach a late photo. */
 .late-photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
-/* Phase 38, Enh 5: swapped night label. A plain banner at the very */
+/* Phase 38, Enh 5: swapped night label. */
 .swapped-night-label{background:var(--yellow);border:3px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:1rem;box-shadow:4px 4px 0 var(--line)}
-/* Phase 38, Enh 4: swap preview. A card shown before any swap, with */
+/* Phase 38, Enh 4: swap preview. */
 .swap-preview{border:3px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff;box-shadow:4px 4px 0 var(--line)}
 .swap-preview img.poster{width:140px;height:210px;object-fit:cover;margin:6px auto}
 .swap-preview .poster-fallback{width:140px;height:210px;margin:6px auto;font-size:.85rem}
@@ -130,12 +130,12 @@ footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
 .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:999px;padding:10px 18px;z-index:99;display:none;box-shadow:4px 4px 0 var(--line)}
-/* .sw-update-bar (Phase 55, Eff 24): one-tap refresh for a stale service worker, hidden until a waiting worker is found. The .hidden override beats this rule's display:flex. */
+/* .sw-update-bar (Phase 55, Eff 24): one-tap refresh for a stale service. */
 .sw-update-bar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--yellow);color:var(--ink);border:3px solid var(--line);font-weight:800;border-radius:12px;padding:10px 14px;z-index:99;box-shadow:4px 4px 0 var(--line);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
 .sw-update-bar.hidden{display:none}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:3px solid var(--line)}
-/* .poster-blurup: no rule on purpose. The inline 20px-thumb background is the blur while the full poster loads. */
+/* .poster-blurup: no rule on purpose. */
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:3px solid var(--line)}
 .hero{display:flex;gap:20px;align-items:flex-start}
 .hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
@@ -341,7 +341,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
   .marquee-scroll{animation:none;white-space:normal}
   .bonus-form,.bonus-box,.bonus-thumb,.bonus-poster,.bonus-results,.bonus-pick,.bonus-stars,.bonus-full{animation:none;transition:none}
 }
-/* ---------- Memphis shapes: dots, stripes, triangles, zigzag ---------- */
+/* Memphis shapes: dots, stripes, triangles, zigzag. */
 .memphis-strip{height:20px;max-width:420px;margin:12px auto 0;border:3px solid var(--line);border-radius:999px;
   background-image:radial-gradient(circle at 12px 10px, #fff 4px, transparent 5px), radial-gradient(circle at 36px 10px, var(--red) 4px, transparent 5px), repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--blue) 12px 24px);
   background-size:48px 20px, 48px 20px, auto;
@@ -352,7 +352,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .deco-tri{position:absolute;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:20px solid var(--red)}
 .deco-tri.t1{left:6%;top:22%;transform:rotate(-18deg)}
 .deco-tri.t2{right:6%;top:30%;border-bottom-color:var(--blue);transform:rotate(14deg)}
-/* ---------- v2 phase 1: hamburger drawer + mobile first ---------- */
+/* v2 phase 1: hamburger drawer + mobile first. */
 .burger{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:60;width:48px;height:48px;border:3px solid var(--line);border-radius:12px;background:var(--pink);box-shadow:3px 3px 0 var(--line),0 0 14px rgba(255,10,138,.55);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:rotate(-2deg)}
 .burger span{display:block;width:24px;height:4px;background:var(--ink);border-radius:2px}
 .burger:active{transform:rotate(-2deg) translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
@@ -394,7 +394,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
   #leaderboardTable td:first-child::before{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .drawer{transition:none} }
-/* ---------- v2 phase 2: snack rain, month strip, night picker ---------- */
+/* v2 phase 2: snack rain, month strip, night picker. */
 .fx-bit.fx-fall{width:auto;height:auto;background:transparent;font-size:1.6rem;line-height:1;left:var(--x,50%);top:-8%;animation:fx-fall 2.8s ease-in forwards}
 @keyframes fx-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(112vh) rotate(var(--rot,200deg));opacity:.85}}
 .month-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
@@ -408,7 +408,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .night-picker button.done{background:var(--green);color:#141414}
 .night-picker button.today{border-color:var(--red);background:var(--yellow)}
 @media (prefers-reduced-motion: reduce){ .fx-bit.fx-fall{animation:none} }
-/* ---------- v2 phase 2: player toggle, who is checking in ---------- */
+/* v2 phase 2: player toggle, who is checking in. */
 .player-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:60;min-height:48px;border:3px solid var(--line);border-radius:14px;background:var(--yellow);box-shadow:3px 3px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 14px;transform:rotate(2deg);font-family:inherit;color:var(--ink)}
 .player-toggle:active{transform:rotate(2deg) translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
 .player-toggle .pt-label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -471,7 +471,7 @@ h1{text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
 @keyframes yearZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.year-view-anim{animation:none}}
 
-/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ---------- */
+/* v2 phase 11: the Year view, all 365 nights as one mosaic. */
 .year-toggle-row{margin-top:12px}
 #yearView{margin-top:12px}
 .year-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -551,12 +551,12 @@ body.reel-change #reelChangeOverlay{display:flex}
 .alt-spotlight{border:3px solid var(--ink);border-radius:14px;padding:12px;margin:12px 0;background:var(--m-bg)}
 .alt-spotlight h3{margin:4px 0}
 
-/* ---------- v2 phase 10: coming attractions reel, guess the still ---------- */
+/* v2 phase 10: coming attractions reel, guess the still. */
 .reel-sheet{max-width:680px}
 .reel-sheet .trailer-frame{margin-top:10px}
 #guessBox .film-still img{max-width:100%}
 
-/* ---------- v2 phase 9: hero stills and trailer facades ---------- */
+/* v2 phase 9: hero stills and trailer facades. */
 .film-still{margin:12px 0;text-align:center}
 .film-still img{max-width:100%;height:auto;border-radius:10px;border:3px solid var(--pink);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .film-still figcaption{margin-top:6px}
@@ -568,7 +568,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .trailer-frame{position:relative;width:100%;padding-top:56.25%;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#000}
 .trailer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* ---------- v2 phase 8: channel surf static, mood rows, rewind strip ---------- */
+/* v2 phase 8: channel surf static, mood rows, rewind strip. */
 #staticFlicker{position:fixed;inset:0;z-index:80;pointer-events:none;display:none;background:repeating-linear-gradient(0deg,#141414 0 2px,#f5f5f5 2px 4px,#0057ff 4px 6px,#ff0a8a 6px 8px)}
 #staticFlicker.on{display:block;animation:staticFlicker .12s steps(2) infinite}
 @keyframes staticFlicker{0%{opacity:.85;transform:translateY(0)}50%{opacity:.6;transform:translateY(-3px)}100%{opacity:.9;transform:translateY(2px)}}
@@ -580,11 +580,11 @@ body.reel-change #reelChangeOverlay{display:flex}
 .rewind-strip{margin:14px 0;text-align:center}
 .rewind-strip input[type="range"]{width:100%;min-height:44px}
 .rewind-preview{margin-top:6px}
-/* ---------- v2 phase 3: camera filters and movie overlays ---------- */
+/* v2 phase 3: camera filters and movie overlays. */
 .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .filter-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:.88rem;font-weight:800;cursor:pointer;min-height:44px;font-family:inherit;color:var(--ink)}
 .filter-btn.on{background:var(--pink);color:var(--ink)}
-/* ---------- v2 phase 4: bigger poster, vibe line, snack counter, photo wall, wrap-up, presence, wheel, lightbox ---------- */
+/* v2 phase 4: bigger poster, vibe line, snack counter, photo wall. */
 .night-view .hero-title{font-size:1.9rem;font-weight:900;color:var(--red);text-shadow:0 0 14px rgba(225,6,0,.55)}
 .flip{max-width:400px}
 .flip .poster{box-shadow:8px 8px 0 var(--line),0 0 34px var(--glow-color,rgba(0,87,255,.55)),0 0 22px rgba(255,10,138,.4)}
@@ -603,7 +603,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .lightbox.hidden{display:none}
 .lightbox img{max-width:100%;max-height:78vh;border:3px solid #fff;border-radius:12px}
 .lightbox p{color:#fff;font-weight:700;text-align:center}
-/* ---------- v2 phase 5: badges, titles, couch, trivia, mystery, duels, share cards, double features, snackdex, awards ---------- */
+/* v2 phase 5: badges, titles, couch, trivia, mystery, duels, share cards. */
 .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .badge-pill{border:3px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.92rem;box-shadow:2px 2px 0 var(--line)}
 .profile-link{background:none;border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}
@@ -672,11 +672,11 @@ body.film-grain #filmGrain{display:block}
 .awards-card{border:3px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fff;box-shadow:4px 4px 0 rgba(36,19,53,.85)}
 .awards-card h3{margin:0 0 8px}
 .awards-card p{margin:6px 0}
-/* ---------- v2 phase 6: diary filter, push toggle ---------- */
+/* v2 phase 6: diary filter, push toggle. */
 #diarySearch,#diaryStars{font:inherit;padding:10px;border:3px solid var(--line);border-radius:10px;background:#fff}
 .top-rated-card{background:#fff8d6;box-shadow:4px 4px 0 #ffd23e}
 #diarySearch{flex:1;min-width:0}
-/* ---------- v2 phase 7: film pages, emoji, month themes ---------- */
+/* v2 phase 7: film pages, emoji, month themes. */
 .fx-bit.fx-emoji{font-size:2rem;background:transparent;width:auto;height:auto}
 .film-hero{text-align:center;margin:10px 0}
 .film-poster-btn{background:none;border:0;padding:0;cursor:pointer;display:inline-block;max-width:340px;width:100%}
@@ -704,7 +704,7 @@ body.film-grain #filmGrain{display:block}
 .up-next{margin:16px 0 4px;border:3px solid var(--line);border-radius:14px;padding:12px;background:#fff7d6;box-shadow:3px 3px 0 var(--line)}
 .up-next h3{margin:0 0 6px}
 .note-line{font-weight:700}
-/* Month themes: one visual world per month, same loud Memphis language. */
+/* Month themes: one visual world per month. */
 .theme-dec{--m-bg:#fff3a6;--m-acc:#ff0033}
 .theme-jan{--m-bg:#bfe3ff;--m-acc:#3a5a7a}
 .theme-feb{--m-bg:#ffd6e8;--m-acc:#ff0080}
@@ -739,7 +739,7 @@ body.film-grain #filmGrain{display:block}
 .icon-btn.small{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
-/* ---------- Phase 31: text-first check-in buttons, flip overflow fix ---------- */
+/* Phase 31: text-first check-in buttons, flip overflow fix. */
 .night-view .tonight-cta .actions{display:flex;gap:10px;flex-wrap:wrap}
 .night-view .tonight-cta .actions .cta-text{flex:1 1 auto}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
@@ -759,7 +759,7 @@ body.film-grain #filmGrain{display:block}
 .snack-price{white-space:nowrap}
 .crumbs{margin:6px 0;letter-spacing:2px}
 .snack-review{margin:6px 0;font-style:italic}
-/* Phase 65: the couch itself. Cushions, lost and found, after-party. */
+/* Phase 65: the couch itself. */
 .couch-claim p{margin:0 0 8px}
 .couch-seats{display:flex;gap:8px;justify-content:center}
 .seat{flex:1;max-width:84px;height:52px;border:3px solid var(--line);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#ff8fab,#ff5d8f);font-weight:900;font-size:1.1rem;cursor:pointer;box-shadow:2px 2px 0 var(--line)}
@@ -771,13 +771,13 @@ body.film-grain #filmGrain{display:block}
 .lost-found{border-style:dashed;background:#fff7d6}
 .afterparty{background:#ffe5ec}
 @media (prefers-reduced-motion: reduce){.seat.wiggle{animation:none}}
-/* Phase 66: games and gags. Charades, fan club, commentary, birthday. */
+/* Phase 66: games and gags. */
 .charades-clock{font-weight:900;font-size:1.2rem;margin:6px 0}
 .charades-choices{flex-wrap:wrap}
 .fanclub{background:var(--yellow);color:#241335}
 .fake-comm{margin:8px 0}
 .film-bday{font-weight:800;margin:8px 0}
-/* Phase 67: little delights. Meter, sneak strip, battery, superlatives, Kernel. */
+/* Phase 67: little delights. */
 .applause-meter,.remote-batt{margin:10px auto;max-width:320px}
 .meter-track{height:14px;border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
 .meter-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow));transition:width .6s ease}
@@ -792,8 +792,7 @@ body.film-grain #filmGrain{display:block}
 .super-card{margin-top:12px}
 .kernel-diary{float:right;font-size:1.15rem;line-height:1;margin:2px 0 4px 8px}
 @media (prefers-reduced-motion: reduce){.meter-fill,.sneak-img{transition:none}}
-/* Phase 64: Tonight, the theater. Curtain, premiere carpet,
-   chase bulbs, snow globe, usher flashlight. */
+/* Phase 64: Tonight, the theater. */
 .curtain-overlay{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
 .curtain-panel{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#8f0f1d 0 26px,#c1121f 26px 44px,#7a0c18 44px 62px);transition:transform .75s ease-in-out;box-shadow:inset 0 -30px 40px rgba(0,0,0,.45)}
 .curtain-left{left:0;transform:translateX(-103%)}
@@ -857,6 +856,10 @@ button:disabled{cursor:not-allowed}
 #drawerCloseBtn{position:sticky;bottom:0;background:var(--yellow)}
 @media (max-height:700px){.poster-stage{max-width:240px}.sub{display:none}}
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
+/* Phase 71: food run ticket stub */
+.food-run{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:left}.food-run p{margin:4px 0}
+.food-steps{display:flex;gap:8px;margin:8px 0}.food-steps .btn{flex:1}
+.food-steps .btn.on{background:var(--pink);color:var(--ink)}.food-stamp{font-weight:900}
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -898,6 +901,10 @@ button:disabled{cursor:not-allowed}
     <button class="btn ghost small" id="blanketBtn">The blanket off</button>
     <button class="btn ghost small" id="pushBtn">Alerts off</button>
   </div>
+  <p class="drawer-sec">Food notes</p>
+  <p class="muted small">For whoever runs food. Shows on tonight's card.</p>
+  <input id="restrictInput" class="film-search-input" type="text" maxlength="120" placeholder="No cilantro, extra napkins..." aria-label="Your food note" autocomplete="off">
+  <button class="btn ghost small" id="restrictSaveBtn">Save food note</button>
   <p class="muted small" id="currentPlayerNote"></p>
   <p class="muted small" id="pushNote"></p>
   <div id="fanMailBox"></div>
@@ -1213,9 +1220,9 @@ button:disabled{cursor:not-allowed}
 <h3>What is new</h3>
   <p class="muted small">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tonight's food run: Ordered, Picked up, Home, with the runner thanked, a would-repeat tap, and food notes for whoever runs.</li>
     <li>Thumb-first tune-up: the six rooms sit in a bottom bar now, every tap answers, and Tonight fits the first screen.</li>
     <li>Scroll, spacing, first viewport: screens start at the top, quirky buttons show their effect, buttons get breathing room, and tonight's poster leads the page on phones.</li>
-    <li>The tightening: the games moved to the Playhouse, About is about the players now, and first-time visitors get a welcome.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2741,12 +2748,12 @@ var TMDB_DETAILS = {"dec-1": {"director": "Frank Capra", "runtime": 131}, "dec-1
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2600); }
-/* Phase 69: reveal scrolls an in-place effect into view so a tap never looks like nothing happened. */
+/* Phase 69: reveal scrolls an in-place effect into view so a tap never. */
 function reveal(el){ if(el && el.scrollIntoView){ try { el.scrollIntoView({ behavior: motionOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
 function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return iso; } }
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
 function posterFor(title, year){ return POSTERS[title + "|" + year] || null; }
-/* ---------- v2 phase 33: blur-up posters (Eff 3) ---------- */
+/* v2 phase 33: blur-up posters (Eff 3). */
 function thumbUrlFor(url){
   if(!url) return null;
   var m = url.match(/^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/wikipedia\/(?:en|commons)\/)(.*)$/);
@@ -2774,7 +2781,7 @@ function posterHtml(title, year, eager, blurUp){
   return '<div class="poster-fallback">' + esc(title) + '</div>';
 }
 
-/* ---------- ratings: Nov 30, 2026 snapshot (ratings.json) ---------- */
+/* ratings: Nov 30, 2026 snapshot (ratings.json). */
 function ratingFor(set, day){ var arr = RATINGS[set] || []; return arr[day-1] || null; }
 function ratingsHtml(set, day){
   var r = ratingFor(set, day);
@@ -2834,7 +2841,7 @@ function vibeHtml(set, day){
   return v ? '<p class="vibe-line">' + esc(v) + '</p>' : "";
 }
 
-/* ---------- v2 phase 4: snack counter (local only) ---------- */
+/* v2 phase 4: snack counter (local only). */
 function snackCountText(){
   var c = snackRainCount();
   return c.month + " snacks rained this month, " + c.total + " all time.";
@@ -3087,7 +3094,7 @@ function lastSpinHtml(){
   var label = (monthShort(s.set)) + s.day;
   return '<p class="last-spin">Last ' + (s.bonus ? 'bonus ' : '') + 'spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fmtDate(s.ts)) + '.</p>';
 }
-/* Phase 61, Enh 10: the bonus spin. The pool is nights with neither a check-in nor a bonus watch, never hidden. */
+/* Phase 61, Enh 10: the bonus spin. */
 function bonusSpinPool(pid){
   var p = [];
   ["dec", "jan", "feb"].forEach(function(set){
@@ -3141,7 +3148,7 @@ function spinWheel(){
   confetti();
 }
 
-/* ---------- v2 phase 5: dates, Saturdays, Mystery night ---------- */
+/* v2 phase 5: dates, Saturdays, Mystery night. */
 function nightDate(set, day){ return monthDate(set, day); }
 function nightDateISO(set, day){
   var d = nightDate(set, day);
@@ -3246,10 +3253,7 @@ function badgeEarnedEntry(pid, id){
   if(id === "swap") return first(function(x){ return !!x.e.swapped; });
   if(id === "muppet") return first(function(x){ return entryIsOffSchedule(x.e, x.set, x.day); });
   if(id === "week"){
-    /* Phase 51: the streak can run through a theme-fitting
-   bonus watch, so the seventh night may have no diary
-   entry. Walk counted dates; return the completing night
-   as a diary entry or bonus pseudo-entry. */
+    /* Phase 51: the streak can run through a theme-fitting bonus watch. */
     var dates51 = streakDates(pid, true);
     var keys51 = Object.keys(dates51).sort();
     var run51 = 0, prev51 = null, hit51 = null;
@@ -3391,8 +3395,7 @@ function triviaHtml(set, day){
   return '<div class="trivia-card"><h3>&#127880; Did you know?</h3><p>' + esc(t) + '</p></div>';
 }
 
-/* ---------- v2 phase 5: Prediction Duel ----------
-   Saturday star guesses sync in "duels", set__day. */
+/* v2 phase 5: Prediction Duel Saturday star guesses sync in "duels". */
 var duelsMap = {};
 function duelKey(set, day){ return set + "__" + day; }
 /* Per-night picks sync, shared by duels and snack votes: one doc */
@@ -3505,7 +3508,7 @@ function duelHtml(set, day){
   return html + snackDuelHtml(set, day) + '</div>';
 }
 
-/* ---------- Phase 63: Snacks, voted and reviewed ---------- */
+/* Phase 63: Snacks, voted and reviewed. */
 var SNACK_PRICES = { popcorn:12, candy:9, drink:8, reel:15, star:20 };
 var SNACK_MONTH_ADJ = { dec:3, jan:-2, feb:1 };
 var SNACK_REVIEWS = { popcorn:"crunchy", candy:"sweet", drink:"fizzy", reel:"suspicious", star:"sparkly", petal:"fancy", golden:"legendary", mystery:"suspicious" };
@@ -3669,10 +3672,7 @@ function snackDuelHtml(set, day){
   return html;
 }
 
-/* ---------- Phase 67: Little delights ----------
-   Fun 6 applause meter, Fun 8 sneak preview Sundays,
-   Fun 10 remote batteries, Fun 20 monthly superlative,
-   Fun 23 Kernel's journey. */
+/* Phase 67: Little delights Fun 6 applause meter. */
 function applauseMeterFor(set, day, pid){
   var stars = [];
   playablePlayers().forEach(function(p){
@@ -3833,9 +3833,7 @@ function kernelDiaryHtml(){
 }
 /* ---------- Phase 66: Games and gags ---------- */
 var FAKE_COMMENTARY = { dec:"Bell budget doubled, angel union approved.|Elevator shoes were not in the script.|Frog wore the scarf better than everyone.|Never feed the props after midnight.|Syrup goes on everything, including this scene.|Postman delivers plot and excellent posture.|Lamp had one job and chose chaos.|Phone calls were cheaper before caller ID.|Airport sprint counts as cardio and romance.|Pumpkin king discovers tinsel, loses composure.|Squirrel deserved hazard pay and a trailer.|Gloves carried more longing than dialogue.|Paint cans were union, traps were not.|Snow globe warned us, nobody listened.|Topiary giraffe stole the whole rehearsal.|Ghosts billed overtime for haunting management.|Letters beat swiping, fight the mailbox.|Penguin army unionized around tiny umbrellas.|Closet door had better timing than us.|Cottage swap, feelings included at no charge.|Snow, baby, three dads, zero chill.|Snow is fake, harmonies are extremely real.|Santa passed the vibe check, legally.|Chains rattled in perfect iambic pentameter.|Hot cocoa clause remains legally binding.|Taxi meter ran on pure Christmas chaos.|Santa brought receipts and a sledgehammer.|Duke jokes still owe rent money.|Fake boyfriend, real feelings, classic paperwork.|Masked ball, password is awkward silence.|Sandwich order changed two lives forever.", jan:"Dog knew first, humans argued paperwork.|Wood chipper scene needs no garnish.|Hotel carpet has seen things, man.|Squirrel stew is not a metaphor.|Snow vampire, invitation rules still apply.|Goat entered chat, family exited peace.|Ice cracks louder than parental denial.|Subway tentacle, Berlin has questions.|Hair baby, radiator, industrial lullaby time.|Two faces, one extremely haunted closeup.|Zone grants wishes, paperwork remains cursed.|Van rides should never feel this quiet.|Spider web, double life, triple dread.|Comet split reality, dinner party fractured.|Beard curse, hospital lighting, moral invoice.|Lobster or death, dating pool rules.|House guests weaponized passive aggressive hospitality.|Red door, grief, trust absolutely nobody.|Lighthouse shimmer rewrote the lighthouse keeper.|Play inside play inside existential paperwork.|Basement stairs lead directly to dread.|Donkey grief, island grudges, tiny sweaters.|Stew mystery, fort morale, terrible menu.|Customs nose detects secrets and trolls.|Snow tracks, silence, justice walks cold.|Maze walls, rain, fatherhood at full volume.|Bear scene, river scene, survival receipts.|Seagull had main character energy, unfortunately.|Titanium plate, fire station, body horror ballet.|Planet approaches, wedding toast goes sideways.|Pie scene lasts longer than grief.", feb:"Moon, bakery, slap heard round Brooklyn.|Rain proposal, pride soaked, prejudice melted.|As you wish, farm boy supremacy.|Lift rehearsal, watermelon carried, boundaries respected.|Train platform, sunrise deadline, feelings sprinting.|Rodeo Drive snub, revenge shopping montage.|Piano, fog, goodbye in perfect tailoring.|Boombox raised, arms tired, heart loud.|Bookshop meet cute, travel section destiny.|Shirts on mountain, love in silence.|Peach scene, summer heat, first heartbreak.|Rain kiss, notebook pages, memory tide.|Memory eraser, blue hair, love persists.|Ship, iceberg, door debate forever.|Groundhog loop, piano lessons, kindness speedrun.|Traffic jam musical, dreams tap dance.|Garden gnome travels, kindness boomerangs home.|Operating system, feelings updated, heart glitched.|Cove, tent, first love in plaid.|Mahjong table, family approval, wedding sparkle.|Portrait sitting, glances painted in fire.|Lambing season, mud, tenderness learns language.|Campus romance, radio static, choices ache.|Vespa ride, Rome glows, duty calls.|Hearse joyride, banjo, love defies age.|Apartment key, office ladder, heart wins.|Windmill lights, tango, love goes big.|Paris walk, sunset deadline, sequel feelings." };
-/* Fun 22 source note: all 90 commentary lines are goofy fakes,
-   written for Couch Dimension in this build, never real quotes
-   and never attributed to a real person. */
+/* Fun 22: all 90 commentary lines are goofy fakes, never real quotes. */
 var charades = null, charadesTimer = null;
 function charadesGenres(){
   var out = [];
@@ -4014,6 +4012,71 @@ function claimCushion(set, day, i){
   }
   return true;
 }
+/* Phase 71: food run, repeat rating, food notes. Local
+   only: cd_food_run, cd_repeat, cd_restrictions. The card
+   never reads a film title or genre. */
+function foodRunAll(){ var m = lsGet("cd_food_run", {}); return (m && typeof m === "object") ? m : {}; }
+function foodCardHtml(set, day){
+  var run = foodRunAll()[set + "-" + day] || { step:0, runner:currentPlayerId() };
+  var runner = playerById(run.runner) || playerById(currentPlayerId());
+  var picks = distinctSnackVotes(set, day).map(function(id){ var t = snackType(id); return t ? t.label : id; });
+  var pair = picks.length ? "Tonight's pairing: " + picks.join(" and ") + "." : "Tonight's pairing is the runner's call.";
+  var notes = lsGet("cd_restrictions", {}) || {};
+  var html = '<div class="food-run"><p class="muted small"><b>&#127869; Tonight\'s food run</b></p><p class="muted small">' + esc(pair) + ' Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
+  playablePlayers().forEach(function(p){ if(notes[p.id]) html += '<p class="muted small">Food note, ' + esc(p.name) + ': ' + esc(notes[p.id]) + '</p>'; });
+  html += '<div class="food-steps" role="group" aria-label="Food run status">';
+  ["Ordered", "Picked up", "Home"].forEach(function(label, i){
+    html += '<button type="button" class="btn small' + (run.step > i ? ' on' : '') + '" data-food="' + (i + 1) + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + (run.step > i) + '">' + (run.step > i ? '&#10003; ' : '') + label + '</button>';
+  });
+  html += '</div>';
+  if(run.step >= 3) html += '<p class="food-stamp">&#127942; Home safe. ' + esc(runner ? runner.name : "Runner") + ', the couch thanks you.</p>';
+  var me = currentPlayerId();
+  if(diarySetFor(set, me)[day]){
+    var rep = ((lsGet("cd_repeat", {}) || {})[set + "-" + day] || {})[me];
+    html += '<p class="muted small">Memory bank: <button type="button" class="btn ghost small' + (rep ? ' on' : '') + '" data-food="r" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + !!rep + '">&#128260; Would repeat</button></p>';
+  }
+  return html + '</div>';
+}
+function foodTap(set, day, what){
+  var key = set + "-" + day, me = currentPlayerId();
+  if(what === "r"){
+    var reps = lsGet("cd_repeat", {}) || {};
+    if(!reps[key]) reps[key] = {};
+    reps[key][me] = !reps[key][me];
+    lsSet("cd_repeat", reps);
+    toast(reps[key][me] ? "Noted: would repeat. Future you says thanks." : "Repeat note removed. No hard feelings, snack.");
+  } else {
+    var all = foodRunAll();
+    var run = all[key] || { step:0, runner:me };
+    var n = Number(what);
+    if(run.step === 0 && n > 0) run.runner = me;
+    run.step = (run.step === n) ? n - 1 : n;
+    all[key] = run;
+    lsSet("cd_food_run", all);
+    var who = playerById(run.runner);
+    toast(["Food run reset. The couch waits, patiently.",
+      "Ordered. " + (who ? who.name : "Runner") + " is on the case.",
+      "Picked up. Smells like a good night already.",
+      "Home. " + (who ? who.name : "Runner") + ", the couch thanks you."][run.step]);
+  }
+  sfx("pop");
+  renderTonight();
+}
+function foodRunsHandled(pid){
+  var all = foodRunAll(), n = 0;
+  Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
+  return n;
+}
+function restrictSave(){
+  var input = $("restrictInput");
+  if(!input) return false;
+  var all = lsGet("cd_restrictions", {}) || {};
+  all[currentPlayerId()] = String(input.value || "").trim().slice(0, 120);
+  lsSet("cd_restrictions", all);
+  toast("Food note saved for whoever runs.");
+  renderTonight();
+  return true;
+}
 function fortWordOk(set, word){
   var w = String(word || "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
   return (FORT_WORDS[set] || []).indexOf(w) >= 0;
@@ -4109,8 +4172,7 @@ function usherPointer(e){
   if(typeof t.clientX === "number") usherMove(t.clientX, t.clientY);
 }
 
-/* ---------- v2 phase 43: Saturday double features, Fun 17 ----------
-   second showing card: it would name the other film */
+/* v2 phase 43: Saturday double features, Fun 17 second showing card: it. */
 function secondFilmFor(set, day, pid){
   var f = filmsFor(set)[day-1];
   if(!f) return null;
@@ -4393,8 +4455,7 @@ function startCouchieCreak(){
   setInterval(function(){ couchieCreakTick(Date.now()); }, 60000);
 }
 
-/* ---------- v2 phase 49: Bonus Watch ----------
-   Theme-fitting counts as */
+/* v2 phase 49: Bonus Watch Theme-fitting counts as. */
 var BONUS_SEARCH_URL = "https://www.wikidata.org/w/api.php";
 var bonusCache = {};
 var bonusCtx = { set: null, day: 0, q: "", state: "idle", results: [], picked: null, formStars: 0, photoBlob: null, photoPreview: "" };
@@ -4456,7 +4517,7 @@ function bonusParseGenreLabels(json){
   });
   return out;
 }
-/* ---------- v2 phase 51: Bonus Watch counts, posters ---------- */
+/* v2 phase 51: Bonus Watch counts, posters. */
 function commonsMd5(str){
   var utf8 = unescape(encodeURIComponent(str || ""));
   var msg = [];
@@ -4572,8 +4633,7 @@ function bonusParseEntities(json, cands, genreLabels){
   });
   return out.slice(0, 5);
 }
-/* Forgiving retries, then one full-text search: label search
-   is exact-ish and short queries miss entirely (pee wee). */
+/* Forgiving retries, then one full-text search: label search is exact-ish. */
 function bonusQueryVariants(q){
   var out = [q], bare = q.replace(/['’]s\b/gi, "").replace(/['’]/g, "");
   [bare, q.replace(/-/g, " "), bare.replace(/-/g, " ")].forEach(function(v){
@@ -4862,9 +4922,7 @@ function bonusPickPhoto(){
   if(pi && pi.click) pi.click();
 }
 function bonusPhotoToJpegBlob(file){
-  /* Re-encoded plain, no filter and no frame: the check-in encoder
-     bakes the check-in sheet's filter and overlay, which belong to
-     a check-in, not to a bonus watch. */
+  /* Re-encoded plain, no filter and no frame: the check-in encoder bakes. */
   return new Promise(function(resolve, reject){
     var img = new Image();
     var url = URL.createObjectURL(file);
@@ -4942,7 +5000,7 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   }
   return bid;
 }
-/* Phase 59, Enh 2: bonus watch undo. Logging opens a ten-second */
+/* Phase 59, Enh 2: bonus watch undo. */
 var bonusUndoBid = null;
 var bonusUndoTimer = null;
 function bonusUndoExpire(){
@@ -5131,8 +5189,7 @@ function bonusOnlyDiaryHtml(it, pid){
   return html;
 }
 
-/* ---------- v2 phase 51: the bonus shelf ----------
-   A hidden 13th shows Mystery Movie Night as the label. */
+/* v2 phase 51: the bonus shelf A hidden 13th shows Mystery Movie Night as. */
 var bonusReturn = "tonight";
 function bonusAllFor(pid){
   var out = [];
@@ -5189,8 +5246,7 @@ function closeBonusView(){
   if(back === "board"){ renderLeaderboard(); renderBoardExtras(); }
 }
 
-/* ---------- v2 phase 48: The after-show ----------
-   in-memory pick from the check-in sheet, never saved anywhere. Director credit is an */
+/* v2 phase 48: The after-show in-memory pick from the check-in sheet. */
 var STINGER_LINES = [
   "The couch has seen things. It will never tell.",
   "Somewhere, a popcorn kernel is still popping.",
@@ -5574,8 +5630,7 @@ function renderSnackdex(){
   if(el) el.innerHTML = snackdexHtml();
 }
 
-/* ---------- v2 phase 5: season finale awards ----------
-   Honest computed leaders for the current month. */
+/* v2 phase 5: season finale awards Honest computed leaders for the. */
 function reactionCountOf(e){ return Object.keys((e && e.reactions) || {}).length; }
 function monthComplete(set){
   var n = new Date();
@@ -5644,7 +5699,7 @@ function renderAwards(){
   if(el) el.innerHTML = awardsHtml();
 }
 
-/* ---------- v2 phase 5: board extras (badges, titles, couch, duels) ---------- */
+/* v2 phase 5: board extras (badges, titles, couch, duels). */
 function monthRaceFor(set){
   var counts = {};
   var total = 0;
@@ -5675,7 +5730,7 @@ function monthRaceHtml(set){
   }
   return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p>' + esc(line) + '</p><p class="muted small">' + esc(tally) + '.</p></div>';
 }
-/* Phase 61, Enh 20: the race line. Points come in 10s, so a margin under five is always a tie. */
+/* Phase 61, Enh 20: the race line. */
 function closestRaceHtml(){
   var ps = allPlayers().filter(function(p){ return !p.imported; });
   if(ps.length < 2) return "";
@@ -5684,7 +5739,7 @@ function closestRaceHtml(){
   if(a.points !== b.points) return "";
   return '<p class="race-line"><b>Closest race:</b> Dead heat: ' + esc(ps[0].name) + ' and ' + esc(ps[1].name) + ' are tied on ' + a.points + ' points.</p>';
 }
-/* Phase 61, Enh 21: the first-check-in badge. Most first check-ins wins; ties go to the most recent contested night. */
+/* Phase 61, Enh 21: the first-check-in badge. */
 function firstCheckinLeaderHtml(set){
   var ps = allPlayers().filter(function(p){ return !p.imported; });
   if(ps.length < 2) return "";
@@ -5745,7 +5800,7 @@ function bothWatchedTonight(set, day, pid){
   });
 }
 
-/* ---------- v2 phase 6: watched early / watched late ---------- */
+/* v2 phase 6: watched early / watched late. */
 function scheduleLabel(e, set, day){
   if(!e || !e.ts) return "";
   var t = new Date(e.ts);
@@ -5778,7 +5833,7 @@ function diaryFilterMatches(it, pid){
   return true;
 }
 
-/* ---------- v2 phase 6: push notifications, renamed phase 16 ---------- */
+/* v2 phase 6: push notifications, renamed phase 16. */
 var pushRegistration = null;
 var pushMessaging = null;
 function pushSupported(){
@@ -5871,7 +5926,7 @@ function offlineCacheRefresh(){
     if(offlineCacheReg) postTonightCache(offlineCacheReg);
   } catch(e){}
 }
-/* ---------- v2 phase 55: stale service worker refresh (Eff 24) ---------- */
+/* v2 phase 55: stale service worker refresh (Eff 24). */
 var swUpdateReady = false;
 var swUpdateReg = null;
 function swShowUpdateBar(){
@@ -6116,7 +6171,7 @@ function delight(el, quiet){
   }
 }
 
-/* ---------- Save and Share for photo and video reactions ---------- */
+/* Save and Share for photo and video reactions. */
 function mediaFileName(pid, set, day, kind){
   return "couch-dimension-" + pid + "-" + set + "-" + day + "-" + kind + (kind === "photo" ? ".jpg" : ".webm");
 }
@@ -6191,7 +6246,7 @@ function hydrateMediaSlots(container){
   }
 }
 
-/* ---------- sounds: small synthesized effects, WebAudio, no files ---------- */
+/* sounds: small synthesized effects, WebAudio, no files. */
 var audioCtx = null;
 function muted(){ return lsGet("cd_muted", false) === true; }
 function setMuted(m){
@@ -6279,7 +6334,7 @@ function buzz(ms){
   try { if(typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate(ms || 15); } catch(e){}
 }
 
-/* ---------- confetti: a little neon burst when a check-in lands ---------- */
+/* confetti: a little neon burst when a check-in lands. */
 function confetti(){
   if(!motionOK()) return;
   try {
@@ -6354,8 +6409,7 @@ function showScreen(name){
   if(name === "diary") lsSet("cd_dot_diary", false);
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
-  /* Phase 69: every screen switch starts at the top. Callers
-     that scroll to a target after switching still land there. */
+  /* Phase 69: every screen switch starts at the top. */
   try { if(typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); } catch(e){}
   updateDrawerDots();
   refreshBugReportLink();
@@ -6444,8 +6498,7 @@ function renderNightPickers(){
   if(pf) pf.innerHTML = pickerHtml("feb", FEB_FILMS, diaryFebFor(pid));
 }
 
-/* ---------- v2 phase 7: month theming and the month toy ----------
-   Over the top, vibrant, Pee-wee Memphis, never muted. */
+/* v2 phase 7: month theming and the month toy Over the top, vibrant. */
 var MONTH_TOYS = {
   dec: { label: "Make it snow", emojis: "❄️⛄🎄" },
   jan: { label: "Bleak wind", emojis: "🌨️❄️🥶" },
@@ -6519,8 +6572,7 @@ function moodsForShown(set, day){
   return m;
 }
 
-/* Channel surf: flip to the next live month behind a burst of TV static.
-   Reduced motion gets an instant cut, no flicker. */
+/* Channel surf: flip to the next live month behind a burst of TV static. */
 function channelSurf(){
   if(!motionOK()){ monthStep(1); return; }
   var ov = $("staticFlicker");
@@ -6595,8 +6647,7 @@ function premiereCheck(){
   if(premiereShouldShow(t.set, last)) showPremiere(t.set);
 }
 
-/* Holiday easter eggs, on the real date, through the fx layer. One shot
-   per page load. Reduced motion stays quiet. */
+/* Holiday easter eggs, on the real date, through the fx layer. */
 var eggsFired = false;
 function holidayEggFor(d){
   var m = d.getMonth(), day = d.getDate();
@@ -6672,7 +6723,7 @@ function rewindGo(suffix){
   goNight(n.set, n.day);
 }
 
-/* ---------- v2 phase 9: hero stills and official trailers ---------- */
+/* v2 phase 9: hero stills and official trailers. */
 function filmStillHtml(f){
   if(!f || !f.still) return "";
   return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="muted small">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
@@ -6697,7 +6748,7 @@ function playTrailer(set, day){
 }
 var trailerAuto = null;
 
-/* ---------- v2 phase 37: trailer in place (Enh 16) ---------- */
+/* v2 phase 37: trailer in place (Enh 16). */
 function tonightTrailerFacadeHtml(f){
   if(!f || !f.trailer) return "";
   return '<div class="trailer-box tonight-trailer" id="tonightTrailerBox"><button type="button" class="trailer-facade" data-tonight-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterHtml(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</span></button></div>';
@@ -6857,7 +6908,7 @@ function renderAmbienceBtn(){
   var a = ambienceFor(currentMonth);
   b.textContent = ambienceOn() ? ("Stop the " + a.name.toLowerCase()) : (a.icon + " " + a.name);
 }
-/* ---------- the zoom: year to month to night as one move ---------- */
+/* the zoom: year to month to night as one move. */
 var yearZoomMonth = null;
 function zoomMonth(id){
   yearZoomMonth = id;
@@ -6896,7 +6947,7 @@ function yearZoomHtml(id){
   }
   return html + '</div></div>';
 }
-/* ---------- gentle catch-up shelf: past nights not checked in yet ---------- */
+/* gentle catch-up shelf: past nights not checked in yet. */
 function missedNights(pid){
   var out = [];
   var now = new Date();
@@ -6929,8 +6980,7 @@ function catchUpHtml(){
   return html + '</div></div>';
 }
 
-/* ---------- v2 phase 11: the Year view, all 365 nights as one mosaic ----------
-   Cells are day numbers only, never posters. */
+/* v2 phase 11: the Year view, all 365 nights as one mosaic Cells are day. */
 function yearWatched(set, day){
   var hit = false;
   allPlayers().forEach(function(p){
@@ -7008,8 +7058,7 @@ function yearViewHtml(){
   if(yearFilter !== "all") html += '<p class="muted small" style="margin:6px 0 0">' + yearFilterCount + ' night' + (yearFilterCount === 1 ? "" : "s") + ' match.</p>';
   return html + catchUpHtml();
 }
-/* ---------- v2 phase 55: the Year mosaic renders lazily (Eff 15) ----------
-   Visible months first; any filter renders every month. */
+/* v2 phase 55: the Year mosaic renders lazily (Eff 15) Visible months. */
 var yearAllRendered = false;
 var yearRestObserver = null;
 function yearRenderRest(){
@@ -7051,7 +7100,7 @@ function toggleYearView(){
   if(yearViewOpen && view.scrollIntoView) view.scrollIntoView();
 }
 
-/* ---------- v2 phase 10: coming attractions reel, guess the still ---------- */
+/* v2 phase 10: coming attractions reel, guess the still. */
 var reelList = [], reelIdx = 0;
 function reelNights(fromSet, fromDay){
   var list = [];
@@ -7075,8 +7124,7 @@ function reelStart(){
   if(m && m.classList) m.classList.add("open");
 }
 
-/* ---------- v2 phase 37: tonight only shortcut (Enh 15) ----------
-   Never for a hidden Mystery Night. */
+/* v2 phase 37: tonight only shortcut (Enh 15) Never for a hidden Mystery. */
 function tonightOnlyAvailable(set, day){
   if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
   var f = filmsFor(set)[day-1];
@@ -7220,6 +7268,8 @@ function openDrawer(){
   if(bd) bd.classList.add("open");
   if(bg) bg.setAttribute("aria-expanded", "true");
   drawerOpenState = true;
+  var ri = $("restrictInput");
+  if(ri) ri.value = (lsGet("cd_restrictions", {}) || {})[currentPlayerId()] || "";
   updateDrawerDots();
 }
 function closeDrawer(){
@@ -7247,7 +7297,7 @@ function updateDrawerDots(){
   renderFanMail();
 }
 
-/* ---------- tonight view: swipe nights, flip poster to swap ---------- */
+/* tonight view: swipe nights, flip poster to swap. */
 var viewSet = null, viewDay = null, flipBusy = false;
 function viewNight(){
   if(viewSet == null){ var t = tonightSet(); viewSet = t.set; viewDay = t.day; }
@@ -7291,8 +7341,7 @@ function flipPoster(){
   }, 450);
 }
 
-/* ---------- v2 phase 38: the check-in sheet, better (Enh 2, 3, 4, 5, 28) ----------
-   Mystery Night never gets a preview */
+/* v2 phase 38: the check-in sheet, better (Enh 2, 3, 4, 5. */
 var swapPreview = null;
 function swapTargetFor(set, day){
   var f = filmsFor(set)[day-1];
@@ -7361,7 +7410,7 @@ function swappedNightLabelHtml(set, day){
   var streamPart = f.alt.stream ? ' Stream: ' + esc(f.alt.stream) : '';
   return '<div class="swapped-night-label"><b>Swapped night:</b> watching ' + esc(f.alt.title) + ' (' + f.alt.year + ') instead of ' + esc(f.title) + '.' + streamPart + '</div>';
 }
-/* Enh 28: attach a late photo. Opens the check-in sheet for the */
+/* Enh 28: attach a late photo. */
 function attachLatePhoto(set, day){
   openCheckin(set, day, "photo");
 }
@@ -7406,7 +7455,7 @@ function shareNight(set, day){
   toast(link);
 }
 
-/* ---------- comments: one thread per night, Firestore "comments" ---------- */
+/* comments: one thread per night, Firestore "comments". */
 var commentsCache = {};
 function commentKey(set, day){ return set + "-" + day; }
 var lastCommentsDocs = [];
@@ -7487,8 +7536,7 @@ function syncFlushComment(item){
   } catch(e){}
 }
 
-/* ---------- Phase 20: orphan report ----------
-   Read-only storage orphan list. It deletes nothing. */
+/* Phase 20: orphan report Read-only storage orphan list. */
 function storagePathFromUrl(url){
   if(!url || typeof url !== "string") return "";
   var i = url.indexOf("/o/");
@@ -7668,7 +7716,7 @@ function nightReactionsHtml(set, day){
   return html;
 }
 
-/* ---------- storage (local cache; live sync is below) ---------- */
+/* storage (local cache; live sync is below). */
 var memStore = {};
 function lsGet(k, fb){ try { var v = localStorage.getItem(k); return v === null ? fb : JSON.parse(v); } catch(e){ return (k in memStore) ? memStore[k] : fb; } }
 function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ memStore[k] = v; } }
@@ -7692,7 +7740,7 @@ function saveSwapsFeb(s){ lsSet("cd_swaps_feb", s); }
 function currentPlayerId(){ return lsGet("cd_current", "daniel"); }
 function setCurrentPlayerId(id){ lsSet("cd_current", id); }
 
-/* ---------- live sync: Firestore diary sync + Storage media sync ---------- */
+/* live sync: Firestore diary sync + Storage media sync. */
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -7701,12 +7749,12 @@ var FIREBASE_CONFIG = {
   messagingSenderId: "1019381427904",
   appId: "1:1019381427904:web:120af4b5ccdd5a06118725"
 };
-/* v2 phase 6: push notifications. The VAPID key comes from the Firebase */
+/* v2 phase 6: push notifications. */
 var FCM_VAPID_KEY = "";
 var syncDb = null;
 var syncStorage = null;
 function syncSetStatus(msg){ var el = $("syncStatus"); if(el) el.textContent = msg; }
-/* ---------- v2 phase 35: plain-word errors (Eff 6) ---------- */
+/* v2 phase 35: plain-word errors (Eff 6). */
 var PLAIN_ERRORS = {
   photo: "The photo did not save, try again.",
   video: "The video did not save, try again.",
@@ -7770,7 +7818,7 @@ function syncQueueRemove(pid, set, day, op, cid){
     return false;
   }));
 }
-/* Returns a promise: "ok" when the doc landed, "queued" when it waits */
+/* Returns a promise: "ok" when the doc landed. */
 function syncPush(pid, set, day){
   var d = diarySetFor(set, pid);
   var e = d[day];
@@ -7877,7 +7925,7 @@ function syncApplyCheckins(docs){
   syncMarkSynced();
   if(liveNote){ toast(liveNote); pushNotifyOther("Couch Dimension", liveNote); }
 }
-/* The cloud roster and our push of it. A removal mirrors only */
+/* The cloud roster and our push of it. */
 var lastPlayersDocs = [];
 var playersSnapSeen = false;
 var playersPushDone = false;
@@ -7903,8 +7951,7 @@ function syncApplyPlayers(docs){
     if(lastCheckinsDocs.length) syncApplyCheckins(lastCheckinsDocs);
     if(lastCommentsDocs.length) syncApplyComments(lastCommentsDocs);
   }
-  /* Mirror cloud roster removals locally, only after our
-     push, never from empty, queued adds exempt. */
+  /* Mirror cloud roster removals locally, only after our push. */
   if(playersPushDone && docs.length){
     var cloudIds = {};
     docs.forEach(function(doc){ var dd = doc.data ? doc.data() : null; if(dd && !dd.deleted) cloudIds[doc.id] = true; });
@@ -8173,7 +8220,7 @@ function setFebSwapped(pid, day, val){
   else { var s = loadSwapsFeb(); if(!s[pid]) s[pid] = {}; s[pid][day] = val; saveSwapsFeb(s); }
 }
 
-/* ---------- media in IndexedDB (this browser only) ---------- */
+/* media in IndexedDB (this browser only). */
 var idbPromise = null;
 function idb(){
   if(idbPromise) return idbPromise;
@@ -8231,7 +8278,7 @@ function countedNightKeys(pid){
   return out;
 }
 
-/* ---------- scoring: 10 points per night checked in, nothing else ---------- */
+/* scoring: 10 points per night checked in, nothing else. */
 function entryPoints(e){ return e ? 10 : 0; }
 function playerStats(pid){
   var d = diaryFor(pid);
@@ -8302,7 +8349,7 @@ function profileRecent(pid){
   return diaryEntriesFor(pid).slice().sort(function(a, b){ return nightDate(b.set, b.day) - nightDate(a.set, a.day); }).slice(0, 6);
 }
 
-/* ---------- v2 phase 57: profile highlights (Enh 4/5/6) ---------- */
+/* v2 phase 57: profile highlights (Enh 4/5/6). */
 function profileFavoriteMonthSet(pid){
   var todayKey = monthKeyOfDate(new Date());
   var sets = ["dec", "jan", "feb"];
@@ -8436,7 +8483,7 @@ function closeProfile(){
   if(back === "board"){ renderLeaderboard(); renderBoardExtras(); }
 }
 
-/* ---------- player toggle: who is checking in, at a glance ---------- */
+/* player toggle: who is checking in, at a glance. */
 function playablePlayers(){ return allPlayers().filter(function(p){ return !p.imported; }); }
 function renderPlayerToggle(){
   var b = $("playerToggleBtn");
@@ -8571,16 +8618,14 @@ function birthdayBannerHtml(d){
   if(!who) return "";
   return '<p class="birthday-banner">&#127874; Happy birthday, ' + esc(who) + '! The couch throws a party.</p>';
 }
-/* Phase 62a, Fun 1: Couchie gets a monthly outfit. A Santa hat in December, a raincoat in January, a rose in February, read off the month, never stored. */
+/* Phase 62a, Fun 1: Couchie gets a monthly outfit. */
 var COUCHIE_OUTFITS = { 12:["\uD83C\uDF85", "a Santa hat"], 1:["\uD83E\uDDE5", "a raincoat"], 2:["\uD83C\uDF39", "a rose"] };
 function couchieOutfitHtml(d){
   var o = COUCHIE_OUTFITS[(d || new Date()).getMonth() + 1];
   if(!o) return "";
   return '<span class="couchie-outfit" role="img" aria-label="Couchie wears ' + o[1] + '">' + o[0] + '</span>';
 }
-/* Phase 62a, Fun 11: Couchie's dream. After midnight a
-   thought bubble shows a still from a watched film. Pool is
-   check-ins only: hidden and swapped nights never count. */
+/* Phase 62a, Fun 11: Couchie's dream. */
 function couchieDreaming(d){
   return (d || new Date()).getHours() < 6;
 }
@@ -8625,7 +8670,7 @@ function napTimerHtml(pid, set, day, d){
   }
   return '<p class="muted small">Couchie has napped ' + napMinsText(napMinsToday(d)) + ' today.</p>';
 }
-/* Phase 62b, Fun 30: Couchie's fan mail. One made-up letter a month, tied to the month theme only, never to a film, rendered into the drawer. */
+/* Phase 62b, Fun 30: Couchie's fan mail. */
 var COUCHIE_FAN_MAIL = {
   12: {from: "a fan in Toledo", line: "Dear Couch, you held me through every Christmas movie and never once squeaked. You are the real star."},
   1: {from: "a fan in Duluth", line: "Dear Couch, you are the only warm thing in this bleak month and I trust you with my weirdest nights."},
@@ -8715,7 +8760,7 @@ function cushionSqueak(el){
 }
 
 
-/* ---------- v2 phase 22: check-in becomes a ceremony ---------- */
+/* v2 phase 22: check-in becomes a ceremony. */
 function mysteryHiddenFor(set, day){
   if(!isMysteryNight(set, day)) return false;
   if(mysteryRevealed(set, day)) return false;
@@ -8888,7 +8933,7 @@ function repairHtml(pid){
   var label = MONTHS_SHORT[d.getMonth()] + " " + d.getDate();
   return '<p class="repair-line"><button type="button" class="btn ghost small" data-repair-streak aria-label="Repair the streak. Life happened.">&#129657; Repair the streak</button> <span class="muted small">Life happened on ' + esc(label) + '? One repair a month keeps the flame alive.</span></p>';
 }
-/* End credits: after a new check-in lands, the credits roll for */
+/* End credits: after a new check-in lands. */
 function creditsHtml(set, day, pid){
   var me = playerById(pid);
   var others = allPlayers().filter(function(p){ return !p.imported && p.id !== pid; });
@@ -9149,7 +9194,7 @@ function startSelfie(){
   mediaCta(filmSet || "dec", filmDay || 1, "photo");
   toast("Couch selfie frame on. Smile.");
 }
-/* ---------- Enh 25: night notes, one shared line per film ---------- */
+/* Enh 25: night notes, one shared line per film. */
 var notesCache = {};
 function noteKey(set, day){ return set + "__" + day; }
 function syncApplyNightNotes(docs){
@@ -9196,11 +9241,7 @@ function postNightNote(){
     syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); });
   } catch(e){ syncQueueRemove(pid, set, day, "note"); syncQueueAdd(pid, set, day, "note", null, { text: text, ts: ts }); }
 }
-/* Phase 59, Enh 14: one reply per night note; refuses when
-   one exists, author cannot reply to their own. Reply rides
-   the shared doc, syncs through the note's queue; deployed
-   rules change only when Daniel pastes them. Thread never
-   prints a film title. */
+/* Phase 59, Enh 14: one reply per night note; refuses when one exists. */
 function postNoteReply(){
   var input = $("noteReplyInput");
   var text = input ? input.value.trim() : "";
@@ -9291,7 +9332,7 @@ function renderNightNotes(){
 }
 
 
-/* ---------- v2 phase 24: the Games screen earns a daily visit ---------- */
+/* v2 phase 24: the Games screen earns a daily visit. */
 var WHEEL_COSTUMES = {
   dec: { label: "Christmas", emoji: "🎄🎅❄️" },
   jan: { label: "Bleak and Weird", emoji: "🌧️🕳️👁️" },
@@ -9961,7 +10002,7 @@ function setYearFilter(f){
   yearFilter = (f === "watched" || f === "unwatched" || f === "tonight") ? f : "all";
   renderYearView();
 }
-/* ---------- v2 phase 36: drawer search finds screens (Eff 10) ---------- */
+/* v2 phase 36: drawer search finds screens (Eff 10). */
 var DRAWER_SCREENS = [
   { screen: "tonight", label: "Tonight", aliases: ["tonight"] },
   { screen: "months", label: "Months", aliases: ["months", "month"] },
@@ -9982,7 +10023,7 @@ function searchFilms(q){
       if(label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
     });
   });
-  /* Phase 61, Enh 9: bonus watches in search. A bonus watch on a hidden night, or one matching a hidden title, reads Mystery Movie Night. */
+  /* Phase 61, Enh 9: bonus watches in search. */
   var hid61 = ["dec", "jan", "feb"].filter(function(s){ return mysteryHiddenFor(s, 13); }).map(function(s){ return filmsFor(s)[12].title.toLowerCase(); });
   var sn61 = {};
   Object.keys(bonusCache).forEach(function(k){
@@ -10510,7 +10551,7 @@ function keepNoteVisible(){
   var n = $("noteInput");
   if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
 }
-/* ---------- v2 phase 57: Mystery Night countdown (Enh 22) ---------- */
+/* v2 phase 57: Mystery Night countdown (Enh 22). */
 function mysteryCountdownHtml(){
   var now = new Date();
   var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -10593,6 +10634,7 @@ function renderTonight(){
     sneakPreviewHtml(v.set, v.day) +
     snackWeatherLineHtml(isToday) +
     snackMenuHtml(v.set, v.day) +
+    foodCardHtml(v.set, v.day) +
     '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
     '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
     '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
@@ -10641,7 +10683,7 @@ function renderTonight(){
   startIntermissionTicker();
   renderBonusWatch();
 }
-/* ---------- v2 phase 7: per-movie detail pages ---------- */
+/* v2 phase 7: per-movie detail pages. */
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
 function filmEmojis(set, day, alt){
   var f = filmsFor(set)[day-1];
@@ -11106,7 +11148,7 @@ function nowPlayingSectionHtml(){
   return out;
 }
 
-/* ---------- v2 phase 56: nearest Alamo house first (Enh 27) ---------- */
+/* v2 phase 56: nearest Alamo house first (Enh 27). */
 var ALAMO_HOUSES = [
   { slug: "south-lamar", name: "Alamo Drafthouse South Lamar", short: "South Lamar", lat: 30.25582, lon: -97.76358 },
   { slug: "mueller", name: "Alamo Drafthouse Mueller", short: "Mueller", lat: 30.29844, lon: -97.70454 },
@@ -11177,7 +11219,7 @@ function nowPlayingNextAt(m, theater){
   return best;
 }
 
-/* ---------- v2 phase 56: this weekend only flag (Enh 28) ---------- */
+/* v2 phase 56: this weekend only flag (Enh 28). */
 function npWeekendDays(){
   var n = new Date();
   var dow = n.getDay();
@@ -11238,7 +11280,7 @@ var MONTH_VIBES = {
 };
 var landingMonth = null;
 function monthVibe(id){ return MONTH_VIBES[id] || ""; }
-/* ---------- v2 phase 57: theme explainer (Enh 23) ---------- */
+/* v2 phase 57: theme explainer (Enh 23). */
 var MONTH_EXPLAINERS = {
   dec: "Every film here is set at Christmas, from black-and-white miracles to slashers in Santa hats.",
   jan: "Every film here is cold, strange, or both, picked to match the bleakest month of the year.",
@@ -11254,7 +11296,7 @@ var MONTH_EXPLAINERS = {
   nov: "The people you choose, odd as they come, one found family a night."
 };
 function monthExplainer(id){ return MONTH_EXPLAINERS[id] || ""; }
-/* ---------- v2 phase 37: nights left card (Enh 24) ---------- */
+/* v2 phase 37: nights left card (Enh 24). */
 function nightsLeftFor(set){
   var pid = currentPlayerId();
   var diary = diarySetFor(set, pid);
@@ -11332,7 +11374,7 @@ function landingNights(id){
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 
-/* ---------- v2 phase 37: tonight at a glance (Enh 8) ---------- */
+/* v2 phase 37: tonight at a glance (Enh 8). */
 function tonightGlanceHtml(set, day){
   if(set == null){ var t = tonightSet(); set = t.set; day = t.day; }
   var f = filmsFor(set)[day-1];
@@ -11476,10 +11518,7 @@ function diaryMonthJumpHtml(items){
     sets.map(function(s){ return '<button type="button" class="btn ghost small' + (s === page55 ? " on" : "") + '" data-diary-month="' + s + '"' + (s === page55 ? ' aria-current="true"' : "") + '>' + diaryMonthLabel(s) + '</button>'; }).join("") + '</div>';
 }
 function diaryJumpToMonth(set){
-  /* Phase 55, Eff 16: the jump is a page switch. Diary
-   re-renders on the picked month, scrolls to its heading.
-   Empty month falls back to newest with entries; no
-   scrollable heading returns false, same soft failure. */
+  /* Phase 55, Eff 16: the jump is a page switch. */
   diaryPageMonth = set;
   try { renderDiary(); } catch(e){}
   var el = null;
@@ -11547,8 +11586,7 @@ function renderDiary(){
   Object.keys(bonusNights).forEach(function(nk){
     var b = bonusNights[nk];
     if(seenNights[nk]) return;
-    /* Phase 51: the star filter reads the entry stars, so a
-       bonus-only night carries its best bonus stars. */
+    /* Phase 51: the star filter reads the entry stars. */
     var best51 = 0;
     bonusForNight(b.set, b.day, pid).forEach(function(bb){ if(bb.stars && bb.stars > best51) best51 = bb.stars; });
     items.push({ set:b.set, day:b.day, e:{ stars:best51, ts:b.ts, note:"" }, bonusOnly:true, bonusTitles:bonusTitlesFor(b.set, b.day, pid), date:nightDateISO(b.set, b.day) });
@@ -11560,7 +11598,7 @@ function renderDiary(){
   var box = $("diaryList");
   var importNote = (p && p.imported) ? '<p class="muted"><b>Imported snapshot:</b> these nights live only on this device. They do not sync to the cloud.</p>' : '';
   if(!items.length){ var topCardEmpty = $("diaryTopCard"); if(topCardEmpty) topCardEmpty.innerHTML = ""; box.innerHTML = importNote + '<p class="muted">' + (diaryFilterText || diaryFilterStars || diaryFilterMood || diaryFilterBonusOnly ? 'No check-ins match that filter. Clear the search, pick Any stars, pick All moods, or turn off Bonus only.' : 'No check-ins yet. Watch tonight&rsquo;s film and check in.') + '</p>'; return; }
-  /* Phase 55, Eff 16: one month per page. The pager above is built */
+  /* Phase 55, Eff 16: one month per page. */
   var page55 = diaryPageFor(items);
   var pageItems55 = page55 ? items.filter(function(it){ return it.set === page55; }) : [];
   var topCard = $("diaryTopCard");
@@ -11766,7 +11804,7 @@ var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
 var confessionalMode = false;
 var recMaxMs = 30000;
 
-/* Phase 61, Enh 16: genre calibration. Your last three ratings in the film's genre, most recent first. Swaps count under the alternate's genre. */
+/* Phase 61, Enh 16: genre calibration. */
 function genreCalibrationHtml(set, day, pid, genre){
   if(!genre) return "";
   var m = [];
@@ -11786,7 +11824,7 @@ function genreCalibrationHtml(set, day, pid, genre){
   if(!last.length) return "No earlier " + genre + " ratings yet, so this one sets the bar.";
   return "Your last three " + genre + " ratings: " + last.map(function(r){ return r.text; }).join(", ") + ".";
 }
-/* Phase 61, Enh 17: their monthly average. The other player's average stars this month; hidden nights never count. */
+/* Phase 61, Enh 17: their monthly average. */
 function monthlyAverageHtml(set, pid){
   var o = otherPlayerFor(pid);
   if(!o) return "";
@@ -11827,7 +11865,7 @@ function openCheckin(set, day, mediaFocus){
   checkinStars = checkinSecond ? ((entry && entry.second) ? (entry.second.stars || 0) : 0) : (entry ? (entry.stars || 0) : 0);
   renderStars();
   $("noteInput").value = checkinSecond ? ((entry && entry.second) ? (entry.second.note || "") : "") : (entry ? (entry.note || "") : "");
-  /* Phase 40, Enh 23: read their note. The sheet shows the other */
+  /* Phase 40, Enh 23: read their note. */
   var other40 = otherPlayerFor(pid);
   var otherEntry40 = other40 ? diarySetFor(set, other40.id)[day] : null;
   var onl40 = $("otherNoteLine");
@@ -11923,7 +11961,7 @@ function renderStars(){
       row.appendChild(b);
     })(i);
   }
-  /* Phase 38, Enh 28: attach a late photo. The row under the stars */
+  /* Phase 38, Enh 28: attach a late photo. */
   var lpr = $("latePhotoRow");
   if(lpr && checkinDay != null){
     var hasEntry28 = false, hasPhoto28 = false;
@@ -11939,7 +11977,7 @@ function renderStars(){
     }
   }
 }
-/* ---------- camera filters and movie overlays (v2 phase 3) ---------- */
+/* camera filters and movie overlays (v2 phase 3). */
 var FILTERS = {
   noir: { label: "Noir", css: "grayscale(1) contrast(1.25) brightness(1.02)" },
   technicolor: { label: "Technicolor", css: "saturate(1.9) contrast(1.12) brightness(1.05)" },
@@ -12281,9 +12319,7 @@ function importDiaryFile(file){
 }
 
 /* ---------- render all ---------- */
-/* ---------- Phase 68: The tightening ----------
-   Playhouse theme banner, first-visit welcome, profile season
-   line. None of these read a film title. */
+/* Phase 68: The tightening Playhouse theme banner, first-visit welcome. */
 function playhouseThemeHtml(set){
   if(set === "jan") return '<p><b>January in the Playhouse: bleak and weird.</b> The games stay, the lights go colder. Guess the still if you dare.</p><div class="actions"><button type="button" class="btn" data-daily-game="guess">Guess the still</button></div>';
   if(set === "feb") return '<p><b>February in the Playhouse: romance.</b> The Wheel is feeling lovestruck this month. Spin it and take what it gives you.</p><div class="actions"><button type="button" class="btn" data-wheel>Spin the Wheel</button></div>';
@@ -12315,7 +12351,8 @@ function welcomeClose(){
 function profileSeasonHtml(pid){
   var wins = duelSeason().wins[pid] || 0;
   var swaps = diaryEntriesFor(pid).filter(function(it){ return it.e.swapped; }).length;
-  return '<p><b>Season so far:</b> ' + wins + ' duel win' + (wins === 1 ? '' : 's') + ', ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ', ' + bonusCountFor(pid) + ' bonus watch' + (bonusCountFor(pid) === 1 ? '' : 'es') + '.</p>';
+  var runs = foodRunsHandled(pid);
+  return '<p><b>Season so far:</b> ' + wins + ' duel win' + (wins === 1 ? '' : 's') + ', ' + swaps + ' swap' + (swaps === 1 ? '' : 's') + ', ' + bonusCountFor(pid) + ' bonus watch' + (bonusCountFor(pid) === 1 ? '' : 'es') + (runs ? ', ' + runs + ' food run' + (runs === 1 ? '' : 's') + ' handled' : '') + '.</p>';
 }
 
 function renderAll(){
@@ -12392,6 +12429,7 @@ function bindGlobalClicks(e){
   if(t.hasAttribute("data-kernel")){ kernelTap(); return; }
   if(t.hasAttribute("data-cushion")){ cushionSqueak(t); return; }
   if(t.hasAttribute("data-seat")){ claimCushion(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-day") || 1), Number(t.getAttribute("data-seat"))); return; }
+  if(t.hasAttribute("data-food")){ foodTap(t.getAttribute("data-set") || "dec", Number(t.getAttribute("data-day") || 1), t.getAttribute("data-food")); return; }
   if(t.hasAttribute("data-sound")){ playSoundboard(t.getAttribute("data-sound") || "airhorn"); return; }
   if(t.hasAttribute("data-do-over")){ doOverNight(); return; }
   if(t.hasAttribute("data-repair-streak")){ var gap = repairStreak(currentPlayerId()); if(gap){ renderAll(); toast("Streak repaired. Life happened, the flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
@@ -12576,9 +12614,7 @@ document.addEventListener("touchmove", usherPointer, { passive: true });
 document.addEventListener("click", function(e){
   if(!e || !e.target || !e.target.closest) return;
   var b = e.target.closest(".icon-btn[data-delight]");
-  /* Phase 69: every delight button also carries a primary
-     action, so delight stays visual-only and never
-     overwrites that action's toast. */
+  /* Phase 69: every delight button also carries a primary action. */
   if(b) delight(b, true);
 });
 $("addPlayerBtn").addEventListener("click", function(){
@@ -12757,6 +12793,8 @@ window.addEventListener("hashchange", function(){
   if(currentScreen === "film") backFromFilm();
 });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
+var restrictBtn = $("restrictSaveBtn");
+if(restrictBtn) restrictBtn.addEventListener("click", restrictSave);
 $("grainBtn").addEventListener("click", function(){ setGrain(!grainOn()); toast(grainOn() ? "Film grain on. Rental tape mode." : "Film grain off."); });
 $("liteBtn").addEventListener("click", function(){ setLite(!liteOn()); toast(liteOn() ? "Lite mode on. Storms and sounds are off." : "Lite mode off."); });
 $("fortBtn").addEventListener("click", toggleFort);
