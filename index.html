@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 86, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 87, built Dec 13, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -60,9 +60,6 @@ button{font-family:inherit}
 .btn.blue{background:var(--blue);color:#fff;box-shadow:var(--s3),0 0 16px rgba(0,87,255,.55)}
 .btn.small,.btn.gs{padding:8px 12px;font-size:.85rem;min-height:44px}
 .btn:disabled{opacity:.5;cursor:default}
-.tonight-glance{position:sticky;top:8px;z-index:10;background:#fff;border:var(--b4);border-radius:20px;padding:14px 16px;margin:0 0 14px;box-shadow:var(--s6d)}
-.tonight-glance .glance-label{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin:0 0 4px}
-.tonight-glance .glance-film{font-size:1.15rem;margin:4px 0}
 .nights-left-card{background:var(--y);border:var(--b3);border-radius:16px;padding:14px;margin:12px 0;box-shadow:var(--s4d)}
 .nights-left-card .nights-left-big{font-size:1.8rem;font-weight:900;margin:0;line-height:1.1}
 .tonight-trailer{max-width:560px;margin-left:auto;margin-right:auto}
@@ -161,7 +158,6 @@ footer li{margin:4px 0}
 .comment{border:var(--b3);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--panel2)}
 .comment p{margin:4px 0 0}
 .media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-.landing-big{font-size:1.15rem;font-weight:700}
 .landing-stars{text-align:center;font-size:1.6rem;letter-spacing:.35em}
 .landing-stars .s1{color:var(--pink)} .landing-stars .s2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4{color:var(--purple)} .landing-stars .s5{color:var(--green)}
 .media-cta{display:flex;gap:10px;margin:12px 0}
@@ -386,7 +382,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .month-strip button{flex:none;border:var(--b3);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:var(--s3);min-height:44px;font-family:inherit}
 .month-strip button.active{background:var(--blue);color:#fff}
 .month-strip button.soon{opacity:.75}
-.month-nav{display:flex;justify-content:space-between;gap:8px;margin:4px 0 8px}
 .night-picker{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
 .night-picker button{border:var(--b2);background:#fff;border-radius:10px;min-width:44px;min-height:44px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
 .night-picker button.done{background:var(--green);color:#141414}
@@ -871,6 +866,13 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .icon-btn-big.labeled{font-size:1.2rem}
 .top-rated-card{padding:14px;border:var(--b3);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
 .top-rated-card p{margin:4px 0}
+/* Phase 87: five tabs. Keyboard hint desktop only, tagline
+   for first visits, badges ride the tabs, toys in Playhouse. */
+@media (pointer:coarse),(max-width:43.75rem){.kbd-hint{display:none}}
+body.returning header .sub{display:none}
+.tabs button{position:relative}
+.tabs .drawer-dot,.tabs .drawer-badge{position:absolute;top:2px;right:2px;margin:0;z-index:1}
+.now-playing-fold{margin-top:18px}
 /* Phase 86: film first. Tagline only on Tonight, folds for
    the year and the Game room, compact sticky check-in bar. */
 body:not([data-screen="tonight"]) header .sub{display:none}
@@ -901,15 +903,9 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <button class="btn gs" id="drawerCloseBtn">Close menu</button>
   <h2>Couch Dimension</h2>
   <div class="drawer-zig" aria-hidden="true"></div>
-  <p class="drawer-sec">Navigate</p>
-  <button class="drawer-row" data-screen="tonight"><span class="d-ico" aria-hidden="true">★</span>Tonight<span class="drawer-dot" id="dotTonight">Open</span></button>
-  <button class="drawer-row" data-screen="months"><span class="d-ico" aria-hidden="true">▦</span>Months<span class="d-shape" style="background:var(--blue)"></span></button>
-  <button class="drawer-row" data-screen="diary"><span class="d-ico" aria-hidden="true">✎</span>Diary<span class="drawer-dot" id="dotDiary">New</span><span class="d-shape" style="background:var(--pink)"></span></button>
-  <button class="drawer-row" data-screen="board"><span class="d-ico" aria-hidden="true">♛</span>Scoreboard<span class="drawer-badge" id="dotBoard"></span><span class="d-shape" style="background:var(--y)"></span></button>
-  <button class="drawer-row" data-screen="playhouse"><span class="d-ico" aria-hidden="true">&#127914;</span>Playhouse<span class="d-shape" style="background:var(--cyan)"></span></button>
+  <p class="drawer-sec">More couch</p>
   <button class="drawer-row" data-screen="game"><span class="d-ico" aria-hidden="true">✦</span>The Game<span class="d-shape" style="background:var(--purple)"></span></button>
-  <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
-  <p class="ms">On a keyboard, keys 1 to 6 hop rooms: Tonight, Months, Diary, Board, Playhouse, Game.</p>
+  <p class="ms kbd-hint">On a keyboard, keys 1 to 5 hop rooms: Tonight, Months, Diary, Board, Playhouse. Key 6 opens The Game.</p>
   <p class="drawer-sec">Find a film, a month, or a screen</p>
   <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Search films and screens" aria-label="Search films, months, and screens" autocomplete="off" enterkeyhint="search">
   <div id="filmSearchResults"></div>
@@ -957,12 +953,11 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <p class="sub">One movie a night. All year. Two people, one couch, zero homework.</p>
 </header>
 <nav class="tabs" id="screenNav" aria-label="Sections">
-  <button data-screen="tonight" class="active" aria-current="page"><span class="tab-ico" aria-hidden="true">★</span>Tonight</button>
+  <button data-screen="tonight" class="active" aria-current="page"><span class="tab-ico" aria-hidden="true">★</span>Tonight<span class="drawer-dot" id="dotTonight">Open</span></button>
   <button data-screen="months"><span class="tab-ico" aria-hidden="true">▦</span>Months</button>
-  <button data-screen="diary"><span class="tab-ico" aria-hidden="true">✎</span>Diary</button>
-  <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Board</button>
+  <button data-screen="diary"><span class="tab-ico" aria-hidden="true">✎</span>Diary<span class="drawer-dot" id="dotDiary">New</span></button>
+  <button data-screen="board"><span class="tab-ico" aria-hidden="true">♛</span>Board<span class="drawer-badge" id="dotBoard"></span></button>
   <button data-screen="playhouse"><span class="tab-ico" aria-hidden="true">&#127914;</span>Playhouse</button>
-  <button data-screen="game"><span class="tab-ico" aria-hidden="true">✦</span>Game</button>
 </nav>
 <main id="main" tabindex="-1">
 <div class="screen active" id="screen-tonight">
@@ -974,7 +969,6 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <div class="screen" id="screen-months">
 <div class="oct-fog" aria-hidden="true"></div>
 <div class="oct-bats" aria-hidden="true">&#129415;&nbsp;&#129415;&nbsp;&#129415;</div>
-<div id="tonightGlanceBox"></div>
 <div id="altSpotlightBox"></div>
 <details class="fold" id="yearSection">
   <summary><h2>The year ahead</h2></summary>
@@ -989,11 +983,6 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <div id="monthLanding"></div>
 <p class="drawer-sec">Jump to a month</p>
 <div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
-<div class="month-nav">
-  <button class="btn gs" data-month-step="-1" aria-label="Previous month">&#9664; Prev month</button>
-  <button class="btn gs" data-channel-surf aria-label="Channel surf to the next month">&#128250; Channel surf</button>
-  <button class="btn gs" data-month-step="1" aria-label="Next month">Next month &#9654;</button>
-</div>
 <div class="mood-row" id="moodRow" role="group" aria-label="Browse nights by mood"></div>
 <div id="monthToy" class="mt12"></div>
 <section id="decemberSection">
@@ -1107,7 +1096,6 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <section>
   <h2>Welcome to the Couch Dimension</h2>
   <p class="landing-stars" aria-hidden="true"><span class="s1">★</span> <span class="s2">✦</span> <span class="s3">★</span> <span class="s4">✦</span> <span class="s5">★</span></p>
-  <p class="landing-big">One movie a night, all year long. 365 movies. Two people. One couch. Zero homework.</p>
   <p>Pick your name, watch tonight's film, check in. Stars, a line, a photo: all optional. Ten points a night.</p>
   <div class="flex"><button type="button" class="btn gs" data-welcome-how>How it works</button><button type="button" class="btn gs" data-goto-about>About the game: the fine print</button></div>
 </section>
@@ -1125,7 +1113,7 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <div class="flex"><button type="button" class="btn gs" data-bonus-view>Bonus shelf rules</button></div>
   <p class="ms"><b>The after-show:</b> after the end credits, one more gag line appears, like a Marvel stinger. The check-in sheet lets you pick a gag director credit for the credits, local only, never saved anywhere. Musical nights offer a 10-second singalong through the same recorder as the video reaction. On a 7-night streak, a confetti cannon button appears on Tonight.</p>
   <p class="ms"><b>The screening room:</b> the Couch fort switch in the menu wraps the page in a blanket-fort frame with fairy lights. A projector flicker runs over the poster while a trailer plays. On first open of a night, a little usher greets you with one line tied to the film's genre. Tonight's poster glow takes the genre color. The blanket switch softens colors and lowers sounds for late nights, never muting check-in sounds entirely.</p>
-  <p class="ms"><b>Snacks and tickets:</b> after check-in, Refill the popcorn rains a second round of the same snacks. A popcorn bucket on Tonight fills as snacks rain, overflows with a party at 100, then starts again. Each checked-in night gets a movie night ticket stub with the film, the date, and both names. Months shows a candy jar, one candy per checked-in night, and December grows a popcorn garland across Tonight.</p>
+  <p class="ms"><b>Snacks and tickets:</b> after check-in, Refill the popcorn in the Playhouse rains a second round of the same snacks. A popcorn bucket in the Playhouse fills as snacks rain, overflows with a party at 100, then starts again. Each checked-in night gets a movie night ticket stub with the film, the date, and both names. Months shows a candy jar, one candy per checked-in night, and December grows a popcorn garland across Tonight.</p>
   <p class="ms"><b>Couchie plays:</b> tap Couchie on Tonight for a pillow fight, no score. Once a night Couchie steals one snack from the rain, eats it with a crunch, and looks innocent; the Snackdex never loses a snack over it. Every week Couchie learns a new trick, the same for both players. When both players have checked in, Couchie waves goodnight from the Scoreboard. Idle, a gentle couch creak sounds now and then, never while a film plays or sound is muted.</p>
   <p class="ms"><b>Tonight comes alive:</b> tap Start the film and Tonight counts down 5, 4, 3, 2, 1 with a gong. Lights down dims the page to near black except the poster, check-in controls still in reach. A fake remote offers play, pause, and rewind through the nights you have watched. A big pause button does the same pause while somebody gets popcorn. Moving between a film page and Tonight plays a reel-change animation you can tap to skip, never when motion is reduced.</p>
   <p class="ms"><b>Saturday double features:</b> on Saturdays, Tonight offers the alternate as a second showing with its own check-in card, saved on the same check-in, so the night counts once. One Saturday a month the duel becomes the Couch Olympics, three events with a combined tally on the Scoreboard, computed and never stored. The intermission card asks one trivia question and offers one surprise snack, and after the credits a big clap button plays applause and shows both players clapping.</p>
@@ -1134,7 +1122,7 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <p class="ms"><b>Film pages, deeper:</b> every film page ends with an Up next tomorrow card; a hidden Mystery Night shows only Mystery Movie Night there. Once both players check in, the film page shows both verdicts side by side, stars and one-liners, and nothing until both are in. The check-in sheet shows the other player's one-liner for that night once they check in. Guess the Still opens full screen after you guess. Night notes show a 140-character counter as you type.</p>
   <p class="ms"><b>The Diary, deeper:</b> any entry of yours has an Edit check-in button opening the same sheet, saved through the same save, and you can never edit the other player's entry. Month names jump to that month's entries, grouped under month headings. Diary search covers note text and one-liners, not just titles. Every entry shows the film's genre tag; a hidden Mystery Night shows no genre and no title. Watch it again jumps to that film's page with the stream line ready, the alternate for a swapped night.</p>
   <p class="ms"><b>The check-in sheet, better:</b> the five stars are big at the top, one tap and no scroll, with the poster small above them so you never rate the wrong night. Before you swap, a preview card shows the alternate, its poster, stream line, and trailer button when one exists; no alternate has an official trailer on file, so the card says so honestly, and a hidden Mystery Night never gets a preview. A swapped night says so plainly at the top of Tonight. Once you have rated a night, a row under the stars lets you attach a photo late.</p>
-  <p class="ms"><b>Tonight, one tap away:</b> the bottom bar keeps Tonight one tap away on every screen. The coming attractions reel has a Tonight only shortcut when tonight has a real trailer. The trailer button on Tonight plays in a small inline player, tap to play, nothing auto-plays. Months pins a tonight at a glance card with tonight's film, stream line, and both check-in states. The month landing shows nights left and the next unwatched night, skipping hidden Mystery Nights it never names.</p>
+  <p class="ms"><b>Tonight, one tap away:</b> the bottom bar keeps Tonight one tap away on every screen. The coming attractions reel has a Tonight only shortcut when tonight has a real trailer. The trailer button on Tonight plays in a small inline player, tap to play, nothing auto-plays. The month landing shows nights left and the next unwatched night, skipping hidden Mystery Nights it never names.</p>
   <p class="ms"><b>Now Playing stays fresh, pushes stay quiet:</b> the daily theater check drops a showtime once its time has passed, and writes new matches only when they changed, so a day with nothing new never triggers a push. The build refuses to push if the film list changed outside a monthly list build. After every push, a verify step fetches the live page fresh and compares it to the pushed file. The drawer search finds months by name or theme and screens by name, not just film titles.</p>
   <p class="ms"><b>Sync you can trust:</b> when the offline queue drains, the menu shows an all caught up tick. Errors say plainly what went wrong. Deletes ask first and name the exact check-in or player. The check-in sheet keeps an unfinished note on this device only and offers it back next time. If the page loads slowly, Lite mode turns itself on once and says so. Tab order follows the visual order, and the sheet keeps focus inside while open.</p>
   <p class="ms">Export is still there as a backup: it now exports every player's diary this device knows about. Importing never overwrites your own diary; it only adds or updates entries, and a newer check-in for a night wins.</p>
@@ -1150,7 +1138,7 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <ul>
     <li>Pick your profile with the name button at the top right, or in the menu (the pink button, top left). Your check-ins sync live, so the other player sees them as you save them.</li>
     <li>Each night has one film. Watch it, then check in with stars, one line, and a photo or video reaction if you want the proof to stick. The big photo and video icons on Tonight open the check-in with the camera ready.</li>
-    <li>Flip the poster to swap in the alternate. It still counts. 10 points a night.</li>
+    <li>Flip the poster to swap in the alternate. It still counts.</li>
     <li>Swipe left and right to move night to night. Talk about each film in the comments. Tap a quick reaction on the other player's check-in.</li>
     <li>Photo and video reactions sync live too, so the other player sees your reactions as you save them.</li>
     <li>Save any reaction to your device, or share it to your apps from the share sheet.</li>
@@ -1188,7 +1176,7 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <h3>Trivia, Mystery night, duels, and double features</h3>
   <p>Check in and a trivia card unlocks, built only from facts already on the page. The 13th is Mystery Movie Night: the poster stays hidden until you tap it, and the calendar hides the film too. Saturdays are duel and double-feature nights: guess your stars before you watch, closest wins, main plus alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>The check-in ceremony</h3>
-  <p>Checking in is a ceremony: end credits naming both players as cast and crew, the film's famous line as quote of the night, a soundboard (air horn, sad trombone, record scratch), a grumpy alternate one-liner on swaps, a monthly do-over token, a monthly Emergency Reserve, no questions asked, the 13th as a black envelope to tap open, and the Confessional, a 60-second vertical hot take that saves as your video reaction to post yourself.</p>
+  <p>Checking in is a ceremony: end credits naming both players as cast and crew, the film's famous line as quote of the night, a soundboard in the Playhouse (air horn, sad trombone, record scratch), a grumpy alternate one-liner on swaps, a monthly do-over token, a monthly Emergency Reserve, no questions asked, the 13th as a black envelope to tap open, and the Confessional, a 60-second vertical hot take that saves as your video reaction to post yourself.</p>
   <h3>Film pages get deeper</h3>
   <p>Every film page is a little world: movie bingo, nine tropes, middle square free; a "Did you cry?" toggle after the sad ones, this device only; a second toy per genre; the Couch selfie frame; "Watch the alternate tonight"; Stump the other player; shared night notes showing who wrote last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
   <h3>The Games screen earns a daily visit</h3>
@@ -1235,9 +1223,9 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Five tabs. The Game lives in the menu now.</li>
     <li>Tonight puts the film first. Imagine that.</li>
     <li>The welcome card finally has a card.</li>
-    <li>Menus on Tonight.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1290,6 +1278,12 @@ body:not([data-screen="tonight"]) header .sub{display:none}
   <h2 id="boothBox">Photo booth</h2>
   <p class="ms">Three shots, one strip, tonight's film as the frame. It saves as tonight's photo reaction.</p>
   <div class="actions"><button type="button" class="btn" data-booth>Open the photo booth</button></div>
+</section>
+<section>
+  <h2>Couch toys</h2>
+  <p class="ms">The snow globe, cushion claim, snack rain, bucket, and soundboard moved off Tonight. Same toys, toy room.</p>
+  <div id="couchToysBox"></div>
+  <div class="actions"><button type="button" class="btn gs" data-channel-surf aria-label="Channel surf to the next month">&#128250; Channel surf</button></div>
 </section>
 </div>
 <div class="screen" id="screen-film">
@@ -4011,7 +4005,7 @@ function claimCushion(set, day, i){
     toast("Cushion " + (i + 1) + " claimed. Very official.");
     sfx("pop");
   }
-  rTon();
+  rTon(); renderPlayhouse();
   if(!won && mOK()){
     try {
       var el = document.querySelector('[data-seat="' + i + '"]');
@@ -4092,9 +4086,10 @@ function foodCardHtml(set, day){
   var run = frAll()[set + "-" + day] || { step:0, runner:meId() };
   var runner = pById(run.runner) || pById(meId());
   var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
-  var pair = picks.length ? "Tonight's pairing: " + picks.join(" and ") + "." : "Tonight's pairing is the runner's call.";
+  var menuShows = picks.length && set === "dec" && ((swapFor(set, meId(), day) && day === 6) || (!swapFor(set, meId(), day) && DEC_MENUS[day - 1]));
+  var pair = menuShows ? "" : (picks.length ? "Tonight's pairing: " + picks.join(" and ") + ". " : "Tonight's pairing is the runner's call. ");
   var notes = lsGet("cd_restrictions", {}) || {};
-  var html = '<div class="food-run" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") + '<p class="ms"><b>&#127869; Tonight\'s food run</b></p><p class="ms">' + esc(pair) + ' Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
+  var html = '<div class="food-run" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") + '<p class="ms"><b>&#127869; Tonight\'s food run</b></p><p class="ms">' + esc(pair) + 'Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
   playP().forEach(function(p){ if(notes[p.id]) html += '<p class="ms">Food note, ' + esc(p.name) + ': ' + esc(notes[p.id]) + '</p>'; });
   html += '<div class="food-steps" role="group" aria-label="Food run status">';
   ["Ordered", "Picked up", "Home"].forEach(function(label, i){
@@ -4248,7 +4243,7 @@ function shakeGlobe(){ storm("\u2744\uFE0F\u2744\uFE0F\u2603\uFE0F", 26); }
 function toggleGlobe(){
   var on = !globeOn();
   lsSet("cd_globe", on);
-  rTon();
+  rTon(); renderPlayhouse();
   try { reveal(document.querySelector(".poster-stage")); } catch(e){}
   if(on){ shakeGlobe(); sfx("sparkle"); toast("Snow globe on. Shake it like you mean it."); }
   else toast("Snow globe off. The poster thaws.");
@@ -6474,9 +6469,13 @@ function watchOffview(){
   if(!offviewObserver) offviewObserver = new IntersectionObserver(function(entries){ entries.forEach(function(en){ en.target.classList.toggle("offview", !en.isIntersecting); }); }, { rootMargin: "80px" });
   document.querySelectorAll(".deco-star,.bulb-strip,.flip,.presence-dot,.marquee-scroll,.snow-layer,.premiere-strip,.couchie-wave").forEach(function(el){ offviewObserver.observe(el); });
 }
+function taglineSync(){
+  if(typeof document !== "undefined" && document.body && document.body.classList) document.body.classList.toggle("returning", !!lsGet("cd_welcome", false));
+}
 function showScreen(name){
   currentScreen = name;
   if(typeof document !== "undefined" && document.body && document.body.setAttribute) document.body.setAttribute("data-screen", name);
+  taglineSync();
   if(name !== "diary") stopRewindSlideshow();
   if(!screenEls || !screenEls.length){
     screenEls = document.querySelectorAll(".screen");
@@ -6646,6 +6645,7 @@ function moodsForShown(set, day){
   return m;
 }
 function channelSurf(){
+  showScr("months");
   if(!mOK()){ monthStep(1); return; }
   var ov = $("staticFlicker");
   if(ov && ov.classList) ov.classList.add("on");
@@ -8418,7 +8418,6 @@ function profileFavoriteGenre(pid){
 function profileHighlightsHtml(pid){
   var fav = profileFavoriteOfMonth(pid);
   var favSet = fav ? fav.set : profileFavoriteMonthSet(pid);
-  var longest = profileLongestStreak(pid);
   var fgenre = profileFavoriteGenre(pid);
   var html = '<h3>Highlights</h3><div class="profile-highlights">';
   if(fav){
@@ -8428,7 +8427,6 @@ function profileHighlightsHtml(pid){
   } else {
     html += '<p><b>Favorite of the month:</b> No check-ins yet.</p>';
   }
-  html += '<p><b>Longest streak:</b> ' + (longest ? longest + ' night' + (longest === 1 ? '' : 's') + ' in a row' : 'Fresh start ahead.') + '</p>';
   html += '<p><b>Favorite genre:</b> ' + (fgenre ? esc(fgenre.genre) + ', ' + fgenre.count + ' film' + (fgenre.count === 1 ? '' : 's') + ' rated' : 'No rated films yet.') + '</p></div>';
   html += profileSeasonHtml(pid);
   return html;
@@ -10591,7 +10589,6 @@ function renderTonight(){
     '<p class="marquee-label" aria-hidden="true">&#9733; NOW SHOWING &#9733;</p>' +
     '<div class="bulb-strip" aria-hidden="true"></div>' +
     '<div class="poster-stage">' + mysteryPosterHtml(v.set, v.day, f, swapped) + snowLayerHtml(v.set) + '</div>' +
-    snowGlobeHtml(v.set) +
     (mysteryHidden ? '<p class="hero-title">Mystery Movie Night</p>' : '<p class="hero-title">' + esc(shown.title) + ' (' + shown.year + ')</p>') +
     watchHtml +
     tonightDockHtml(v.set, v.day, st, mysteryHidden, swapped, entry) +
@@ -10627,29 +10624,14 @@ function renderTonight(){
     intermissionHtml(v.set, v.day, pid, isToday) +
     nowPlayingSectionHtml() +
     petRowHtml(pid, v.set, v.day) +
-    cushionHtml(v.set, v.day) +
     sneakPreviewHtml(v.set, v.day) +
     snackWeatherLineHtml(isToday) +
     menuCardHtml(v.set, v.day, swapped, mysteryHidden) +
     snackMenuHtml(v.set, v.day) +
     foodCardHtml(v.set, v.day) +
-    '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
-    '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
-    '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
-    '<button type="button" class="snack-tile" data-snack-rain="drink" aria-label="Rain a drink" title="Drink">\uD83E\uDD64</button>' +
-    '<button type="button" class="snack-tile" data-snack-rain="reel" aria-label="Rain film reels" title="Film reel">\uD83C\uDFAC</button>' +
-    '<button type="button" class="snack-tile" data-snack-rain="star" aria-label="Rain stars" title="Star">\u2b50</button>' +
-    '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
-    bucketMeterHtml() +
-    (entry ? '<div class="refill-row"><button type="button" class="btn" data-refill>Refill the popcorn</button></div><p class="ms" style="text-align:center">The first bucket never survives the opening scene.</p>' : '') +
-    '<div class="soundboard" role="group" aria-label="Soundboard. Tap a sound to play it.">' +
-    '<button type="button" class="sound-btn" data-sound="airhorn" aria-label="Air horn">&#128226;</button>' +
-    '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
-    '<button type="button" class="sound-btn" data-sound="scratch" aria-label="Record scratch">&#128191;</button></div>' +
     lightsDownHtml() +
     '<div class="actions mt10"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<div id="tonightTrailerInline"></div>' +
-    '<p class="ms" id="snackCountLine">' + snackCountText() + '</p>' +
     streakLineHtml(st, pst.repaired) +
     confettiCannonHtml(st) +
     repairHtml(pid) +
@@ -10680,6 +10662,7 @@ function renderTonight(){
   hydrateMediaSlots($("tonight"));
   startIntermissionTicker();
   rBonusWatch();
+  tidyHints();
 }
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
 function filmEmojis(set, day, alt){
@@ -10870,8 +10853,14 @@ function parseFilmHash(h){
   } catch(e){}
   return null;
 }
+function applyGameHash(){
+  var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
+  if(h === "#game"){ showScr("game"); return true; }
+  if(h === "#about"){ showScr("game"); openFold($("about")); return true; }
+  return false;
+}
 function invalidHash(h){
-  if(!h || h === "#" || h === "#main" || h === "#about") return false;
+  if(!h || h === "#" || h === "#main" || h === "#about" || h === "#game") return false;
   if(parseFilmHash(h) || parseEntryHash(h)) return false;
   var m = h.match(/^#\/(dec|jan|feb)-(\d+)$/);
   if(m){ var d = Number(m[2]); if(d >= 1 && d <= filmOf(m[1]).length) return false; }
@@ -11122,9 +11111,9 @@ function nowPlayingFilmLine(set, day, swapped){
 function nowPlayingSectionHtml(){
   if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return "";
   npInitGeo();
-  var head = '<div class="now-playing"><h3>&#127916; Now playing locally</h3>';
+  var head = '<details class="fold now-playing-fold"><summary><h3>&#127916; Now playing locally</h3></summary><div class="now-playing">';
   if(NOW_PLAYING.matches.length === 0){
-    return head + '<p>Nothing from the list is on a local screen right now. Checked ' + esc(NOW_PLAYING_CHECKED) + '.</p></div>';
+    return head + '<p>Nothing from the list is on a local screen right now. Checked ' + esc(NOW_PLAYING_CHECKED) + '.</p></div></details>';
   }
   var house = npSelectedHouse();
   var byTitle = {};
@@ -11142,7 +11131,7 @@ function nowPlayingSectionHtml(){
     var label = (mShort(r.match.month)) + r.match.day;
     out += '<li><b>' + esc(r.match.title) + '</b> (' + label + (r.match.kind === "alt" ? ', alternate' : '') + '): ' + esc(r.show.text) + ' at ' + esc(r.show.theater) + (r.show.note ? ' (' + esc(r.show.note) + ')' : '') + ' <a href="' + esc(r.show.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.show.theater) + ' showtimes (opens in new tab)">' + nowPlayingLinkText(r.show.theater) + '</a>' + (npWeekendOnly(r.match) ? ' <b>This weekend only.</b>' : '') + '</li>';
   });
-  out += '</ul><p class="ms">Checked ' + esc(NOW_PLAYING_CHECKED) + '. Listings change, so check the theater page before you go.</p></div>';
+  out += '</ul><p class="ms">Checked ' + esc(NOW_PLAYING_CHECKED) + '. Listings change, so check the theater page before you go.</p></div></details>';
   return out;
 }
 var ALAMO_HOUSES = [
@@ -11361,31 +11350,7 @@ function landingNights(id){
   var sec = $(id === "jan" ? "januarySection" : (id === "feb" ? "februarySection" : "decemberSection"));
   if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
-function tonightGlanceHtml(set, day){
-  if(set == null){ var t = tSet(); set = t.set; day = t.day; }
-  var f = filmOf(set)[day-1];
-  if(!f) return "";
-  var hidden = mHidden(set, day);
-  var label = (mShort(set)) + day;
-  var rows = "";
-  allP().forEach(function(p){
-    if(p.imported) return;
-    var e = diaryOf(set, p.id)[day];
-    rows += '<p style="margin:4px 0"><b>' + esc(p.name) + ':</b> ' + (e ? ('Checked in ' + starTxt(e.stars || 0)) : 'Not yet') + '</p>';
-  });
-  return '<div class="tonight-glance" id="tonightGlance"><p class="glance-label">Tonight at a glance</p>' +
-    (hidden ? '<p class="glance-film"><b>' + label + ': Mystery Movie Night</b></p><p class="ms">The film stays secret until you open Tonight and tap the envelope.</p>'
-      : '<p class="glance-film"><b>' + label + ': ' + esc(f.title) + ' (' + f.year + ')</b></p>' + (f.stream ? '<p class="stream" style="margin:4px 0"><b>Stream:</b> ' + esc(f.stream) + '</p>' : '')) +
-    rows +
-    '<div class="actions mt8"><button type="button" class="btn small" data-screen="tonight">Go to Tonight</button>' + (hidden ? '' : '<button type="button" class="btn gs" data-film="' + set + '-' + day + '">Film page</button>') + '</div></div>';
-}
-function renderTonightGlance(){
-  var box = $("tonightGlanceBox");
-  if(!box) return;
-  box.innerHTML = tonightGlanceHtml();
-}
 function renderHub(){
-  renderTonightGlance();
   var html = "";
   HUB.forEach(function(m){
     html += '<div class="hub-card theme-' + m.id + (m.live ? ' live' : '') + '">' +
@@ -11901,10 +11866,27 @@ function hintHtml(key, text){
   if((lsGet("cd_hints", "") || "").split(",").indexOf(key) >= 0) return "";
   return '<div class="hint"><span>' + esc(text) + '</span><button type="button" class="btn ghost icon-btn small" data-hint="' + key + '" aria-label="Hide hint">✕</button></div>';
 }
+function tidyHints(){
+  try {
+    var box = $("tonight");
+    if(!box || !box.querySelectorAll) return;
+    var hints = Array.prototype.slice.call(box.querySelectorAll(".hint")).filter(function(h){ return h.querySelector && h.querySelector("[data-hint]"); });
+    var order = ["food", "snack", "bonus", "flip", "swipe", "playhouse", "diary"];
+    var best = null, bestRank = 99;
+    hints.forEach(function(h){
+      var b = h.querySelector ? h.querySelector("[data-hint]") : null;
+      var rank = order.indexOf(b ? b.getAttribute("data-hint") : "");
+      if(rank < 0) rank = 50;
+      if(rank < bestRank){ bestRank = rank; best = h; }
+    });
+    hints.forEach(function(h){ if(h.style) h.style.display = (h === best ? "" : "none"); });
+  } catch(e){}
+}
 function hintDismiss(key, el){
   lsSet("cd_hints", (lsGet("cd_hints", "") || "") + key + ",");
   var h = el && el.closest ? el.closest(".hint") : null;
   if(h && h.parentNode){ var p = h.parentNode; h.remove(); var f = p.querySelector ? p.querySelector("button,input,select,textarea,a[href]") : null; if(f && f.focus) f.focus(); else if(p.focus){p.tabIndex=-1;p.focus();} } else rAll();
+  tidyHints();
 }
 function dismissHint(){
   lsSet("cd_hint_seen", true);
@@ -12308,9 +12290,31 @@ function playhouseMapHtml(){
     shelf("Saturday", [["duelSeasonBox", "Duel season"]]) +
     shelf("Photo, snack", [["boothBox", "Photo booth"], ["snackdexBox", "Snackdex"]]) + '</div>';
 }
+function couchToysHtml(){
+  var t = tSet();
+  var entry = diaryOf(t.set, meId())[t.day];
+  return snowGlobeHtml(t.set) +
+    cushionHtml(t.set, t.day) +
+    '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
+    '<button type="button" class="snack-tile" data-snack-rain="popcorn" aria-label="Rain popcorn" title="Popcorn">\uD83C\uDF7F</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="candy" aria-label="Rain candy" title="Candy">\uD83C\uDF6C</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="drink" aria-label="Rain a drink" title="Drink">\uD83E\uDD64</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="reel" aria-label="Rain film reels" title="Film reel">\uD83C\uDFAC</button>' +
+    '<button type="button" class="snack-tile" data-snack-rain="star" aria-label="Rain stars" title="Star">\u2b50</button>' +
+    '<button type="button" class="snack-tile mystery" data-mystery aria-label="Mystery. Tap to see what happens." title="Mystery">\u2753</button></div>' +
+    bucketMeterHtml() +
+    (entry ? '<div class="refill-row"><button type="button" class="btn" data-refill>Refill the popcorn</button></div><p class="ms" style="text-align:center">The first bucket never survives the opening scene.</p>' : '') +
+    '<p class="ms" id="snackCountLine">' + snackCountText() + '</p>' +
+    '<div class="soundboard" role="group" aria-label="Soundboard. Tap a sound to play it.">' +
+    '<button type="button" class="sound-btn" data-sound="airhorn" aria-label="Air horn">&#128226;</button>' +
+    '<button type="button" class="sound-btn" data-sound="trombone" aria-label="Sad trombone">&#127925;</button>' +
+    '<button type="button" class="sound-btn" data-sound="scratch" aria-label="Record scratch">&#128191;</button></div>';
+}
 function renderPlayhouse(){
   var box = $("playhouseTheme");
   if(box) box.innerHTML = playhouseThemeHtml(tSet().set) + playhouseMapHtml();
+  var toys = $("couchToysBox");
+  if(toys) toys.innerHTML = couchToysHtml();
 }
 function welcomeShouldShow(){
   if(lsGet("cd_welcome", false)) return false;
@@ -12332,6 +12336,7 @@ function openFold(el){
 }
 function welcomeClose(){
   lsSet("cd_welcome", true);
+  taglineSync();
   var m = $("welcomeModal");
   if(m) m.classList.remove("open");
   return true;
@@ -12382,10 +12387,11 @@ function renderAll(){
   if(currentScreen === "bonus") renderBonusView();
   if(currentScreen === "film" && filmSet) renderFilm(filmSet, filmDay);
   updateDrawerDots();
+  tidyHints();
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-omw],[data-season-copy],[data-season-download]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-omw],[data-season-copy],[data-season-download]");
   if(!t) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   if(has("data-room")){ var roomEl = $(attr("data-room")); if(roomEl && roomEl.scrollIntoView) roomEl.scrollIntoView(); return; }
@@ -12564,7 +12570,6 @@ function bindGlobalClicks(e){
   if(has("data-channel-surf")){ channelSurf(); return; }
   if(has("data-mood")){ setMonthsMood(attr("data-mood") || ""); return; }
   if(has("data-rewind-go")){ rewindGo(attr("data-rewind-go") || "Hub"); return; }
-  if(has("data-month-step")){ monthStep(nAttr(t, "data-month-step")); return; }
   if(has("data-jump-night")){ var j = (attr("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
   if(has("data-welcome-close")){ welcomeClose(); return; }
   if(has("data-welcome-how")){ welcomeClose(); showScr("game"); openFold($("how-it-works")); return; }
@@ -12578,7 +12583,7 @@ function bindGlobalClicks(e){
   if(has("data-year-zoom-out")){ zoomOut(); return; }
   if(has("data-year-rest")){ yearRenderRest(); return; }
   if(has("data-sw-refresh")){ swApplyUpdate(); return; }
-  if(has("data-np-house")){ if(npSetHouse(attr("data-np-house"))) rTon(); return; }
+  if(has("data-np-house")){ if(npSetHouse(attr("data-np-house"))){ rTon(); var npf = document.querySelector ? document.querySelector(".now-playing-fold") : null; if(npf) npf.open = true; } return; }
   if(has("data-ambience")){ toggleAmbience(); return; }
   if(has("data-year-toggle")){ toggleYearView(); return; }
   if(has("data-year-cell")){ var yc = attr("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
@@ -12808,6 +12813,7 @@ window.addEventListener("hashchange", function(){
   var en = parseEntryHash(location.hash);
   if(en){ showScr("diary"); rDiary(); highlightDiaryEntry(en.set, en.day); return; }
   if(applyNightHash()){ showScr("tonight"); rTon(); return; }
+  if(applyGameHash()) return;
   if(invalidHash(location.hash)){ showScr("tonight"); rTon(); invalidHashToast(); return; }
   if(currentScreen === "film") backFromFilm();
 });
@@ -12856,6 +12862,7 @@ try { if(document.readyState === "complete") autoLiteCheck(autoLiteLoadMs()); } 
 updateOfflineBanner();
 updatePendingSyncLine();
 showScr("tonight");
+applyGameHash();
 cdIdle(function(){ showMonth(currentMonth); startCouchieCreak(); startVacuumWatch(); scheduleReminder(); });
 var routedEntry = applyEntryHash();
 if(routedEntry){ showScr("diary"); rDiary(); highlightDiaryEntry(routedEntry.set, routedEntry.day); }
