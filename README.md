@@ -1491,4 +1491,15 @@ Trims: 742 bytes in all (dead CSS and duplicate rules, comment trims keeping fir
 
 Size by section: head 125,418, data 99,932, middle 1, app 522,834, tail 17, script tags 34 bytes. Total 748,236 bytes, under the 800KB warning line. Phase 72 net -352 bytes over the previous live file (748,588 bytes), including the carried Now Playing refresh.
 
+
+## Phase 73: Laptop manners
+
+Daniel approved continuing the Round 4 improvements Dec 12, 2026. Phase 73 lands items 39, 41, 42, 46, 59, 61, 65, 75, 78, and 89 from the round-4 list, the experience wave. The tab bar, burger, and player toggle now respect left and right safe areas in landscape. Hover states exist under (hover:hover) and (pointer:fine) for buttons, cards, tabs, and drawer rows, a sticker lift with shadow grow; touch devices are unaffected. On wide screens the bottom tab bar constrains to the 1060px content width instead of stretching edge to edge. Prose in The Game, where About and How this works live, caps near 68ch. Diary entries and month hub cards use content-visibility auto with contain-intrinsic-size auto 180px, so long screens skip off-screen layout while the auto keyword remembers rendered sizes. Poster, bonus, sneak, still, and dream images decode async, bonus poster and thumb carry explicit dimensions, and fetch priority stays only on tonight's poster; hidden nights still render the envelope, so no poster fetch leaks. Screen and tab NodeLists are cached in showScreen instead of queried on every switch, with empty results left uncached. A main landmark wraps the nine screens and each screen region is labelled from its room name at first switch, because profile, bonus, and film headings render dynamically. Forced-colors rules give active tabs, on-toggles, and stars the Highlight treatment, with the meter fill and focus ring following. The manifest gains 192 and 512 icons plus a maskable icon, and the head gains a favicon and Apple touch icon; no brand asset existed, so the icons were generated programmatically as Memphis shapes on the brand yellow and live as separate files beside the site. Verified by validate-v2.js section 88. The assembled file is 748,474 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 12 from the same film list. No Now Playing drift: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12". No Firebase data, config, rules, existing storage keys, or film data were touched. Whether the new icon files ship is Daniel's call at push time; the five-path push manifest does not include them yet.
+
+Trims: 1,329 bytes in all (banner-comment dash rules shortened with descriptive text kept, unused --magenta token deleted from both palettes, oldest whatsNew line dropped).
+
+Size by section: head 126,316, data 99,932, middle 1, app 522,174, tail 17, script tags 34 bytes. Total 748,474 bytes, under the 800KB warning line. Phase 73 net +238 bytes over the previous live file (748,236 bytes).
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
