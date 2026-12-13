@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 83, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 84, built Dec 13, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -800,7 +800,7 @@ button:disabled{cursor:not-allowed}
 #drawerCloseBtn{position:sticky;bottom:0;background:var(--y);z-index:2;box-shadow:0 -14px 0 var(--y)}
 @media (max-height:700px){.poster-stage{max-width:240px}.sub{display:none}}
 @media (prefers-reduced-motion:reduce){button:not(.trailer-play):active{transform:none}}
-.food-run{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:left}.food-run p{margin:4px 0}
+.food-run{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:left}.food-run p{margin:4px 0}.menu-card{margin:12px 0;padding:12px;border:var(--b3);border-radius:16px;background:var(--pink);color:var(--ink);text-align:left;box-shadow:var(--s4)}.menu-card h3{margin:0 0 6px;color:var(--ink)}.menu-card p{margin:4px 0}.menu-card b{color:var(--ink)}.menu-card a{color:var(--ink);font-weight:800}@media print{.menu-card{background:#fff;color:#000;box-shadow:none}}
 .food-steps{display:flex;gap:8px;margin:8px 0}.food-steps .btn{flex:1}
 .food-steps .btn.on{background:var(--pink);color:var(--ink)}.food-stamp{font-weight:900}
 .screen:not(.active) *{animation-play-state:paused}
@@ -1209,9 +1209,9 @@ input,textarea{caret-color:var(--pink)}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Menus on Tonight.</li>
     <li>Kind commitment.</li>
     <li>The whole list, done.</li>
-    <li>Foundations, quietly.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3994,6 +3994,73 @@ function claimCushion(set, day, i){
   }
   return true;
 }
+var DEC_MENUS = [
+["Bedford Falls roast chicken and mash","Mulled wine","Spiced cider, same mug","Ginger snaps","Toast when the bell rings, every time","Mushroom pot pie, same supper silhouette","Chicken sandwiches, tomorrow lunch"],
+["Nakatomi party platter, canapes and shrimp cocktail","Champagne for the party, beer for McClane","Sparkling water in a champagne glass","Twinkies for the stakeout","Twinkies revealed when Al buys his","Veggie canapes, same party tray","Party tray, tomorrow lunch"],
+["Fezziwig party pies and Cratchit goose sliders","Wassail","Spiced apple wassail, same cup","Plum pudding bites","Pudding at the Ghost of Christmas Present feast","Mushroom party pies","Goose sliders, tomorrow lunch"],
+["Fried chicken, eaten before midnight with confidence","Anything fizzy, with a rules card","Same fizz, zero-proof, same glass","Cookies, kitchen closes at a stated time","Kitchen-closed announcement when the rules are read","Cauliflower wings, same crunch, same rules","Chicken wraps, tomorrow lunch"],
+["Spaghetti with maple syrup, candy, and Pop-Tarts, plain bowl alongside","Hot chocolate with marshmallows, extra sweet","Sugar-free cocoa, same mug","Candy canes and candy corn","Syrup hits the spaghetti when Buddy does it","Sugar-free syrup and fruit","Plain spaghetti, tomorrow lunch"],
+["Warm gingerbread with butter","Hot chocolate thick enough to stand a spoon in","Oat-milk cocoa, same mug","More gingerbread, it is that kind of movie","First bite when Jesper delivers his first letter","Gluten-free gingerbread","Gingerbread, tomorrow breakfast"],
+["Chinese takeout, the full spread, with ceremony","Ovaltine, obviously","Chocolate milk, same mug","Fortune cookies, fortunes read aloud","Takeout boxes open when the family reaches the restaurant","Vegetarian lo mein and spring rolls","Takeout, tomorrow lunch"],
+["Sorority house party tray, cheese ball and crackers","Eggnog","Alcohol-free eggnog, same cup","Sugar cookies by the phone","Cookies when the first call comes, nobody answers alone","Dairy-free cheese ball","Cheese and crackers, tomorrow lunch"],
+["Cheese board and airport snacks","Red wine, generous pours","Grape juice in a wine glass","Doorstep chocolates","Toast at the cue-card moment, no speeches","Dairy-free cheese board","Cheese toasties, tomorrow lunch"],
+["Pumpkin soup or pumpkin ravioli","Peppermint hot chocolate","Dairy-free peppermint cocoa, same mug","Gingerbread skeletons","Peppermint drops in when Jack discovers Christmas Town","Gluten-free ravioli, soup stays","Pumpkin soup, tomorrow lunch"],
+["Griswold turkey sliders, lots of gravy","Eggnog in moose mugs","Alcohol-free eggnog, same moose mug","Lime gelatin mold, brave faces","Lights toast when the house finally blazes","Mushroom gravy sliders","Turkey sandwiches, tomorrow lunch"],
+["Tea-room plate, chicken-salad tea sandwiches and tomato soup","One dry martini","Sparkling water with lemon twist, good glass","Peppermint bark in shards","Bark comes out when the gloves change hands","Cucumber and cream-cheese tea sandwiches","Soup and sandwiches, tomorrow lunch"],
+null,
+["Dark gingerbread and spiced sausage or roasted roots","Gluhwein or dark chili hot chocolate","Alcohol-free gluhwein, same warmth","Coal candy, behavior has consequences","Coal candy when the family starts fighting","Roasted roots carry the hero","Root hash, tomorrow lunch"],
+["Pastel potluck plate, ambrosia and ham sliders","Pink lemonade with one big ice cube","Sparkling pink lemonade, same glass","Sugar cookies cut like snowflakes","Cookies when the first snow falls","Veggie potluck sliders","Ambrosia, tomorrow lunch"],
+["Studio craft-services tray, deli sandwiches","Black coffee, network-president strength","Cocoa, same mug","Star cookies","Toast at the final singalong","Veggie deli tray","Sandwiches, tomorrow lunch"],
+["Budapest cafe goulash and rye","Coffee with cream, letter-writing strength","Cocoa, same cup","Linzer cookies","Cookie when the letters finally meet","Mushroom goulash","Goulash, tomorrow lunch"],
+["Gotham gala canapes, black-and-white tray","Champagne","Sparkling water, same flute","Black-and-white cookies","Cookie under the mistletoe moment","Veggie gala canapes","Canapes, tomorrow lunch"],
+["Family brunch casserole and cinnamon rolls","Mimosas","Orange spritz, same flute","Sugar cookies, honest ones","Toast when the truth finally lands","Veggie brunch casserole","Casserole, tomorrow breakfast"],
+["Two-house plate, cottage tomato soup and sushi rolls","Red wine","Grape spritz, same glass","Tent-fort s'mores","S'mores when the tent fort appears","Veggie sushi, soup stays","Tomato soup, tomorrow lunch"],
+["Convenience-store onigiri and hot soup cups, found-family feast","Canned coffee","Hot tea, same cup","Strawberry shortcake slice, shared","Cake when the baby is safe","Veggie onigiri","Onigiri, tomorrow breakfast"],
+["Vermont inn roast and mashed potatoes","Eggnog","Alcohol-free eggnog, same cup","Snowball cookies","Toast during the final snow","Mushroom roast plate","Roast sandwiches, tomorrow lunch"],
+["Lunch-counter grilled cheese and tomato soup","Hot chocolate","Oat-milk cocoa, same mug","Candy canes, belief required","Cane when the courtroom mail arrives","Dairy-free grilled cheese","Tomato soup, tomorrow lunch"],
+["Cratchit goose and sage stuffing","Wassail","Spiced cider, same cup","Plum pudding","Pudding when Scrooge wakes up laughing","Mushroom stuffing plate","Goose sandwiches, tomorrow lunch"],
+["Diner pancakes and bacon, turkey was burned","Perfect hot chocolate, elf approved","Oat-milk cocoa, same mug","Cookies left for Santa, eat half","Cocoa when the North Pole tour starts","Veggie diner plate","Pancakes, tomorrow breakfast"],
+["Donut-shop coffee and donuts, Christmas Eve style","Coffee","Cocoa, same cup","Tangerines, obviously","Tangerine when the friendship repairs","Gluten-free donuts","Donuts, tomorrow breakfast"],
+["Mansion party plate, ham sliders","Eggnog, Santa strength","Alcohol-free eggnog, same cup","Gingerbread house shards","Shards when the traps spring","Veggie sliders","Ham sliders, tomorrow lunch"],
+["Two-worlds tray, fancy canapes and a street pretzel","Champagne","Sparkling water, same flute","Orange slices and chocolates","Toast when the orange juice report lands","Veggie canapes","Canapes, tomorrow lunch"],
+["Family Christmas Eve lasagna","Red wine","Grape spritz, same glass","Sugar cookies, pageant night","Cookie at the Christmas pageant","Veggie lasagna","Lasagna, tomorrow lunch"],
+["Late-night deli sandwich and coffee, city wandering","Red wine, one glass","Grape spritz, same glass","Rainbow cookies from the bakery case","Coffee when he gets home safe","Veggie deli sandwich","Sandwich, tomorrow lunch"],
+["Deli pastrami sandwich, extra pickles","Champagne, New Year rules","Sparkling water, same flute","Apple pie a la mode","Toast at the New Year's Eve run","Veggie deli sandwich, same pickles","Sandwich, tomorrow lunch"]
+];
+var ALT_MENU_84 = ["Mince pies and pigs in blankets","Strong tea, or mulled wine for grown-ups","Alcohol-free mulled punch, same spices","Christmas pudding","Tea poured when the wrapping skills appear","Veggie mince pies","Pies, tomorrow lunch"];
+function menuCardHtml(set, day, swapped, hidden){
+  if(set !== "dec") return "";
+  if(hidden) return '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3><p>Sealed with the envelope. The menu is part of the surprise, and the runner still gets covered.</p></div>';
+  var m = null;
+  if(swapped){ if(day === 6) m = ALT_MENU_84; }
+  else m = DEC_MENUS[day - 1];
+  if(!m) return '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3><p>' + (day === 13 ? "Mystery menu, so it stays the runner\'s call tonight." : "Alternate night, so the menu is the runner\'s call tonight.") + ' Hero, drink, sweet, one bag, no homework.</p></div>';
+  var labels = ["Hero", "Drink", "Zero-proof twin", "Sweet", "Timing cue", "Swap", "Leftovers"];
+  var html = '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3>';
+  for(var i = 0; i < 7; i++) html += '<p><b>' + labels[i] + ':</b> ' + esc(m[i]) + '</p>';
+  if(m[7] && /^https:\/\//i.test(m[7][0])) html += '<p><a href="' + esc(m[7][0]) + '" target="_blank" rel="noopener" aria-label="' + esc(m[7][1] || "Recipe or timing-cue clip") + ' (opens in new tab)">' + esc(m[7][1] || "Recipe or timing-cue clip") + '</a></p>';
+  var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
+  if(picks.length) html += '<p><b>Snack vote:</b> ' + esc(picks.join(" and ")) + (picks.length > 1 ? ' meet the menu.' : ' meets the menu.') + ' Harmony or chaos, the couch decides.</p>';
+  return html + '</div>';
+}
+function omwHtml(set, day, run){
+  var omw = run && run.omw;
+  var live = omw && [15, 30, 45].indexOf(omw.mins) >= 0 && omw.exp > Date.now();
+  var who = live ? pById(omw.pid) : null;
+  var html = '<p class="ms">On my way, no location, just a window: ' + [15, 30, 45].map(function(n){
+    var on = live && omw.pid === meId() && omw.mins === n;
+    return '<button type="button" class="btn gs' + (on ? ' on' : '') + '" data-omw="' + n + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + !!on + '" aria-label="On my way, about ' + n + ' minutes">' + n + ' min</button>';
+  }).join(' ') + '</p>';
+  if(live) html += '<p class="ms">&#128663; ' + esc(who ? who.name : "Someone") + ' is on the way, about ' + omw.mins + ' min. It fades by itself, no tracking, no chasing.</p>';
+  return html;
+}
+function omwTap(set, day, n){
+  var run = frAll()[set + "-" + day] || {};
+  var omw = run.omw;
+  var same = omw && omw.pid === meId() && omw.mins === n && omw.exp > Date.now();
+  foodRunSave(set, day, { omw: same ? null : { pid: meId(), mins: n, exp: Date.now() + (n + 15) * 60000 }, runner: run.runner || null });
+  toast(same ? "On-my-way cleared. No hard feelings." : "On your way noted, about " + n + " min. It fades by itself.");
+}
 function foodRunAll(){ var m = lsGet("cd_food_run", {}); return (m && typeof m === "object") ? m : {}; }
 function foodCardHtml(set, day){
   var run = frAll()[set + "-" + day] || { step:0, runner:meId() };
@@ -4020,6 +4087,7 @@ function foodCardHtml(set, day){
   if(run.link && /^https?:\/\//i.test(run.link)) html += '<p class="ms"><a href="' + esc(run.link) + '" target="_blank" rel="noopener" aria-label="Your order link (opens in new tab)">Your order link</a></p>';
   html += '<div class="flex"><input type="url" id="foodLinkInput" maxlength="300" placeholder="Order link" aria-label="Your order link" autocomplete="off" enterkeyhint="done" aria-describedby="foodLinkError" value="' + esc(run.link || "") + '">' +
     '<button type="button" class="btn gs" data-food-link data-set="' + set + '" data-day="' + day + '">Save link</button></div><p class="ms" id="foodLinkError" role="alert" hidden></p>';
+  html += omwHtml(set, day, run);
   return html + '</div>';
 }
 function foodRunSave(set, day, patch){
@@ -10501,6 +10569,7 @@ function renderTonight(){
     cushionHtml(v.set, v.day) +
     sneakPreviewHtml(v.set, v.day) +
     snackWeatherLineHtml(isToday) +
+    menuCardHtml(v.set, v.day, swapped, mysteryHidden) +
     snackMenuHtml(v.set, v.day) +
     foodCardHtml(v.set, v.day) +
     '<div class="concession-shelf" role="group" aria-label="Snack shelf. Tap a snack to make it rain.">' +
@@ -12238,13 +12307,14 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-season-copy],[data-season-download]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-month-step],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-omw],[data-season-copy],[data-season-download]");
   if(!t) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   if(has("data-room")){ var roomEl = $(attr("data-room")); if(roomEl && roomEl.scrollIntoView) roomEl.scrollIntoView(); return; }
   if(has("data-sync-retry")){ syncRetry(); return; }
   if(has("data-food-eta")){ foodEtaTap(attr("data-set") || "dec", Number(attr("data-day") || 1), Number(attr("data-food-eta") || 0)); return; }
   if(has("data-food-link")){ foodLinkSave(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
+  if(has("data-omw")){ omwTap(attr("data-set") || "dec", Number(attr("data-day") || 1), Number(attr("data-omw") || 0)); return; }
   if(has("data-season-copy")){ copySeasonSummary(); return; }
   if(has("data-season-download")){ downloadSeasonSummary(); return; }
   if(has("data-share-media")){
