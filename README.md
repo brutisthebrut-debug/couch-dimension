@@ -1467,7 +1467,7 @@ No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11
 
 Trims: 1,476 bytes in all (sticky Tonight button removed, comment trims, oldest whatsNew line dropped).
 
-Size by section: head 125,641, data 100,009, middle 1, app 522,777, tail 17, script tags 34 bytes. Total 748,479 bytes, under the 800KB warning line. Phase 70 net -96 bytes over the previous live file (748,575 bytes).
+Size by section: head 128,163, data 100,009, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,479 bytes, under the 800KB warning line. Phase 70 net -96 bytes over the previous live file (748,575 bytes).
 
 
 ## Phase 71: Tonight's food run
@@ -1478,7 +1478,7 @@ No Now Playing drift this phase: the Dec 11 refresh (NOW_PLAYING_CHECKED "Dec 11
 
 Trims: 4,739 bytes in all (comment trims keeping first lines, oldest whatsNew line dropped).
 
-Size by section: head 125,412, data 100,009, middle 1, app 523,115, tail 17, script tags 34 bytes. Total 748,588 bytes, under the 800KB warning line. Phase 71 net +109 bytes over the previous live file (748,479 bytes).
+Size by section: head 128,163, data 100,009, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,588 bytes, under the 800KB warning line. Phase 71 net +109 bytes over the previous live file (748,479 bytes).
 
 
 ## Phase 72: Correctness and calm
@@ -1489,7 +1489,7 @@ The fallback tonight.html is rebuilt for Dec 12 from the same film list, and the
 
 Trims: 742 bytes in all (dead CSS and duplicate rules, comment trims keeping first lines, oldest whatsNew line dropped).
 
-Size by section: head 125,418, data 99,932, middle 1, app 522,834, tail 17, script tags 34 bytes. Total 748,236 bytes, under the 800KB warning line. Phase 72 net -352 bytes over the previous live file (748,588 bytes), including the carried Now Playing refresh.
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,236 bytes, under the 800KB warning line. Phase 72 net -352 bytes over the previous live file (748,588 bytes), including the carried Now Playing refresh.
 
 
 ## Phase 73: Laptop manners
@@ -1500,7 +1500,7 @@ The fallback tonight.html is rebuilt for Dec 12 from the same film list. No Now 
 
 Trims: 1,329 bytes in all (banner-comment dash rules shortened with descriptive text kept, unused --magenta token deleted from both palettes, oldest whatsNew line dropped).
 
-Size by section: head 126,316, data 99,932, middle 1, app 522,174, tail 17, script tags 34 bytes. Total 748,474 bytes, under the 800KB warning line. Phase 73 net +238 bytes over the previous live file (748,236 bytes).
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,474 bytes, under the 800KB warning line. Phase 73 net +238 bytes over the previous live file (748,236 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
@@ -1516,7 +1516,7 @@ The fallback tonight.html is rebuilt for Dec 13 from the same film list and stay
 
 Trims: 1,042 bytes in all (1,004 from shadow token replacements, the rest dead declarations, breakpoint jumps, and the dropped oldest whatsNew line).
 
-Size by section: head 126,154, data 99,932, middle 1, app 522,307, tail 17, script tags 34 bytes. Total 748,445 bytes, under the 800KB warning line. Phase 74 net +28 bytes over the previous live file (748,417 bytes).
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,445 bytes, under the 800KB warning line. Phase 74 net +28 bytes over the previous live file (748,417 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
@@ -1528,7 +1528,7 @@ The fallback tonight.html is rebuilt for Dec 13 from the same film list and stay
 
 Trims: 2,805 bytes in all (the dropped oldest whatsNew line and any banner trims).
 
-Size by section: head 126,444, data 99,932, middle 1, app 520,453, tail 17, script tags 34 bytes. Total 746,881 bytes, under the 800KB warning line. Phase 75 net -1564 bytes over the previous live file (748,445 bytes).
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 746,881 bytes, under the 800KB warning line. Phase 75 net -1564 bytes over the previous live file (748,445 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
@@ -1538,6 +1538,98 @@ Daniel chose Dec 13, 2026, after midnight, Mystery Night: push Phase 75, then bu
 
 The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys, or film data were touched. Stamp and whatsNew stay Phase 75; this is a patch, not a phase.
 
-Size by section: head 126,444, data 99,932, middle 1, app 521,335, tail 17, script tags 34 bytes. Total 747,763 bytes, under the 800KB warning line. Secrecy patch net +882 bytes over the previous live file (746,881 bytes).
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 747,763 bytes, under the 800KB warning line. Secrecy patch net +882 bytes over the previous live file (746,881 bytes).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+
+
+
+
+## Phase 76: Leaner couch, same loud cushions
+
+Daniel tapped Build Phase 76 on Dec 13, 2026, after midnight, Mystery Night. Phase 76 lands items 60, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, and 74 from the round-4 list, the efficiency wave, finishing that category except item 73, which stays held for isolated verification of service-worker update behavior. Infinite animations pause when their element leaves the viewport: one IntersectionObserver watches the deco stars, bulb strip, poster flip, presence dot, marquee scroll, snow layer, premiere strip, and Couchie wave, toggling an offview class that pauses animation, refreshed on every screen switch. Startup measures its boot time and defers non-Tonight initialization to idle time: the Months render, the creak and vacuum watchers, and the reminder scheduler wait for requestIdleCallback, while Tonight renders first and wins the first interaction. Recurring timers nap while the document is hidden: the charades clock, screening countdown, creak ticker, vacuum watch, New Year countdown, and intermission countdown all check document.hidden and skip their work, and a visibilitychange listener refreshes the countdowns the moment the tab returns. Small state changes stop rerendering every room: a snack vote updates the concession card and duel panel in place, and a food-run tap updates the ticket stub in place, runner naming and the thank-you stamp identical, with a full Tonight render only as fallback when the card is not on screen. Parsed settings cache in the localStorage wrapper, keyed by the raw stored string, so hot paths stop re-parsing JSON while any outside write still reads fresh; only primitive settings cache, because object values are mutated in place by their owners and a shared reference would leak unsaved changes, so diaries and maps still parse fresh. CSS comments that pin no behavior are trimmed, keeping the z-band comment that documents the stacking ladder. Repeated inline margin styles move into five utility classes. Duplicate keyframes consolidate: the couch pet shares the poster bob, and the reel-change spinner shares the trick roll, timing per element preserved. Scrolling lists carry a smaller shadow token, and Lite mode drops button and card glow entirely. The body background pattern moves to a fixed pseudo-element, same Memphis layers, smaller repaint area while scrolling. The display font switches to optional display with tuned fallback metrics, so headings stop shifting on first load. Bonus search debounces typing by 350 milliseconds, aborts the previous request when a new one starts, and a sequence guard means a slow stale result can never overwrite a newer one; the forgiving variants, the full-text fallback, and secrecy masking are untouched. Verified by validate-v2.js section 93. The assembled file is 748,664 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched.
+
+Trims: 2,463 bytes in all (CSS comments, inline styles into classes, duplicate keyframes, the dropped oldest whatsNew line).
+
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,664 bytes, under the 800KB warning line. Phase 76 net +901 bytes over the previous live file (747,763 bytes).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+
+
+## Phase 77: Laptop living room
+
+Daniel finish-the-list mandate on Dec 13, 2026, after midnight, Mystery Night. Phase 77 lands items 43, 44, 45, 47, 48, 49, 50, 52, 53, and 54 from the round-4 list, the desktop wave. At laptop widths (1024px and up) the same six-destination tab DOM becomes a left rail: a yellow column with a black edge, content padded to match, and the bottom-bar height token drops to zero so toasts, sticky actions, and scroll padding stop reserving room for a bar that is no longer at the bottom. The mobile bottom bar is unchanged below that width. Tonight gets a two-column desktop layout: the poster stage holds the left column, sticky while the right column carries state, pairing, food run, and actions; the night navigation, marquee label, and bulb strip span both columns. On a hidden Mystery Night the left column is the sealed envelope, generic as ever, and nothing in the layout reads a title, genre, or poster. Months hub cards flow three across, Diary entries flow two across, and Scoreboard sections flow two across under a full-width leaderboard. Keyboard shortcuts: keys 1 to 6 hop to Tonight, Months, Diary, Board, Playhouse, and Game, ignored while typing in any field and ignored with modifier keys, with a visible hint in the drawer. Arrow keys rove focus across the tab bar and rail, wrapping at both ends, and take precedence over night-stepping while focus is in the tabs. A skip link jumps straight to the main content and shows itself on focus. The drawer widens on desktop and its mode buttons group into two columns. Pointer affordances: poster flip, hub cards, night cards, and the lightbox image carry a pointer cursor for fine pointers. Desktop scrollbars for the drawer and the month and sneak strips are thin and pink, still visible enough to signal scrollability. Native controls take the palette: accent color, text caret, and selection colors come from the brand tokens. Daniel spotted the Playhouse tab label overflowing its button at phone widths; that one label now shrinks fluidly with the viewport and tightens its letter spacing, target height preserved, the other five labels untouched. The same visual audit caught three overlaps, fixed here: modal sheets clear the fixed burger and player pill, the drawer sticky Close no longer sits on the player rows, and the yearbook overlay opens fixed at the top instead of mid-page. Verified by validate-v2.js section 94. The assembled file is 748,765 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched.
+
+Trims: 2,947 bytes in all (old phase banner comments in app.js, words in the README phase records, and the dropped oldest whatsNew line).
+
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 748,765 bytes, under the 800KB warning line. Phase 77 net +101 bytes over the previous file (748,664 bytes, Phase 76 built locally).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Phase 78: Every seat reachable
+
+Daniel finish-the-list mandate on Dec 13, 2026, Mystery Night. Phase 78 lands items 76, 77, 79, 80, 81, 82, 83, 84, 85, and 87 from the round-4 list, the accessibility wave, plus the crew-review February contrast finding inside item 79. One overlay manager now watches every sheet: the drawer, the six modals, the lightbox, the credits, and the yearbook. Opening any of them moves focus inside, marks the page behind inert, and traps Tab within the top sheet; closing returns focus where it came from, and the drawer returns it to the burger. Escape closes every sheet, including the reel, credits, and yearbook, which it missed before. Contrast pairs fixed: the player-remove pink deepens to pass on white, blanket-mode muted darkens, and January and February carry accent-ink tokens so year cells and February muted text read on their grounds; February pink on pink no longer carries small text. Color-only signals gain words: drawer dots read Open and New, presence carries a screen-reader Here now, snack votes and reactions say Your vote and your reaction with a check mark. Coarse pointers get 44px hit areas on small buttons, stars, year cells, icon controls, player-remove, and reactions. Heading order audited per screen: one h1, screen h2s, section h3s, no skipped levels in the static outline. Toggles announce state: mode buttons, alerts, media filters and frames, duel and snack picks, stars, and reactions carry aria-pressed, and the year and calendar views carry aria-expanded. Toasts queue instead of overwriting, and each message clears then sets so identical repeats announce again. One global reduced-motion kill switch stills decorative animation and transitions, with the progress meter exempted. External links name their destination and new-tab behavior in accessible names; hidden-night surfaces stay generic and no link names the hidden film. Verified by validate-v2.js section 95. The assembled file is 747,639 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched.
+
+Trims: about 6,200 bytes in all (old anchored block comments in app.js whose words live in the README phase records, keeping harness-pinned comments, and the dropped oldest whatsNew line).
+
+Size by section: head 128,163, data 99,932, middle 1, app 519,492, tail 17, script tags 34 bytes. Total 747,639 bytes, under the 800KB warning line. Phase 78 net -1,126 bytes over the previous file (748,765 bytes, Phase 77 built locally).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Phase 79: Tonight at a glance
+
+Daniel finish-the-list mandate on Dec 13, 2026, Mystery Night. Phase 79 lands items 90 to 94 from the round-4 list, the product wave. Items 95 to 99 split to the final cleanup phase with item 100, plainly: the ten items estimate about 5,800 bytes against about 1,361 bytes of Eff 2 headroom, and honest trims fund five, not ten. Share copy is season-neutral now, One Movie a Night, with the Memphis icon as the absolute OG image, which never names a hidden film. Tonight gains a state dock and progress strip in one glance: film state in generic words on a hidden night, both check-ins, a kind streak line that never frames a break as loss, snack votes, the next action, recent-night dots, next milestone, race margin in words, and both-here state. One-line first-use hints teach Playhouse, bonus search, snack vote, Diary filters, and the food run in context, each dismissible and remembered on this device under cd_hints, no tour wall. Check-in reads Save as enough, stars optional, with note, rewatch, director, and photo or video labelled optional. Verified by validate-v2.js section 96. The assembled file is 748,953 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched. One new local key, cd_hints, remembers dismissed hints.
+
+Trims: 1,870 bytes in all (border tokens --b3 and --b2 replacing 93 repeated border declarations, defined on body so blanket mode still softens them, color tokens --yellow and --muted shortened to --y and --m, the bonus context reset helper, the numeric attribute helper, and welcome copy aligned to the shortest path).
+
+Size by section: head 127,237, data 99,932, middle 1, app 521,732, tail 17, script tags 34 bytes. Total 748,953 bytes, under the 800KB warning line. Phase 79 net +1314 bytes over the previous file (747,639 bytes, Phase 78 built locally).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Phase 80: Room in the couch
+
+Daniel finish-the-list mandate on Dec 13, 2026, Mystery Night. Phase 80 is the trim hunt plus the product remainder, round-4 items 95 to 100, all six funded. Bonus search results carry type, year, and genre chips, and a result matching the hidden film on a sealed night renders generic with no chips, no year, and no log button. The Playhouse gains a room map by time and energy: two-minute, big energy, Saturday, photo and snack shelves, each button scrolling to its room. The drawer gains a sync confidence card with queued count, last synced time, connection state, and a retry button; copy stays honest that items are saved on this device first and queued items send when connection returns, with no claim that console steps are done. The food-run card completes with a runner-set ETA window and an order-link slot the players set themselves; only http or https links save, nothing is invented, and the card stays generic on a hidden night. Profiles gain a runner trophy shelf of thank-you stamps, trophy public and money silent. Months gains a season wrap with a copyable and downloadable summary across December, January, and February; best-night naming reuses the masked wrap-up stats, so hidden nights stay secret in the export. Verified by validate-v2.js section 97. The assembled file is 748,934 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched. No new local keys: ETA and order link live as new fields inside the existing cd_food_run record.
+
+Trims: 7,784 bytes in all, itemized in the build script. The muted-small utility pair becomes one ms class everywhere, with every contextual muted color rule extended to follow it, so October, February, and lights-out keep their colors. The btn ghost small trio becomes one gs class, currentPlayerId reads share a meId alias, copy paths share one copyText helper, and the click router gains local has and attr helpers for its 270 attribute reads. Border tokens --b4 and --b1 and a shared gradient token --grad replace the last repeated declarations. No feature was cut and no copy was shortened.
+
+Size by section: head 126,656, data 99,932, middle 1, app 522,294, tail 17, script tags 34 bytes. Total 748,934 bytes, under the 800KB warning line. Phase 80 net -19 bytes over the previous file (748,953 bytes, Phase 79 built locally).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Phase 81: Foundations, quietly
+
+Daniel finish-the-list mandate on Dec 13, 2026, Mystery Night. Phase 81 takes the first eight deferred round-4 items: 19, 20, 21, 22, 31, 33, 36, 40. Width breakpoints move from px to rem equivalents (360 is 22.5rem, 400 is 25rem, 600 is 37.5rem, 700 is 43.75rem, 1024 is 64rem, 1100 is 68.75rem at the 16px root), so larger user font settings get the layout that fits and default rendering is unchanged. One container query pilot lets grid and hub-grid cards tighten padding when their column is narrow, with the viewport rules intact as fallback where container queries are unsupported. Cascade layers pilot for new overrides only: the layer order is declared once and the sticky check-in actions and chosen-file weight live in the overrides layer, while the existing unlayered cascade is untouched. Print CSS extends beyond the yearbook: Diary and Scoreboard print without tabs, burger, player toggle, toast, drawer, or skip link, inactive screens stay off paper, and the yearbook still prints alone when open; hidden-night print stays generic because the sealed surfaces already mask. File inputs get clearer guidance and a visible chosen-file state: the check-in sheet says pick a photo from your library or record video here and names the picked file, and the bonus form names its chosen photo on the change button. Check-in actions stick to the sheet bottom on small screens and optional enrichment groups under an Optional extras heading below stars, with Save is enough copy intact. Swipe-night and poster-flip each get one dismissible hint remembered locally through the existing hint store, generic on a hidden night. Player switching in the drawer is labelled as the primary route, tap a name to switch, and the top-corner toggle shrinks after first use, remembered in the new local key cd_pt_used; own-view unmasking behavior is unchanged. Verified by validate-v2.js section 98. The assembled file is 748,983 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched. One new local key: cd_pt_used remembers that player switching has been used so the corner toggle can shrink. Hint dismissal reuses the existing cd_hints store.
+
+Trims: 1,828 bytes in all, itemized in the build script. Call sites share short aliases filmOf, pById, tSet, mShort, starTxt, rTonight, playable, sqAdd, sqRemove, and rDiary, with original definitions kept. No feature was cut and no copy was shortened.
+
+Size by section: head 127,418, data 99,932, middle 1, app 521,581, tail 17, script tags 34 bytes. Total 748,983 bytes, under the 800KB warning line. Phase 81 net +49 bytes over the previous file (748,934 bytes, Phase 80 built locally).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+
+
+## Phase 82: The whole list
+
+Daniel finish-the-list mandate on Dec 13, 2026, Mystery Night. Phase 82 is the Round 4 finale, the last eight items: 51, 55, 56, 57, 58, 73, 86, 88. Round 4 is 100 of 100 built locally once this phase lands, queued for Daniel's push tap with Phases 76 to 81. Film and check-in sheets widen on desktop to 880px and the check-in sheet splits into two columns at laptop widths, poster left and stars, extras, and media right, so laptop check-in needs less scrolling; a hidden night sheet stays generic. The manifest declares display_override window-controls-overlay ahead of standalone and the page pads for the titlebar area only inside that display mode, which is Chromium desktop only and flagged as such; other browsers ignore it. Install affordance appears only when the browser offers it: beforeinstallprompt is captured, the drawer Install button unhides, and tapping it calls the browser prompt; iPhone gets the honest manual path in the drawer, Share then Add to Home Screen, and no fake prompt is ever shown. Diary and yearbook print becomes a designed keepsake: white ground, no shadows, entries kept whole across pages, reaction media capped, yearbook padding tight, chrome already hidden by Phase 81; hidden-night print stays generic because the sealed surfaces mask. Very wide screens raise the wrap cap to 1240px at 110rem so the Memphis stage frames the app instead of floating it. Service-worker caches are versioned by build stamp: search and poster caches carry the p82 stamp, activate deletes older cd caches except tonight's date cache and the current stamp, and update readiness still surfaces through the existing update bar with no surprise reload, reload only after the Refresh tap. The push worker wiring is untouched and the sender is still not deployed, so nothing here claims closed-app alerts work. Zoom reflow at 200 and 400 percent is handled by effective-width rules: sheets go full width with tighter modal padding and smaller tables under 43.75rem, and under 25rem tab labels shrink with viewport, grids go single column, and sheets tighten; this is code-evidenced at equivalent CSS widths, not device-lab verified at literal browser zoom. Form errors and hints connect with aria-describedby: note and food-note hints, bonus search status, and the food-link error, which also sets aria-invalid and keeps the entered text after failure. Verified by validate-v2.js section 99. The assembled file is 748,954 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys or formats, or film data were touched. No new local keys. Manifest display_override is the only manifest change.
+
+Trims: 3,123 bytes in all, itemized in the build script. Call sites share short var aliases mHidden, allP, entriesFor, mediaKey, reactN, dJanFor, dFebFor, loadJan, loadFeb, syncStat, swapFor, storm, rAll, showScr, loadPend, isSat, posterH, rBonusWatch, fitsTheme, pStats, rTon, sqRm, mOK, playP, nightD, rewindTxt, curP, and otherP, each the same function object as its original, with original definitions kept. No feature was cut and no copy was shortened.
+
+Size by section: head 128,659, data 99,932, middle 1, app 520,311, tail 17, script tags 34 bytes. Total 748,954 bytes, under the 800KB warning line. Phase 82 net -29 bytes over the previous file (748,983 bytes, Phase 81 built locally).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.

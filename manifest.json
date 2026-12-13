@@ -1,9 +1,10 @@
 {
-  "name": "Couch Dimension: The December Movie Challenge",
+  "name": "Couch Dimension: One Movie a Night",
   "short_name": "Couch Dimension",
-  "description": "Daniel vs Keller. 31 Christmas movies, one a night, all December. Watch it, prove it, earn the points.",
+  "description": "Daniel vs Keller. One movie a night. Watch, prove, earn points.",
   "start_url": ".",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
   "background_color": "#fff3a6",
   "theme_color": "#ff0080",
   "icons": [

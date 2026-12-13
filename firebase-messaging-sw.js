@@ -99,13 +99,16 @@ self.addEventListener("message", function(event){
    Any image from the two Wikimedia poster hosts is served from a
    poster cache first and stored there on first fetch, so the
    check-in sheet poster, the Diary thumbs, and the film page hero
-   all appear instantly on a repeat view. Posters do not change, so
-   this cache has no expiry; activate never deletes it. Tonight's
+   all appear instantly on a repeat view. Posters do not change; the cache is versioned by
+   build stamp (Phase 82) and activate deletes older stamps. Tonight's
    poster still goes through the date-aware tonight cache above,
    because that branch is checked first. */
-var CD_SEARCH_CACHE = "cd-search-24h";
+/* Phase 82: caches versioned by build stamp; activate
+   deletes older cd caches, tonight date cache kept. */
+var CD_BUILD = "p82";
+var CD_SEARCH_CACHE = "cd-search-" + CD_BUILD;
 var CD_SEARCH_TTL_MS = 24 * 60 * 60 * 1000;
-var CD_POSTER_CACHE = "cd-posters";
+var CD_POSTER_CACHE = "cd-posters-" + CD_BUILD;
 function cdSearchCacheable(url){ return url.indexOf("https://www.wikidata.org/w/api.php") === 0; }
 function cdSearchFresh(res){
   try {
@@ -169,7 +172,7 @@ self.addEventListener("fetch", function(event){
 self.addEventListener("activate", function(event){
   event.waitUntil(caches.keys().then(function(keys){
     return Promise.all(keys.map(function(k){
-      if(k.indexOf(CD_TONIGHT_CACHE_PREFIX) === 0 && k !== cdTonightCacheName(cdTodayStr())) return caches.delete(k);
+      if(k.indexOf("cd-") === 0 && k !== cdTonightCacheName(cdTodayStr()) && k !== CD_SEARCH_CACHE && k !== CD_POSTER_CACHE) return caches.delete(k);
     }));
   }));
 });
