@@ -2881,7 +2881,7 @@ function photoWallHtml(pid, items, bonus){
   photos.forEach(function(it){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
-    var cap = (monthShort(it.set)) + it.day + ": " + (!it.e.swapped && mysteryHiddenFor(it.set, it.day) ? "Mystery Movie Night" : shown.title);
+    var cap = (monthShort(it.set)) + it.day + ": " + (mysteryHiddenFor(it.set, it.day) ? "Mystery Movie Night" : shown.title);
     if(it.e.photoUrl){
       html += '<button type="button" class="wall-item" data-wall-photo="' + esc(it.e.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(it.e.photoUrl) + '" alt="Photo reaction, ' + esc(cap) + '"></button>';
     } else {
@@ -2942,7 +2942,7 @@ function wrapUpStats(pid, set){
     var e = d[day];
     if(e.stars){
       starSum += e.stars; starCount++;
-      if(!best || e.stars > best.stars) best = { day: day, stars: e.stars, film: e.film || "" };
+      if(!best || e.stars > best.stars) best = { day: day, stars: e.stars, film: mysteryHiddenFor(set, day) ? "Mystery Movie Night" : (e.film || "") };
     }
   });
   return { set: set, nights: days.length, total: monthDays(set), avg: starCount ? starSum / starCount : 0, starCount: starCount, best: best };
@@ -3205,7 +3205,7 @@ function revealMystery(set, day){
    Back face holds poster plus title cap only. */
 function mysteryPosterHtml(set, day, f, swapped){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)){
-    return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0"><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
+    return '<div class="envelope" data-mystery-reveal data-mystery-set="' + set + '" data-mystery-day="' + day + '" role="button" tabindex="0" aria-label="Mystery Movie Night envelope. Activate to reveal tonight\'s film."><div class="env-flap" aria-hidden="true"></div><div class="env-seal" aria-hidden="true">?</div><p class="env-body"><b>Mystery Movie Night</b></p><p class="muted small">A black envelope. Tap to open it and reveal tonight&rsquo;s film.</p></div>';
   }
   var shown47 = swapped ? f.alt : f;
   var glow47 = genreGlowColor(shown47 ? shown47.genre : "");
@@ -3398,6 +3398,7 @@ function couchHtml(){
 function triviaFor(set, day){
   var f = filmsFor(set)[day-1];
   if(!f) return "";
+  if(mysteryHiddenFor(set, day)) return "Tonight is Mystery Movie Night. The facts stay in the envelope until it opens.";
   var r = ratingFor(set, day);
   var age = monthYear(set) - f.year;
   var lines = [];
@@ -5844,8 +5845,8 @@ function diaryFilterMatches(it, pid){
     var f = filmsFor(it.set)[it.day-1];
     var shown = it.e.swapped ? f.alt : f;
     var hidden = mysteryHiddenFor(it.set, it.day);
-    var shownTitle = hidden && !it.e.swapped ? "Mystery Movie Night" : shown.title;
-    var altTitle = hidden && !it.e.swapped ? "" : (f.alt.title || "");
+    var shownTitle = hidden ? "Mystery Movie Night" : shown.title;
+    var altTitle = hidden ? "" : (f.alt.title || "");
     var hay = (shownTitle + " " + (hidden ? "" : f.title) + " " + altTitle + " " + (it.e.note || "") + " " + ((it.e.second && it.e.second.note) || "") + " " + ((it.e.second && it.e.second.film) || "") + " " + (it.bonusTitles || "")).toLowerCase();
     if(hay.indexOf(diaryFilterText) === -1) return false;
   }
@@ -6699,15 +6700,15 @@ function watchedNights(pid){
   var d = diaryFor(pid), dj = diaryJanFor(pid), df = diaryFebFor(pid);
   Object.keys(d).forEach(function(day){
     var f = FILMS[Number(day)-1];
-    if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
+    if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:mysteryHiddenFor("dec", Number(day)) ? "Mystery Movie Night" : f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
   });
   Object.keys(dj).forEach(function(day){
     var f = JAN_FILMS[Number(day)-1];
-    if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
+    if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:mysteryHiddenFor("jan", Number(day)) ? "Mystery Movie Night" : f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
   });
   Object.keys(df).forEach(function(day){
     var f = FEB_FILMS[Number(day)-1];
-    if(f) out.push({ set:"feb", day:Number(day), date:"2027-02-" + String(day).padStart(2, "0"), title:f.title, stars:(df[day].stars || 0), note:df[day].note || "" });
+    if(f) out.push({ set:"feb", day:Number(day), date:"2027-02-" + String(day).padStart(2, "0"), title:mysteryHiddenFor("feb", Number(day)) ? "Mystery Movie Night" : f.title, stars:(df[day].stars || 0), note:df[day].note || "" });
   });
   out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
   return out;
@@ -9643,8 +9644,8 @@ function verdictWallEntries(month){
 function entryFilmTitle(en){
   var f = filmsFor(en.set)[en.day-1];
   if(!f) return en.e.film || "";
-  if(en.e.swapped) return f.alt.title;
   if(mysteryHiddenFor(en.set, en.day)) return "Mystery Movie Night";
+  if(en.e.swapped) return f.alt.title;
   return f.title;
 }
 function verdictEntryId(en){ return en.pid + "__" + en.set + "__" + en.day; }
@@ -9787,7 +9788,7 @@ function swapHistoryHtml(){
   items.sort(function(a, b){ return a.date < b.date ? -1 : 1; });
   if(!items.length) return '<p class="muted small">No swaps yet. Flip a poster to swap in the alternate.</p>';
   return '<ul>' + items.map(function(it){
-    return '<li><b>' + (monthShort(it.set)) + it.day + ':</b> watched ' + esc(it.e.film || "") + ' instead of ' + esc(it.main) + ' ' + starsText(it.e.stars || 0) + '</li>';
+    return '<li><b>' + (monthShort(it.set)) + it.day + ':</b> watched ' + esc(mysteryHiddenFor(it.set, it.day) ? "the alternate" : (it.e.film || "")) + ' instead of ' + esc(it.main) + ' ' + starsText(it.e.stars || 0) + '</li>';
   }).join("") + '</ul>';
 }
 
@@ -9841,7 +9842,7 @@ function slideshowNights(){
   return watchedNights(pid).map(function(n){
     var e = diarySetFor(n.set, pid)[n.day];
     var f = filmsFor(n.set)[n.day-1];
-    if(e && e.swapped && e.film) n.title = e.film;
+    if(e && e.swapped && e.film && !mysteryHiddenFor(n.set, n.day)) n.title = e.film;
     if(f) n.year = e && e.swapped ? f.alt.year : f.year;
     if(e) n.rewatch = !!e.rewatch;
     return n;
@@ -9926,7 +9927,7 @@ function yearbookHtml(){
     VERDICT_MONTHS.forEach(function(set){
       var d = diarySetFor(set, p.id);
       Object.keys(d).forEach(function(day){
-        if(d[day].stars === 5){ var f = filmsFor(set)[Number(day)-1]; if(f) five.push(d[day].swapped ? d[day].film : (mysteryHiddenFor(set, Number(day)) ? "Mystery Movie Night" : f.title)); }
+        if(d[day].stars === 5){ var f = filmsFor(set)[Number(day)-1]; if(f) five.push(mysteryHiddenFor(set, Number(day)) ? "Mystery Movie Night" : (d[day].swapped ? d[day].film : f.title)); }
       });
     });
     html += '<h2>' + esc(p.name) + '</h2><p>' + s.nights + ' nights, ' + s.points + ' points' + (s.starCount ? ', averaging ' + s.avg.toFixed(1) + ' stars over ' + s.starCount + ' rated nights' : '') + '.</p>';
@@ -9943,7 +9944,7 @@ function yearbookHtml(){
     html += '<h2>' + pair[1] + '</h2><ul>';
     items.forEach(function(it){
       var f = filmsFor(pair[0])[it.day-1];
-      var shown = it.e.swapped ? (f ? f.alt.title : it.e.film) : (mysteryHiddenFor(pair[0], it.day) ? "Mystery Movie Night" : (f ? f.title : it.e.film));
+      var shown = mysteryHiddenFor(pair[0], it.day) ? "Mystery Movie Night" : (it.e.swapped ? (f ? f.alt.title : it.e.film) : (f ? f.title : it.e.film));
       html += '<li><b>' + (monthShort(pair[0])) + it.day + ': ' + esc(shown) + '</b> ' + starsText(it.e.stars || 0) + ' ' + esc(it.p.name) + (it.e.swapped && f ? ' (swapped in, the main film was ' + esc(mysteryHiddenFor(pair[0], it.day) ? "Mystery Movie Night" : f.title) + ')' : '') + (it.e.rewatch ? ' [rewatch]' : '') + (it.e.note ? '<br>&ldquo;' + esc(it.e.note) + '&rdquo;' : '') + '</li>';
     });
     html += '</ul>';
@@ -10708,6 +10709,7 @@ function renderTonight(){
 /* v2 phase 7 */
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
 function filmEmojis(set, day, alt){
+  if(mysteryHiddenFor(set, day)) return "\uD83C\uDF7F\uD83C\uDF6C\uD83E\uDD64\uD83C\uDFAC\u2b50";
   var f = filmsFor(set)[day-1];
   if(!f) return "";
   if(alt) return (f.alt && f.alt.emoji) ? f.alt.emoji : "";
@@ -11576,7 +11578,7 @@ function topRatedCardHtml(pid, set){
   });
   if(!best) return "";
   var f = filmsFor(set)[best.day - 1];
-  var title = f ? (best.e.swapped ? f.alt.title : (mysteryHiddenFor(set, best.day) ? "Mystery Movie Night" : f.title)) : (best.e.film || "");
+  var title = f ? (mysteryHiddenFor(set, best.day) ? "Mystery Movie Night" : (best.e.swapped ? f.alt.title : f.title)) : (best.e.film || "");
   return '<div class="diary-entry top-rated-card"><h3>Highest rated so far</h3><p><b>' + esc(title) + '</b> ' + starsText(best.stars) + ' <span class="muted small">' + esc(MONTH_LABELS[set] || set) + ' ' + best.day + '</span></p></div>';
 }
 function renderDiary(){
@@ -12789,6 +12791,7 @@ $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
   if(e.key === "Tab" && checkinDay != null){ sheetTrapTab(e); return; }
   if(e.key === "Escape"){ welcomeClose(); closeCheckin(); closeDrawer(); closeLightbox(); closePremiere(); pendingRemoveId = null; cancelDeleteCheckin(); var rm = $("removeModal"); if(rm) rm.classList.remove("open"); return; }
+  if((e.key === "Enter" || e.key === " ") && e.target && e.target.hasAttribute && e.target.hasAttribute("data-mystery-reveal")){ e.preventDefault(); revealMysteryAnimated(e.target.getAttribute("data-mystery-set") || "dec", Number(e.target.getAttribute("data-mystery-day") || 1), e.target); return; }
   if(checkinDay != null) return;
   if(currentScreen !== "tonight") return;
   if(e.key === "ArrowLeft") stepNight(-1);

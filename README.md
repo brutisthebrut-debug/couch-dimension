@@ -1531,3 +1531,13 @@ Trims: 2,805 bytes in all (the dropped oldest whatsNew line and any banner trims
 Size by section: head 126,444, data 99,932, middle 1, app 520,453, tail 17, script tags 34 bytes. Total 746,881 bytes, under the 800KB warning line. Phase 75 net -1564 bytes over the previous live file (748,445 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Secrecy patch: envelope stays shut
+
+Daniel chose Dec 13, 2026, after midnight, Mystery Night: push Phase 75, then build the secrecy patch from the readiness audit. Three gaps close. The film emoji helper now returns a generic ticket, popcorn, soda, clapper, and star rain while a Mystery Night is hidden on this device, so the mystery snack tile, the sealed film page, film hash links, swap bursts, and every other caller rain the envelope, never the film. The alternate title stops printing on cross-player surfaces while the night is hidden, swapped or not, because the December alternate contains the hidden title as a substring and showing it would show most of the answer: yearbook month list, yearbook five-star list, and the diary filter haystack mask it, and the sibling sweep masks the same shape in the photo wall caption, Verdict Wall title helper, highest-rated card, swap history, daily-game trivia, wrap-up best night, and rewind titles. The envelope opens by keyboard: Enter and Space activate it, with a generic aria label. Revealed state restores every normal title and emoji. Own-view unmasking and the check-in auto-reveal ceremony are Daniel decisions and stay untouched. Verified by validate-v2.js section 92. The assembled file is 747,763 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys, or film data were touched. Stamp and whatsNew stay Phase 75; this is a patch, not a phase.
+
+Size by section: head 126,444, data 99,932, middle 1, app 521,335, tail 17, script tags 34 bytes. Total 747,763 bytes, under the 800KB warning line. Secrecy patch net +882 bytes over the previous live file (746,881 bytes).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
