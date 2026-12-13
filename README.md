@@ -1503,3 +1503,7 @@ Trims: 1,329 bytes in all (banner-comment dash rules shortened with descriptive 
 Size by section: head 126,316, data 99,932, middle 1, app 522,174, tail 17, script tags 34 bytes. Total 748,474 bytes, under the 800KB warning line. Phase 73 net +238 bytes over the previous live file (748,236 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## SVG icons patch (Dec 12, 2026)
+
+The Phase 73 PNG icons could not ship through the UTF-8-only snapshot push, so the mark was recreated as hand-written SVG: icon.svg and icon-maskable.svg, referenced from manifest.json and the favicon link. The apple-touch-icon link was removed because iOS Safari does not use SVG for it; iOS home-screen falls back until PNGs can ship. The PNG files remain local as source.
