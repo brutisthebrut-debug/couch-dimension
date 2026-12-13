@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 84, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 85, built Dec 13, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -797,7 +797,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 42px)}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--y);scroll-margin:96px 12px calc(var(--tab-h) + 24px)}
 button:not(.burger,.player-toggle,.trailer-play):active{transform:translate(2px,2px)}.trailer-play:active{transform:translate(-50%,-50%) translate(2px,2px)}
 button:disabled{cursor:not-allowed}
-#drawerCloseBtn{position:sticky;bottom:0;background:var(--y);z-index:2;box-shadow:0 -14px 0 var(--y)}
+#drawerCloseBtn{position:sticky;top:0;display:block;width:100%;margin:0 0 14px;background:var(--y);z-index:3;box-shadow:0 8px 0 #fff}
 @media (max-height:700px){.poster-stage{max-width:240px}.sub{display:none}}
 @media (prefers-reduced-motion:reduce){button:not(.trailer-play):active{transform:none}}
 .food-run{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:left}.food-run p{margin:4px 0}.menu-card{margin:12px 0;padding:12px;border:var(--b3);border-radius:16px;background:var(--pink);color:var(--ink);text-align:left;box-shadow:var(--s4)}.menu-card h3{margin:0 0 6px;color:var(--ink)}.menu-card p{margin:4px 0}.menu-card b{color:var(--ink)}.menu-card a{color:var(--ink);font-weight:800}@media print{.menu-card{background:#fff;color:#000;box-shadow:none}}
@@ -857,6 +857,20 @@ input,textarea{caret-color:var(--pink)}
 @container (max-width:25rem){.grid .card,.hub-grid .hub-card{padding:10px}}
 @layer overrides{@media (max-width:37.5rem){.checkin-actions{position:sticky;bottom:0;background:var(--panel);padding:10px 0;z-index:2}}.file-chosen{font-weight:800}}
 .player-toggle.pt-small{min-height:44px;padding:2px 10px}.player-toggle.pt-small .pt-label{display:none}
+/* Phase 85: hardening. Modal cards get a card, fixed chrome
+   hides while a modal or the drawer is open, drawer Close
+   sticks to the drawer header instead of floating over the
+   search field, outbound links clear 44px, labeled icon
+   buttons read at text size, Highest rated gets padding. */
+.modal-card{background:var(--panel);border:var(--b4);border-top:14px solid var(--y);border-radius:20px;max-width:560px;width:100%;padding:22px;box-shadow:8px 8px 0 var(--pink)}
+.modal-card h2{margin:0 0 10px}
+@media (max-width:25rem){.modal-card{padding:16px;border-radius:14px}}
+body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .player-toggle,body:has(.modal.open) .offline-banner{visibility:hidden}
+.now-playing a,.now-playing-line a,.stream a,.alt a,.flip-cap a,.menu-card a{display:inline-flex;align-items:center;min-height:44px;padding:2px 8px;margin:-2px 0;vertical-align:middle}
+.icon-btn.labeled{font-size:1.05rem;font-weight:800}
+.icon-btn-big.labeled{font-size:1.2rem}
+.top-rated-card{padding:14px;border:var(--b3);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
+.top-rated-card p{margin:4px 0}
 /* one-tap stars, poster, swap preview, swapped night, late photo */
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -872,6 +886,7 @@ input,textarea{caret-color:var(--pink)}
 <button class="player-toggle" id="playerToggleBtn" aria-label="Switch player"><span class="pt-label">Playing as</span><span class="pt-name" id="playerToggleName"></span></button>
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <nav class="drawer" id="drawer" aria-label="Menu">
+  <button class="btn gs" id="drawerCloseBtn">Close menu</button>
   <h2>Couch Dimension</h2>
   <div class="drawer-zig" aria-hidden="true"></div>
   <p class="ms">One movie a night. All year. Two people, one couch, zero homework.</p>
@@ -885,7 +900,7 @@ input,textarea{caret-color:var(--pink)}
   <button class="drawer-row" data-goto-about><span class="d-ico" aria-hidden="true">?</span>About the game<span class="d-shape" style="background:var(--green)"></span></button>
   <p class="ms">On a keyboard, keys 1 to 6 hop rooms: Tonight, Months, Diary, Board, Playhouse, Game.</p>
   <p class="drawer-sec">Find a film, a month, or a screen</p>
-  <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Search films, months, and screens" aria-label="Search films, months, and screens" autocomplete="off" enterkeyhint="search">
+  <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Search films and screens" aria-label="Search films, months, and screens" autocomplete="off" enterkeyhint="search">
   <div id="filmSearchResults"></div>
   <p class="drawer-sec">Players, tap a name to switch</p>
   <div class="versus" id="versus"></div>
@@ -915,7 +930,6 @@ input,textarea{caret-color:var(--pink)}
   <p class="ms" id="lastSyncLine" hidden></p>
   <div id="syncCard"></div>
   <p class="ms">Tap your name to play as them. Tap Profile to see that player's nights, points, badges, and five-star films. Tap the × next to a name to remove that player.</p>
-  <button class="btn gs mt14" id="drawerCloseBtn">Close menu</button>
 </nav>
 <header>
   <span class="deco-star s1" aria-hidden="true">★</span>
@@ -1004,7 +1018,7 @@ input,textarea{caret-color:var(--pink)}
     <button class="btn gs" data-yearbook-open>Yearbook</button>
   </div>
   <div class="flex mt8">
-    <input id="diarySearch" type="search" placeholder="Search titles and notes" aria-label="Search diary by film title or note" autocomplete="off" enterkeyhint="search">
+    <input id="diarySearch" type="search" placeholder="Search diary" aria-label="Search diary by film title or note" autocomplete="off" enterkeyhint="search">
     <select id="diaryStars" aria-label="Filter diary by stars">
       <option value="0">Any stars</option>
       <option value="5">5 stars</option>
@@ -1209,9 +1223,9 @@ input,textarea{caret-color:var(--pink)}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>The welcome card finally has a card.</li>
     <li>Menus on Tonight.</li>
     <li>Kind commitment.</li>
-    <li>The whole list, done.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1312,10 +1326,10 @@ input,textarea{caret-color:var(--pink)}
     <p class="ms">Pick a photo from your library, or record a quick video here. It uploads with your check-in so the other player sees it live.</p>
     <p class="ms file-chosen" id="photoChosen" aria-live="polite">No photo picked yet.</p>
     <div class="media-row">
-      <label class="btn pink media-big icon-btn" for="photoInput" style="cursor:pointer;text-align:center" aria-label="Add photo" data-delight>&#128247;</label>
+      <label class="btn pink media-big icon-btn labeled" for="photoInput" style="cursor:pointer;text-align:center" aria-label="Add photo" data-delight>&#128247; Photo</label>
       <input type="file" id="photoInput" accept="image/*" class="file-hidden">
-      <button type="button" class="btn blue media-big icon-btn" id="recStartBtn" aria-label="Record video" data-delight>&#127909;</button>
-      <button type="button" class="btn ghost media-big icon-btn hidden" id="recStopBtn" aria-label="Stop recording">&#9199;</button>
+      <button type="button" class="btn blue media-big icon-btn labeled" id="recStartBtn" aria-label="Record video" data-delight>&#127909; Video</button>
+      <button type="button" class="btn ghost media-big icon-btn labeled hidden" id="recStopBtn" aria-label="Stop recording">&#9199; Stop</button>
     </div>
     <label class="mt12">Make it goofy</label>
     <p class="ms">Pick a filter and a frame. The preview shows what you get, and the saved photo or video keeps it.</p>
@@ -1348,8 +1362,8 @@ input,textarea{caret-color:var(--pink)}
     </div>
     <p class="ms" id="checkinMeta"></p>
     <div class="flex mt14 checkin-actions">
-      <button class="btn icon-btn icon-btn-big" id="saveCheckinBtn" aria-label="Save check-in" data-delight>&#9989;</button>
-      <button class="btn ghost icon-btn" id="cancelCheckinBtn" aria-label="Cancel">&#10006;</button>
+      <button class="btn icon-btn icon-btn-big labeled" id="saveCheckinBtn" aria-label="Save check-in" data-delight>&#9989; Save</button>
+      <button class="btn ghost icon-btn labeled" id="cancelCheckinBtn" aria-label="Cancel">&#10006; Cancel</button>
       <button class="btn ghost icon-btn small hidden" id="deleteCheckinBtn" aria-label="Delete this check-in">&#128465;</button>
     </div>
   </div>
@@ -2758,7 +2772,7 @@ function posterHtml(title, year, eager, blurUp){
         extra = ' style="background-image:url(\'' + esc(thumb) + '\');background-size:cover;background-position:center"';
       }
     }
-    return '<img class="' + cls + '" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" decoding="async" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + extra + '>';
+    return '<img class="' + cls + '" src="' + esc(url) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" decoding="async" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + extra + ' onerror="var d=document.createElement(\'div\');d.className=\'poster-fallback\';d.textContent=this.alt.replace(/^Poster for /,\'\');this.replaceWith(d)">';
   }
   return '<div class="poster-fallback">' + esc(title) + '</div>';
 }
@@ -3154,7 +3168,7 @@ function isDuelNight(set, day){ return isSat(set, day); }
 function isMysteryNight(set, day){ return day === 13; }
 function entryIsOnTime(e, set, day){
   if(!e || !e.ts) return false;
-  var t = new Date(e.ts);
+  var t = chicagoToday(new Date(e.ts));
   var iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
   return iso === ndISO(set, day);
 }
@@ -5926,9 +5940,23 @@ function pushInit(){
 }
 var offlineCacheReg = null;
 var lastTonightCachePost = "";
+function chicagoToday(d){
+  var now = d || new Date();
+  try {
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+    var y = 0, m = 0, dd = 0;
+    parts.forEach(function(p){
+      if(p.type === "year") y = Number(p.value);
+      else if(p.type === "month") m = Number(p.value);
+      else if(p.type === "day") dd = Number(p.value);
+    });
+    if(y && m && dd) return new Date(y, m - 1, dd);
+  } catch(e){}
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
 function tonightCacheDate(d){
-  try { return (d || new Date()).toLocaleDateString("en-CA", { timeZone: "America/Chicago" }); }
-  catch(e){ var x = d || new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
+  var c = chicagoToday(d);
+  return c.getFullYear() + "-" + String(c.getMonth() + 1).padStart(2, "0") + "-" + String(c.getDate()).padStart(2, "0");
 }
 function tonightCacheUrls(set, day){
   var t = (set && day) ? { set: set, day: day } : tSet();
@@ -6467,8 +6495,8 @@ function screenDisplayName(name){
   return name || "Tonight";
 }
 function bugDateStr(){
-  try { return new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric" }); }
-  catch(e){ var d = new Date(); return ["Jan ", "Feb ", "Mar ", "Apr ", "May ", "Jun ", "Jul ", "Aug ", "Sep ", "Oct ", "Nov ", "Dec "][d.getMonth()] + d.getDate() + ", " + d.getFullYear(); }
+  var d = chicagoToday();
+  return ["Jan ", "Feb ", "Mar ", "Apr ", "May ", "Jun ", "Jul ", "Aug ", "Sep ", "Oct ", "Nov ", "Dec "][d.getMonth()] + d.getDate() + ", " + d.getFullYear();
 }
 function bugReportMailto(screenName, dateStr){
   return "mailto:brutisthebrut@gmail.com?subject=" + encodeURIComponent("Couch Dimension bug on " + screenName) + "&body=" + encodeURIComponent("Screen: " + screenName + "\nDate: " + dateStr + "\n\nWhat went wrong:\n");
@@ -6963,8 +6991,7 @@ function yearZoomHtml(id){
 }
 function missedNights(pid){
   var out = [];
-  var now = new Date();
-  var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var t = chicagoToday();
   function past(set, day){
     var d = monthDate(set, day);
     return d < t;
@@ -7007,7 +7034,7 @@ function anySwapped(set, day){
   return hit;
 }
 function yearToday(){
-  var n = new Date();
+  var n = chicagoToday();
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return {set:"dec", day:n.getDate()};
   if(n.getFullYear() === 2027 && n.getMonth() === 0) return {set:"jan", day:n.getDate()};
   if(n.getFullYear() === 2027 && n.getMonth() === 1) return {set:"feb", day:n.getDate()};
@@ -8499,15 +8526,34 @@ function switchPlayerInCheckin(){
   toast("Checking in as " + next.name + ".");
 }
 function tonightSet(){
-  var n = new Date();
+  return tonightForDate(chicagoToday());
+}
+function tonightForDate(n){
   if(n.getFullYear() === 2026 && n.getMonth() === 11) return { set:"dec", day:n.getDate() };
   if(n.getFullYear() === 2027 && n.getMonth() === 0) return { set:"jan", day:n.getDate() };
   if(n.getFullYear() === 2027 && n.getMonth() === 1) return { set:"feb", day:n.getDate() };
   return { set:"dec", day:1 };
 }
+var lastChicagoDate = tonightCacheDate();
+function chicagoRolloverCheck(){
+  var now = tonightCacheDate();
+  if(now === lastChicagoDate) return false;
+  var was = lastChicagoDate;
+  lastChicagoDate = now;
+  var p = was.split("-");
+  var oldTonight = tonightForDate(new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])));
+  var t = tSet();
+  if(viewSet === oldTonight.set && viewDay === oldTonight.day){
+    viewSet = t.set; viewDay = t.day;
+    if(currentScreen === "tonight") sHash();
+  }
+  rAll();
+  refreshBugReportLink();
+  return true;
+}
 function gameDayNumber(d){
   var start = new Date(2026, 11, 1);
-  var day = Math.floor((d - start) / 86400000) + 1;
+  var day = Math.round((chicagoToday(d) - start) / 86400000) + 1;
   if(day < 1) day = 1;
   if(day > 365) day = 365;
   return day;
@@ -8725,8 +8771,7 @@ function mysteryHiddenFor(set, day){
   if(!isMysteryNight(set, day)) return false;
   if(mysteryRevealed(set, day)) return false;
   var nd = nightD(set, day);
-  var now = new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var today = chicagoToday();
   return nd >= today;
 }
 function monthKeyFor(set){
@@ -10049,7 +10094,7 @@ function altSpotlightFor(set, day){
   return { set: set, day: day, main: f, alt: f.alt };
 }
 function altSpotlightHtml(){
-  var n = new Date();
+  var n = chicagoToday();
   var live = (n.getFullYear() === 2026 && n.getMonth() === 11) || (n.getFullYear() === 2027 && (n.getMonth() === 0 || n.getMonth() === 1));
   if(!live) return "";
   var t = tSet();
@@ -10474,8 +10519,7 @@ function keepNoteVisible(){
   if(n && n.scrollIntoView) n.scrollIntoView({ block: "center" });
 }
 function mysteryCountdownHtml(){
-  var now = new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var today = chicagoToday();
   var sets = ["dec", "jan", "feb"];
   var next = null;
   sets.forEach(function(set){
@@ -10505,7 +10549,7 @@ function renderTonight(){
   offlineCacheRefresh();
   var v = vNight();
   var pid = meId();
-  var n = new Date();
+  var n = chicagoToday();
   var f, entry, swapped, shown, label;
   f = filmOf(v.set)[v.day-1];
   entry = diaryOf(v.set, pid)[v.day];
@@ -10524,7 +10568,7 @@ function renderTonight(){
   var mysteryHidden = isMysteryNight(v.set, v.day) && !mysteryRevealed(v.set, v.day);
   var html = '<div class="night-view">' + birthdayBannerHtml(n) + garlandHtml(v.set) + usherHtml(v.set, v.day, shown, mysteryHidden) +
     '<div class="night-nav"><button class="btn gs" data-step="-1" aria-label="Previous night">&#9664;</button>' +
-    '<p class="day">' + label + (isToday ? ' &middot; Tonight' : '') + '</p>' +
+    '<p class="day">' + label + '</p>' +
     '<button class="btn gs" data-step="1" aria-label="Next night">&#9654;</button></div>' +
     hintHtml("swipe", "Swipe sideways to peek other nights.") +
     tonightDockHtml(v.set, v.day, st, mysteryHidden, swapped, entry) +
@@ -10600,8 +10644,8 @@ function renderTonight(){
     ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
     (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '">Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
     (isToday ? '' : '<button class="btn ghost cta-text" data-back-tonight aria-label="Back to tonight">Back to tonight</button>') + '</div>' +
-    '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247;</button>' +
-    '<button type="button" class="btn blue media-big icon-btn" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909;</button></div></div>' +
+    '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn labeled" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247; Photo</button>' +
+    '<button type="button" class="btn blue media-big icon-btn labeled" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909; Video</button></div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
     tonightBonusCountHtml(v.set, v.day) +
@@ -10809,6 +10853,16 @@ function parseFilmHash(h){
   } catch(e){}
   return null;
 }
+function invalidHash(h){
+  if(!h || h === "#" || h === "#main" || h === "#about") return false;
+  if(parseFilmHash(h) || parseEntryHash(h)) return false;
+  var m = h.match(/^#\/(dec|jan|feb)-(\d+)$/);
+  if(m){ var d = Number(m[2]); if(d >= 1 && d <= filmOf(m[1]).length) return false; }
+  return true;
+}
+function invalidHashToast(){
+  toast("That link does not point at a night on this couch. Tonight it is.");
+}
 function applyFilmHash(){
   try {
     var h = (typeof location !== "undefined" && location.hash) ? location.hash : "";
@@ -10882,7 +10936,7 @@ function renderCalendar(){
   var pid = meId();
   var diary = dFor(pid);
   var t = tSet();
-  var n = new Date();
+  var n = chicagoToday();
   var html = "";
   FILMS.forEach(function(f){
     if(mHidden("dec", f.day)){
@@ -10925,7 +10979,7 @@ function renderJanuary(){
   var pid = meId();
   var diary = dJanFor(pid);
   var t = tSet();
-  var n = new Date();
+  var n = chicagoToday();
   var html = "";
   JAN_FILMS.forEach(function(f){
     if(mHidden("jan", f.day)){
@@ -10968,7 +11022,7 @@ function renderFebruary(){
   var pid = meId();
   var diary = dFebFor(pid);
   var t = tSet();
-  var n = new Date();
+  var n = chicagoToday();
   var html = "";
   FEB_FILMS.forEach(function(f){
     if(mHidden("feb", f.day)){
@@ -11218,8 +11272,7 @@ function monthExplainer(id){ return MONTH_EXPLAINERS[id] || ""; }
 function nightsLeftFor(set){
   var pid = meId();
   var diary = diaryOf(set, pid);
-  var now = new Date();
-  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var today = chicagoToday();
   var films = filmOf(set);
   var left = 0, next = null;
   films.forEach(function(f){
@@ -11689,7 +11742,10 @@ function sheetTrapTab(e){
 }
 function focusCheckinSheet(){
   var sheet = $("checkinSheet");
-  if(sheet && sheet.focus) sheet.focus();
+  var modal = $("checkinModal");
+  if(modal) modal.scrollTop = 0;
+  if(sheet && sheet.focus){ try { sheet.focus({ preventScroll: true }); } catch(e){ sheet.focus(); } }
+  if(modal) modal.scrollTop = 0;
 }
 function returnSheetFocus(){
   if(sheetReturnFocus && sheetReturnFocus.focus){
@@ -12718,16 +12774,19 @@ premiereCheck();
 welcomeShow();
 holidayEggs();
 if(routedFilm) openFilm(filmSet, filmDay);
+else if(typeof location !== "undefined" && invalidHash(location.hash)) invalidHashToast();
 refreshBugReportLink();
 syncInit(); installInit();
 window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
-if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ nyeTick(); intermissionTick(); } });
+if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ chicagoRolloverCheck(); nyeTick(); intermissionTick(); } });
+if(typeof setInterval === "function") setInterval(chicagoRolloverCheck, 30000);
 window.addEventListener("hashchange", function(){
   if(applyFilmHash()){ showScr("film"); renderFilm(filmSet, filmDay); storm(fEmoji(filmSet, filmDay, false), 20); return; }
   var en = parseEntryHash(location.hash);
   if(en){ showScr("diary"); rDiary(); highlightDiaryEntry(en.set, en.day); return; }
   if(applyNightHash()){ showScr("tonight"); rTon(); return; }
+  if(invalidHash(location.hash)){ showScr("tonight"); rTon(); invalidHashToast(); return; }
   if(currentScreen === "film") backFromFilm();
 });
 $("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
