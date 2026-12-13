@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 82, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 83, built Dec 13, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -344,7 +344,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .burger:active{transform:rotate(-2deg) translate(2px,2px);box-shadow:var(--s1)}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:70;display:none}
 .drawer-backdrop.open{display:block}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;border-right:4px solid var(--line);z-index:71;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));box-shadow:8px 0 0 rgba(225,6,0,.35)}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:#fff;border-right:4px solid var(--line);z-index:71;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;scroll-padding-bottom:96px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));box-shadow:8px 0 0 rgba(225,6,0,.35)}
 .drawer.open{transform:translateX(0)}
 .drawer h2{margin:0}
 .drawer-zig{height:10px;margin:10px 0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--y) 10px 20px,var(--blue) 20px 30px);clip-path:polygon(0 50%,5% 0,10% 50%,15% 0,20% 50%,25% 0,30% 50%,35% 0,40% 50%,45% 0,50% 50%,55% 0,60% 50%,65% 0,70% 50%,75% 0,80% 50%,85% 0,90% 50%,95% 0,100% 50%,100% 100%,0 100%)}
@@ -797,7 +797,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 42px)}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--y);scroll-margin:96px 12px calc(var(--tab-h) + 24px)}
 button:not(.burger,.player-toggle,.trailer-play):active{transform:translate(2px,2px)}.trailer-play:active{transform:translate(-50%,-50%) translate(2px,2px)}
 button:disabled{cursor:not-allowed}
-#drawerCloseBtn{position:sticky;bottom:0;background:var(--y)}
+#drawerCloseBtn{position:sticky;bottom:0;background:var(--y);z-index:2;box-shadow:0 -14px 0 var(--y)}
 @media (max-height:700px){.poster-stage{max-width:240px}.sub{display:none}}
 @media (prefers-reduced-motion:reduce){button:not(.trailer-play):active{transform:none}}
 .food-run{margin:12px 0;padding:12px;border:3px dashed #1a1a1a;border-radius:12px;background:#ffe600;text-align:left}.food-run p{margin:4px 0}
@@ -874,7 +874,7 @@ input,textarea{caret-color:var(--pink)}
 <nav class="drawer" id="drawer" aria-label="Menu">
   <h2>Couch Dimension</h2>
   <div class="drawer-zig" aria-hidden="true"></div>
-  <p class="ms">One movie a night. All year. Two people, one couch, zero excuses.</p>
+  <p class="ms">One movie a night. All year. Two people, one couch, zero homework.</p>
   <p class="drawer-sec">Navigate</p>
   <button class="drawer-row" data-screen="tonight"><span class="d-ico" aria-hidden="true">★</span>Tonight<span class="drawer-dot" id="dotTonight">Open</span><span class="d-shape" style="background:var(--red)"></span></button>
   <button class="drawer-row" data-screen="months"><span class="d-ico" aria-hidden="true">▦</span>Months<span class="d-shape" style="background:var(--blue)"></span></button>
@@ -929,7 +929,7 @@ input,textarea{caret-color:var(--pink)}
   <h1><span class="w1">Couch</span> <span class="w2">Dimension</span></h1>
   <div class="zigzag" aria-hidden="true"></div>
   <div class="memphis-strip" aria-hidden="true"></div>
-  <p class="sub">One movie a night. All year. Two people, one couch, zero excuses.</p>
+  <p class="sub">One movie a night. All year. Two people, one couch, zero homework.</p>
 </header>
 <nav class="tabs" id="screenNav" aria-label="Sections">
   <button data-screen="tonight" class="active" aria-current="page"><span class="tab-ico" aria-hidden="true">★</span>Tonight</button>
@@ -1081,14 +1081,14 @@ input,textarea{caret-color:var(--pink)}
 <section>
   <h2>Welcome to the Couch Dimension</h2>
   <p class="landing-stars" aria-hidden="true"><span class="s1">★</span> <span class="s2">✦</span> <span class="s3">★</span> <span class="s4">✦</span> <span class="s5">★</span></p>
-  <p class="landing-big">One movie a night, all year long. 365 movies. Two people. One couch. Zero excuses.</p>
+  <p class="landing-big">One movie a night, all year long. 365 movies. Two people. One couch. Zero homework.</p>
   <p>Pick your name, watch tonight's film, then check in. Stars, a line, a photo: all optional. Ten points a night. Not feeling tonight's pick? Flip the poster to the alternate. It still counts.</p>
   <p>December is Christmas. January is bleak and weird. February is romance. Every month after that lands the month before, with its streaming checked the month before. Grab the remote. Press play. See you on the couch.</p>
   <p class="ms"><a href="#about">About the game: sync, ratings, posters, and the fine print.</a></p>
 </section>
 <section>
   <h2>About the players</h2>
-  <p>Two people, one couch: <b>Daniel Marlin</b> and <b>Keller Davis</b>. Daniel picks the films, Keller keeps him honest, and both of them have to actually watch. The site was built by Finch for Daniel and Keller, December 2026, and it grows a little every week the streak survives.</p>
+  <p>Two people, one couch: <b>Daniel Marlin</b> and <b>Keller Davis</b>. Daniel picks the films, and both of them have to actually watch. The site was built by Finch for Daniel and Keller, December 2026, and it grows a little every week the couch shows up.</p>
   <p><b>Play along:</b> this couch seats two, and there are no accounts yet, so you cannot join this exact game. But the shape is yours to steal: pick a theme, list a film a night, find one person who will hold you to it, and check in with stars and proof. If a bigger, many-couches version ever opens, this is where it will be announced.</p>
 </section>
 <section>
@@ -1162,7 +1162,7 @@ input,textarea{caret-color:var(--pink)}
   <h3>Trivia, Mystery night, duels, and double features</h3>
   <p>Check in and a trivia card unlocks, built only from facts already on the page. The 13th is Mystery Movie Night: the poster stays hidden until you tap it, and the calendar hides the film too. Saturdays are duel and double-feature nights: guess your stars before you watch, closest wins, main plus alternate both count. December's four Saturdays are the club nights. Duel guesses sync live like check-ins.</p>
   <h3>The check-in ceremony</h3>
-  <p>Checking in is a ceremony: end credits naming both players as cast and crew, the film's famous line as quote of the night, a soundboard (air horn, sad trombone, record scratch), a grumpy alternate one-liner on swaps, a monthly do-over token, a monthly streak repair with an honest label, the 13th as a black envelope to tap open, and the Confessional, a 60-second vertical hot take that saves as your video reaction to post yourself.</p>
+  <p>Checking in is a ceremony: end credits naming both players as cast and crew, the film's famous line as quote of the night, a soundboard (air horn, sad trombone, record scratch), a grumpy alternate one-liner on swaps, a monthly do-over token, a monthly Emergency Reserve, no questions asked, the 13th as a black envelope to tap open, and the Confessional, a 60-second vertical hot take that saves as your video reaction to post yourself.</p>
   <h3>Film pages get deeper</h3>
   <p>Every film page is a little world: movie bingo, nine tropes, middle square free; a "Did you cry?" toggle after the sad ones, this device only; a second toy per genre; the Couch selfie frame; "Watch the alternate tonight"; Stump the other player; shared night notes showing who wrote last. The snack pairing of the night is not here yet: Daniel picks one snack per film, and that list is still his to send.</p>
   <h3>The Games screen earns a daily visit</h3>
@@ -1209,9 +1209,9 @@ input,textarea{caret-color:var(--pink)}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Kind commitment.</li>
     <li>The whole list, done.</li>
     <li>Foundations, quietly.</li>
-    <li>Room in the couch.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1279,7 +1279,7 @@ input,textarea{caret-color:var(--pink)}
 <div class="modal" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
   <div class="modal-card">
     <h2 id="welcomeTitle">Welcome to the Couch Dimension</h2>
-    <p>One movie a night, all year long. Two people, one couch, zero excuses. Watch tonight's film, check in. Stars, a line, a photo: all optional. Ten points a night. Not feeling the pick? Flip the poster to the alternate. It still counts.</p>
+    <p>One movie a night, all year long. Two people, one couch, zero homework. Watch tonight's film, check in. Stars, a line, a photo: all optional. Ten points a night. Not feeling the pick? Flip the poster to the alternate. It still counts.</p>
     <p class="ms">December is Christmas. January is bleak and weird. February is romance. The 13th of every month is a secret.</p>
     <div class="flex mt14">
       <button class="btn" data-welcome-close>To the couch</button>
@@ -2711,8 +2711,8 @@ var CONFLICT_NOTES = {
   "jan-3": "JustWatch US listed rent only on Dec 2, while earlier checks list HBO Max and AMC+, and one aggregator lists Philo only. Verify on the night.",
   "jan-1-alt": "JustWatch US says rent only. Other listings claim HBO Max and AMC+."
 };
-var NOW_PLAYING = {"checkedAt": "2026-12-12T08:46:01-06:00", "checkedDate": "2026-12-12", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-07"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 11:45 AM", "Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 15, 10:30 PM", "Dec 16, 10:30 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 13, 11:15 AM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 12, 3:00 PM", "Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 11:45 AM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 12:00 PM", "Dec 14, 4:00 PM", "Dec 15, 4:15 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 11:00 PM", "Dec 13, 10:45 PM", "Dec 14, 10:15 PM", "Dec 15, 10:45 PM", "Dec 16, 11:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 2:50 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 12, 12:00 PM", "Dec 13, 7:15 PM", "Dec 15, 2:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 12, 5:15 PM", "Dec 12, 10:00 PM", "Dec 13, 10:10 PM", "Dec 15, 9:40 PM", "Dec 16, 12:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 12, 8:30 PM", "Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 9:25 PM", "Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 10};
-var NOW_PLAYING_CHECKED = "Dec 12";
+var NOW_PLAYING = {"checkedAt": "2026-12-13T08:45:56-06:00", "checkedDate": "2026-12-13", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-07"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 15, 10:30 PM", "Dec 16, 10:30 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 13, 11:15 AM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 11:45 AM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 12:00 PM", "Dec 14, 4:00 PM", "Dec 15, 4:15 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 10:45 PM", "Dec 14, 10:15 PM", "Dec 15, 10:45 PM", "Dec 16, 11:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 2:50 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 7:15 PM", "Dec 15, 2:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 13, 10:10 PM", "Dec 15, 9:40 PM", "Dec 16, 12:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 9:25 PM", "Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 10};
+var NOW_PLAYING_CHECKED = "Dec 13";
 
 /* Phase 60, Enh 26: verified JustWatch links for the main films, baked Dec 7, 2026. Every URL was fetched and its page title and year checked against the film; a film whose page could not be verified gets no entry and no link. The four hand-verified alt links stay in the film entries. */
 var JW_LINKS = {"dec-1": "https://www.justwatch.com/us/movie/frank-capras-its-a-wonderful-life", "dec-10": "https://www.justwatch.com/us/movie/the-nightmare-before-christmas", "dec-11": "https://www.justwatch.com/us/movie/national-lampoons-christmas-vacation", "dec-12": "https://www.justwatch.com/us/movie/carol", "dec-13": "https://www.justwatch.com/us/movie/home-alone", "dec-14": "https://www.justwatch.com/us/movie/krampus", "dec-15": "https://www.justwatch.com/us/movie/edward-scissorhands", "dec-16": "https://www.justwatch.com/us/movie/scrooged", "dec-17": "https://www.justwatch.com/us/movie/the-shop-around-the-corner", "dec-18": "https://www.justwatch.com/us/movie/batman-returns", "dec-19": "https://www.justwatch.com/us/movie/happiest-season", "dec-2": "https://www.justwatch.com/us/movie/die-hard-1988", "dec-20": "https://www.justwatch.com/us/movie/the-holiday", "dec-21": "https://www.justwatch.com/us/movie/tokyo-godfathers", "dec-22": "https://www.justwatch.com/us/movie/white-christmas", "dec-23": "https://www.justwatch.com/us/movie/miracle-on-34th-street", "dec-24": "https://www.justwatch.com/us/movie/scrooge", "dec-25": "https://www.justwatch.com/us/movie/the-santa-clause", "dec-26": "https://www.justwatch.com/us/movie/tangerine", "dec-27": "https://www.justwatch.com/us/movie/violent-night", "dec-28": "https://www.justwatch.com/us/movie/trading-places", "dec-29": "https://www.justwatch.com/us/movie/single-all-the-way-2021", "dec-3": "https://www.justwatch.com/us/movie/the-muppet-christmas-carol", "dec-30": "https://www.justwatch.com/us/movie/eyes-wide-shut", "dec-31": "https://www.justwatch.com/us/movie/when-harry-met-sally", "dec-4": "https://www.justwatch.com/us/movie/gremlins-1", "dec-5": "https://www.justwatch.com/us/movie/elf", "dec-6": "https://www.justwatch.com/us/movie/klaus", "dec-7": "https://www.justwatch.com/us/movie/a-christmas-story-1983", "dec-8": "https://www.justwatch.com/us/movie/black-christmas-1974", "dec-9": "https://www.justwatch.com/us/movie/love-actually", "feb-1": "https://www.justwatch.com/us/movie/moonstruck", "feb-10": "https://www.justwatch.com/us/movie/bbm", "feb-11": "https://www.justwatch.com/us/movie/call-me-by-your-name", "feb-12": "https://www.justwatch.com/us/movie/the-notebook-2004", "feb-13": "https://www.justwatch.com/us/movie/eternal-sunshine-of-the-spotless-mind", "feb-14": "https://www.justwatch.com/us/movie/titanic-1997", "feb-15": "https://www.justwatch.com/us/movie/groundhog-day", "feb-16": "https://www.justwatch.com/us/movie/la-la-land", "feb-17": "https://www.justwatch.com/us/movie/amelie", "feb-18": "https://www.justwatch.com/us/movie/her", "feb-19": "https://www.justwatch.com/us/movie/moonrise-kingdom", "feb-2": "https://www.justwatch.com/us/movie/pride-and-prejudice-2005", "feb-20": "https://www.justwatch.com/us/movie/crazy-rich-asians", "feb-21": "https://www.justwatch.com/us/movie/portrait-of-a-lady-on-fire", "feb-22": "https://www.justwatch.com/us/movie/gods-own-country-2017", "feb-23": "https://www.justwatch.com/us/movie/the-way-we-were", "feb-24": "https://www.justwatch.com/us/movie/roman-holiday", "feb-25": "https://www.justwatch.com/us/movie/harold-and-maude", "feb-26": "https://www.justwatch.com/us/movie/the-apartment", "feb-27": "https://www.justwatch.com/us/movie/moulin-rouge-2001", "feb-28": "https://www.justwatch.com/us/movie/before-sunset", "feb-3": "https://www.justwatch.com/us/movie/the-princess-bride", "feb-4": "https://www.justwatch.com/us/movie/danse-lascive", "feb-5": "https://www.justwatch.com/us/movie/before-sunrise", "feb-6": "https://www.justwatch.com/us/movie/pretty-woman", "feb-7": "https://www.justwatch.com/us/movie/casablanca", "feb-8": "https://www.justwatch.com/us/movie/say-anything", "feb-9": "https://www.justwatch.com/us/movie/notting-hill", "jan-1": "https://www.justwatch.com/us/movie/thing-the", "jan-10": "https://www.justwatch.com/us/movie/persona", "jan-11": "https://www.justwatch.com/us/movie/stalker-1979", "jan-12": "https://www.justwatch.com/us/movie/under-the-skin", "jan-13": "https://www.justwatch.com/us/movie/enemy-2013", "jan-14": "https://www.justwatch.com/us/movie/coherence", "jan-15": "https://www.justwatch.com/us/movie/the-killing-of-a-sacred-deer", "jan-16": "https://www.justwatch.com/us/movie/the-lobster", "jan-17": "https://www.justwatch.com/us/movie/mother-2017", "jan-18": "https://www.justwatch.com/us/movie/it-comes-at-night", "jan-19": "https://www.justwatch.com/us/movie/annihilation", "jan-2": "https://www.justwatch.com/us/movie/fargo", "jan-20": "https://www.justwatch.com/us/movie/synecdoche-new-york", "jan-21": "https://www.justwatch.com/us/movie/im-thinking-of-ending-things", "jan-22": "https://www.justwatch.com/us/movie/the-banshees-of-inisherin", "jan-23": "https://www.justwatch.com/us/movie/ravenous", "jan-24": "https://www.justwatch.com/us/movie/border", "jan-25": "https://www.justwatch.com/us/movie/wind-river-2017", "jan-26": "https://www.justwatch.com/us/movie/prisoners", "jan-27": "https://www.justwatch.com/us/movie/the-revenant", "jan-28": "https://www.justwatch.com/us/movie/the-lighthouse-2019", "jan-29": "https://www.justwatch.com/us/movie/titane", "jan-3": "https://www.justwatch.com/us/movie/the-shining", "jan-30": "https://www.justwatch.com/us/movie/melancholia", "jan-31": "https://www.justwatch.com/us/movie/a-ghost-story-2017", "jan-4": "https://www.justwatch.com/us/movie/winters-bone", "jan-5": "https://www.justwatch.com/us/movie/let-the-right-one-in", "jan-6": "https://www.justwatch.com/us/movie/the-witch-2016", "jan-7": "https://www.justwatch.com/us/movie/the-ice-storm", "jan-8": "https://www.justwatch.com/us/movie/possession-1981", "jan-9": "https://www.justwatch.com/us/movie/eraserhead"};
@@ -2860,7 +2860,7 @@ function hydrateWallSlots(container){
       if(parts.length < 3) return;
       var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
       var set = sd[0], day = Number(sd[1]);
-      idbGetMedia(pid, set, day, kind).then(function(blob){
+      iGet(pid, set, day, kind).then(function(blob){
         if(!blob) return;
         var url = URL.createObjectURL(blob);
         var img = document.createElement("img");
@@ -2903,7 +2903,7 @@ function wrapUpHtml(){
   var pid = meId();
   var p = curP();
   var s = wrapUpStats(pid, t.set);
-  var label = monthLabel(t.set);
+  var label = mLabel(t.set);
   var html = '<div class="wrap-card"><h3>' + esc(label) + ' wrap-up' + (p ? ' for ' + esc(p.name) : '') + '</h3>';
   if(!s.nights){
     return html + '<p class="muted">No nights yet this month. Watch tonight to start the wrap-up.</p></div>' + seasonWrapHtml() + superlativeHtml(t.set);
@@ -2923,7 +2923,7 @@ function seasonSummaryText(pid){
   ["dec", "jan", "feb"].forEach(function(set){
     var s = wrapUpStats(pid, set);
     nights += s.nights; starSum += s.avg * s.starCount; starCount += s.starCount;
-    lines.push(monthLabel(set) + ": " + s.nights + " of " + s.total + " nights" +
+    lines.push(mLabel(set) + ": " + s.nights + " of " + s.total + " nights" +
       (s.starCount ? ", average " + s.avg.toFixed(1) + " stars" : "") +
       (s.best ? ", best night " + s.best.film : ""));
   });
@@ -2954,7 +2954,7 @@ function shareWrapUp(){
   var t = tSet();
   var s = wrapUpStats(meId(), t.set);
   var p = curP();
-  var label = monthLabel(t.set);
+  var label = mLabel(t.set);
   var canvas = null;
   try { canvas = document.createElement("canvas"); } catch(e){}
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
@@ -3026,16 +3026,16 @@ function presenceToastFor(p){
   toast(p.name + " is on the couch. They have the site open too.");
 }
 function bothHereInner(){
-  var others = othersHere();
+  var others = oHere();
   if(!others.length) return "";
   return '<span class="presence-dot"></span> Both here: ' + esc(others.map(function(p){ return p.name; }).join(" and ")) + (others.length > 1 ? " have" : " has") + ' the site open too.';
 }
 function bothHereHtml(){
-  var others = othersHere();
+  var others = oHere();
   return '<p class="both-here-badge" id="bothHereBadge"' + (others.length ? "" : " hidden") + '>' + bothHereInner() + '</p>';
 }
 function trailerTogetherInner(set, day){
-  var others = othersHere();
+  var others = oHere();
   if(!others.length) return "";
   var f = filmOf(set)[day-1];
   if(!f || !f.trailer || mHidden(set, day)) return "";
@@ -3047,7 +3047,7 @@ function trailerTogetherHtml(set, day){
 }
 function refreshPresenceViews(){
   var b = $("bothHereBadge");
-  if(b){ var others = othersHere(); b.innerHTML = bothHereInner(); b.hidden = !others.length; }
+  if(b){ var others = oHere(); b.innerHTML = bothHereInner(); b.hidden = !others.length; }
   var tb = $("trailerTogetherBanner");
   if(tb && filmSet){ var inner = trailerTogetherInner(filmSet, filmDay); tb.innerHTML = inner; tb.hidden = !inner; }
 }
@@ -3063,7 +3063,7 @@ function syncApplyPresence(docs){
   renderProfiles();
   updatePresenceLine();
   refreshPresenceViews();
-  othersHere().forEach(function(p){
+  oHere().forEach(function(p){
     if(!beforeHere[p.id]) presenceToastFor(p);
   });
 }
@@ -3090,7 +3090,7 @@ function lastSpinHtml(){
   var s = lastSpinGet();
   if(!s) return '<p class="ms last-spin">The Wheel has not spun yet on this device.</p>';
   var label = (mShort(s.set)) + s.day;
-  return '<p class="last-spin">Last ' + (s.bonus ? 'bonus ' : '') + 'spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fmtDate(s.ts)) + '.</p>';
+  return '<p class="last-spin">Last ' + (s.bonus ? 'bonus ' : '') + 'spin' + (s.forBoth ? ' for both' : '') + ': ' + esc(label) + ', ' + esc(s.title) + ', ' + esc(fDate(s.ts)) + '.</p>';
 }
 function bonusSpinPool(pid){
   var p = [];
@@ -3098,7 +3098,7 @@ function bonusSpinPool(pid){
     var d = diaryOf(set, pid);
     filmOf(set).forEach(function(f){
       if(d[f.day]) return;
-      if(bonusForNight(set, f.day, pid).length) return;
+      if(bNight(set, f.day, pid).length) return;
       if(mHidden(set, f.day)) return;
       p.push({ set: set, day: f.day });
     });
@@ -3122,11 +3122,11 @@ function spinWheelBonus(){
   toast("Bonus spin: " + lb + ".");
   sfx("sparkle");
   storm("\uD83C\uDFAC", 16);
-  confetti();
+  conf();
 }
 function spinWheel(){
   var pid = meId();
-  var d = diaryFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var open = [];
   FILMS.forEach(function(f){ if(!d[f.day] && !mHidden("dec", f.day)) open.push({ set: "dec", day: f.day }); });
   JAN_FILMS.forEach(function(f){ if(!dj[f.day] && !mHidden("jan", f.day)) open.push({ set: "jan", day: f.day }); });
@@ -3142,7 +3142,7 @@ function spinWheel(){
   toast("The Wheel, in its " + costume.label + " costume, says: " + label + ", " + f.title + ".");
   sfx("sparkle");
   storm(costume.emoji, 16);
-  confetti();
+  conf();
 }
 function nightDate(set, day){ return monthDate(set, day); }
 function nightDateISO(set, day){
@@ -3156,7 +3156,7 @@ function entryIsOnTime(e, set, day){
   if(!e || !e.ts) return false;
   var t = new Date(e.ts);
   var iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
-  return iso === nightDateISO(set, day);
+  return iso === ndISO(set, day);
 }
 function entryIsOffSchedule(e, set, day){ return !!e && !!e.ts && !entryIsOnTime(e, set, day); }
 function mysteryKey(set, day){ return set + "-" + day; }
@@ -3212,7 +3212,7 @@ function hasAnySwap(pid){
   return found;
 }
 function diaryEntriesFor(pid){
-  var d = diaryFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var all = [];
   Object.keys(d).forEach(function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
   Object.keys(dj).forEach(function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
@@ -3254,11 +3254,11 @@ function badgeEarnedEntry(pid, id){
       if(run51 >= 7){ hit51 = keys51[k51]; break; }
     }
     if(!hit51) return null;
-    for(var j51 = 0; j51 < all.length; j51++){ if(nightDateISO(all[j51].set, all[j51].day) === hit51) return all[j51]; }
+    for(var j51 = 0; j51 < all.length; j51++){ if(ndISO(all[j51].set, all[j51].day) === hit51) return all[j51]; }
     var b51 = null;
     Object.keys(bonusCache).forEach(function(bk){
       var b = bonusCache[bk];
-      if(b.playerId === pid && fitsTheme(b.set, b.genres) && nightDateISO(b.set, b.day) === hit51) b51 = b;
+      if(b.playerId === pid && fitsTheme(b.set, b.genres) && ndISO(b.set, b.day) === hit51) b51 = b;
     });
     if(b51) return { set: b51.set, day: b51.day, e: { stars: b51.stars || 0, ts: b51.ts || "", note: "", film: b51.title + " (" + b51.year + ")", bonus: true } };
     return null;
@@ -3286,7 +3286,7 @@ function badgeDetailHtml(pid, id){
   var p = pById(pid);
   var hit = badgeEarnedEntry(pid, id);
   var body;
-  if(hit && hit.e.ts) body = '<p>' + esc(badgeHowLine(pid, id, hit)) + '</p><p class="ms">Earned ' + esc(fmtDate(hit.e.ts)) + '.</p>';
+  if(hit && hit.e.ts) body = '<p>' + esc(badgeHowLine(pid, id, hit)) + '</p><p class="ms">Earned ' + esc(fDate(hit.e.ts)) + '.</p>';
   else if(hit) body = '<p>' + esc(badgeHowLine(pid, id, hit)) + '</p><p class="ms">The date was not recorded for this check-in.</p>';
   else if(id === "swap" && hasAnySwap(pid)) body = '<p>Swapped a film. The date was not recorded on this device, so there is no earned date to show.</p>';
   else body = '<p class="ms">Not earned yet.</p>';
@@ -3346,8 +3346,8 @@ function couchNights(set){
 }
 function couchHtml(){
   var set = tSet().set;
-  var label = monthLabel(set);
-  var n = couchNights(set);
+  var label = mLabel(set);
+  var n = cNights(set);
   var earned = COUCH_ITEMS.filter(function(it){ return n >= it.n; });
   var next = null;
   COUCH_ITEMS.forEach(function(it){ if(!next && n < it.n) next = it; });
@@ -3401,7 +3401,7 @@ function syncSubscribeNightPicks(collection, apply){
 function syncWriteNightPick(collection, pid, set, day, entry){
   var patch = {};
   patch[pid] = entry;
-  return syncDb.collection(collection).doc(duelKey(set, day)).set(patch, { merge: true });
+  return syncDb.collection(collection).doc(dKey(set, day)).set(patch, { merge: true });
 }
 function syncPushNightPick(collection, pid, set, day, entry, op, extra){
   function queue(){
@@ -3430,7 +3430,7 @@ function syncFlushDuel(item){
 }
 function predictDuel(set, day, stars){
   var pid = meId();
-  var key = duelKey(set, day);
+  var key = dKey(set, day);
   if(!duelsMap[key]) duelsMap[key] = {};
   duelsMap[key][pid] = { stars: stars, ts: new Date().toISOString() };
   rAll();
@@ -3438,7 +3438,7 @@ function predictDuel(set, day, stars){
   syncPushDuel(pid, set, day, stars);
 }
 function duelResult(set, day){
-  var preds = duelsMap[duelKey(set, day)] || {};
+  var preds = duelsMap[dKey(set, day)] || {};
   var resolved = [];
   playP().forEach(function(p){
     var pr = preds[p.id];
@@ -3470,7 +3470,7 @@ function duelWins(pid){
 function duelHtml(set, day){
   if(!isDuelNight(set, day)) return "";
   if(isOlympicsNight(set, day)) return olympicsHtml(set, day);
-  var preds = duelsMap[duelKey(set, day)] || {};
+  var preds = duelsMap[dKey(set, day)] || {};
   var me = meId();
   var html = '<div class="duel-panel" id="duelPanel"><h3>&#9876; Duel night</h3><p class="ms">Saturday duel: guess the stars you will give, before you watch. Closest guess wins. Topic: <b>' + esc(duelTopicFor(set, day)) + '</b>.</p>';
   var res = duelResult(set, day);
@@ -3505,10 +3505,10 @@ function snackPrice(set, day, id){
   return p;
 }
 var snackVotesMap = {};
-function snackVotesFor(set, day){ return snackVotesMap[duelKey(set, day)] || {}; }
+function snackVotesFor(set, day){ return snackVotesMap[dKey(set, day)] || {}; }
 function distinctSnackVotes(set, day){
   var seen = [];
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   playP().forEach(function(p){
     var v = votes[p.id] && votes[p.id].snack;
     if(v && seen.indexOf(v) === -1) seen.push(v);
@@ -3517,7 +3517,7 @@ function distinctSnackVotes(set, day){
 }
 function snackVoteRained(set, day){
   var m = lsGet("cd_snack_rained", {}) || {};
-  return !!m[duelKey(set, day)];
+  return !!m[dKey(set, day)];
 }
 function leaveCrumbs(icons, reviewId){
   try {
@@ -3528,21 +3528,21 @@ function leaveCrumbs(icons, reviewId){
 function clearCrumbs(){ try { lsSet("cd_crumbs", ""); } catch(e){} }
 function maybeSnackVoteRain(set, day, force){
   if(snackVoteRained(set, day)) return false;
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   var voted = playP().filter(function(p){ return votes[p.id] && votes[p.id].snack; });
   if(!voted.length) return false;
   if(!force && voted.length < playP().length) return false;
   var m = lsGet("cd_snack_rained", {}) || {};
-  m[duelKey(set, day)] = 1;
+  m[dKey(set, day)] = 1;
   try { lsSet("cd_snack_rained", m); } catch(e){}
   var distinct = distinctSnackVotes(set, day);
   if(distinct.length === 1){
     snackRainRare(distinct[0], 16);
-    toast("The snack vote is in: " + snackType(distinct[0]).label + " rains!");
+    toast("The snack vote is in: " + sType(distinct[0]).label + " rains!");
   } else {
     distinct.forEach(function(id){ snackRainRare(id, 10); });
-    leaveCrumbs(distinct.map(function(id){ return snackType(id).icon; }).join(""), distinct[0]);
-    toast("A snack tie! " + distinct.map(function(id){ return snackType(id).label; }).join(" and ") + " both rain.");
+    leaveCrumbs(distinct.map(function(id){ return sType(id).icon; }).join(""), distinct[0]);
+    toast("A snack tie! " + distinct.map(function(id){ return sType(id).label; }).join(" and ") + " both rain.");
   }
   return true;
 }
@@ -3553,18 +3553,18 @@ function syncApplySnackVotes(docs){
   if(changed){
     Object.keys(next).forEach(function(key){
       var parts = key.split("__");
-      if(nightDateISO(parts[0], Number(parts[1])) >= couchieTodayKey()) maybeSnackVoteRain(parts[0], Number(parts[1]), false);
+      if(ndISO(parts[0], Number(parts[1])) >= couchieTodayKey()) maybeSnackVoteRain(parts[0], Number(parts[1]), false);
     });
     rAll();
   }
 }
 function syncSubscribeSnackVotes(){ syncSubscribeNightPicks("snackVotes", syncApplySnackVotes); }
 function syncPushSnackVote(pid, set, day, field){
-  return syncPushNightPick("snackVotes", pid, set, day, snackVotesFor(set, day)[pid] || {}, "snackVote", { cid: field });
+  return syncPushNightPick("snackVotes", pid, set, day, svFor(set, day)[pid] || {}, "snackVote", { cid: field });
 }
 function syncFlushSnackVote(item){
   if(!syncDb) return;
-  var entry = snackVotesFor(item.set, item.day)[item.pid];
+  var entry = svFor(item.set, item.day)[item.pid];
   if(!entry){ sqRm(item.pid, item.set, item.day, "snackVote", item.cid); return; }
   syncWriteNightPick("snackVotes", item.pid, item.set, item.day, entry).then(function(){
     sqRm(item.pid, item.set, item.day, "snackVote", item.cid);
@@ -3572,7 +3572,7 @@ function syncFlushSnackVote(item){
 }
 function castSnackPick(set, day, field, id){
   var pid = meId();
-  var key = duelKey(set, day);
+  var key = dKey(set, day);
   if(!snackVotesMap[key]) snackVotesMap[key] = {};
   var entry = snackVotesMap[key][pid] || {};
   entry[field] = id;
@@ -3587,16 +3587,16 @@ function castSnackPick(set, day, field, id){
   syncPushSnackVote(pid, set, day, field);
 }
 function snackVoteStatus(set, day){
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   var parts = [];
   playP().forEach(function(p){
     var v = votes[p.id] && votes[p.id].snack;
-    if(v) parts.push(p.name + " voted " + snackType(v).label + ".");
+    if(v) parts.push(p.name + " voted " + sType(v).label + ".");
   });
   if(snackVoteRained(set, day)){
     var distinct = distinctSnackVotes(set, day);
     if(distinct.length > 1) return parts.join(" ") + " A tie. Both snacks rained.";
-    if(distinct.length === 1) return parts.join(" ") + " " + snackType(distinct[0]).label + " won the vote and rained.";
+    if(distinct.length === 1) return parts.join(" ") + " " + sType(distinct[0]).label + " won the vote and rained.";
     return parts.join(" ");
   }
   var waiting = playP().filter(function(p){ return !(votes[p.id] && votes[p.id].snack); });
@@ -3606,11 +3606,11 @@ function snackVoteStatus(set, day){
 }
 function snackMenuHtml(set, day){
   var me = meId();
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   var rained = snackVoteRained(set, day);
   var html = '<div class="snack-menu" id="snackMenuCard"><h3>&#127871; Concession stand</h3>' + hintHtml("snack", "Tap to vote. Winner rains later.") + '<p class="snack-menu-note">Prices in popcorn kernels. Tap a snack to vote for tonight.</p>';
   SNACK_BIT_TYPES.forEach(function(id){
-    var t = snackType(id);
+    var t = sType(id);
     var who = playP().filter(function(p){ return votes[p.id] && votes[p.id].snack === id; }).map(function(p){ return p.name; }).join(" + ");
     var special = SNACK_BIT_TYPES[day % 5] === id;
     html += '<button type="button" class="snack-menu-row' + (votes[me] && votes[me].snack === id ? ' on' : '') + '" data-snack-vote="' + id + '" data-snack-set="' + set + '" data-snack-day="' + day + '" aria-pressed="' + !!(votes[me] && votes[me].snack === id) + '"' + (rained ? ' disabled' : '') + '><span>' + (votes[me] && votes[me].snack === id ? '&#10003; Your vote: ' : '') + t.icon + ' ' + esc(t.label) + (special ? ' <span class="snack-special">tonight only</span>' : '') + (who ? ' <span class="snack-who">' + esc(who) + '</span>' : '') + '</span><span class="snack-price">' + snackPrice(set, day, id) + ' kernels</span></button>';
@@ -3623,21 +3623,21 @@ function snackMenuHtml(set, day){
   return html + '</div>';
 }
 function snackDuelResult(set, day){
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   var picks = [];
   playP().forEach(function(p){
     var id = votes[p.id] && votes[p.id].duelSnack;
-    if(id && snackType(id)) picks.push({ pid: p.id, name: p.name, id: id, count: snackdexGet()[id] || 0 });
+    if(id && sType(id)) picks.push({ pid: p.id, name: p.name, id: id, count: snackdexGet()[id] || 0 });
   });
   if(picks.length < 2) return null;
   var best = Math.min.apply(null, picks.map(function(x){ return x.count; }));
   var winners = picks.filter(function(x){ return x.count === best; });
-  var parts = picks.map(function(x){ return x.name + " picked " + snackType(x.id).label + " (" + x.count + " rained)"; }).join("; ");
-  var text = parts + ". " + (winners.length > 1 ? "A tie. The Snackdex cannot split them." : snackType(winners[0].id).label + " is rarer. " + winners[0].name + " takes the snack round.");
+  var parts = picks.map(function(x){ return x.name + " picked " + sType(x.id).label + " (" + x.count + " rained)"; }).join("; ");
+  var text = parts + ". " + (winners.length > 1 ? "A tie. The Snackdex cannot split them." : sType(winners[0].id).label + " is rarer. " + winners[0].name + " takes the snack round.");
   return { winner: winners.length > 1 ? null : winners[0].pid, text: text };
 }
 function snackDuelHtml(set, day){
-  var votes = snackVotesFor(set, day);
+  var votes = svFor(set, day);
   var me = meId();
   var html = '<p class="ms"><b>Snack round:</b> pick a snack. The Snackdex crowns the one that has rained least on this couch.</p><div class="actions">';
   SNACKDEX_TYPES.forEach(function(t){
@@ -3651,7 +3651,7 @@ function snackDuelHtml(set, day){
     playP().forEach(function(p){
       if(p.id === me) return;
       var id = votes[p.id] && votes[p.id].duelSnack;
-      if(id) html += '<p class="ms">' + esc(p.name) + ' picked ' + esc(snackType(id).label) + ' for the snack round.</p>';
+      if(id) html += '<p class="ms">' + esc(p.name) + ' picked ' + esc(sType(id).label) + ' for the snack round.</p>';
     });
   }
   return html;
@@ -3796,7 +3796,7 @@ function superlativeHtml(set, today){
   var t = today || new Date();
   if(new Date(t.getFullYear(), t.getMonth(), t.getDate()) < monthDate(set, monthDays(set) - 6)) return "";
   var s = superlativesFor(set);
-  var html = '<div class="super-card"><h3>' + esc(monthLabel(set)) + ' superlatives</h3>';
+  var html = '<div class="super-card"><h3>' + esc(mLabel(set)) + ' superlatives</h3>';
   if(!s.nights) return html + '<p class="muted">No check-ins this month yet. The superlatives are still unwritten.</p></div>';
   function line(label, w, detail){
     if(!w) return "";
@@ -3805,7 +3805,7 @@ function superlativeHtml(set, today){
   html += line("&#128151; Biggest heart", s.heart, s.heart ? s.heart.v.toFixed(1) + " stars on average" : "");
   html += line("&#128260; Boldest swap", s.swap, s.swap ? s.swap.v + (s.swap.v === 1 ? " swap" : " swaps") : "");
   if(s.snack){
-    var st = snackType(s.snack.snack);
+    var st = sType(s.snack.snack);
     html += line("&#127871; Best snack", s.snack, (st ? st.label : s.snack.snack) + ", logged " + s.snack.v + (s.snack.v === 1 ? " time" : " times"));
   }
   html += line("&#129417; Night owl", s.owl, "latest check-ins on average");
@@ -3996,19 +3996,19 @@ function claimCushion(set, day, i){
 }
 function foodRunAll(){ var m = lsGet("cd_food_run", {}); return (m && typeof m === "object") ? m : {}; }
 function foodCardHtml(set, day){
-  var run = foodRunAll()[set + "-" + day] || { step:0, runner:meId() };
+  var run = frAll()[set + "-" + day] || { step:0, runner:meId() };
   var runner = pById(run.runner) || pById(meId());
-  var picks = distinctSnackVotes(set, day).map(function(id){ var t = snackType(id); return t ? t.label : id; });
+  var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
   var pair = picks.length ? "Tonight's pairing: " + picks.join(" and ") + "." : "Tonight's pairing is the runner's call.";
   var notes = lsGet("cd_restrictions", {}) || {};
-  var html = '<div class="food-run" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs") + '<p class="ms"><b>&#127869; Tonight\'s food run</b></p><p class="ms">' + esc(pair) + ' Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
+  var html = '<div class="food-run" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") + '<p class="ms"><b>&#127869; Tonight\'s food run</b></p><p class="ms">' + esc(pair) + ' Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
   playP().forEach(function(p){ if(notes[p.id]) html += '<p class="ms">Food note, ' + esc(p.name) + ': ' + esc(notes[p.id]) + '</p>'; });
   html += '<div class="food-steps" role="group" aria-label="Food run status">';
   ["Ordered", "Picked up", "Home"].forEach(function(label, i){
     html += '<button type="button" class="btn small' + (run.step > i ? ' on' : '') + '" data-food="' + (i + 1) + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + (run.step > i) + '">' + (run.step > i ? '&#10003; ' : '') + label + '</button>';
   });
   html += '</div>';
-  if(run.step >= 3) html += '<p class="food-stamp">&#127942; Home safe. ' + esc(runner ? runner.name : "Runner") + ', the couch thanks you.</p>';
+  if(run.step >= 3) html += '<p class="food-stamp">&#127942; Home safe. ' + esc(runner ? runner.name : "Runner") + ', the couch thanks you. Runner is covered tonight.</p>';
   var me = meId();
   if(diaryOf(set, me)[day]){
     var rep = ((lsGet("cd_repeat", {}) || {})[set + "-" + day] || {})[me];
@@ -4023,7 +4023,7 @@ function foodCardHtml(set, day){
   return html + '</div>';
 }
 function foodRunSave(set, day, patch){
-  var all = foodRunAll(), key = set + "-" + day;
+  var all = frAll(), key = set + "-" + day;
   var run = all[key] || { step: 0, runner: meId() };
   for(var k in patch){ if(patch.hasOwnProperty(k)) run[k] = patch[k]; }
   all[key] = run;
@@ -4031,7 +4031,7 @@ function foodRunSave(set, day, patch){
   var cardEl = $("foodRunCard"); if(cardEl) cardEl.outerHTML = foodCardHtml(set, day); else rTon();
 }
 function foodEtaTap(set, day, n){
-  var run = foodRunAll()[set + "-" + day] || {};
+  var run = frAll()[set + "-" + day] || {};
   foodRunSave(set, day, { eta: run.eta === n ? 0 : n });
   toast(run.eta === n ? "ETA cleared." : "ETA about " + n + " min. The couch can plan its hunger.");
 }
@@ -4053,7 +4053,7 @@ function foodTap(set, day, what){
     lsSet("cd_repeat", reps);
     toast(reps[key][me] ? "Noted: would repeat. Future you says thanks." : "Repeat note removed. No hard feelings, snack.");
   } else {
-    var all = foodRunAll();
+    var all = frAll();
     var run = all[key] || { step:0, runner:me };
     var n = Number(what);
     if(run.step === 0 && n > 0) run.runner = me;
@@ -4070,7 +4070,7 @@ function foodTap(set, day, what){
   var cardEl = $("foodRunCard"); if(cardEl) cardEl.outerHTML = foodCardHtml(set, day); else rTon();
 }
 function foodRunsHandled(pid){
-  var all = foodRunAll(), n = 0;
+  var all = frAll(), n = 0;
   Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
   return n;
 }
@@ -4310,7 +4310,7 @@ function remoteHtml(set, day){
     '<p class="ms" id="rewindLine">The VHS strip is ready to rewind.</p>' + remoteBattHtml(set);
 }
 function remotePress(kind){
-  var v = viewNight();
+  var v = vNight();
   if(remoteDead(v.set)){ toast("The remote is dead. Shake your phone or tap to recharge it."); return "dead"; }
   if(kind === "play"){
     if(screeningPaused){ setScreeningPaused(false); return "resumed"; }
@@ -4323,7 +4323,7 @@ function remotePress(kind){
   return null;
 }
 function remoteRewind(){
-  var nights = watchedNights(meId());
+  var nights = wNights(meId());
   if(!nights.length){ toast("Nothing to rewind yet. Watch a night first, then the tape has somewhere to go."); return null; }
   if(vhsRewindTimer !== null){ stopVhsRewind(); toast("The tape stops rewinding."); return "stopped"; }
   vhsRewindIdx = nights.length - 1;
@@ -4339,7 +4339,7 @@ function remoteRewind(){
   return nights[vhsRewindIdx].title;
 }
 function vhsRewindStep(){
-  var nights = watchedNights(meId());
+  var nights = wNights(meId());
   var line = $("rewindLine");
   if(!nights.length || !line){ stopVhsRewind(); return; }
   if(vhsRewindIdx <= 0){
@@ -4687,15 +4687,15 @@ function bonusForNight(set, day, pid){
   return out;
 }
 function bonusTitlesFor(set, day, pid){
-  return bonusForNight(set, day, pid).map(function(b){ return b.title + " (" + b.year + ")"; }).join(", ");
+  return bNight(set, day, pid).map(function(b){ return b.title + " (" + b.year + ")"; }).join(", ");
 }
 function bonusWatchHtml(set, day){
-  var list = bonusForNight(set, day);
+  var list = bNight(set, day);
   var html = '<div class="bonus-box"><h3>Bonus watch</h3>' + hintHtml("bonus", "Off-list? Search and pick.");
   if(list.length){
     list.forEach(function(b){
       var p = pById(b.playerId);
-      html += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fmtDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+      html += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
     });
   } else {
     html += '<p class="ms">No bonus watch logged for this night yet. Watched something off the list? Log it here. A bonus watch whose genre fits the month theme counts as watched, toward the streak, and for 10 points. One that does not fit just logs.</p>';
@@ -4770,7 +4770,7 @@ function bonusTallyHtml(){
   return '<p><b>Bonus watches:</b> ' + parts.join(", ") + '.</p>';
 }
 function tonightBonusCountHtml(set, day){
-  var n = bonusForNight(set, day).length;
+  var n = bNight(set, day).length;
   if(!n) return "";
   return '<p class="ms">' + n + ' bonus watch' + (n === 1 ? '' : 'es') + ' logged for this night.</p>';
 }
@@ -4988,7 +4988,7 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   if(!syncDb){
     sqAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
     if(photoBlob){
-      idbPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
+      iPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
       sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     }
     return bid;
@@ -5003,7 +5003,7 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
     sqRm(pid, set, day, "bonus", bid);
     sqAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
     if(photoBlob){
-      idbPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
+      iPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
       sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     }
   }
@@ -5038,7 +5038,7 @@ function bonusUndo(bid){
   rBonusWatch(); rDiary(); renderBonusView();
   sqRm(pid, set, day, "bonus", bid);
   sqRm(pid, set, day, "bonusPhoto", bid);
-  idbDel(mediaKey(pid, set, day, "bonus-" + bid));
+  iDel(mediaKey(pid, set, day, "bonus-" + bid));
   if(syncDb){
     syncDb.collection("bonusWatches").doc(bid).set({ deleted: true }, { merge: true }).catch(function(){});
   }
@@ -5046,13 +5046,13 @@ function bonusUndo(bid){
 }
 function bonusUploadPhoto(pid, set, day, bid, blob){
   if(!syncStorage){
-    idbPut(mediaKey(pid, set, day, "bonus-" + bid), blob).catch(function(){});
+    iPut(mediaKey(pid, set, day, "bonus-" + bid), blob).catch(function(){});
     sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     return;
   }
   var path = "reactions/" + pid + "/" + set + "/" + day + "/" + Date.now() + ".jpg";
   var ref = syncStorage.ref(path);
-  idbPut(mediaKey(pid, set, day, "bonus-" + bid), blob).catch(function(){});
+  iPut(mediaKey(pid, set, day, "bonus-" + bid), blob).catch(function(){});
   ref.put(blob).then(function(){
     return ref.getDownloadURL();
   }).then(function(url){
@@ -5072,7 +5072,7 @@ function syncFlushBonusPhoto(item){
   var pid = item.pid;
   var set = item.set;
   var day = item.day;
-  idbGetMedia(pid, set, day, "bonus-" + bid).then(function(blob){
+  iGet(pid, set, day, "bonus-" + bid).then(function(blob){
     if(!blob){ sqRm(pid, set, day, "bonusPhoto", bid); return; }
     var path = "reactions/" + pid + "/" + set + "/" + day + "/" + Date.now() + ".jpg";
     var ref = syncStorage.ref(path);
@@ -5111,7 +5111,7 @@ function bonusRemove(bid){
   rBonusWatch(); rDiary(); renderBonusView();
   sqRm(b.playerId, b.set, b.day, "bonus", bid);
   sqRm(b.playerId, b.set, b.day, "bonusPhoto", bid);
-  idbDel(mediaKey(b.playerId, b.set, b.day, "bonus-" + bid)).catch(function(){});
+  iDel(mediaKey(b.playerId, b.set, b.day, "bonus-" + bid)).catch(function(){});
   if(wasPending) return;
   if(!syncDb){
     sqAdd(b.playerId, b.set, b.day, "bonus", null, { cid: bid, remove: true });
@@ -5154,11 +5154,11 @@ function syncSubscribeBonusWatches(){
   try { syncDb.collection("bonusWatches").onSnapshot(function(snap){ syncApplyBonusWatches(snap.docs); }, function(){}); } catch(e){}
 }
 function bonusForNightHtml(set, day, pid){
-  var list = bonusForNight(set, day, pid);
+  var list = bNight(set, day, pid);
   if(!list.length) return "";
   var html = "";
   list.forEach(function(b){
-    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' logged ' + esc(fmtDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
   });
   return html;
 }
@@ -5166,7 +5166,7 @@ function bonusOnlyDiaryHtml(it, pid){
   var f = filmOf(it.set)[it.day-1];
   var label = mShort(it.set) + it.day;
   var hidden = mHidden(it.set, it.day);
-  var list = bonusForNight(it.set, it.day, pid);
+  var list = bNight(it.set, it.day, pid);
   var fitting = list.filter(function(b){ return fitsTheme(b.set, b.genres); });
   var rest = list.filter(function(b){ return !fitsTheme(b.set, b.genres); });
   var html = '<div class="diary-entry" id="diary-entry-' + it.set + '-' + it.day + '-bonus">' +
@@ -5179,12 +5179,12 @@ function bonusOnlyDiaryHtml(it, pid){
       (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') +
       ' <span class="pill">Bonus watch</span>' +
       (idx === 0 ? ' <span class="pill">10 pts</span>' : '') +
-      ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fmtDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' +
+      ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' +
       bonusThumbHtml(b) +
       (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>';
   });
   rest.forEach(function(b){
-    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' <span class="pill">Logs only</span> logged ' + esc(fmtDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' <span class="pill">Logs only</span> logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
   });
   if(!list.length && it.bonusTitles){
     html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(it.bonusTitles) + '</b></p>';
@@ -5224,7 +5224,7 @@ function bonusViewHtml(){
       (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') +
       ' <span class="pill">Bonus watch</span>' +
       (fits ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') +
-      '<p class="ms">' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + ' &middot; ' + esc(mShort(b.set)) + b.day + (b.ts ? ' &middot; ' + esc(fmtDate(b.ts)) : '') + '</p>' +
+      '<p class="ms">' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + ' &middot; ' + esc(mShort(b.set)) + b.day + (b.ts ? ' &middot; ' + esc(fDate(b.ts)) : '') + '</p>' +
       bonusThumbHtml(b) +
       '<div class="actions"><button class="btn gs" data-film="' + b.set + '-' + b.day + '">Film page</button>' + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>' +
       '</div>';
@@ -5289,7 +5289,7 @@ function confettiCannonHtml(st){
 }
 function fireConfettiCannon(){
   if(!mOK()){ toast("Confetti fired quietly. Motion is reduced on this device."); return; }
-  confetti();
+  conf();
   storm("🎉🎊✨🎈", 20);
   sfx("fanfare");
   buzz(20);
@@ -5375,12 +5375,12 @@ function refreshBucketMeter(){
   if(lab) lab.textContent = "Popcorn bucket: " + fill + " of 100 snacks.";
 }
 function bucketOverflowParty(){
-  if(mOK()){ confetti(); storm("\uD83C\uDF7F\uD83C\uDF89\uD83E\uDD73\uD83C\uDF7F", 14); }
+  if(mOK()){ conf(); storm("\uD83C\uDF7F\uD83C\uDF89\uD83E\uDD73\uD83C\uDF7F", 14); }
   sfx("fanfare");
 }
 function ticketDateStr(set, day){
   var nd = monthDate(set, day);
-  return monthLabel(set).split(" ")[0] + " " + day + ", " + nd.getFullYear();
+  return mLabel(set).split(" ")[0] + " " + day + ", " + nd.getFullYear();
 }
 function ticketNames(){
   var names = [];
@@ -5415,17 +5415,17 @@ function shareTicketCard(set, day){
   shareCheckinCard(set, day, pid, null, true);
 }
 function candyJarHtml(set){
-  var n = couchNights(set);
+  var n = cNights(set);
   var total = monthDays(set);
   var candies = "";
   for(var i = 0; i < n; i++) candies += "\uD83C\uDF6C";
   return '<div class="candy-jar"><p class="jar-label">Candy jar</p>' +
     '<div class="jar" role="img" aria-label="Candy jar with ' + n + ' ' + (n === 1 ? "candy" : "candies") + '"><span aria-hidden="true">' + candies + '</span></div>' +
-    '<p class="ms">One candy per checked-in night in ' + esc(monthLabel(set)) + '. ' + n + ' of ' + total + ' nights so far.</p></div>';
+    '<p class="ms">One candy per checked-in night in ' + esc(mLabel(set)) + '. ' + n + ' of ' + total + ' nights so far.</p></div>';
 }
 function garlandHtml(set){
   if(set !== "dec") return "";
-  var n = couchNights("dec");
+  var n = cNights("dec");
   var kernels = "";
   for(var i = 0; i < n; i++) kernels += "\uD83C\uDF7F";
   return '<div class="popcorn-garland" aria-label="Popcorn garland, ' + n + ' ' + (n === 1 ? "kernel" : "kernels") + ' for ' + n + ' checked-in December night' + (n === 1 ? "" : "s") + '"><p class="garland-kernels" aria-hidden="true">' + kernels + '</p>' +
@@ -5659,7 +5659,7 @@ function awardsFor(set){
 function awardsHtml(){
   var set = tSet().set;
   var a = awardsFor(set);
-  var label = monthLabel(set);
+  var label = mLabel(set);
   var html = '<div class="awards-card"><h3>' + esc(label) + ' season finale awards' + (monthComplete(set) ? '' : ' so far') + '</h3>';
   if(!a) return html + '<p class="muted">No check-ins yet this month. The awards need a night or two.</p></div>';
   function filmName(it){
@@ -5706,7 +5706,7 @@ function monthRaceFor(set){
 function monthRaceHtml(set){
   if(!set) set = tSet().set;
   var r = monthRaceFor(set);
-  var label = monthLabel(set);
+  var label = mLabel(set);
   var tally = allP().filter(function(p){ return !p.imported; }).map(function(p){ return p.name + " " + (r.counts[p.id] || 0); }).join(", ");
   if(!r.total) return '<div class="month-race"><h3>Monthly race: ' + esc(label) + '</h3><p class="ms">No check-ins yet this month. The race starts tonight.</p></div>';
   var line;
@@ -5788,7 +5788,7 @@ function scheduleLabel(e, set, day){
   if(!e || !e.ts) return "";
   var t = new Date(e.ts);
   var iso = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
-  var night = nightDateISO(set, day);
+  var night = ndISO(set, day);
   if(iso < night) return "Watched early";
   if(iso > night) return "Watched late";
   return "";
@@ -5798,7 +5798,7 @@ var diaryFilterStars = 0;
 var diaryFilterBonusOnly = false;
 function diaryFilterMatches(it, pid){
   pid = pid || meId();
-  if(diaryFilterBonusOnly && !bonusForNight(it.set, it.day, pid).length) return false;
+  if(diaryFilterBonusOnly && !bNight(it.set, it.day, pid).length) return false;
   if(diaryFilterStars && (it.e.stars || 0) !== diaryFilterStars) return false;
   if(diaryFilterMood && moodsForShown(it.set, it.day).indexOf(diaryFilterMood) < 0) return false;
   if(diaryFilterText){
@@ -6042,7 +6042,7 @@ function checkmarksHtml(set, day){
   return html + '</div>';
 }
 function snackPill(snack){
-  var s = snackType(snack);
+  var s = sType(snack);
   if(!s) return "";
   return '<span class="pill">' + s.icon + ' ' + s.label + '</span>';
 }
@@ -6106,7 +6106,7 @@ function mysteryTap(){
   if(step === 0){
     if(!mOK()){ toast("The mystery icon rained emojis quietly."); return; }
     var em = "";
-    try { em = filmEmojis(viewSet, viewDay, false) || ""; } catch(err){}
+    try { em = fEmoji(viewSet, viewDay, false) || ""; } catch(err){}
     storm(em || "\uD83C\uDF7F\uD83C\uDF6C\uD83E\uDD64\uD83C\uDFAC\u2b50", 14);
     sfx("sparkle");
     buzz(12);
@@ -6133,7 +6133,7 @@ function delight(el, quiet){
   }
   var pick = Math.floor(Math.random() * 4);
   if(pick === 0){ snackRain(4); }
-  else if(pick === 1){ emojiBurst(["\uD83C\uDF7F", "\uD83C\uDF6C", "\uD83E\uDD64", "\uD83C\uDFAC", "\u2b50"][Math.floor(Math.random() * 5)]); }
+  else if(pick === 1){ eBurst(["\uD83C\uDF7F", "\uD83C\uDF6C", "\uD83E\uDD64", "\uD83C\uDFAC", "\u2b50"][Math.floor(Math.random() * 5)]); }
   else if(pick === 2){
     if(el && el.classList){ el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650); }
   } else if(quiet && el && el.classList){
@@ -6176,7 +6176,7 @@ function shareMedia(url, kind, name, pid, set, day){
     toast("Sharing is not available in this browser. Use Save to keep the reaction on your device.");
   }
   if(!url){
-    idbGetMedia(pid, set, day, kind).then(function(blob){
+    iGet(pid, set, day, kind).then(function(blob){
       if(!blob){ toast("That reaction is still uploading. Try again in a moment."); return; }
       shareFile(blob);
     });
@@ -6197,7 +6197,7 @@ function hydrateMediaSlots(container){
       if(parts.length < 3) return;
       var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
       var set = sd[0], day = Number(sd[1]);
-      idbGetMedia(pid, set, day, kind).then(function(blob){
+      iGet(pid, set, day, kind).then(function(blob){
         if(!blob) return;
         var url = URL.createObjectURL(blob);
         var el;
@@ -6416,7 +6416,7 @@ var currentMonth = "dec";
 var LIVE_MONTHS = ["dec", "jan", "feb"];
 function monthById(id){ var found = null; HUB.forEach(function(m){ if(m.id === id) found = m; }); return found; }
 function showMonth(m){
-  var hub = monthById(m);
+  var hub = mById(m);
   if(hub && !hub.live){ showMonthLanding(m); return; }
   if(LIVE_MONTHS.indexOf(m) < 0) return;
   currentMonth = m;
@@ -6460,7 +6460,7 @@ function renderNightPickers(){
     return html;
   }
   var pd = $("pickerDec");
-  if(pd) pd.innerHTML = pickerHtml("dec", FILMS, diaryFor(pid));
+  if(pd) pd.innerHTML = pickerHtml("dec", FILMS, dFor(pid));
   var pj = $("pickerJan");
   if(pj) pj.innerHTML = pickerHtml("jan", JAN_FILMS, dJanFor(pid));
   var pf = $("pickerFeb");
@@ -6490,7 +6490,7 @@ function renderMonthToy(){
   var box = $("monthToy");
   if(!box) return;
   var t = MONTH_TOYS[currentMonth] || MONTH_TOYS.dec;
-  var m = monthById(currentMonth);
+  var m = mById(currentMonth);
   box.innerHTML = '<button type="button" class="btn gs" data-month-toy>' + esc(t.label) + '</button> <span class="ms">A little ' + esc(m ? m.theme : "") + ' mischief.</span> <button type="button" class="btn gs" id="ambienceBtn" data-ambience></button>';
   renderAmbienceBtn();
 }
@@ -6582,7 +6582,7 @@ function premiereShouldShow(current, last){
   return !!last && last !== current;
 }
 function premiereTextFor(set){
-  var m = monthById(set);
+  var m = mById(set);
   if(!m) return null;
   return { title: "Season premiere: " + m.label, body: "Theme: " + m.theme + ". " + m.days + " nights, one a night. Opening night: " + m.anchor.title + " (" + m.anchor.year + ")." };
 }
@@ -6625,7 +6625,7 @@ function holidayEggs(){
 }
 function watchedNights(pid){
   var out = [];
-  var d = diaryFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   Object.keys(d).forEach(function(day){
     var f = FILMS[Number(day)-1];
     if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:mHidden("dec", Number(day)) ? "Mystery Movie Night" : f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
@@ -6646,7 +6646,7 @@ function rewindPreviewText(n){
 }
 function rewindStripHtml(suffix){
   var pid = meId();
-  var nights = watchedNights(pid);
+  var nights = wNights(pid);
   if(!nights.length) return '<p class="ms">The rewind strip wakes up after your first check-in.</p>';
   var last = nights[nights.length-1];
   return '<div class="rewind-strip"><p class="ms">📼 Rewind the year</p>' +
@@ -6663,7 +6663,7 @@ function bindRewind(suffix){
   var r = $("rewindRange" + suffix);
   if(!r || !r.addEventListener) return;
   r.addEventListener("input", function(){
-    var nights = watchedNights(meId());
+    var nights = wNights(meId());
     var n = nights[Number(r.value) || 0];
     var p = $("rewindPreview" + suffix);
     if(n && p) p.textContent = rewindTxt(n);
@@ -6671,7 +6671,7 @@ function bindRewind(suffix){
 }
 function rewindGo(suffix){
   var r = $("rewindRange" + suffix);
-  var nights = watchedNights(meId());
+  var nights = wNights(meId());
   var n = nights[r ? (Number(r.value) || 0) : (nights.length - 1)];
   if(!n) return;
   goNight(n.set, n.day);
@@ -6791,7 +6791,7 @@ function startAmbience(month){
       if(a.kind === "fire"){
         nodes.timer = setInterval(function(){
           if(!audioCtx) return;
-          ambTone(1800 + Math.random() * 1200, 0.05, "square", 0.04 + Math.random() * 0.05);
+          aTone(1800 + Math.random() * 1200, 0.05, "square", 0.04 + Math.random() * 0.05);
         }, 260);
       }
     } else if(a.kind === "drone" || a.kind === "pads"){
@@ -6811,17 +6811,17 @@ function startAmbience(month){
       nodes.timer = setInterval(function(){
         if(!audioCtx) return;
         if(a.kind === "crickets"){
-          if(Math.random() < 0.4){ ambTone(4200, 0.04, "sine", 0.03); ambTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.07); ambTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.14); }
+          if(Math.random() < 0.4){ aTone(4200, 0.04, "sine", 0.03); aTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.07); aTone(4200, 0.04, "sine", 0.03, audioCtx.currentTime + 0.14); }
         } else if(a.kind === "heart"){
-          ambTone(55, 0.12, "sine", 0.25); ambTone(50, 0.12, "sine", 0.2, audioCtx.currentTime + 0.18);
+          aTone(55, 0.12, "sine", 0.25); aTone(50, 0.12, "sine", 0.2, audioCtx.currentTime + 0.18);
         } else if(a.kind === "coins"){
-          if(Math.random() < 0.4){ ambTone(1568, 0.15, "triangle", 0.06); ambTone(2093, 0.2, "triangle", 0.05, audioCtx.currentTime + 0.08); }
+          if(Math.random() < 0.4){ aTone(1568, 0.15, "triangle", 0.06); aTone(2093, 0.2, "triangle", 0.05, audioCtx.currentTime + 0.08); }
         } else if(a.kind === "chimes"){
-          ambTone(chimeNotes[Math.floor(Math.random() * chimeNotes.length)], 0.9, "sine", 0.05);
+          aTone(chimeNotes[Math.floor(Math.random() * chimeNotes.length)], 0.9, "sine", 0.05);
         } else if(a.kind === "arp"){
-          ambTone(arpNotes[step % arpNotes.length], 0.3, "triangle", 0.06); step++;
+          aTone(arpNotes[step % arpNotes.length], 0.3, "triangle", 0.06); step++;
         } else if(a.kind === "ticks"){
-          ambTone(1200, 0.03, "square", 0.03);
+          aTone(1200, 0.03, "square", 0.03);
         }
       }, a.kind === "crickets" ? 300 : (a.kind === "heart" ? 900 : (a.kind === "coins" ? 700 : (a.kind === "chimes" ? 1400 : (a.kind === "arp" ? 450 : 1000)))));
     }
@@ -6870,7 +6870,7 @@ function zoomOut(){
   if(view){ view.classList.remove("year-view-anim"); void view.offsetWidth; view.classList.add("year-view-anim"); }
 }
 function yearZoomHtml(id){
-  var m = monthById(id);
+  var m = mById(id);
   if(!m) return "";
   var today = yearToday();
   var html = '<div class="year-zoom theme-' + m.id + '"><div class="zoom-head"><button type="button" class="btn gs" data-year-zoom-out>&#9664; Back to the whole year</button><h3>' + esc(m.label) + ' &middot; ' + esc(m.theme) + '</h3>' +
@@ -6946,13 +6946,13 @@ function yearToday(){
   return null;
 }
 function yearCellAction(set, day){
-  var m = monthById(set);
+  var m = mById(set);
   if(m && m.live) return {type:"film"};
   return {type:"soon", msg:(m ? m.label : set) + " lands in " + (m ? m.lands : "") + ". Theme: " + (m ? m.theme : "") + "."};
 }
 function yearViewHtml(){
   var today = yearToday();
-  var watched = couchNights("dec") + couchNights("jan") + couchNights("feb");
+  var watched = cNights("dec") + cNights("jan") + cNights("feb");
   var hereLine = "";
   if(today){
     var tf = filmOf(today.set)[today.day-1];
@@ -7169,7 +7169,7 @@ function guessPick(title){
   }
   guessResult = { title: title, right: true };
   if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "guess", meId(), true);
-  emojiBurst(filmEmojis(guessRound.set, guessRound.day, false)); sfx("sparkle");
+  eBurst(fEmoji(guessRound.set, guessRound.day, false)); sfx("sparkle");
   renderGuess();
   revealGuessStill();
   return right;
@@ -7243,7 +7243,7 @@ function viewNight(){
   return { set: viewSet, day: viewDay };
 }
 function stepNight(dir){
-  var v = viewNight();
+  var v = vNight();
   var d = v.day + dir;
   if(d < 1){
     if(v.set === "jan"){ viewSet = "dec"; viewDay = 31; }
@@ -7254,7 +7254,7 @@ function stepNight(dir){
     else if(v.set === "jan"){ viewSet = "feb"; viewDay = 1; }
     else { return; }
   } else { viewDay = d; }
-  syncNightHash();
+  sHash();
   sfx("pop");
   rTon();
 }
@@ -7267,7 +7267,7 @@ function flipPoster(){
   flipBusy = true;
   setTimeout(function(){
     flipBusy = false;
-    var v = viewNight();
+    var v = vNight();
     var pid = meId();
     var was66 = swapFor(v.set, pid, v.day);
     setSwappedFor(v.set, pid, v.day, !was66);
@@ -7275,7 +7275,7 @@ function flipPoster(){
     if(diaryOf(v.set, pid)[v.day]) syncPush(pid, v.set, v.day);
     var nowSwapped = swapFor(v.set, pid, v.day);
     if(nowSwapped) revengeToast(v.set, v.day);
-    emojiBurst(filmEmojis(v.set, v.day, nowSwapped));
+    eBurst(fEmoji(v.set, v.day, nowSwapped));
     rTon();
   }, 450);
 }
@@ -7370,13 +7370,13 @@ function applyNightHash(){
 }
 function syncNightHash(){
   try {
-    var v = viewNight();
+    var v = vNight();
     if(typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", nightHash(v.set, v.day));
   } catch(e){}
 }
 function goNight(set, day){
   viewSet = set; viewDay = day;
-  syncNightHash();
+  sHash();
   showScr("tonight");
   rTon();
 }
@@ -7429,7 +7429,7 @@ function syncSubscribeComments(){
   } catch(e){}
 }
 function postComment(){
-  var v = viewNight();
+  var v = vNight();
   var input = $("commentInput");
   var text = input ? input.value.trim() : "";
   if(!text) return;
@@ -7497,7 +7497,7 @@ function orphanExpectedPaths(){
     addUrl(c.photoUrl); addUrl(c.videoUrl);
   });
   ["dec", "jan", "feb"].forEach(function(set){
-    var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadDiaryAll());
+    var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadAll());
     Object.keys(all).forEach(function(pid){
       Object.keys(all[pid] || {}).forEach(function(day){
         var e = all[pid][day];
@@ -7514,7 +7514,7 @@ function orphanCheckinKeys(){
     if(c && c.playerId && c.set && c.day != null) keys[c.playerId + "__" + c.set + "__" + c.day] = true;
   });
   ["dec", "jan", "feb"].forEach(function(set){
-    var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadDiaryAll());
+    var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadAll());
     Object.keys(all).forEach(function(pid){
       Object.keys(all[pid] || {}).forEach(function(day){ keys[pid + "__" + set + "__" + day] = true; });
     });
@@ -7566,7 +7566,7 @@ function commentsHtml(set, day){
   if(!list.length) html += '<p class="ms">No comments yet. Say something.</p>';
   list.forEach(function(c){
     var p = pById(c.playerId);
-    html += '<div class="comment"><b>' + esc(p ? p.name : c.playerId) + '</b> <span class="ms">' + esc(fmtDate(c.ts)) + '</span>' +
+    html += '<div class="comment"><b>' + esc(p ? p.name : c.playerId) + '</b> <span class="ms">' + esc(fDate(c.ts)) + '</span>' +
       (c.pending ? ' <span class="pill">sending</span>' : '') +
       '<p>' + esc(c.text) + '</p></div>';
   });
@@ -7574,7 +7574,7 @@ function commentsHtml(set, day){
   return html;
 }
 function renderComments(){
-  var v = viewNight();
+  var v = vNight();
   var box = $("nightComments");
   if(!box) return;
   var draft = "";
@@ -7674,7 +7674,7 @@ function playable(){ return playablePlayers(); }
 function sqAdd(a,b,c,d,e,f){ return syncQueueAdd(a,b,c,d,e,f); }
 function sqRemove(a,b,c,d,e){ return syncQueueRemove(a,b,c,d,e); }
 function rDiary(){ return renderDiary(); }
-var mHidden=mysteryHiddenFor,allP=allPlayers,entriesFor=diaryEntriesFor,mediaKey=mediaStoreKey,reactN=reactionCountOf,dJanFor=diaryJanFor,dFebFor=diaryFebFor,loadJan=loadDiaryJanAll,loadFeb=loadDiaryFebAll,syncStat=syncSetStatus,swapFor=swappedFor,storm=emojiStorm,rAll=renderAll,showScr=showScreen,loadPend=syncLoadPending,isSat=isSaturdayNight,posterH=posterHtml,rBonusWatch=renderBonusWatch,fitsTheme=bonusFitsTheme,pStats=playerStats,rTon=rTonight,sqRm=sqRemove,mOK=motionOK,playP=playable,nightD=nightDate,rewindTxt=rewindPreviewText,curP=currentPlayer,otherP=otherPlayerFor;
+var mHidden=mysteryHiddenFor,allP=allPlayers,entriesFor=diaryEntriesFor,mediaKey=mediaStoreKey,reactN=reactionCountOf,dJanFor=diaryJanFor,dFebFor=diaryFebFor,loadJan=loadDiaryJanAll,loadFeb=loadDiaryFebAll,syncStat=syncSetStatus,swapFor=swappedFor,storm=emojiStorm,rAll=renderAll,showScr=showScreen,loadPend=syncLoadPending,isSat=isSaturdayNight,posterH=posterHtml,rBonusWatch=renderBonusWatch,fitsTheme=bonusFitsTheme,pStats=playerStats,rTon=rTonight,sqRm=sqRemove,mOK=motionOK,playP=playable,nightD=nightDate,rewindTxt=rewindPreviewText,curP=currentPlayer,otherP=otherPlayerFor,dFor=diaryFor,vNight=viewNight,sType=snackType,mById=monthById,fEmoji=filmEmojis,mLabel=monthLabel,fDate=fmtDate,conf=confetti,aTone=ambTone,loadAll=loadDiaryAll,nAttr=numAttr,ndISO=nightDateISO,sHash=syncNightHash,dKey=duelKey,iDel=idbDel,iGet=idbGetMedia,iPut=idbPut,eBurst=emojiBurst,cNights=couchNights,svFor=snackVotesFor,bNight=bonusForNight,frAll=foodRunAll,oHere=othersHere,wNights=watchedNights;
 var FIREBASE_CONFIG = {
   apiKey: "AIzaSyDaUhIPlI_If6oIxcvkTZ-9ZVT2uGgnZSk",
   authDomain: "couch-dimension.firebaseapp.com",
@@ -7793,7 +7793,7 @@ var syncSettled = false;
 function syncApplyCheckins(docs){
   lastCheckinsDocs = docs;
   var wasSettled = syncSettled;
-  var all = loadDiaryAll(), allJ = loadJan(), allF = loadFeb();
+  var all = loadAll(), allJ = loadJan(), allF = loadFeb();
   var changed = false;
   var liveNote = "";
   docs.forEach(function(doc){
@@ -7805,8 +7805,8 @@ function syncApplyCheckins(docs){
       if(tstore[c.playerId] && tstore[c.playerId][c.day]){
         delete tstore[c.playerId][c.day];
         changed = true;
-        idbDel(mediaKey(c.playerId, c.set, c.day, "photo"));
-        idbDel(mediaKey(c.playerId, c.set, c.day, "video"));
+        iDel(mediaKey(c.playerId, c.set, c.day, "photo"));
+        iDel(mediaKey(c.playerId, c.set, c.day, "video"));
       }
       return;
     }
@@ -7929,7 +7929,7 @@ function idbDelPlayer(pid){
 }
 function purgePlayerLocal(pid){
   savePlayers(loadPlayers().filter(function(x){ return x.id !== pid; }));
-  var all = loadDiaryAll(); delete all[pid]; saveDiaryAll(all);
+  var all = loadAll(); delete all[pid]; saveDiaryAll(all);
   var allJ = loadJan(); delete allJ[pid]; saveDiaryJanAll(allJ);
   var allF = loadFeb(); delete allF[pid]; saveDiaryFebAll(allF);
   var s = loadSwaps(); delete s[pid]; saveSwaps(s);
@@ -8077,7 +8077,7 @@ function syncUploadMedia(pid, set, day, blobs){
       }).catch(function(){ syncQueueMedia(pid, set, day, [kind]); showPlainError(kind); });
     };
     if(blobs && blobs[kind]) done(blobs[kind]);
-    else idbGetMedia(pid, set, day, kind).then(done);
+    else iGet(pid, set, day, kind).then(done);
   });
 }
 function syncFlushMediaItem(item){
@@ -8103,19 +8103,19 @@ function allPlayers(){
 }
 function playerById(id){ var found = null; allP().forEach(function(p){ if(p.id===id) found=p; }); return found; }
 function currentPlayer(){ return pById(meId()) || allP()[0]; }
-function diaryFor(pid){ var all = loadDiaryAll(); if(!all[pid]) all[pid] = {}; return all[pid]; }
-function saveDiaryFor(pid, d){ var all = loadDiaryAll(); all[pid] = d; saveDiaryAll(all); }
+function diaryFor(pid){ var all = loadAll(); if(!all[pid]) all[pid] = {}; return all[pid]; }
+function saveDiaryFor(pid, d){ var all = loadAll(); all[pid] = d; saveDiaryAll(all); }
 function diaryJanFor(pid){ var all = loadJan(); if(!all[pid]) all[pid] = {}; return all[pid]; }
 function saveDiaryJanFor(pid, d){ var all = loadJan(); all[pid] = d; saveDiaryJanAll(all); }
 function diaryFebFor(pid){ var all = loadFeb(); if(!all[pid]) all[pid] = {}; return all[pid]; }
 function saveDiaryFebFor(pid, d){ var all = loadFeb(); all[pid] = d; saveDiaryFebAll(all); }
 function isSwapped(pid, day){
-  var d = diaryFor(pid)[day];
+  var d = dFor(pid)[day];
   if(d) return !!d.swapped;
   var s = loadSwaps(); return !!(s[pid] && s[pid][day]);
 }
 function setSwapped(pid, day, val){
-  var d = diaryFor(pid);
+  var d = dFor(pid);
   if(d[day]){ d[day].swapped = val; saveDiaryFor(pid, d); }
   else { var s = loadSwaps(); if(!s[pid]) s[pid] = {}; s[pid][day] = val; saveSwaps(s); }
 }
@@ -8184,7 +8184,7 @@ function bonusCountedNightKeys(pid){
 }
 function countedNightKeys(pid){
   var out = {};
-  var d = diaryFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   Object.keys(d).forEach(function(day){ out["dec-" + day] = 1; });
   Object.keys(dj).forEach(function(day){ out["jan-" + day] = 1; });
   Object.keys(df).forEach(function(day){ out["feb-" + day] = 1; });
@@ -8194,7 +8194,7 @@ function countedNightKeys(pid){
 }
 function entryPoints(e){ return e ? 10 : 0; }
 function playerStats(pid){
-  var d = diaryFor(pid);
+  var d = dFor(pid);
   var dj = dJanFor(pid);
   var df = dFebFor(pid);
   var nights = Object.keys(countedNightKeys(pid)).length;
@@ -8262,7 +8262,7 @@ function profileFavoriteMonthSet(pid){
   var todayKey = monthKeyOfDate(new Date());
   var sets = ["dec", "jan", "feb"];
   for(var i = 0; i < sets.length; i++){
-    var m = monthById(sets[i]);
+    var m = mById(sets[i]);
     if(m && m.live && monthKeyFor(sets[i]) === todayKey) return sets[i];
   }
   var all = entriesFor(pid).slice().sort(function(a, b){ return nightD(b.set, b.day) - nightD(a.set, a.day); });
@@ -8314,13 +8314,13 @@ function profileHighlightsHtml(pid){
   var fgenre = profileFavoriteGenre(pid);
   var html = '<h3>Highlights</h3><div class="profile-highlights">';
   if(fav){
-    html += '<p><b>Favorite of ' + esc(monthLabel(fav.set).split(" ")[0]) + ':</b> ' + esc(profileFilmLabel(fav.it, pid)) + ' ' + starTxt(fav.it.e.stars) + '</p>';
+    html += '<p><b>Favorite of ' + esc(mLabel(fav.set).split(" ")[0]) + ':</b> ' + esc(profileFilmLabel(fav.it, pid)) + ' ' + starTxt(fav.it.e.stars) + '</p>';
   } else if(favSet){
-    html += '<p><b>Favorite of ' + esc(monthLabel(favSet).split(" ")[0]) + ':</b> No rated films yet.</p>';
+    html += '<p><b>Favorite of ' + esc(mLabel(favSet).split(" ")[0]) + ':</b> No rated films yet.</p>';
   } else {
     html += '<p><b>Favorite of the month:</b> No check-ins yet.</p>';
   }
-  html += '<p><b>Longest streak:</b> ' + (longest ? longest + ' night' + (longest === 1 ? '' : 's') + ' in a row' : 'No streak yet.') + '</p>';
+  html += '<p><b>Longest streak:</b> ' + (longest ? longest + ' night' + (longest === 1 ? '' : 's') + ' in a row' : 'Fresh start ahead.') + '</p>';
   html += '<p><b>Favorite genre:</b> ' + (fgenre ? esc(fgenre.genre) + ', ' + fgenre.count + ' film' + (fgenre.count === 1 ? '' : 's') + ' rated' : 'No rated films yet.') + '</p></div>';
   html += profileSeasonHtml(pid);
   return html;
@@ -8362,7 +8362,7 @@ function profileHtml(pid){
   else {
     html += '<ul class="profile-list">';
     recent.forEach(function(it){
-      html += '<li><b>' + esc(profileFilmLabel(it, pid)) + '</b> <span class="ms">' + esc(mShort(it.set)) + it.day + ' &middot; ' + esc(fmtDate(it.e.ts)) + '</span> ' + starTxt(it.e.stars || 0) + '</li>';
+      html += '<li><b>' + esc(profileFilmLabel(it, pid)) + '</b> <span class="ms">' + esc(mShort(it.set)) + it.day + ' &middot; ' + esc(fDate(it.e.ts)) + '</span> ' + starTxt(it.e.stars || 0) + '</li>';
     });
     html += '</ul>';
   }
@@ -8497,7 +8497,7 @@ function monthRingText(set, day){
   return mShort(set).trim() + " " + day + " of " + monthDays(set);
 }
 function couchFillLine(set){
-  var n = couchNights(set);
+  var n = cNights(set);
   var days = monthDays(set);
   var pct = days ? Math.round(n / days * 100) : 0;
   return '<p class="ms">The couch is ' + pct + '% full: ' + n + ' of ' + days + ' nights watched by someone.</p>';
@@ -8507,7 +8507,7 @@ function streakLineHtml(st, repaired){
   var cls = st >= 21 ? " flame-21" : (st >= 14 ? " flame-14" : (st >= 7 ? " flame-7" : ""));
   var flames = st >= 21 ? "&#128293;&#128293;&#128293;" : (st >= 14 ? "&#128293;&#128293;" : "&#128293;");
   var note = st >= 21 ? " Three weeks. The flame is basically a roommate now." : (st >= 14 ? " Two weeks. The flame has a personality now." : (st >= 7 ? " A full week. The flame is getting ideas." : ""));
-  return '<p class="streak-line' + cls + '">' + flames + ' ' + st + ' night streak.' + note + (repaired ? ' (one night repaired, life happened)' : '') + '</p>';
+  return '<p class="streak-line' + cls + '">' + flames + ' ' + st + ' night streak.' + note + (repaired ? ' (Emergency Reserve used, life happened)' : '') + '</p>';
 }
 var BIRTHDAYS = { "6-24": "Keller", "7-29": "Daniel" };
 function birthdayToday(d){
@@ -8641,7 +8641,7 @@ function kernelPop(){
   } catch(e){}
 }
 function kernelTap(){
-  var v = viewNight();
+  var v = vNight();
   var entry = diaryOf(v.set, meId())[v.day];
   if(entry){ snackRain(4); sfx("snackpop"); }
   else toast("Patience. The kernel pops when you check in.");
@@ -8726,7 +8726,7 @@ function doOverCommit(set, day, pid){
   return true;
 }
 function doOverNight(){
-  var v = viewNight();
+  var v = vNight();
   var pid = meId();
   if(doOverUsed(pid, v.set)){ toast("Do-over already used this month. Next month gets a fresh one."); return; }
   if(diaryOf(v.set, pid)[v.day]){ toast("Already checked in. No do-over needed."); return; }
@@ -8736,7 +8736,7 @@ function doOverNight(){
     rAll();
     toast("Do-over used. The alternate is in. No take-backs.");
     sfx("sparkle");
-    emojiBurst(filmEmojis(v.set, v.day, true));
+    eBurst(fEmoji(v.set, v.day, true));
     revengeToast(v.set, v.day);
   }
   if(!mOK()){ commit(); return; }
@@ -8755,7 +8755,7 @@ function doOverNight(){
   spinStep(1);
 }
 function streakDates(pid, withRepairs){
-  var d = diaryFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var dates = {};
   Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
   Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
@@ -8763,7 +8763,7 @@ function streakDates(pid, withRepairs){
   var bonus51 = bonusCountedNightKeys(pid);
   Object.keys(bonus51).forEach(function(k){
     var parts = k.split("-");
-    dates[nightDateISO(parts[0], Number(parts[1]))] = 1;
+    dates[ndISO(parts[0], Number(parts[1]))] = 1;
   });
   if(withRepairs){
     var r = lsGet("cd_streak_repair", {}) || {};
@@ -8820,7 +8820,7 @@ function repairHtml(pid){
   if(repairUsedForMonth(pid, mk)) return "";
   var d = new Date(gap + "T12:00:00");
   var label = MONTHS_SHORT[d.getMonth()] + " " + d.getDate();
-  return '<p class="repair-line"><button type="button" class="btn gs" data-repair-streak aria-label="Repair the streak. Life happened.">&#129657; Repair the streak</button> <span class="ms">Life happened on ' + esc(label) + '? One repair a month keeps the flame alive.</span></p>';
+  return '<p class="repair-line"><button type="button" class="btn gs" data-repair-streak aria-label="Use your Emergency Reserve. Life happened.">&#129657; Emergency Reserve</button> <span class="ms">Life happened on ' + esc(label) + '? One reserve a month, no questions. Nobody chases anybody.</span></p>';
 }
 function creditsHtml(set, day, pid){
   var me = pById(pid);
@@ -9039,9 +9039,9 @@ function filmToy2Effect(key, set, day){
   if(key === "hearts"){ storm("❤️💕💋💖", 20); sfx("chime"); return; }
   if(key === "hug"){ storm("🤗💛🫂", 14); sfx("chime"); toast("Group hug."); return; }
   if(key === "gag"){ storm("😂🤣😆", 14); sfx("pop"); return; }
-  if(key === "chase"){ confetti(); buzz(30); toast("Vroom."); return; }
+  if(key === "chase"){ conf(); buzz(30); toast("Vroom."); return; }
   if(key === "encore"){ storm("🎵🎶⭐🎤", 16); sfx("sparkle"); return; }
-  emojiBurst(filmEmojis(set, day, false));
+  eBurst(fEmoji(set, day, false));
 }
 function otherPlayerFor(pid){
   var ps = playP().filter(function(p){ return p.id !== pid; });
@@ -9068,7 +9068,7 @@ function filmWatchAlt(){
     noteAltFan(fs, fd, false, true);
     if(diaryOf(fs, pid)[fd]) syncPush(pid, fs, fd);
   }
-  viewSet = fs; viewDay = fd; syncNightHash(); showScr("tonight"); rTon();
+  viewSet = fs; viewDay = fd; sHash(); showScr("tonight"); rTon();
   toast(wasSwapped ? "Back to Tonight. The alternate is already in." : "The alternate is in for tonight.");
 }
 function startSelfie(){
@@ -9161,10 +9161,10 @@ function nightNotesHtml(set, day){
   var html = '<div class="night-notes"><h3>Night notes</h3>';
   if(n){
     var p = pById(n.playerId);
-    html += '<p class="note-line">&ldquo;' + esc(n.text) + '&rdquo; <span class="ms">- ' + esc(p ? p.name : n.playerId) + (n.ts ? ' ' + esc(fmtDate(n.ts)) : '') + (n.pending ? ' <span class="pill">sending</span>' : '') + '</span></p>';
+    html += '<p class="note-line">&ldquo;' + esc(n.text) + '&rdquo; <span class="ms">- ' + esc(p ? p.name : n.playerId) + (n.ts ? ' ' + esc(fDate(n.ts)) : '') + (n.pending ? ' <span class="pill">sending</span>' : '') + '</span></p>';
     if(n.reply){
       var rp = pById(n.reply.playerId);
-      html += '<p class="note-line note-reply">&ldquo;' + esc(n.reply.text) + '&rdquo; <span class="ms">- ' + esc(rp ? rp.name : n.reply.playerId) + (n.reply.ts ? ' ' + esc(fmtDate(n.reply.ts)) : '') + '</span></p>';
+      html += '<p class="note-line note-reply">&ldquo;' + esc(n.reply.text) + '&rdquo; <span class="ms">- ' + esc(rp ? rp.name : n.reply.playerId) + (n.reply.ts ? ' ' + esc(fDate(n.reply.ts)) : '') + '</span></p>';
     }
   } else {
     html += '<p class="ms">No note yet. One shared line for this film, either of you can write it.</p>';
@@ -9251,7 +9251,7 @@ function spinWheelForTwo(){
   toast("The Wheel, in its " + costume.label + " costume, picked one for both of you: " + label + ", " + f.title + ".");
   sfx("sparkle");
   storm(costume.emoji, 16);
-  confetti();
+  conf();
 }
 function duelSeason(){
   var ps = playP();
@@ -9684,7 +9684,7 @@ function streakCalendarHtml(){
 }
 function slideshowNights(){
   var pid = meId();
-  return watchedNights(pid).map(function(n){
+  return wNights(pid).map(function(n){
     var e = diaryOf(n.set, pid)[n.day];
     var f = filmOf(n.set)[n.day-1];
     if(e && e.swapped && e.film && !mHidden(n.set, n.day)) n.title = e.film;
@@ -9926,7 +9926,7 @@ function swappedFor(set, pid, day){
   return isSwapped(pid, day);
 }
 function calGridHtml(set){
-  var m = monthById(set);
+  var m = mById(set);
   var films = filmOf(set);
   var first = new Date(monthYear(set), monthIndex(set), 1).getDay();
   var pid = meId();
@@ -9966,7 +9966,7 @@ function renderCalToggles(){
 function isBigFilm(set, day){
   var f = filmOf(set)[day - 1];
   if(!f) return false;
-  var m = monthById(set);
+  var m = mById(set);
   if(m && m.anchor && m.anchor.title === f.title) return true;
   var r = ratingFor(set, day);
   if(r && r.imdb >= 8.0) return true;
@@ -10419,8 +10419,8 @@ function mysteryCountdownHtml(){
   if(diff === 0) return '<p class="mystery-countdown">Mystery Movie Night is tonight. The envelope is waiting.</p>';
   return '<p class="mystery-countdown">Mystery Movie Night in ' + diff + ' night' + (diff === 1 ? '' : 's') + '. The film stays secret until then.</p>';
 }
-function tonightDockHtml(set, day, st, hidden, swapped, entry){
-  var ps = playP(), votes = snackVotesFor(set, day);
+function tonightDockHtml(set, day, st, hidden, swapped, entry){ var who83 = esc((pById(meId()) || {}).name || "You");
+  var ps = playP(), votes = svFor(set, day);
   var checks = ps.map(function(p){ return esc(p.name) + (diaryOf(set, p.id)[day] ? ' ✓' : ' ○'); }).join(' · ');
   var voted = ps.filter(function(p){ return votes[p.id] && votes[p.id].snack; }).length;
   var dots = '';
@@ -10429,13 +10429,13 @@ function tonightDockHtml(set, day, st, hidden, swapped, entry){
   var pts = ps.map(function(p){ return pStats(p.id).points; });
   var race = ps.length > 1 && pts[0] !== pts[1] ? 'Race: ' + esc(ps[pts[0] > pts[1] ? 0 : 1].name) + ' ahead by ' + Math.abs(pts[0] - pts[1]) : 'Race tied';
   var next = hidden ? 'Next: open the envelope' : (!entry ? 'Next: watch, check in' : (ps.some(function(p){ return !diaryOf(set, p.id)[day]; }) ? 'Next: cheer them on' : 'Next: enjoy the credits'));
-  return '<div class="dock" aria-label="Night at a glance"><span class="pill">' + (hidden ? 'Mystery sealed' : (swapped ? 'Alternate' : 'Main film')) + '</span><span class="pill">' + checks + '</span><span class="pill">' + (st > 0 ? st + ' night streak, keep it kind' : 'Fresh start') + '</span><span class="pill">Snacks ' + voted + '/' + ps.length + '</span><span class="pill">' + next + '</span></div>' +
-    '<p class="ms" style="text-align:center"><span aria-label="Recent nights">' + dots + '</span> ' + (mile ? 'Milestone: ' + mile + ' nights. ' : 'Milestones in reach. ') + race + '. ' + (othersHere().length ? 'Both here' : 'One seat warm') + '.</p>';
+  return '<div class="dock" aria-label="Night at a glance"><span class="pill">' + (hidden ? 'Mystery sealed' : (swapped ? 'Alternate' : 'Main film')) + '</span><span class="pill">' + checks + '</span><span class="pill">' + (st > 0 ? who83 + ' ' + st + ' night streak, keep it kind' : who83 + ': fresh start, reserve monthly') + '</span><span class="pill">Snacks ' + voted + '/' + ps.length + '</span><span class="pill">' + next + '</span></div>' +
+    '<p class="ms" style="text-align:center"><span aria-label="Recent nights">' + dots + '</span> ' + (mile ? 'Next milestone: ' + mile + '-night streak. ' : 'Milestones in reach. ') + race + '. ' + (oHere().length ? 'Both here' : 'One seat warm') + '.</p>';
 }
 function renderTonight(){
   stopProjectorFlicker();
   offlineCacheRefresh();
-  var v = viewNight();
+  var v = vNight();
   var pid = meId();
   var n = new Date();
   var f, entry, swapped, shown, label;
@@ -10541,7 +10541,7 @@ function renderTonight(){
   $("tonight").innerHTML = html;
   if(birthdayToday(n) && !birthdayPartyDone){
     birthdayPartyDone = true;
-    confetti();
+    conf();
     storm("\uD83C\uDF82\uD83C\uDF89\uD83E\uDD73\uD83C\uDF88", 12);
     sfx("fanfare");
   }
@@ -10581,7 +10581,7 @@ function filmToyEffect(key, set, day){
     toast(key === "lights" ? "Lights out. Spooky." : "Shhh. It is quiet in here.");
     return;
   }
-  if(key === "boom"){ confetti(); buzz(30); toast("Boom."); return; }
+  if(key === "boom"){ conf(); buzz(30); toast("Boom."); return; }
   if(key === "sing"){ storm("🎵🎶⭐🎤", 12); sfx("sparkle"); return; }
   if(key === "beam"){ storm("🛸👽🌌", 12); sfx("sparkle"); return; }
   if(key === "kiss"){ storm("❤️💋💕", 12); sfx("chime"); return; }
@@ -10590,7 +10590,7 @@ function filmToyEffect(key, set, day){
   if(key === "sparkle"){ storm("✨🌟💫", 12); sfx("sparkle"); return; }
   if(key === "tissues"){ storm("🤧🧻😢", 10); return; }
   if(key === "cheeky"){ storm("🎭👁️", 8); toast("Grown-ups only. Very much a grown-ups night."); return; }
-  emojiBurst(filmEmojis(set, day, false));
+  eBurst(fEmoji(set, day, false));
 }
 function upNextHtml(set, day){
   var n = nextNight(set, day);
@@ -10751,23 +10751,23 @@ function applyFilmHash(){
 function openFilm(set, day){
   if(mHidden(set, day)){
     toast("That night is still a mystery. Reveal it on Tonight first.");
-    viewSet = set; viewDay = day; syncNightHash(); showScr("tonight"); rTon();
+    viewSet = set; viewDay = day; sHash(); showScr("tonight"); rTon();
     return;
   }
   filmReturn = currentScreen;
-  if(currentScreen === "tonight"){ var v = viewNight(); filmReturnNight = { set: v.set, day: v.day }; }
+  if(currentScreen === "tonight"){ var v = vNight(); filmReturnNight = { set: v.set, day: v.day }; }
   else filmReturnNight = null;
   filmSet = set; filmDay = day;
   try { if(typeof history !== "undefined" && history.pushState) history.pushState(null, "", filmHash(set, day)); } catch(e){}
   showScr("film");
   renderFilm(set, day);
-  storm(filmEmojis(set, day, false), 20);
+  storm(fEmoji(set, day, false), 20);
   sfx("sparkle");
   playReelChange();
 }
 function backFromFilm(){
   playReelChange();
-  if(filmReturn === "tonight" && filmReturnNight){ viewSet = filmReturnNight.set; viewDay = filmReturnNight.day; syncNightHash(); showScr("tonight"); rTon(); return; }
+  if(filmReturn === "tonight" && filmReturnNight){ viewSet = filmReturnNight.set; viewDay = filmReturnNight.day; sHash(); showScr("tonight"); rTon(); return; }
   showScr(filmReturn || "tonight");
   if((filmReturn || "tonight") === "tonight") rTon();
 }
@@ -10781,7 +10781,7 @@ function filmSwap(){
   renderFilm(fs, fd);
   toast(swapFor(fs, pid, fd) ? "Swapped in the alternate. " + revengeLineFor(fs, fd) : "Back to the main film.");
   var nowSwapped = swapFor(fs, pid, fd);
-  storm(filmEmojis(fs, fd, nowSwapped), 16);
+  storm(fEmoji(fs, fd, nowSwapped), 16);
   sfx("sparkle");
   rAll();
 }
@@ -10804,14 +10804,14 @@ function renderLeaderboard(){
     html += '<tr' + (i===0 && r.s.nights>0 ? ' class="leader"' : '') + '><td data-label="Player"><button type="button" class="profile-link" data-profile="' + esc(r.p.id) + '" aria-label="View ' + esc(r.p.name) + '&rsquo;s profile">' + esc(r.p.name) + '</button>' + (r.p.imported ? ' <span class="ms">(imported)</span>' : '') + ' <span class="rank-tag">' + esc(titleFor(r.p.id)) + '</span></td>' +
       '<td data-label="Nights">' + r.s.nights + '</td><td data-label="Points">' + r.s.points + '</td>' +
       '<td data-label="Avg stars">' + (r.s.starCount ? r.s.avg.toFixed(1) + ' ' + starTxt(Math.round(r.s.avg)) : 'n/a') + '</td>' +
-      '<td data-label="Streak">' + (r.s.streak > 0 ? '&#128293; ' : '') + r.s.streak + (r.s.streak>1 ? ' nights' : r.s.streak===1 ? ' night' : '') + '</td></tr>';
+      '<td data-label="Streak">' + (r.s.streak > 0 ? '&#128293; ' + r.s.streak + (r.s.streak>1 ? ' nights' : ' night') : 'fresh start') + '</td></tr>';
   });
   $("leaderboardTable").innerHTML = html + '</tbody>';
 }
 function renderCalendar(){
   if(calGridOn){ $("calendarGrid").innerHTML = calGridHtml("dec"); return; }
   var pid = meId();
-  var diary = diaryFor(pid);
+  var diary = dFor(pid);
   var t = tSet();
   var n = new Date();
   var html = "";
@@ -11163,7 +11163,7 @@ function nightsLeftFor(set){
   return { left: left, next: next };
 }
 function nightsLeftCardHtml(set){
-  var m = monthById(set);
+  var m = mById(set);
   if(!m || !m.live) return "";
   var info = nightsLeftFor(set);
   var label = esc(m.label);
@@ -11174,7 +11174,7 @@ function nightsLeftCardHtml(set){
     '<div class="actions"><button type="button" class="btn small" data-jump-night="' + set + '-' + info.next.day + '">Go to that night</button></div></div>';
 }
 function monthLandingHtml(id){
-  var m = monthById(id);
+  var m = mById(id);
   if(!m) return "";
   var live = !!m.live;
   var html = '<div class="month-landing theme-' + m.id + '">' +
@@ -11185,7 +11185,7 @@ function monthLandingHtml(id){
     '<div class="landing-poster">' + posterH(m.anchor.title, m.anchor.year, false) + '</div>' +
     '<div class="landing-note"><p class="m0"><b>Anchor film:</b> ' + esc(m.anchor.title) + ' (' + m.anchor.year + ')</p>' +
     (live
-      ? '<p style="margin:6px 0 0"><b>' + couchNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p>'
+      ? '<p style="margin:6px 0 0"><b>' + cNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p>'
       : '<p class="ms" style="margin:6px 0 0">The full daily list lands in ' + esc(m.lands) + ', with streaming verified the month before. No films invented yet.</p>') +
     '</div>' +
     (live ? nightsLeftCardHtml(m.id) + candyJarHtml(m.id) + lostFoundHtml() : '') +
@@ -11202,7 +11202,7 @@ function renderMonthLanding(){
   box.innerHTML = landingMonth ? monthLandingHtml(landingMonth) : "";
 }
 function showMonthLanding(id){
-  if(!monthById(id)) return;
+  if(!mById(id)) return;
   landingMonth = id;
   renderMonthLanding();
   showScr("months");
@@ -11216,7 +11216,7 @@ function hideMonthLanding(){
   if(y && y.scrollIntoView){ try { y.scrollIntoView({behavior:"smooth", block:"start"}); } catch(e){} }
 }
 function landingNights(id){
-  var m = monthById(id);
+  var m = mById(id);
   if(!m || !m.live) return;
   showMonth(id);
   var sec = $(id === "jan" ? "januarySection" : (id === "feb" ? "februarySection" : "decemberSection"));
@@ -11255,7 +11255,7 @@ function renderHub(){
       '<div class="hub-theme">' + esc(m.theme) + '</div>' +
       '<p class="ms">' + m.days + ' nights, one a night.</p>' +
       (m.live
-        ? '<p><b>' + couchNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p><p><span class="badge">Live now</span></p><div class="actions mt10"><button class="btn small" data-hub-month="' + m.id + '">See the month</button><button class="btn gs" data-film="' + m.id + '-1">Film page</button></div>'
+        ? '<p><b>' + cNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p><p><span class="badge">Live now</span></p><div class="actions mt10"><button class="btn small" data-hub-month="' + m.id + '">See the month</button><button class="btn gs" data-film="' + m.id + '-1">Film page</button></div>'
         : '<p class="ms">The full daily list lands in ' + esc(m.lands) + '. Streaming gets verified the month before.</p><div class="actions mt10"><button class="btn small" data-hub-month="' + m.id + '">See the month</button></div>') +
       '</div>';
   });
@@ -11280,7 +11280,7 @@ function renderHeadToHead(){
   var leader = sA.points === sB.points ? "Tied." : (sA.points > sB.points ? esc(A.name) + " leads by " + (sA.points - sB.points) + " points." : esc(B.name) + " leads by " + (sB.points - sA.points) + " points.");
   var html = '<p><b>' + esc(A.name) + ':</b> ' + sA.nights + ' nights, ' + sA.points + ' points, ' + (sA.starCount ? sA.avg.toFixed(1) + ' avg stars' : 'no ratings yet') + ', ' + sA.streak + ' night streak. &nbsp; <b>' + esc(B.name) + ':</b> ' + sB.nights + ' nights, ' + sB.points + ' points, ' + (sB.starCount ? sB.avg.toFixed(1) + ' avg stars' : 'no ratings yet') + ', ' + sB.streak + ' night streak.</p>' +
     '<p>' + leader + '</p>';
-  var dA = diaryFor(A.id), dB = diaryFor(B.id);
+  var dA = dFor(A.id), dB = dFor(B.id);
   var jA = dJanFor(A.id), jB = dJanFor(B.id);
   var fA = dFebFor(A.id), fB = dFebFor(B.id);
   function cell(e){
@@ -11317,7 +11317,7 @@ function idbGetMedia(pid, set, day, kind){
 }
 function mediaUrlFallback(el, pid, set, day, kind){
   el.onerror = null;
-  idbGetMedia(pid, set, day, kind).then(function(blob){
+  iGet(pid, set, day, kind).then(function(blob){
     if(blob){ el.src = URL.createObjectURL(blob); }
     else if(el.parentNode){ el.parentNode.removeChild(el); }
   });
@@ -11402,7 +11402,7 @@ function renderDiary(){
   var pid = viewer.value;
   var p = pById(pid);
   $("diaryTitle").textContent = p ? (p.name + "'s diary") : "Diary";
-  var d = diaryFor(pid);
+  var d = dFor(pid);
   var dj = dJanFor(pid);
   var df = dFebFor(pid);
   var items = [];
@@ -11422,8 +11422,8 @@ function renderDiary(){
     var b = bonusNights[nk];
     if(seenNights[nk]) return;
     var best51 = 0;
-    bonusForNight(b.set, b.day, pid).forEach(function(bb){ if(bb.stars && bb.stars > best51) best51 = bb.stars; });
-    items.push({ set:b.set, day:b.day, e:{ stars:best51, ts:b.ts, note:"" }, bonusOnly:true, bonusTitles:bonusTitlesFor(b.set, b.day, pid), date:nightDateISO(b.set, b.day) });
+    bNight(b.set, b.day, pid).forEach(function(bb){ if(bb.stars && bb.stars > best51) best51 = bb.stars; });
+    items.push({ set:b.set, day:b.day, e:{ stars:best51, ts:b.ts, note:"" }, bonusOnly:true, bonusTitles:bonusTitlesFor(b.set, b.day, pid), date:ndISO(b.set, b.day) });
   });
   items.forEach(function(it){ if(!it.bonusTitles) it.bonusTitles = bonusTitlesFor(it.set, it.day, pid); });
   items.sort(function(a, b){ return b.date < a.date ? -1 : (b.date > a.date ? 1 : 0); });
@@ -11457,7 +11457,7 @@ function renderDiary(){
       (it.e.rewatch ? ' <span class="pill">rewatch</span>' : '') +
       (syncedHas(pid, it.set, it.day) ? ' <span class="pill synced-tick">Synced \u2713</span>' : '') +
       (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
-      '<p class="ms">Checked in ' + esc(fmtDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
+      '<p class="ms">Checked in ' + esc(fDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
       (it.e.second ? '<p class="ms">Second showing: ' + esc(it.e.second.film || '') + ', ' + starTxt(it.e.second.stars || 0) + (it.e.second.note ? ' &ldquo;' + esc(it.e.second.note) + '&rdquo;' : '') + '</p>' : '') +
       (hidden ? '' : '<div class="actions"><button class="btn gs" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn gs" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn gs" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button>' + (pid === meId() ? '<button class="btn gs" data-diary-edit="' + it.set + '-' + it.day + '">Edit check-in</button>' : '') + '<button class="btn gs" data-watch-again="' + it.set + '-' + it.day + '">Watch it again</button></div>') +
@@ -11544,10 +11544,10 @@ function confirmDeleteCheckin(){
   delete d[day];
   saveDiarySetFor(set, pid, d);
   syncDelete(pid, set, day);
-  idbDel(mediaKey(pid, set, day, "photo"));
-  idbDel(mediaKey(pid, set, day, "video"));
-  idbDel(mediaLegacyKey(pid, set, day, "photo"));
-  idbDel(mediaLegacyKey(pid, set, day, "video"));
+  iDel(mediaKey(pid, set, day, "photo"));
+  iDel(mediaKey(pid, set, day, "video"));
+  iDel(mediaLegacyKey(pid, set, day, "photo"));
+  iDel(mediaLegacyKey(pid, set, day, "video"));
   sqRm(pid, set, day, "media");
   clearSheetDraft(set, day, pid);
   closeCheckin(true);
@@ -11730,7 +11730,7 @@ function openCheckin(set, day, mediaFocus){
   $("recStopBtn").classList.add("hidden");
   $("recStartBtn").classList.remove("hidden");
   $("recStatus").textContent = "Recorded in this browser. Nothing uploads anywhere.";
-  $("checkinMeta").textContent = checkinSecond ? "Second showing for this night. Saving updates the second showing only." : (entry ? ("Already checked in " + fmtDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.");
+  $("checkinMeta").textContent = checkinSecond ? "Second showing for this night. Saving updates the second showing only." : (entry ? ("Already checked in " + fDate(entry.ts) + ". Saving again updates it.") : "Not checked in yet.");
   $("deleteCheckinBtn").classList.toggle("hidden", !entry || checkinSecond);
   renderMediaPickers();
   var sl48 = $("singalongRow");
@@ -11756,17 +11756,20 @@ function mediaCta(set, day, kind){
   openCheckin(set, day, kind);
 }
 function hintHtml(key, text){
-  if((lsGet("cd_hints", "") || "").indexOf(key) >= 0) return "";
+  if((lsGet("cd_hints", "") || "").split(",").indexOf(key) >= 0) return "";
   return '<div class="hint"><span>' + esc(text) + '</span><button type="button" class="btn ghost icon-btn small" data-hint="' + key + '" aria-label="Hide hint">✕</button></div>';
 }
-function hintDismiss(key){
+function hintDismiss(key, el){
   lsSet("cd_hints", (lsGet("cd_hints", "") || "") + key + ",");
-  rAll();
+  var h = el && el.closest ? el.closest(".hint") : null;
+  if(h && h.parentNode){ var p = h.parentNode; h.remove(); var f = p.querySelector ? p.querySelector("button,input,select,textarea,a[href]") : null; if(f && f.focus) f.focus(); else if(p.focus){p.tabIndex=-1;p.focus();} } else rAll();
 }
 function dismissHint(){
   lsSet("cd_hint_seen", true);
   var h = $("firstHint");
   if(h && h.remove) h.remove();
+  var c = document.querySelector ? document.querySelector("[data-checkin]") : null;
+  if(c && c.focus) c.focus();
 }
 function closeCheckin(discardDraft){
   if(discardDraft && !checkinSecond) clearSheetDraft(checkinSet, checkinDay, meId());
@@ -12008,8 +12011,8 @@ function saveCheckin(){
   if(old.snack) entry.snack = old.snack;
   var mkey = checkinSet + "-" + checkinDay;
   var jobs = [];
-  if(pendingPhoto) jobs.push(idbPut(mediaKey(pid, checkinSet, checkinDay, "photo"), pendingPhoto));
-  if(pendingVideo) jobs.push(idbPut(mediaKey(pid, checkinSet, checkinDay, "video"), pendingVideo));
+  if(pendingPhoto) jobs.push(iPut(mediaKey(pid, checkinSet, checkinDay, "photo"), pendingPhoto));
+  if(pendingVideo) jobs.push(iPut(mediaKey(pid, checkinSet, checkinDay, "video"), pendingVideo));
   var mediaBlobs = {};
   if(pendingPhoto) mediaBlobs.photo = pendingPhoto;
   if(pendingVideo) mediaBlobs.video = pendingVideo;
@@ -12030,13 +12033,13 @@ function saveCheckin(){
     if(st === 7){ toast("Checked in: " + entry.film + " (10 pts). A full week, nice."); sfx("fanfare"); }
     else if(bothWatched){ toast("Checked in: " + entry.film + " (10 pts). Both of you watched tonight."); }
     else { toast("Checked in: " + entry.film + " (10 pts)"); }
-    emojiBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
+    eBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
     sfx("chime");
-    confetti();
+    conf();
     snackRain(st === 7 ? 24 : 12);
     if(st === 7) snackRainRare("golden", 3);
     if(maybeSnackVoteRain(savedSet, savedDay, true)) rAll();
-    if(bothWatched){ confetti(); sfx("fanfare"); }
+    if(bothWatched){ conf(); sfx("fanfare"); }
     buzz(15);
     if(isNewCheckin && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
   }).catch(function(){
@@ -12052,11 +12055,11 @@ function saveCheckin(){
     rAll();
     petBounce();
     kernelPop();
-    confetti();
+    conf();
     snackRain(12);
     if(maybeSnackVoteRain(savedSet, savedDay, true)) rAll();
-    emojiBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
-    if(isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid)){ confetti(); sfx("fanfare"); }
+    eBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
+    if(isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid)){ conf(); sfx("fanfare"); }
     if(isNewCheckin && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
   });
 }
@@ -12064,10 +12067,10 @@ function exportDiary(){
   var players = allP().filter(function(p){ return !p.imported; });
   var mine = curP();
   var outPlayers = players.map(function(p){
-    return { id: p.id, name: p.name, diary: diaryFor(p.id), janDiary: dJanFor(p.id), febDiary: dFebFor(p.id) };
+    return { id: p.id, name: p.name, diary: dFor(p.id), janDiary: dJanFor(p.id), febDiary: dFebFor(p.id) };
   });
   var data = { app:"couch-dimension", version:2, exportedAt:new Date().toISOString(), players: outPlayers,
-    player:{ id:mine.id, name:mine.name }, diary: diaryFor(mine.id), janDiary: dJanFor(mine.id), febDiary: dFebFor(mine.id) };
+    player:{ id:mine.id, name:mine.name }, diary: dFor(mine.id), janDiary: dJanFor(mine.id), febDiary: dFebFor(mine.id) };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -12082,7 +12085,7 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var imp = loadImported();
   imp[id] = { name:name, importedAt:new Date().toISOString() };
   saveImported(imp);
-  var all = loadDiaryAll();
+  var all = loadAll();
   if(!all[id]) all[id] = {};
   var added = 0, updated = 0;
   Object.keys(diary || {}).forEach(function(day){
@@ -12187,12 +12190,12 @@ function welcomeClose(){
   return true;
 }
 function trophyShelfHtml(pid){
-  var all = foodRunAll(), n = 0;
+  var all = frAll(), n = 0;
   Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
-  if(!n) return '<p class="ms"><b>Runner trophy shelf:</b> empty. First hero stamps it.</p>';
+  if(!n) return '<p class="ms"><b>Runner trophy shelf:</b> empty. First hero stamps it and gets covered.</p>';
   var stamps = "";
   for(var i = 0; i < Math.min(n, 12); i++) stamps += "\uD83C\uDFC6";
-  return '<p class="ms"><b>Runner trophy shelf:</b> ' + stamps + ' ' + n + ' home-safe run' + (n === 1 ? '' : 's') + '. Stamps only.</p>';
+  return '<p class="ms"><b>Runner trophy shelf:</b> ' + stamps + ' ' + n + ' home-safe run' + (n === 1 ? '' : 's') + '. Stamps only. Runner covered, shares round kindly, nobody invoiced.</p>';
 }
 function profileSeasonHtml(pid){
   var wins = duelSeason().wins[pid] || 0;
@@ -12252,7 +12255,7 @@ function bindGlobalClicks(e){
     var parts = (attr("data-save-local") || "").split(":");
     if(parts.length >= 3){
       var sd = parts[1].split("-");
-      idbGetMedia(parts[0], sd[0], Number(sd[1]), parts[2]).then(function(blob){
+      iGet(parts[0], sd[0], Number(sd[1]), parts[2]).then(function(blob){
         if(!blob){ toast("That reaction is still uploading. Try again in a moment."); return; }
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
@@ -12274,19 +12277,19 @@ function bindGlobalClicks(e){
     else toast("That photo is still loading. Try again in a moment.");
     return;
   }
-  if(has("data-media-photo")){ attachLatePhoto(attr("data-set") || "dec", numAttr(t, "data-media-photo")); return; }
-  if(has("data-media-video")){ mediaCta(attr("data-set") || "dec", numAttr(t, "data-media-video"), "video"); return; }
+  if(has("data-media-photo")){ attachLatePhoto(attr("data-set") || "dec", nAttr(t, "data-media-photo")); return; }
+  if(has("data-media-video")){ mediaCta(attr("data-set") || "dec", nAttr(t, "data-media-video"), "video"); return; }
   if(has("data-dismiss-hint")){ dismissHint(); return; }
-  if(has("data-hint")){ hintDismiss(attr("data-hint")); return; }
+  if(has("data-hint")){ hintDismiss(attr("data-hint"), t); return; }
   if(has("data-usher-dismiss")){ rTon(); return; }
   if(has("data-kernel")){ kernelTap(); return; }
   if(has("data-cushion")){ cushionSqueak(t); return; }
-  if(has("data-seat")){ claimCushion(attr("data-set") || "dec", Number(attr("data-day") || 1), numAttr(t, "data-seat")); return; }
+  if(has("data-seat")){ claimCushion(attr("data-set") || "dec", Number(attr("data-day") || 1), nAttr(t, "data-seat")); return; }
   if(has("data-food")){ foodTap(attr("data-set") || "dec", Number(attr("data-day") || 1), attr("data-food")); return; }
   if(has("data-sound")){ playSoundboard(attr("data-sound") || "airhorn"); return; }
   if(has("data-do-over")){ doOverNight(); return; }
-  if(has("data-repair-streak")){ var gap = repairStreak(meId()); if(gap){ rAll(); toast("Streak repaired. Life happened, the flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
-  if(has("data-film-mystery-tonight")){ viewSet = filmSet; viewDay = filmDay; syncNightHash(); showScr("tonight"); rTon(); return; }
+  if(has("data-repair-streak")){ var gap = repairStreak(meId()); if(gap){ rAll(); toast("Emergency Reserve used. Life happened, flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
+  if(has("data-film-mystery-tonight")){ viewSet = filmSet; viewDay = filmDay; sHash(); showScr("tonight"); rTon(); return; }
   if(has("data-snack-rain")){ snackRainRare(attr("data-snack-rain") || "popcorn", 12); return; }
   if(has("data-mystery")){ mysteryTap(); return; }
   if(has("data-mystery-reveal")){ revealMysteryAnimated(attr("data-mystery-set") || "dec", Number(attr("data-mystery-day") || 1), t); return; }
@@ -12325,22 +12328,22 @@ function bindGlobalClicks(e){
   if(has("data-yearbook-print")){ printYearbook(); return; }
   if(has("data-year-filter")){ setYearFilter(attr("data-year-filter") || "all"); return; }
   if(has("data-cal-toggle")){ toggleCalGrid(); return; }
-  if(has("data-duel-pick")){ predictDuel(attr("data-duel-set") || "dec", Number(attr("data-duel-day") || 1), numAttr(t, "data-duel-pick")); return; }
+  if(has("data-duel-pick")){ predictDuel(attr("data-duel-set") || "dec", Number(attr("data-duel-day") || 1), nAttr(t, "data-duel-pick")); return; }
   if(has("data-snack-vote")){ castSnackPick(attr("data-snack-set") || "dec", Number(attr("data-snack-day") || 1), "snack", attr("data-snack-vote")); return; }
   if(has("data-snack-duel")){ castSnackPick(attr("data-snack-set") || "dec", Number(attr("data-snack-day") || 1), "duelSnack", attr("data-snack-duel")); return; }
   if(has("data-globe")){ toggleGlobe(); return; }
-  if(has("data-second-checkin")){ openSecondCheckin(attr("data-set") || "dec", numAttr(t, "data-second-checkin")); return; }
-  if(has("data-trivia-pick")){ answerTrivia(attr("data-trivia-set") || "dec", Number(attr("data-trivia-day") || 1), numAttr(t, "data-trivia-pick")); return; }
+  if(has("data-second-checkin")){ openSecondCheckin(attr("data-set") || "dec", nAttr(t, "data-second-checkin")); return; }
+  if(has("data-trivia-pick")){ answerTrivia(attr("data-trivia-set") || "dec", Number(attr("data-trivia-day") || 1), nAttr(t, "data-trivia-pick")); return; }
   if(has("data-snack-surprise")){ surpriseSnack(); return; }
   if(has("data-applause")){ applauseNow(attr("data-applause-set") || "dec", Number(attr("data-applause-day") || 1)); return; }
   if(has("data-applause-close")){ hideCredits(); return; }
-  if(has("data-olympics-guess")){ playOlympicsGuess(attr("data-set") || "dec", numAttr(t, "data-olympics-guess")); return; }
-  if(has("data-olympics-wheel")){ playOlympicsWheel(attr("data-set") || "dec", numAttr(t, "data-olympics-wheel")); return; }
-  if(has("data-start-film")){ var sf44 = viewNight(); startScreeningCountdown(sf44.set, sf44.day); return; }
+  if(has("data-olympics-guess")){ playOlympicsGuess(attr("data-set") || "dec", nAttr(t, "data-olympics-guess")); return; }
+  if(has("data-olympics-wheel")){ playOlympicsWheel(attr("data-set") || "dec", nAttr(t, "data-olympics-wheel")); return; }
+  if(has("data-start-film")){ var sf44 = vNight(); startScreeningCountdown(sf44.set, sf44.day); return; }
   if(has("data-screening-pause")){ setScreeningPaused(!screeningPaused); return; }
   if(has("data-lights-down")){ toggleLightsDown(); return; }
   if(has("data-sneak")){ var sk67 = (attr("data-sneak") || "").split("-"); sneakTap(sk67[0], Number(sk67[1])); return; }
-  if(has("data-remote-charge")){ try { if(typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission(); } catch(e67){} remoteRecharge(20, viewNight().set); return; }
+  if(has("data-remote-charge")){ try { if(typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission(); } catch(e67){} remoteRecharge(20, vNight().set); return; }
   if(has("data-remote")){ remotePress(attr("data-remote") || "play"); return; }
   if(has("data-reel-change-skip")){ hideReelChange(); return; }
   if(has("data-couch-pet")){ pillowFight(); return; }
@@ -12360,7 +12363,7 @@ function bindGlobalClicks(e){
   if(has("data-ticket-save")){ shareTicketCard(attr("data-ticket-save") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-film")){ var fp = (attr("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(has("data-film-back")){ backFromFilm(); return; }
-  if(has("data-film-burst")){ emojiBurst(filmEmojis(filmSet, filmDay, false)); buzz(12); return; }
+  if(has("data-film-burst")){ eBurst(fEmoji(filmSet, filmDay, false)); buzz(12); return; }
   if(has("data-swap-confirm")){ confirmSwapPreview(); return; }
   if(has("data-swap-cancel")){ closeSwapPreview(); return; }
   if(has("data-swap-trailer")){ var st38 = (attr("data-swap-trailer") || "dec-1").split("-"); playSwapPreviewTrailer(st38[0], Number(st38[1])); return; }
@@ -12400,7 +12403,7 @@ function bindGlobalClicks(e){
   if(has("data-overlay")){ setMediaOverlay(attr("data-overlay") || ""); return; }
   if(has("data-share-night")){ shareNight(attr("data-share-night") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-trailer-play")){ playTrailer(filmSet, filmDay); return; }
-  if(has("data-tonight-trailer-play")){ var v = viewNight(); playTonightTrailer(v.set, v.day); return; }
+  if(has("data-tonight-trailer-play")){ var v = vNight(); playTonightTrailer(v.set, v.day); return; }
   if(has("data-trailer-btn")){ var tb = attr("data-trailer-btn").split("-"); showTonightTrailer(tb[0], Number(tb[1])); return; }
   if(has("data-reel-start")){ reelStart(); return; }
   if(has("data-reel-tonight-only")){ reelTonightOnly(); return; }
@@ -12413,7 +12416,7 @@ function bindGlobalClicks(e){
   if(has("data-channel-surf")){ channelSurf(); return; }
   if(has("data-mood")){ setMonthsMood(attr("data-mood") || ""); return; }
   if(has("data-rewind-go")){ rewindGo(attr("data-rewind-go") || "Hub"); return; }
-  if(has("data-month-step")){ monthStep(numAttr(t, "data-month-step")); return; }
+  if(has("data-month-step")){ monthStep(nAttr(t, "data-month-step")); return; }
   if(has("data-jump-night")){ var j = (attr("data-jump-night") || "dec-1").split("-"); goNight(j[0], Number(j[1])); return; }
   if(has("data-welcome-close")){ welcomeClose(); return; }
   if(has("data-welcome-how")){ welcomeClose(); showScr("game"); var hw = $("how-it-works"); if(hw && hw.scrollIntoView) hw.scrollIntoView(); return; }
@@ -12431,17 +12434,17 @@ function bindGlobalClicks(e){
   if(has("data-ambience")){ toggleAmbience(); return; }
   if(has("data-year-toggle")){ toggleYearView(); return; }
   if(has("data-year-cell")){ var yc = attr("data-year-cell").split("-"); var act = yearCellAction(yc[0], Number(yc[1])); if(act.type === "film") openFilm(yc[0], Number(yc[1])); else toast(act.msg); return; }
-  if(has("data-step")){ stepNight(numAttr(t, "data-step")); return; }
+  if(has("data-step")){ stepNight(nAttr(t, "data-step")); return; }
   if(has("data-flip") || has("data-flip-card")){
-    var fv38 = viewNight();
+    var fv38 = vNight();
     if(swapPreviewIsOpen(fv38.set, fv38.day, "tonight")){ confirmSwapPreview(); }
     else { openSwapPreview(fv38.set, fv38.day, "tonight"); }
     return;
   }
-  if(has("data-back-tonight")){ var tn = tSet(); viewSet = tn.set; viewDay = tn.day; syncNightHash(); rTon(); return; }
+  if(has("data-back-tonight")){ var tn = tSet(); viewSet = tn.set; viewDay = tn.day; sHash(); rTon(); return; }
   if(has("data-comment-post")){ postComment(); return; }
   if(has("data-react")){
-    toggleReaction(attr("data-react-owner"), attr("data-react-set"), numAttr(t, "data-react-day"), attr("data-react"));
+    toggleReaction(attr("data-react-owner"), attr("data-react-set"), nAttr(t, "data-react-day"), attr("data-react"));
     return;
   }
   var set = attr("data-set") || "dec";
@@ -12651,7 +12654,7 @@ window.addEventListener("online", function(){ updateOfflineBanner(); updatePendi
 window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
 if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ nyeTick(); intermissionTick(); } });
 window.addEventListener("hashchange", function(){
-  if(applyFilmHash()){ showScr("film"); renderFilm(filmSet, filmDay); storm(filmEmojis(filmSet, filmDay, false), 20); return; }
+  if(applyFilmHash()){ showScr("film"); renderFilm(filmSet, filmDay); storm(fEmoji(filmSet, filmDay, false), 20); return; }
   var en = parseEntryHash(location.hash);
   if(en){ showScr("diary"); rDiary(); highlightDiaryEntry(en.set, en.day); return; }
   if(applyNightHash()){ showScr("tonight"); rTon(); return; }
