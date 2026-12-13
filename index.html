@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 87, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 88, built Dec 13, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -591,7 +591,7 @@ body.reel-change #reelChangeOverlay{display:flex}
 .conflict-box{margin:6px 0}
 .conflict-note{margin:6px 0;font-size:.92rem}
 .reminder-banner{position:fixed;left:12px;right:12px;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom, 0px));z-index:60;border:var(--b3);border-radius:14px;background:var(--y);padding:12px;box-shadow:var(--s4)}
-.offline-banner{position:fixed;top:calc(0px + env(safe-area-inset-top, 0px));left:0;right:0;z-index:65;background:var(--y);border-bottom:3px solid var(--line);padding:10px 12px;text-align:center;font-weight:800}
+.offline-banner{position:fixed;top:calc(0px + env(safe-area-inset-top, 0px));left:0;right:0;z-index:65;background:var(--y);border-bottom:3px solid var(--line);padding:10px 12px;text-align:center;font-weight:800;pointer-events:none}
 .intermission-card{border:var(--b3);border-radius:14px;background:#141414;color:#ffe600;padding:16px;margin:12px 0;text-align:center;box-shadow:var(--s4)}
 .intermission-card h3{margin:0 0 4px;font-size:1.5rem;letter-spacing:.12em;color:#ffe600}
 .intermission-card p{margin:6px 0;color:#fff}
@@ -875,7 +875,7 @@ body.returning header .sub{display:none}
 .now-playing-fold{margin-top:18px}
 /* Phase 86: film first. Tagline only on Tonight, folds for
    the year and the Game room, compact sticky check-in bar. */
-body:not([data-screen="tonight"]) header .sub{display:none}
+body:not([data-current-screen="tonight"]) header .sub{display:none}
 .fold{background:var(--panel);border:var(--b3);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--s6d);scroll-margin-top:76px}
 .fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none;font-weight:900}
 .fold>summary::-webkit-details-marker{display:none}
@@ -892,7 +892,7 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 </head>
-<body data-screen="tonight">
+<body data-current-screen="tonight">
 <a class="skip" href="#main">Skip to tonight</a>
 <div class="wrap">
 <div id="fairyLights" aria-hidden="true">&#128161;&#10024;&#128161;&#10024;&#128161;&#10024;&#128161;&#10024;&#128161;&#10024;&#128161;&#10024;</div>
@@ -1223,9 +1223,9 @@ body:not([data-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>The menu button works again. Sorry about that.</li>
     <li>Five tabs. The Game lives in the menu now.</li>
     <li>Tonight puts the film first. Imagine that.</li>
-    <li>The welcome card finally has a card.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -6474,7 +6474,7 @@ function taglineSync(){
 }
 function showScreen(name){
   currentScreen = name;
-  if(typeof document !== "undefined" && document.body && document.body.setAttribute) document.body.setAttribute("data-screen", name);
+  if(typeof document !== "undefined" && document.body && document.body.setAttribute) document.body.setAttribute("data-current-screen", name);
   taglineSync();
   if(name !== "diary") stopRewindSlideshow();
   if(!screenEls || !screenEls.length){
@@ -12392,7 +12392,7 @@ function renderAll(){
 function bindGlobalClicks(e){
   couchieNoteActivity();
   var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-omw],[data-season-copy],[data-season-download]");
-  if(!t) return;
+  if(!t || t === document.body) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   if(has("data-room")){ var roomEl = $(attr("data-room")); if(roomEl && roomEl.scrollIntoView) roomEl.scrollIntoView(); return; }
   if(has("data-sync-retry")){ syncRetry(); return; }
