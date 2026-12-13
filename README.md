@@ -1480,4 +1480,15 @@ Trims: 4,739 bytes in all (comment trims keeping first lines, oldest whatsNew li
 
 Size by section: head 125,412, data 100,009, middle 1, app 523,115, tail 17, script tags 34 bytes. Total 748,588 bytes, under the 800KB warning line. Phase 71 net +109 bytes over the previous live file (748,479 bytes).
 
+
+## Phase 72: Correctness and calm
+
+Daniel authorized continuing the 100 improvements Dec 12, 2026. Phase 72 lands items 1, 2, 3, 4, 11, 12, 13, 23, 24, and 27 from the round-4 list, the correctness and calm wave. The four bonus rules referenced an undefined --border token and now use --line, so their borders render. --teal is defined in the root and blanket palettes, so the trailer facade and frame borders render. The dead .hero .poster-wrap rules at 600px and 360px are deleted; no such markup exists. Repeated header, h1, .sub, and section rules are consolidated preserving cascade outcomes: the winning h1 text-shadow and the .sub pill declarations fold into single rules, the exact duplicate header position rule goes, section scroll-margin folds into the base section rule, and three rules a later or wider rule already overrode go with them. No computed style changes from the consolidation. Animations pause inside inactive screens, long titles, comments, diary text, and links wrap anywhere instead of hiding behind overflow clipping, and the 200px, 230px, and 150px card grids use minmax(min(Npx,100%),1fr) so fixed minimum tracks cannot overflow narrow or zoomed screens. toast() clears its previous timeout, so rapid taps cannot let an older timer hide a newer message early. Background scroll locks while a drawer or modal is open and both contain their overscroll. One --tab-h token at 68px, the tab bar height, now drives wrap padding, sticky action and reminder offsets, toast offset, and scroll padding at the same computed values the 104px, 84px, and 110px magic numbers gave. Verified by validate-v2.js section 87. The assembled file is 748,236 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 12 from the same film list, and the last verified and bug report dates roll to Dec 12. Now Playing drift carried: the Dec 12 checker refresh (NOW_PLAYING_CHECKED "Dec 12", checked Dec 12, 08:46 CST) was already in parts/data.js while the live file carried Dec 11; assembling carries it, 77 bytes smaller, and the harness pins roll to the Dec 12 evidence. No Firebase data, config, rules, existing storage keys, or film data were touched.
+
+Trims: 742 bytes in all (dead CSS and duplicate rules, comment trims keeping first lines, oldest whatsNew line dropped).
+
+Size by section: head 125,418, data 99,932, middle 1, app 522,834, tail 17, script tags 34 bytes. Total 748,236 bytes, under the 800KB warning line. Phase 72 net -352 bytes over the previous live file (748,588 bytes), including the carried Now Playing refresh.
+
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
