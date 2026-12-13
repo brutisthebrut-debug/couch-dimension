@@ -1519,3 +1519,15 @@ Trims: 1,042 bytes in all (1,004 from shadow token replacements, the rest dead d
 Size by section: head 126,154, data 99,932, middle 1, app 522,307, tail 17, script tags 34 bytes. Total 748,445 bytes, under the 800KB warning line. Phase 74 net +28 bytes over the previous live file (748,417 bytes).
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
+## Phase 75: Thumb room
+
+Daniel said keep going Dec 13, 2026, after midnight, Mystery Night. Phase 75 lands items 25, 26, 28, 29, 30, 32, 34, 35, 37, and 38 from the round-4 list, the mobile wave. Six-tab labels and gaps tighten at 360px and below while the 52px target height stays. Landscape phones get a compaction rule: shorter header, smaller poster stage, and a 56px tab bar height token with 44px tab targets, so chrome stops eating the short screen. The month strip and sneak strip gain scroll snap, an edge fade that shows they scroll, and overscroll containment; the sneak strip hidden tile stays a plain question tile and the fade reveals nothing. Year cells rise to a 44px hit area on coarse pointers; bonus stars, small buttons, and icon buttons already met the 44px floor in late rules, audited and left alone. Search, note, comment, reply, marquee, and food-note fields gain the enterkeyhint and autocomplete that match their task; bonus search already had its hint from Phase 70 and only gains autocomplete. Textareas cap growth at 40dvh so the keyboard cannot bury the sheet, and modals gain bottom scroll padding plus input scroll margin so focused fields clear the tab bar and keyboard; sticky sheet actions stay with deferred item 33. Overscroll containment already covered drawer and modal and now covers the horizontal strips too, while the main page keeps native pull behavior. Film stills reserve 16/9 and reaction and comment media reserve 4/3 with contain fitting, so late media stops shifting Diary content and nothing gets cropped; posters, diary thumbs, and wall items already reserved space. Diary reaction videos preload metadata only, enough for a poster frame without pulling the file on cellular, and the local recording preview and playback preload none because their source is on-device. Verified by validate-v2.js section 91. The assembled file is 746,881 bytes against the 800KB warning line. The first-load budget check still passes.
+
+The fallback tonight.html is rebuilt for Dec 13 from the same film list and stays sealed for Mystery Night. No Now Playing drift and no fabricated refresh: parts/data.js and the live file both carry NOW_PLAYING_CHECKED "Dec 12", so the section keeps its honest Dec 12 label until the checker runs. No Firebase data, config, rules, existing storage keys, or film data were touched.
+
+Trims: 2,805 bytes in all (the dropped oldest whatsNew line and any banner trims).
+
+Size by section: head 126,444, data 99,932, middle 1, app 520,453, tail 17, script tags 34 bytes. Total 746,881 bytes, under the 800KB warning line. Phase 75 net -1564 bytes over the previous live file (748,445 bytes).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
