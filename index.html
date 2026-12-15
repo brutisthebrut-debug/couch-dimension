@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 97, built Dec 15, 2026 -->
+<!-- Couch Dimension build: Phase 98, built Dec 15, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -875,6 +875,7 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .food-preview{white-space:pre-wrap;word-break:break-word;background:#fff9ec;border:3px dashed #1a1a1a;border-radius:12px;padding:10px;font:inherit;text-align:left}
 .food-card input,.food-card select{min-height:44px;max-width:100%}
 .food-card label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.activation-card{background:var(--y)}.act-list{margin:6px 0;padding-left:22px;text-align:left}.act-list li{margin:6px 0}
 .picker-fold{margin:10px 0}.picker-fold summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.diary-older{margin-top:14px}.wall-pending{display:flex;align-items:center;justify-content:center;cursor:default}
 .race-card{margin-top:18px}
 .play-fold{margin-top:18px}
@@ -1254,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Next night locked. Before goodnight, the couch asks.</li>
     <li>January and February menus got recipe links too.</li>
     <li>December menus got recipe links. Tap, cook, brag.</li>
-    <li>Room to breathe. Menus packed lighter, rooms announce themselves.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -4677,6 +4678,227 @@ function foodRunsHandled(pid){
   var all = frAll(), n = 0;
   Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
   return n;
+}
+/* Phase 98 activation loop. Next date before goodnight, runner
+   rotates or is re-confirmed, host checklist on Tonight. Kind
+   commitment, no shame, no streak talk. Local and additive only:
+   one new key, cd_activation, plus the runner name written into
+   the existing cd_food_run record so the invitation and split
+   drafts name the same person. Exact-text preview before any
+   share, the app sends nothing. Hidden 13ths stay generic: no
+   title, no menu hero, no recipe host crosses into these cards. */
+function actAll(){ var m = lsGet("cd_activation", {}); return (m && typeof m === "object" && !Array.isArray(m)) ? m : {}; }
+function actFor(set, day){ var a = actAll()[set + "-" + day]; return (a && typeof a === "object") ? a : {}; }
+function actSave(set, day, patch){
+  var all = actAll(), key = set + "-" + day, a = (all[key] && typeof all[key] === "object") ? all[key] : {};
+  for(var k in patch){ if(patch.hasOwnProperty(k)) a[k] = patch[k]; }
+  all[key] = a;
+  lsSet("cd_activation", all);
+  return a;
+}
+function seasonIndex98(set, day){ return (set === "dec" ? 0 : (set === "jan" ? 31 : 62)) + day; }
+function runnerHistoryBefore(set, day){
+  var counts = {}, last = null, lastIdx = -1, all = frAll(), upto = seasonIndex98(set, day);
+  playP().forEach(function(p){ counts[p.id] = 0; });
+  Object.keys(all).forEach(function(k){
+    var m = /^(dec|jan|feb)-(\d+)$/.exec(k);
+    if(!m) return;
+    var idx = seasonIndex98(m[1], Number(m[2])), run = all[k];
+    if(idx >= upto || !run || !(run.step >= 1) || !pById(run.runner)) return;
+    counts[run.runner] = (counts[run.runner] || 0) + 1;
+    if(idx > lastIdx){ lastIdx = idx; last = run.runner; }
+  });
+  return { counts: counts, last: last };
+}
+function runnerSuggestion(set, day){
+  var h = runnerHistoryBefore(set, day), best = null;
+  playP().forEach(function(p){
+    if(!best || (h.counts[p.id] || 0) < (h.counts[best.id] || 0) ||
+       ((h.counts[p.id] || 0) === (h.counts[best.id] || 0) && best.id === h.last && p.id !== h.last)) best = p;
+  });
+  return { pid: best ? best.id : meId(), name: best ? best.name : "You", counts: h.counts, last: h.last };
+}
+function runnerCountsText(sug){
+  return playP().map(function(p){
+    var n = sug.counts[p.id] || 0;
+    return p.name + " " + n + (n === 1 ? " run" : " runs") + " logged";
+  }).join(", ") + ".";
+}
+function actRunnerNamed(set, day){
+  var run = frAll()[set + "-" + day];
+  return (run && pById(run.runner)) ? run.runner : "";
+}
+function actRunStarted(set, day){
+  var run = frAll()[set + "-" + day];
+  return !!(run && run.step >= 1);
+}
+function actNameRunner(set, day, pid){
+  if(!pById(pid) || actRunStarted(set, day)) return false;
+  var all = frAll(), key = set + "-" + day, run = all[key] || { step: 0 };
+  run.runner = pid;
+  if(typeof run.step !== "number") run.step = 0;
+  all[key] = run;
+  lsSet("cd_food_run", all);
+  return true;
+}
+function actFoodLabel(v){
+  return { menu: "cook or order the menu hero", runner: "runner's call", order: "order in" }[v] || "";
+}
+function actState(set, day){
+  var a = actFor(set, day), named = actRunnerNamed(set, day);
+  var food = actFoodLabel(a.food) ? a.food : "";
+  var d = splitDraftFor(set, day);
+  var splitOk = !!splitCalc(d.total, d.people, d.mode, d.exact);
+  return { a: a, named: named, locked: !!a.locked, dismissed: !!a.dismissed, food: food, splitOk: splitOk,
+    handled: (a.locked ? 1 : 0) + (named ? 1 : 0) + (food ? 1 : 0) + (named ? 1 : 0) + (splitOk ? 1 : 0) };
+}
+function actCheck(ok){ return ok ? "&#10003;" : "&#9675;"; }
+function actRerender(focusAttr, focusVal, set, day){
+  var open = [];
+  ["hostFold", "nextInviteFold", "inviteFold", "splitFold", "menuDetailsFold"].forEach(function(id){
+    var el = $(id); if(el && el.open) open.push(id);
+  });
+  rTon();
+  open.forEach(function(id){ var el = $(id); if(el) el.open = true; });
+  try {
+    var sel = "[" + focusAttr + "=\"" + focusVal + "\"][data-set=\"" + set + "\"][data-day=\"" + day + "\"]";
+    var btn = document.querySelector ? document.querySelector(sel) : null;
+    if(btn && btn.focus) btn.focus();
+  } catch(e){}
+}
+function actLockNight(set, day){
+  var st = actState(set, day), sug = runnerSuggestion(set, day);
+  if(!actRunStarted(set, day)) actNameRunner(set, day, st.named || sug.pid);
+  actSave(set, day, { locked: true, dismissed: false,
+    food: st.food || (mHidden(set, day) ? "runner" : "menu") });
+  var who = pById(actRunnerNamed(set, day));
+  toast(mShort(set) + day + " locked in. " + (who ? who.name : "Runner") + " runs, food plan set, invitation draft ready.");
+  actRerender("data-act-lock", "0", set, day);
+  return true;
+}
+function actUnlockNight(set, day){
+  actSave(set, day, { locked: false });
+  toast("Unlocked, no hard feelings. The checklist keeps what you picked.");
+  actRerender("data-act-lock", "1", set, day);
+  return true;
+}
+function actDismissNext(set, day){
+  actSave(set, day, { dismissed: true });
+  toast("No lock tonight. The host checklist stays on Tonight whenever.");
+  var open = [];
+  ["hostFold", "inviteFold", "splitFold", "menuDetailsFold"].forEach(function(id){
+    var el = $(id); if(el && el.open) open.push(id);
+  });
+  rTon();
+  open.forEach(function(id){ var el = $(id); if(el) el.open = true; });
+  try {
+    var fold = $("hostFold");
+    var summary = fold && fold.querySelector ? fold.querySelector("summary") : null;
+    if(summary && summary.focus) summary.focus();
+  } catch(e){}
+  return true;
+}
+function actRunnerTap(set, day, pid){
+  if(actRunStarted(set, day)){ toast("That run already started, so the runner stands. Thanks, runner."); return false; }
+  if(!actNameRunner(set, day, pid)){ toast("That runner name did not stick. Nothing changed."); return false; }
+  var who = pById(pid);
+  toast((who ? who.name : "Runner") + " named runner, thanked in advance. Re-confirming is always fine.");
+  actRerender("data-act-runner", pid, set, day);
+  return true;
+}
+function actFoodTap(set, day, what){
+  if(!actFoodLabel(what)){ toast("That food plan did not stick. Nothing changed."); return false; }
+  actSave(set, day, { food: what });
+  toast("Food plan: " + actFoodLabel(what) + ". One less decision tomorrow.");
+  actRerender("data-act-food", what, set, day);
+  return true;
+}
+function hostChecklistHtml(set, day, swapped, hidden){
+  if(swapped === undefined) swapped = swapFor(set, meId(), day);
+  if(hidden === undefined) hidden = mHidden(set, day);
+  var st = actState(set, day), sug = runnerSuggestion(set, day), when = mShort(set) + day;
+  var picked = hidden ? null : menuForNight(set, day, swapped);
+  var menuLine = hidden ? "Menu sealed with the envelope. The food plan can still be set."
+    : (picked ? picked.m[0] + "." : "Runner's call hero, drink, sweet, one bag.");
+  var runnerLine = st.named
+    ? esc(pById(st.named).name) + " named and thanked in advance. Rotation idea was " + esc(sug.name) + ". " + esc(runnerCountsText(sug))
+    : "Not named yet. Rotation idea: " + esc(sug.name) + " gets first dibs. " + esc(runnerCountsText(sug)) + " Same runner again is fine too, just re-confirm.";
+  var past = monthDate(set, day) < chicagoToday();
+  var html = '<details class="food-fold" id="hostFold"><summary>Host checklist: ' + st.handled + ' of 5 handled</summary>' +
+    '<p class="ms">Date, runner, menu, invitation, split. Kind commitment, no shame, nothing here sends anything.</p>' +
+    '<ul class="act-list">' +
+    '<li>' + actCheck(st.locked) + ' <b>Date:</b> ' + (st.locked ? "locked, " + when + "." : when + " is on the calendar. Lock it when ready, no rush.") + '</li>' +
+    '<li>' + actCheck(!!st.named) + ' <b>Runner:</b> ' + runnerLine + '</li>' +
+    '<li>' + actCheck(!!st.food) + ' <b>Menu:</b> ' + esc(menuLine) + (st.food ? " Plan: " + esc(actFoodLabel(st.food)) + "." : " Pick a food plan when ready.") + '</li>' +
+    '<li>' + actCheck(!!st.named) + ' <b>Invitation:</b> ' + (st.named ? "draft ready, exact preview in the food card above. You choose where it goes." : "draft waits on a named runner, so it never names the wrong person.") + '</li>' +
+    '<li>' + actCheck(st.splitOk) + ' <b>Split:</b> ' + (st.splitOk ? "draft ready, exact preview in the food card above. Nobody invoiced." : "not started. The draft fold is in the food card above, nobody invoiced.") + '</li>' +
+    '</ul>' +
+    (past ? '<p class="ms">This night already happened, so the checklist is read-only here. No retroactive naming, no rewriting drafts.</p>'
+      : '<div class="actions"><button type="button" class="btn small" data-act-lock="' + (st.locked ? "0" : "1") + '" data-set="' + set + '" data-day="' + day + '">' + (st.locked ? "Unlock this night" : "Lock this night in") + '</button></div>');
+  if(past){
+    return html + '</details>';
+  } else if(actRunStarted(set, day)){
+    html += '<p class="ms">The food run already started, so the runner stands.</p>';
+  } else {
+    html += '<p class="ms">Name the runner: ' + playP().map(function(p){
+      return '<button type="button" class="btn gs' + (st.named === p.id ? ' on' : '') + '" data-act-runner="' + esc(p.id) + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + (st.named === p.id) + '">Name ' + esc(p.name) + ' runner</button>';
+    }).join(' ') + '</p>';
+  }
+  html += '<p class="ms">Food plan: ' + [["menu", "Menu hero"], ["runner", "Runner's call"], ["order", "Order in"]].map(function(pair){
+    return '<button type="button" class="btn gs' + (st.food === pair[0] ? ' on' : '') + '" data-act-food="' + pair[0] + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + (st.food === pair[0]) + '">' + pair[1] + '</button>';
+  }).join(' ') + '</p>';
+  return html + '</details>';
+}
+function nextInviteFoldHtml(set, day, hidden){
+  if(!actRunnerNamed(set, day)){
+    return '<details class="food-fold" id="nextInviteFold"><summary>Invitation draft for next night: waits on the runner</summary>' +
+      '<p class="ms">The draft waits until a runner is actually named, so it never names the wrong person. Lock the night or name the runner in the host checklist, then the exact preview appears here. The app sends nothing.</p></details>';
+  }
+  var txt = inviteText(set, day, swapFor(set, meId(), day), hidden);
+  return '<details class="food-fold" id="nextInviteFold"><summary>Invitation draft for next night: exact preview</summary>' +
+    '<p class="ms">Exact text below, made on this device. No address in it, the app sends nothing, you choose where it goes.</p>' +
+    '<pre class="food-preview" id="nextInvitePreview">' + esc(txt) + '</pre>' +
+    '<div class="actions"><button type="button" class="btn small" data-invite-share data-set="' + set + '" data-day="' + day + '">Share invitation</button>' +
+    '<button type="button" class="btn small" data-invite-copy data-set="' + set + '" data-day="' + day + '">Copy invitation</button></div></details>';
+}
+function nextLockHtml(set, day, entry, hiddenNext){
+  if(!entry) return "";
+  var n = nextNight(set, day);
+  if(!n) return '<div class="menu-card activation-card" id="nextLockCard"><h3>&#127916; Last night locked by living it</h3>' +
+    '<p class="ms">That was the last night of the season. No next date to lock, no homework. The couch did the thing.</p></div>';
+  if(monthDate(n.set, n.day) < chicagoToday()) return "";
+  var st = actState(n.set, n.day);
+  if(st.dismissed && !st.locked) return "";
+  var hidden = hiddenNext === undefined ? mHidden(n.set, n.day) : !!hiddenNext;
+  var sug = runnerSuggestion(n.set, n.day), when = mShort(n.set) + n.day;
+  var swapped = swapFor(n.set, meId(), n.day);
+  var film = filmOf(n.set)[n.day - 1];
+  var shown = film ? (swapped ? film.alt : film) : null;
+  var titleLine = hidden ? "Mystery Movie Night, sealed envelope edition."
+    : (shown ? shown.title + " (" + shown.year + ")." : "Movie night.");
+  var picked = hidden ? null : menuForNight(n.set, n.day, swapped);
+  var foodLine = hidden ? "Menu sealed with the envelope, runner's call plan by default."
+    : (picked ? "Menu hero: " + picked.m[0] + "." : "Menu is the runner's call, hero, drink, sweet, one bag.");
+  var runnerLine = st.named
+    ? esc(pById(st.named).name) + " is named runner already. Rotation idea was " + esc(sug.name) + ". " + esc(runnerCountsText(sug))
+    : "Rotation idea: " + esc(sug.name) + " gets first dibs. " + esc(runnerCountsText(sug)) + " Re-confirming the same runner is fine too.";
+  var html = '<div class="menu-card activation-card" id="nextLockCard">';
+  if(st.locked){
+    html += '<h3>&#128274; Next night locked: ' + when + '</h3>' +
+      '<p class="ms"><b>' + esc(titleLine) + '</b> ' + runnerLine + '</p>' +
+      '<p class="ms">' + esc(foodLine) + (st.food ? " Plan: " + esc(actFoodLabel(st.food)) + "." : "") + ' Invitation draft ready below, exact preview first.</p>' +
+      nextInviteFoldHtml(n.set, n.day, hidden) +
+      '<div class="actions"><button type="button" class="btn small" data-act-lock="0" data-set="' + n.set + '" data-day="' + n.day + '">Unlock next night</button></div>';
+  } else {
+    html += '<h3>&#127769; Before goodnight, lock the next night?</h3>' +
+      '<p class="ms"><b>' + when + ': ' + esc(titleLine) + '</b> Next date before goodnight is the cheapest anti-drift trick there is.</p>' +
+      '<p class="ms">' + runnerLine + '</p>' +
+      '<p class="ms">' + esc(foodLine) + ' Locking names the runner and sets the food plan, then the invitation draft names them too.</p>' +
+      '<div class="actions"><button type="button" class="btn small" data-act-lock="1" data-set="' + n.set + '" data-day="' + n.day + '">Lock next night in</button>' +
+      '<button type="button" class="btn small" data-act-dismiss data-set="' + n.set + '" data-day="' + n.day + '">Not tonight</button></div>' +
+      nextInviteFoldHtml(n.set, n.day, hidden);
+  }
+  return html + '</div>';
 }
 function restrictSave(){
   var input = $("restrictInput");
@@ -11158,6 +11380,8 @@ function renderTonight(){
     snackWeatherLineHtml(isToday) +
     snackMenuHtml(v.set, v.day) +
     foodCardHtml(v.set, v.day, swapped, mysteryHidden) +
+    nextLockHtml(v.set, v.day, entry) +
+    hostChecklistHtml(v.set, v.day, swapped, mysteryHidden) +
     lightsDownHtml() +
     '<div class="actions mt10"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<div id="tonightTrailerInline"></div>' +
@@ -12950,7 +13174,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food],[data-food-eta],[data-food-link],[data-omw],[data-invite-copy],[data-invite-share],[data-split-save],[data-split-copy],[data-split-share],[data-season-copy],[data-season-download]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food],[data-food-eta],[data-food-link],[data-omw],[data-invite-copy],[data-invite-share],[data-split-save],[data-split-copy],[data-split-share],[data-season-copy],[data-season-download],[data-act-lock],[data-act-runner],[data-act-food],[data-act-dismiss]");
   if(!t || t === document.body) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   toyTallyTap(t);
@@ -12964,6 +13188,10 @@ function bindGlobalClicks(e){
   if(has("data-split-save")){ splitSave(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-split-share")){ splitTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "share"); return; }
   if(has("data-split-copy")){ splitTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "copy"); return; }
+  if(has("data-act-lock")){ if(attr("data-act-lock") === "1") actLockNight(attr("data-set") || "dec", Number(attr("data-day") || 1)); else actUnlockNight(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
+  if(has("data-act-runner")){ actRunnerTap(attr("data-set") || "dec", Number(attr("data-day") || 1), attr("data-act-runner") || ""); return; }
+  if(has("data-act-food")){ actFoodTap(attr("data-set") || "dec", Number(attr("data-day") || 1), attr("data-act-food") || ""); return; }
+  if(has("data-act-dismiss")){ actDismissNext(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-season-copy")){ copySeasonSummary(); return; }
   if(has("data-season-download")){ downloadSeasonSummary(); return; }
   if(has("data-share-media")){
