@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 91, built Dec 14, 2026 -->
+<!-- Couch Dimension build: Phase 92, built Dec 14, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -876,6 +876,7 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .food-preview{white-space:pre-wrap;word-break:break-word;background:#fff9ec;border:3px dashed #1a1a1a;border-radius:12px;padding:10px;font:inherit;text-align:left}
 .food-card input,.food-card select{min-height:44px;max-width:100%}
 .food-card label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.picker-fold{margin:10px 0}.picker-fold summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.diary-older{margin-top:14px}.wall-pending{display:flex;align-items:center;justify-content:center;cursor:default}
 .race-card{margin-top:18px}
 .play-fold{margin-top:18px}
 .play-fold h3{margin:14px 0 6px}
@@ -1016,21 +1017,21 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
   <summary><h2>The 31 nights</h2></summary>
   <p class="muted">Tap a night to check in. Streaming was checked Nov 30, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="dec">Calendar view</button></div>
-  <div class="night-picker" id="pickerDec"></div>
+  <details class="fold picker-fold"><summary>Jump to a night</summary><div class="night-picker" id="pickerDec"></div></details>
   <div class="grid" id="calendarGrid"></div>
 </details>
 <details class="fold month-fold" id="januarySection">
   <summary><h2>January nights: Bleak and Weird</h2></summary>
   <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming was checked Dec 2, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="jan">Calendar view</button></div>
-  <div class="night-picker" id="pickerJan"></div>
+  <details class="fold picker-fold"><summary>Jump to a night</summary><div class="night-picker" id="pickerJan"></div></details>
   <div class="grid" id="januaryGrid"></div>
 </details>
 <details class="fold month-fold" id="februarySection">
   <summary><h2>February nights: Romance</h2></summary>
   <p class="muted">The 28-night February challenge, same as December and January: poster, swap, check in with proof. Streaming will be verified in January 2027 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="feb">Calendar view</button></div>
-  <div class="night-picker" id="pickerFeb"></div>
+  <details class="fold picker-fold"><summary>Jump to a night</summary><div class="night-picker" id="pickerFeb"></div></details>
   <div class="grid" id="februaryGrid"></div>
 </details>
 </div>
@@ -1254,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Every button got poked. Older diary nights fold up.</li>
     <li>Menus got muscles. Invite and split-pay drafts moved in.</li>
     <li>Toy room tidy. Playhouse and Board fold up.</li>
-    <li>Months and Diary fold up tidy.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2899,7 +2900,7 @@ function photoWallHtml(pid, items, bonus){
     if(b.photoUrl){
       html += '<button type="button" class="wall-item" data-wall-photo="' + esc(b.photoUrl) + '" data-wall-cap="' + esc(cap) + '"><img src="' + esc(b.photoUrl) + '" alt="Bonus watch photo, ' + esc(cap) + '"></button>';
     } else {
-      html += '<button type="button" class="wall-item wall-pending"><span class="pill">Photo pending</span></button>';
+      html += '<div class="wall-item wall-pending" role="img" aria-label="Bonus photo pending"><span class="pill">Photo pending</span></div>';
     }
   });
   return html + '</div>';
@@ -7705,6 +7706,7 @@ function updateDrawerDots(){
     badge.classList.toggle("show", m > 0);
   }
   renderFanMail();
+  try { if(typeof navigator !== "undefined" && navigator.setAppBadge){ var bp92 = !d[t.day] ? navigator.setAppBadge(1) : (navigator.clearAppBadge ? navigator.clearAppBadge() : null); if(bp92 && bp92.catch) bp92.catch(function(){}); } } catch(e){}
 }
 var viewSet = null, viewDay = null, flipBusy = false;
 function viewNight(){
@@ -10232,6 +10234,7 @@ function applyEntryHash(){
 function highlightDiaryEntry(set, day){
   var el = $("diary-entry-" + set + "-" + day);
   if(!el){ toast("That night is not in this diary yet."); return; }
+  try { openFold(el); } catch(e){}
   try { if(el.scrollIntoView) el.scrollIntoView({ block: "center" }); } catch(e){}
   el.classList.add("diary-flash");
   setTimeout(function(){ try { el.classList.remove("diary-flash"); } catch(e){} }, 2600);
@@ -11897,8 +11900,10 @@ function renderDiary(){
   var wall89 = photoWallHtml(pid, pageItems55, bonusWallFor(pid, page55));
   var html = diaryMonthJumpHtml(items) + (wall89 ? '<details class="fold diary-memories"><summary><h3>Photo wall</h3></summary>' + wall89.replace("<h3>Photo wall</h3>", "") + '</details>' : "");
   var lastMonth39 = "";
+  var foldOlder92 = pageItems55.length > 7 && !(diaryFilterText || diaryFilterStars || diaryFilterMood || diaryFilterBonusOnly);
   var kernelDone67 = false;
-  pageItems55.forEach(function(it){
+  pageItems55.forEach(function(it, idx92){
+    if(foldOlder92 && idx92 === 7) html += '<details class="fold diary-older"><summary><h3>Older nights (' + (pageItems55.length - 7) + ')</h3></summary>';
     var f = filmOf(it.set)[it.day-1];
     var sched = scheduleLabel(it.e, it.set, it.day);
     var shown = it.e.swapped ? f.alt : f;
@@ -11927,6 +11932,7 @@ function renderDiary(){
     kernelDone67 = true;
     html += bonusForNightHtml(it.set, it.day, pid);
   });
+  if(foldOlder92) html += "</details>";
   box.innerHTML = importNote + html;
   hydrateMediaSlots(box);
   hydrateWallSlots(box);
@@ -12467,7 +12473,7 @@ function saveCheckin(){
     var secondFilm43 = secondFilmFor(checkinSet, checkinDay, pid);
     entry43.second = { film: secondFilm43 ? secondFilm43.title : "", stars: checkinStars, note: $("noteInput").value.trim(), ts: (entry43.second && entry43.second.ts) || new Date().toISOString() };
     d[checkinDay] = entry43;
-    saveDiarySetFor(checkinSet, pid, d);
+    saveDiarySetFor(checkinSet, pid, d); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
     syncPush(pid, checkinSet, checkinDay);
     closeCheckin(true);
     rAll();
@@ -12501,7 +12507,7 @@ function saveCheckin(){
     d[checkinDay] = entry;
     clearCrumbs();
     napStretch();
-    saveDiarySetFor(checkinSet, pid, d);
+    saveDiarySetFor(checkinSet, pid, d); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin(true);
@@ -12528,7 +12534,7 @@ function saveCheckin(){
     d[checkinDay] = entry;
     clearCrumbs();
     napStretch();
-    saveDiarySetFor(checkinSet, pid, d);
+    saveDiarySetFor(checkinSet, pid, d); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
     syncPush(pid, checkinSet, checkinDay);
     syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
     closeCheckin(true);
@@ -13199,6 +13205,7 @@ refreshBugReportLink();
 syncInit(); installInit();
 window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
+if(typeof window !== "undefined" && window.addEventListener) window.addEventListener("pageshow", function(e){ if(e && e.persisted){ chicagoRolloverCheck(); rAll(); } });
 if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ chicagoRolloverCheck(); nyeTick(); intermissionTick(); } });
 if(typeof setInterval === "function") setInterval(chicagoRolloverCheck, 30000);
 window.addEventListener("hashchange", function(){
