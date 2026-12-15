@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 90, built Dec 14, 2026 -->
+<!-- Couch Dimension build: Phase 91, built Dec 14, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -866,6 +866,16 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .icon-btn-big.labeled{font-size:1.2rem}
 .top-rated-card{padding:14px;border:var(--b3);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
 .top-rated-card p{margin:4px 0}
+.food-card{background:var(--pink);color:var(--ink)}
+.food-card h3{margin:0 0 6px}
+.menu-section h4{margin:8px 0 4px}
+.food-fold{margin-top:10px;padding:10px;background:#fff;border:3px solid #1a1a1a;border-radius:12px;text-align:left}
+.food-fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900;list-style:none}
+.food-fold>summary::-webkit-details-marker{display:none}
+.food-fold>summary:focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:12px}
+.food-preview{white-space:pre-wrap;word-break:break-word;background:#fff9ec;border:3px dashed #1a1a1a;border-radius:12px;padding:10px;font:inherit;text-align:left}
+.food-card input,.food-card select{min-height:44px;max-width:100%}
+.food-card label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .race-card{margin-top:18px}
 .play-fold{margin-top:18px}
 .play-fold h3{margin:14px 0 6px}
@@ -1244,9 +1254,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Menus got muscles. Invite and split-pay drafts moved in.</li>
     <li>Toy room tidy. Playhouse and Board fold up.</li>
     <li>Months and Diary fold up tidy.</li>
-    <li>The menu button works again. Sorry about that.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3623,6 +3633,7 @@ function castSnackPick(set, day, field, id){
   snackVotesMap[key][pid] = entry;
   if(field === "snack") maybeSnackVoteRain(set, day, false);
   var menuEl = $("snackMenuCard"); if(menuEl) menuEl.outerHTML = snackMenuHtml(set, day);
+  var foodEl91 = $("foodRunCard"); if(foodEl91) foodRerenderCard(set, day, foodEl91);
   var duelEl = $("duelPanel"); if(duelEl) duelEl.outerHTML = duelHtml(set, day);
   if(!menuEl && !duelEl) rTon();
   watchOffview();
@@ -4070,21 +4081,330 @@ null,
 ["Late-night deli sandwich and coffee, city wandering","Red wine, one glass","Grape spritz, same glass","Rainbow cookies from the bakery case","Coffee when he gets home safe","Veggie deli sandwich","Sandwich, tomorrow lunch"],
 ["Deli pastrami sandwich, extra pickles","Champagne, New Year rules","Sparkling water, same flute","Apple pie a la mode","Toast at the New Year's Eve run","Veggie deli sandwich, same pickles","Sandwich, tomorrow lunch"]
 ];
+var DEC_MENU_ROBUST = [
+[2,2,35,"roast chicken; potatoes; butter; cider or mulled wine makings; ginger snaps","Contains: wheat. May contain: milk, egg. Unknown: sesame, soy in packaged snaps"],
+[3,4,20,"canapes or party tray; shrimp cocktail; champagne or beer; sparkling water; Twinkies","Contains: crustacean shellfish, wheat, milk, egg, soy. May contain: peanut, tree nuts. Unknown: sesame on the tray"],
+[2,4,30,"party pies; goose or turkey sliders; wassail makings; plum pudding bites; mushrooms","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in spice blends"],
+[2,2,30,"fried chicken; fizzy drinks; cookies; cauliflower; hot sauce","Contains: wheat, milk, egg, soy. May contain: tree nuts. Unknown: peanut oil, sesame"],
+[1,2,15,"spaghetti; maple syrup; candy; Pop-Tarts; cocoa and marshmallows","Contains: wheat, milk, soy. May contain: egg, peanut, tree nuts. Unknown: sesame in candy"],
+[1,2,20,"gingerbread; butter; cocoa; oat milk; gluten-free gingerbread","Contains: wheat, milk. May contain: egg, soy. Unknown: sesame in spice blends"],
+[2,2,10,"Chinese takeout; Ovaltine or chocolate milk; fortune cookies; spring rolls; lo mein","Contains: wheat, soy, egg, milk. May contain: peanut, crustacean shellfish, fish. Unknown: sesame in shared pans"],
+[2,4,15,"cheese ball; crackers; eggnog; sugar cookies; dairy-free cheese","Contains: milk, wheat, egg. May contain: soy, tree nuts. Unknown: sesame in crackers"],
+[2,4,10,"cheese board makings; airport snacks; red wine; grape juice; chocolates","Contains: milk. May contain: wheat, soy, tree nuts, peanut. Unknown: sesame in snacks"],
+[2,2,25,"pumpkin soup or ravioli; peppermint cocoa makings; gingerbread skeletons; oat milk; gluten-free ravioli","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in spice blends"],
+[2,4,25,"turkey sliders; gravy; eggnog; lime gelatin; mushrooms","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in buns"],
+[3,2,20,"chicken-salad tea sandwiches; tomato soup; martini or sparkling water; lemon; peppermint bark","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in bread"],
+null,
+[2,2,25,"dark gingerbread; spiced sausage or roots; gluhwein or chili cocoa; coal candy; root vegetables","Contains: wheat, milk. May contain: egg, soy, sesame. Unknown: tree nuts in candy"],
+[2,4,20,"ambrosia makings; ham sliders; pink lemonade; sugar cookies; veggie sliders","Contains: milk, wheat, egg. May contain: soy. Unknown: sesame in buns"],
+[2,4,10,"deli sandwiches; coffee; cocoa; star cookies; veggie deli tray","Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: peanut, tree nuts at the bakery"],
+[2,2,35,"goulash makings; rye bread; coffee and cream; cocoa; Linzer cookies","Contains: wheat, milk, egg, tree nuts. May contain: soy. Unknown: sesame in rye"],
+[3,4,15,"gala canapes; champagne; sparkling water; black-and-white cookies; veggie canapes","Contains: wheat, milk, egg. May contain: crustacean shellfish, soy. Unknown: sesame, tree nuts"],
+[2,4,30,"brunch casserole makings; cinnamon rolls; mimosa makings; orange spritz makings; sugar cookies","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in rolls"],
+[2,2,20,"tomato soup; sushi rolls; red wine or grape spritz; s'mores makings; veggie sushi","Contains: fish, soy, wheat, milk. May contain: crustacean shellfish, sesame, egg. Unknown: peanut in chocolate"],
+[2,2,10,"onigiri; hot soup cups; canned coffee or tea; strawberry shortcake; veggie onigiri","Contains: fish, soy, wheat, milk, egg. May contain: sesame. Unknown: crustacean shellfish in soup"],
+[2,2,35,"roast makings; potatoes; eggnog; snowball cookies; mushrooms","Contains: wheat, milk, egg, tree nuts. May contain: soy. Unknown: sesame in spice blends"],
+[1,2,15,"grilled cheese makings; tomato soup; cocoa; oat milk; candy canes","Contains: wheat, milk. May contain: egg, soy. Unknown: sesame in bread"],
+[3,2,45,"goose or mushroom plate; sage stuffing; wassail makings; plum pudding; cider","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in stuffing"],
+[1,2,20,"pancake makings; bacon or veggie plate; cocoa; oat milk; cookies","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in mixes"],
+[1,2,10,"donuts; coffee; cocoa; tangerines; gluten-free donuts","Contains: wheat, milk, egg, soy. May contain: peanut, tree nuts. Unknown: sesame at the shop"],
+[2,4,15,"ham sliders; eggnog; gingerbread house shards; veggie sliders; sparkling cider","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in spice blends"],
+[3,4,15,"canapes; street pretzel; champagne or sparkling water; oranges; chocolates","Contains: wheat, milk, soy. May contain: egg, tree nuts, peanut. Unknown: sesame on the pretzel"],
+[2,4,40,"lasagna makings; red wine or grape spritz; sugar cookies; veggie lasagna makings; salad","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in pasta"],
+[2,2,10,"deli sandwich; coffee; grape spritz makings; rainbow cookies; veggie deli sandwich","Contains: wheat, milk, egg, tree nuts. May contain: soy, sesame. Unknown: peanut at the bakery"],
+[2,2,10,"pastrami sandwich; pickles; champagne or sparkling water; apple pie; ice cream","Contains: wheat, milk, egg. May contain: soy, sesame. Unknown: tree nuts in pie"]
+];
+var ALT_MENU_ROBUST = [2,4,25,"mince pies; pigs in blankets; strong tea; mulled wine or punch; Christmas pudding","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in spice blends"];
 var ALT_MENU_84 = ["Mince pies and pigs in blankets","Strong tea, or mulled wine for grown-ups","Alcohol-free mulled punch, same spices","Christmas pudding","Tea poured when the wrapping skills appear","Veggie mince pies","Pies, tomorrow lunch"];
+function menuForNight(set, day, swapped){
+  if(set !== "dec") return null;
+  if(swapped) return day === 6 ? { m: ALT_MENU_84, r: ALT_MENU_ROBUST } : null;
+  var m = DEC_MENUS[day - 1];
+  return m ? { m: m, r: DEC_MENU_ROBUST[day - 1] } : null;
+}
+function orderPathHtml(set, day){
+  var run = frAll()[set + "-" + day] || {};
+  if(run.link && /^https?:\/\//i.test(run.link)) return '<p><b>Order path:</b> <a href="' + esc(run.link) + '" target="_blank" rel="noopener" aria-label="Your order link (opens in new tab)">Your order link</a>, saved by you. Grocery list above is the fallback.</p>';
+  return '<p><b>Order path:</b> add your own order link in the run section below, or shop the grocery list. No link is invented here.</p>';
+}
+function robustFoldHtml(r, set, day, swap, leftovers, recipe){
+  var bands = ["", "$ pantry band", "$$ standard band", "$$$ splurge band"];
+  var serves = { "2": "Feeds 2 as written. Double the hero and drink for 4; tray it family style for 8.",
+    "4": "Feeds 4 snacking or 2 as supper. Add one more tray for every 4 extra guests.",
+    "6": "Feeds 4 to 6 family style. Scale the hero first, drinks second, sweet last." };
+  var html = '<details class="food-fold" id="menuDetailsFold"><summary>Menu details: price, servings, groceries, allergens</summary>';
+  html += '<p><b>Swap:</b> ' + esc(swap) + '</p>';
+  html += '<p><b>Leftovers:</b> ' + esc(leftovers) + '</p>';
+  if(r){
+    html += '<p><b>Price band:</b> ' + esc(bands[r[0]] || bands[2]) + ' (estimate band, not a price quote).</p>';
+    html += '<p><b>Servings:</b> ' + esc(serves[String(r[1])] || serves["2"]) + '</p>';
+    html += '<p><b>Prep time:</b> about ' + Number(r[2]) + ' min hands-on, plus ordering or pickup time.</p>';
+    html += '<p><b>Grocery list, five or fewer:</b> ' + esc(r[3].split("; ").join(", ")) + '.</p>';
+    html += '<p><b>Allergen codes:</b> ' + esc(r[4]) + '. Check labels and ask the runner; codes are a starting point, not a promise.</p>';
+  } else {
+    html += '<p><b>Price band:</b> runner\'s call, estimate when they pick. No price is invented here.</p>';
+    html += '<p><b>Servings:</b> scale the hero first, drinks second, sweet last.</p>';
+    html += '<p><b>Prep time:</b> unknown until the runner picks, one bag or one tap.</p>';
+    html += '<p><b>Grocery list, five or fewer:</b> runner writes it when they pick.</p>';
+    html += '<p><b>Allergen codes:</b> Unknown until the runner names the food. Ask before anyone eats.</p>';
+  }
+  if(recipe && /^https:\/\//i.test(recipe[0])) html += '<p><a href="' + esc(recipe[0]) + '" target="_blank" rel="noopener" aria-label="' + esc(recipe[1] || "Recipe or timing-cue clip") + ' (opens in new tab)">' + esc(recipe[1] || "Recipe or timing-cue clip") + '</a></p>';
+  return html + orderPathHtml(set, day) + '</details>';
+}
 function menuCardHtml(set, day, swapped, hidden){
   if(set !== "dec") return "";
-  if(hidden) return '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3><p>Sealed with the envelope. The menu is part of the surprise, and the runner still gets covered.</p></div>';
-  var m = null;
-  if(swapped){ if(day === 6) m = ALT_MENU_84; }
-  else m = DEC_MENUS[day - 1];
-  if(!m) return '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3><p>' + (day === 13 ? "Mystery menu, so it stays the runner\'s call tonight." : "Alternate night, so the menu is the runner\'s call tonight.") + ' Hero, drink, sweet, one bag, no homework.</p></div>';
-  var labels = ["Hero", "Drink", "Zero-proof twin", "Sweet", "Timing cue", "Swap", "Leftovers"];
-  var html = '<div class="menu-card" id="menuCard"><h3>&#127869; Tonight menu</h3>';
-  for(var i = 0; i < 7; i++) html += '<p><b>' + labels[i] + ':</b> ' + esc(m[i]) + '</p>';
-  if(m[7] && /^https:\/\//i.test(m[7][0])) html += '<p><a href="' + esc(m[7][0]) + '" target="_blank" rel="noopener" aria-label="' + esc(m[7][1] || "Recipe or timing-cue clip") + ' (opens in new tab)">' + esc(m[7][1] || "Recipe or timing-cue clip") + '</a></p>';
+  if(hidden) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>Sealed with the envelope. The menu is part of the surprise, and the runner still gets covered.</p></div>';
+  var picked = menuForNight(set, day, swapped);
+  if(!picked) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>' + (day === 13 ? "Mystery menu, so it stays the runner's call tonight." : "Alternate night, so the menu is the runner's call tonight.") + ' Hero, drink, sweet, one bag, no homework.</p>' +
+    robustFoldHtml(null, set, day, "Tell the runner any dietary swap and they will match the silhouette.", "Tomorrow lunch, named when the runner picks.", null) + '</div>';
+  var m = picked.m;
+  var labels = ["Hero", "Drink", "Zero-proof twin", "Sweet", "Timing cue"];
+  var html = '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4>';
+  for(var i = 0; i < 5; i++) html += '<p><b>' + labels[i] + ':</b> ' + esc(m[i]) + '</p>';
   var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
   if(picks.length) html += '<p><b>Snack vote:</b> ' + esc(picks.join(" and ")) + (picks.length > 1 ? ' meet the menu.' : ' meets the menu.') + ' Harmony or chaos, the couch decides.</p>';
-  return html + '</div>';
+  return html + robustFoldHtml(picked.r, set, day, m[5], m[6], m[7]) + '</div>';
+}
+function runnerNameFor(set, day){
+  var run = frAll()[set + "-" + day] || {};
+  var runner = pById(run.runner) || pById(meId());
+  return runner ? runner.name : "You";
+}
+function inviteText(set, day, swapped, hidden){
+  var when = mShort(set) + day;
+  var runner = runnerNameFor(set, day);
+  var lines;
+  if(hidden){
+    lines = ["Couch Dimension Mystery Movie Night, " + when + ".",
+      "Theme: " + bonusThemeName(set) + ", sealed envelope edition.",
+      "Menu: sealed with the envelope. Hero, drink, sweet, all a surprise.",
+      "Timing cue: a sweet reveal mid-film.",
+      "Runner: " + runner + ", named and thanked in advance.",
+      "Dietary swap: reply with any swap you need and we will match the silhouette."];
+  } else {
+    var picked = menuForNight(set, day, swapped);
+    lines = ["Couch Dimension movie night, " + when + ".",
+      "Theme: " + bonusThemeName(set) + ".",
+      "Menu hero: " + (picked ? picked.m[0] + "." : "runner's call, hero, drink, sweet, one bag."),
+      "Timing cue: " + (picked ? picked.m[4] + "." : "sweet at intermission, no speeches."),
+      "Runner: " + runner + ", named and thanked in advance.",
+      "Dietary swap: " + (picked ? picked.m[5] + ". " : "") + "Reply with any swap you need."];
+  }
+  lines.push("RSVP: reply YES to claim a cushion, swap note attached.");
+  lines.push("Want a night like this for your group? Reply and we will set it up.");
+  return lines.join("\n");
+}
+function shareOrCopyText(txt, msg){
+  if(typeof navigator !== "undefined" && navigator.share){
+    try { navigator.share({ title: "Couch Dimension", text: txt }).then(function(){ toast("Shared. You picked where it went."); }).catch(function(){}); return; } catch(e){}
+  }
+  copyText(txt, msg);
+}
+function inviteTap(set, day, what){
+  var txt = inviteText(set, day, swapFor(set, meId(), day), mHidden(set, day));
+  if(what === "share") shareOrCopyText(txt, "Invitation copied. Paste it wherever you like.");
+  else copyText(txt, "Invitation copied. Paste it wherever you like.");
+}
+function inviteHtml(set, day, swapped, hidden){
+  var txt = inviteText(set, day, swapped, hidden);
+  return '<details class="food-fold" id="inviteFold"><summary>Invitation demo: preview, share, copy</summary>' +
+    '<p class="ms">Exact text below, made on this device. No address in it, the app sends nothing, you choose where it goes.</p>' +
+    '<pre class="food-preview" id="invitePreview">' + esc(txt) + '</pre>' +
+    '<div class="actions"><button type="button" class="btn small" data-invite-share data-set="' + set + '" data-day="' + day + '">Share invitation</button>' +
+    '<button type="button" class="btn small" data-invite-copy data-set="' + set + '" data-day="' + day + '">Copy invitation</button></div></details>';
+}
+var splitTyped91 = null;
+function splitTotalText(raw){
+  var s = String(raw == null ? "" : raw).trim();
+  if(!s) return "";
+  var n = Number(s);
+  if(isFinite(n) && n > 0 && Math.abs(n * 100 - Math.round(n * 100)) < 0.000001) return (Math.round(n * 100) / 100).toFixed(2);
+  return s;
+}
+function splitDraftFor(set, day){
+  var run = frAll()[set + "-" + day] || {};
+  var d = (run.split && typeof run.split === "object") ? run.split : {};
+  return { total: splitTotalText(d.total), people: d.people || Math.min(50, Math.max(2, playP().length)),
+    mode: ["half", "covered", "equal"].indexOf(d.mode) >= 0 ? d.mode : "covered",
+    exact: !!d.exact, venmo: d.venmo || "", cash: d.cash || "", zelle: d.zelle || "" };
+}
+function moneyText(n){
+  var v = Math.round(Number(n) * 100) / 100;
+  return "$" + (v % 1 === 0 ? String(v) : v.toFixed(2));
+}
+function shareRound(x){ return x >= 1 ? Math.floor(x + 0.000000001) : Math.floor(x * 100 + 0.000000001) / 100; }
+function splitCalc(total, people, mode, exact){
+  var totalNum = Number(total), peopleNum = Number(people);
+  if(!isFinite(totalNum) || !(totalNum > 0) || totalNum > 100000 ||
+     Math.abs(totalNum * 100 - Math.round(totalNum * 100)) >= 0.000001) return null;
+  if(!isFinite(peopleNum) || Math.floor(peopleNum) !== peopleNum || peopleNum < 2 || peopleNum > 50) return null;
+  total = Math.round(totalNum * 100) / 100; people = peopleNum;
+  mode = ["half", "covered", "equal"].indexOf(mode) >= 0 ? mode : "covered";
+  var runnerWeight = mode === "equal" ? 1 : (mode === "half" ? 0.5 : 0);
+  var denom = (people - 1) + runnerWeight;
+  if(denom <= 0) return null;
+  var otherExact = total / denom;
+  var runnerExact = otherExact * runnerWeight;
+  var other = exact ? Math.round(otherExact * 100) / 100 : shareRound(otherExact);
+  var runner = exact ? Math.round(runnerExact * 100) / 100 : shareRound(runnerExact);
+  var sum = Math.round((other * (people - 1) + runner) * 100) / 100;
+  var absorbed = Math.round((total - sum) * 100) / 100;
+  if(absorbed === 0) absorbed = 0;
+  return { total: total, people: people, mode: mode, exact: !!exact, other: other, runner: runner,
+    sum: sum, absorbed: absorbed };
+}
+function splitHandle(kind, raw){
+  var h = String(raw || "").trim();
+  if(kind === "venmo"){ h = h.replace(/^@/, ""); return /^[A-Za-z0-9_-]{2,30}$/.test(h) && /[A-Za-z0-9]/.test(h) ? h : ""; }
+  if(kind === "cash"){ h = h.replace(/^\$/, ""); return /^[A-Za-z0-9_]{2,20}$/.test(h) && /[A-Za-z0-9]/.test(h) ? h : ""; }
+  if(h.length > 60) return "";
+  if(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(h)) return h;
+  return /^\+?\d{10,15}$/.test(h.replace(/[\s().-]/g, "")) ? h : "";
+}
+function splitLink(kind, raw, amount){
+  var h = splitHandle(kind, raw);
+  if(!h || !(Number(amount) > 0)) return "";
+  var amt = Math.round(Number(amount) * 100) / 100;
+  if(kind === "venmo") return "https://" + "venmo" + ".com/" + h + "?txn=pay&amount=" + amt + "&note=" + encodeURIComponent("Couch Dimension movie night");
+  if(kind === "cash") return "https://" + "cash" + ".app/$" + h + "/" + amt;
+  return "";
+}
+function splitText(set, day){
+  var d = splitDraftFor(set, day);
+  var c = splitCalc(d.total, d.people, d.mode, d.exact);
+  if(!c) return "Add a total and a headcount, then update the draft. Nobody invoiced, shares round kindly.";
+  var runner = runnerNameFor(set, day);
+  var lines = ["Tonight was handled. Food and drinks came to " + moneyText(c.total) + " for " + c.people + " of us."];
+  if(c.mode === "equal") lines.push("Split evenly, that is " + moneyText(c.other) + " each.");
+  else if(c.mode === "covered") lines.push(runner + " ran, so their share is covered ($0). Everyone else is " + moneyText(c.other) + ".");
+  else lines.push(runner + " ran, so their share is " + moneyText(c.runner) + ". Everyone else is " + moneyText(c.other) + ".");
+  if(c.exact && c.absorbed > 0) lines.push("Exact cents, rounded to the cent: shares add to " + moneyText(c.sum) + ", " + moneyText(c.absorbed) + " under the " + moneyText(c.total) + " total, and the payer absorbs the difference. Nobody invoiced, no rush.");
+  else if(c.exact && c.absorbed < 0) lines.push("Exact cents, rounded to the cent: shares add to " + moneyText(c.sum) + ", " + moneyText(-c.absorbed) + " over the " + moneyText(c.total) + " total, and the payer keeps the difference. Nobody invoiced, no rush.");
+  else if(c.exact) lines.push("Exact cents, rounded to the cent: shares add to " + moneyText(c.sum) + ", matching the " + moneyText(c.total) + " total exactly. Nobody invoiced, no rush.");
+  else lines.push("Shares rounded kindly down; rounded shares add to " + moneyText(c.sum) + " and the payer absorbs the " + moneyText(c.absorbed) + " difference. Nobody invoiced, pay what is easy.");
+  var venmo = splitLink("venmo", d.venmo, c.other);
+  var cash = splitLink("cash", d.cash, c.other);
+  if(venmo) lines.push("Venmo: " + venmo);
+  if(cash) lines.push("Cash App: " + cash);
+  if(splitHandle("zelle", d.zelle)) lines.push("Zelle: " + splitHandle("zelle", d.zelle));
+  lines.push("No rush, and thank you for coming.");
+  return lines.join("\n");
+}
+function splitWarnings(set, day){
+  var d = splitDraftFor(set, day);
+  var out = [];
+  if(d.venmo && !splitHandle("venmo", d.venmo)) out.push("Venmo handle looks off, so no link was made.");
+  if(d.cash && !splitHandle("cash", d.cash)) out.push("Cash App handle looks off, so no link was made.");
+  if(d.zelle && !splitHandle("zelle", d.zelle)) out.push("Zelle text looks off, so it stays out of the draft.");
+  if(Math.floor(Number(d.people)) !== Number(d.people) || Number(d.people) < 2 || Number(d.people) > 50) out.push("Headcount needs a whole number from 2 to 50.");
+  var totalNum = Number(d.total);
+  if(d.total && (!(totalNum > 0) || totalNum > 100000 || Math.abs(totalNum * 100 - Math.round(totalNum * 100)) >= 0.000001)) out.push("Total needs dollars and cents, two decimals at most.");
+  return out;
+}
+function splitHtml(set, day){
+  var d = splitDraftFor(set, day);
+  var v = (splitTyped91 && splitTyped91.key === set + "-" + day) ? splitTyped91 : d;
+  var c = splitCalc(d.total, d.people, d.mode, d.exact);
+  var html = '<details class="food-fold" id="splitFold"><summary>Split-pay draft: rounded shares, exact preview</summary>' +
+    '<p class="ms">Draft only, made on this device. Daniel approves the exact text before anyone sends it outside the app. The app sends nothing and never holds or transmits money. Nobody invoiced, runner covered by default, shares round kindly. Share and Copy first save what you typed, or refuse if it looks off.</p>' +
+    '<div class="flex"><label>Total <input type="number" id="splitTotal" min="0" step="0.01" inputmode="decimal" value="' + esc(v.total) + '"></label>' +
+    '<label>People <input type="number" id="splitPeople" min="2" max="50" step="1" inputmode="numeric" value="' + esc(v.people) + '"></label></div>' +
+    '<div class="flex"><label>Trophy <select id="splitMode">' +
+    '<option value="covered"' + (v.mode === "covered" ? " selected" : "") + '>Runner fully covered (default)</option>' +
+    '<option value="half"' + (v.mode === "half" ? " selected" : "") + '>Runner share halved</option>' +
+    '<option value="equal"' + (v.mode === "equal" ? " selected" : "") + '>Payer override: plain equal split</option></select></label>' +
+    '<label><input type="checkbox" id="splitExact"' + (v.exact ? " checked" : "") + '> Exact cents instead</label></div>' +
+    '<div class="flex"><label>Venmo handle <input type="text" id="splitVenmo" maxlength="31" autocomplete="off" placeholder="your handle" value="' + esc(v.venmo) + '"></label>' +
+    '<label>Cash App handle <input type="text" id="splitCash" maxlength="21" autocomplete="off" placeholder="your cashtag" value="' + esc(v.cash) + '"></label>' +
+    '<label>Zelle <input type="text" id="splitZelle" maxlength="60" autocomplete="off" placeholder="your Zelle text" value="' + esc(v.zelle) + '"></label></div>' +
+    '<p class="ms">Handles are yours to type; no handle, no link. Links carry the everyone-else share and stay editable in the payment app.</p>' +
+    '<div class="actions"><button type="button" class="btn small" data-split-save data-set="' + set + '" data-day="' + day + '">Update draft</button></div>';
+  splitWarnings(set, day).forEach(function(w){ html += '<p class="ms" role="alert">' + esc(w) + '</p>'; });
+  html += '<pre class="food-preview" id="splitPreview">' + esc(splitText(set, day)) + '</pre>';
+  if(c){
+    var venmo = splitLink("venmo", d.venmo, c.other);
+    var cash = splitLink("cash", d.cash, c.other);
+    if(venmo || cash) html += '<div class="actions">' +
+      (venmo ? '<a class="btn small" href="' + esc(venmo) + '" target="_blank" rel="noopener" aria-label="Open Venmo link (opens in new tab)">Open Venmo link</a>' : "") +
+      (cash ? '<a class="btn small" href="' + esc(cash) + '" target="_blank" rel="noopener" aria-label="Open Cash App link (opens in new tab)">Open Cash App link</a>' : "") + '</div>';
+  }
+  return html + '<div class="actions"><button type="button" class="btn small" data-split-share data-set="' + set + '" data-day="' + day + '">Share draft</button>' +
+    '<button type="button" class="btn small" data-split-copy data-set="' + set + '" data-day="' + day + '">Copy draft</button></div></details>';
+}
+function splitSave(set, day, quiet){
+  var totalRaw = $("splitTotal") ? String($("splitTotal").value || "").trim() : "";
+  var peopleRaw = $("splitPeople") ? String($("splitPeople").value || "").trim() : "";
+  var modeRaw = $("splitMode") ? String($("splitMode").value || "covered") : "covered";
+  var draft = { total: "", people: 0,
+    mode: ["half", "covered", "equal"].indexOf(modeRaw) >= 0 ? modeRaw : "covered",
+    exact: !!($("splitExact") && $("splitExact").checked),
+    venmo: $("splitVenmo") ? String($("splitVenmo").value || "").trim().slice(0, 31) : "",
+    cash: $("splitCash") ? String($("splitCash").value || "").trim().slice(0, 21) : "",
+    zelle: $("splitZelle") ? String($("splitZelle").value || "").trim().slice(0, 60) : "" };
+  var peopleOk = /^\d+$/.test(peopleRaw) && Number(peopleRaw) >= 2 && Number(peopleRaw) <= 50;
+  var totalOk = !totalRaw || (/^(\d{1,6}(\.\d{1,2})?|\.\d{1,2})$/.test(totalRaw) && Number(totalRaw) > 0 && Number(totalRaw) <= 100000);
+  if(!peopleOk || !totalOk){
+    toast("Total or headcount looks off. Your text stays put, nothing saved or shared.");
+    return false;
+  }
+  draft.people = Number(peopleRaw);
+  draft.total = totalRaw ? splitTotalText(totalRaw) : "";
+  splitRestoreInputs({ key: set + "-" + day, total: draft.total, people: draft.people, mode: draft.mode,
+    exact: draft.exact, venmo: draft.venmo, cash: draft.cash, zelle: draft.zelle });
+  foodRunSave(set, day, { split: draft });
+  if(!quiet) toast("Split-pay draft updated. Preview is the exact text.");
+  return true;
+}
+function splitTap(set, day, what){
+  if($("splitTotal") && !splitSave(set, day, true)) return false;
+  var d = splitDraftFor(set, day);
+  if(!splitCalc(d.total, d.people, d.mode, d.exact)){
+    toast("Add a total and a headcount first. Nothing shared or copied.");
+    return false;
+  }
+  var txt = splitText(set, day);
+  if(what === "share") shareOrCopyText(txt, "Split-pay draft copied. Daniel approves exact text before sending.");
+  else copyText(txt, "Split-pay draft copied. Daniel approves exact text before sending.");
+  return true;
+}
+function foodOpenFolds(cardEl){
+  var open = [];
+  try {
+    if(cardEl && cardEl.querySelectorAll) Array.prototype.forEach.call(cardEl.querySelectorAll(".food-fold"), function(f){ if(f.open && f.id) open.push(f.id); });
+  } catch(e){}
+  return open;
+}
+function foodRestoreFolds(open){
+  (open || []).forEach(function(id){ var el = $(id); if(el) el.open = true; });
+}
+function splitInputState(set, day){
+  if(!$("splitTotal")) return null;
+  return { key: set + "-" + day,
+    total: String($("splitTotal").value || ""),
+    people: $("splitPeople") ? String($("splitPeople").value || "") : "",
+    mode: $("splitMode") ? String($("splitMode").value || "covered") : "covered",
+    exact: !!($("splitExact") && $("splitExact").checked),
+    venmo: $("splitVenmo") ? String($("splitVenmo").value || "") : "",
+    cash: $("splitCash") ? String($("splitCash").value || "") : "",
+    zelle: $("splitZelle") ? String($("splitZelle").value || "") : "" };
+}
+function splitRestoreInputs(state){
+  if(!state) return;
+  if($("splitTotal")) $("splitTotal").value = state.total;
+  if($("splitPeople")) $("splitPeople").value = state.people;
+  if($("splitMode")) $("splitMode").value = state.mode;
+  if($("splitExact")) $("splitExact").checked = !!state.exact;
+  if($("splitVenmo")) $("splitVenmo").value = state.venmo;
+  if($("splitCash")) $("splitCash").value = state.cash;
+  if($("splitZelle")) $("splitZelle").value = state.zelle;
+}
+function foodRerenderCard(set, day, cardEl){
+  var open = foodOpenFolds(cardEl);
+  var typed = splitInputState(set, day);
+  if(typed) splitTyped91 = typed;
+  cardEl.outerHTML = foodCardHtml(set, day);
+  foodRestoreFolds(open);
+  splitRestoreInputs(typed);
 }
 function omwHtml(set, day, run){
   var omw = run && run.omw;
@@ -4105,14 +4425,18 @@ function omwTap(set, day, n){
   toast(same ? "On-my-way cleared. No hard feelings." : "On your way noted, about " + n + " min. It fades by itself.");
 }
 function foodRunAll(){ var m = lsGet("cd_food_run", {}); return (m && typeof m === "object") ? m : {}; }
-function foodCardHtml(set, day){
+function foodCardHtml(set, day, swapped, hidden){
+  if(swapped === undefined) swapped = swapFor(set, meId(), day);
+  if(hidden === undefined) hidden = mHidden(set, day);
   var run = frAll()[set + "-" + day] || { step:0, runner:meId() };
   var runner = pById(run.runner) || pById(meId());
   var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
-  var menuShows = picks.length && set === "dec" && ((swapFor(set, meId(), day) && day === 6) || (!swapFor(set, meId(), day) && DEC_MENUS[day - 1]));
+  var menuShows = !hidden && picks.length && !!menuForNight(set, day, swapped);
   var pair = menuShows ? "" : (picks.length ? "Tonight's pairing: " + picks.join(" and ") + ". " : "Tonight's pairing is the runner's call. ");
   var notes = lsGet("cd_restrictions", {}) || {};
-  var html = '<div class="food-run" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") + '<p class="ms"><b>&#127869; Tonight\'s food run</b></p><p class="ms">' + esc(pair) + 'Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
+  var html = '<div class="food-run menu-card food-card" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") +
+    '<h3>&#127869; Tonight food</h3>' + menuCardHtml(set, day, swapped, hidden) +
+    '<p class="ms"><b>Tonight\'s food run</b></p><p class="ms">' + esc(pair) + 'Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
   playP().forEach(function(p){ if(notes[p.id]) html += '<p class="ms">Food note, ' + esc(p.name) + ': ' + esc(notes[p.id]) + '</p>'; });
   html += '<div class="food-steps" role="group" aria-label="Food run status">';
   ["Ordered", "Picked up", "Home"].forEach(function(label, i){
@@ -4120,6 +4444,7 @@ function foodCardHtml(set, day){
   });
   html += '</div>';
   if(run.step >= 3) html += '<p class="food-stamp">&#127942; Home safe. ' + esc(runner ? runner.name : "Runner") + ', the couch thanks you. Runner is covered tonight.</p>';
+  html += trophyShelfHtml(runner ? runner.id : meId());
   var me = meId();
   if(diaryOf(set, me)[day]){
     var rep = ((lsGet("cd_repeat", {}) || {})[set + "-" + day] || {})[me];
@@ -4128,10 +4453,11 @@ function foodCardHtml(set, day){
   html += '<p class="ms">ETA: ' + [15, 30, 45].map(function(n){
     return '<button type="button" class="btn gs' + (run.eta === n ? ' on' : '') + '" data-food-eta="' + n + '" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + (run.eta === n) + '">' + n + ' min</button>';
   }).join(' ') + (run.eta && run.step < 3 ? ' About ' + run.eta + ' min.' : '') + '</p>';
-  if(run.link && /^https?:\/\//i.test(run.link)) html += '<p class="ms"><a href="' + esc(run.link) + '" target="_blank" rel="noopener" aria-label="Your order link (opens in new tab)">Your order link</a></p>';
   html += '<div class="flex"><input type="url" id="foodLinkInput" maxlength="300" placeholder="Order link" aria-label="Your order link" autocomplete="off" enterkeyhint="done" aria-describedby="foodLinkError" value="' + esc(run.link || "") + '">' +
     '<button type="button" class="btn gs" data-food-link data-set="' + set + '" data-day="' + day + '">Save link</button></div><p class="ms" id="foodLinkError" role="alert" hidden></p>';
   html += omwHtml(set, day, run);
+  html += inviteHtml(set, day, swapped, hidden);
+  html += splitHtml(set, day);
   return html + '</div>';
 }
 function foodRunSave(set, day, patch){
@@ -4140,7 +4466,7 @@ function foodRunSave(set, day, patch){
   for(var k in patch){ if(patch.hasOwnProperty(k)) run[k] = patch[k]; }
   all[key] = run;
   lsSet("cd_food_run", all);
-  var cardEl = $("foodRunCard"); if(cardEl) cardEl.outerHTML = foodCardHtml(set, day); else rTon();
+  var cardEl = $("foodRunCard"); if(cardEl) foodRerenderCard(set, day, cardEl); else rTon();
 }
 function foodEtaTap(set, day, n){
   var run = frAll()[set + "-" + day] || {};
@@ -4179,7 +4505,7 @@ function foodTap(set, day, what){
       "Home. " + (who ? who.name : "Runner") + ", the couch thanks you."][run.step]);
   }
   sfx("pop");
-  var cardEl = $("foodRunCard"); if(cardEl) cardEl.outerHTML = foodCardHtml(set, day); else rTon();
+  var cardEl = $("foodRunCard"); if(cardEl) foodRerenderCard(set, day, cardEl); else rTon();
 }
 function foodRunsHandled(pid){
   var all = frAll(), n = 0;
@@ -10661,9 +10987,8 @@ function renderTonight(){
     petRowHtml(pid, v.set, v.day) +
     sneakPreviewHtml(v.set, v.day) +
     snackWeatherLineHtml(isToday) +
-    menuCardHtml(v.set, v.day, swapped, mysteryHidden) +
     snackMenuHtml(v.set, v.day) +
-    foodCardHtml(v.set, v.day) +
+    foodCardHtml(v.set, v.day, swapped, mysteryHidden) +
     lightsDownHtml() +
     '<div class="actions mt10"><button class="btn ghost icon-btn" data-share-night="' + v.set + '" data-day="' + v.day + '" aria-label="Share this night" data-delight>\uD83D\uDD17</button><button class="btn ghost icon-btn" data-film="' + v.set + '-' + v.day + '" aria-label="Film page" data-delight>\uD83C\uDF9E</button>' + ((!swapped && !mysteryHidden && f.trailer) ? '<button class="btn ghost icon-btn" data-trailer-btn="' + v.set + '-' + v.day + '" aria-label="Watch the trailer" data-delight>\u25b6</button>' : '') + '<button class="btn ghost icon-btn" data-wheel aria-label="Spin the Wheel" data-delight>\uD83C\uDFA1</button><button class="btn ghost icon-btn" data-reel-start aria-label="Coming attractions" data-delight>\uD83D\uDCFD</button>' + (entry ? '<button class="btn ghost icon-btn" data-share-card="' + v.set + '" data-day="' + v.day + '" aria-label="Share card" data-delight>\uD83D\uDFBC</button>' : '') + '</div>' +
     '<div id="tonightTrailerInline"></div>' +
@@ -12453,7 +12778,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food-eta],[data-food-link],[data-omw],[data-season-copy],[data-season-download]");
+  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food],[data-food-eta],[data-food-link],[data-omw],[data-invite-copy],[data-invite-share],[data-split-save],[data-split-copy],[data-split-share],[data-season-copy],[data-season-download]");
   if(!t || t === document.body) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   toyTallyTap(t);
@@ -12462,6 +12787,11 @@ function bindGlobalClicks(e){
   if(has("data-food-eta")){ foodEtaTap(attr("data-set") || "dec", Number(attr("data-day") || 1), Number(attr("data-food-eta") || 0)); return; }
   if(has("data-food-link")){ foodLinkSave(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-omw")){ omwTap(attr("data-set") || "dec", Number(attr("data-day") || 1), Number(attr("data-omw") || 0)); return; }
+  if(has("data-invite-share")){ inviteTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "share"); return; }
+  if(has("data-invite-copy")){ inviteTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "copy"); return; }
+  if(has("data-split-save")){ splitSave(attr("data-set") || "dec", Number(attr("data-day") || 1)); return; }
+  if(has("data-split-share")){ splitTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "share"); return; }
+  if(has("data-split-copy")){ splitTap(attr("data-set") || "dec", Number(attr("data-day") || 1), "copy"); return; }
   if(has("data-season-copy")){ copySeasonSummary(); return; }
   if(has("data-season-download")){ downloadSeasonSummary(); return; }
   if(has("data-share-media")){
