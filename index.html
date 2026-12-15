@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 93, built Dec 14, 2026 -->
+<!-- Couch Dimension build: Phase 94, built Dec 14, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>February menus fell in love. Strawberries everywhere.</li>
     <li>January menus got bleak. Citrus in everything.</li>
     <li>Every button got poked. Older diary nights fold up.</li>
-    <li>Menus got muscles. Invite and split-pay drafts moved in.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -4185,6 +4185,68 @@ null,
 ];
 var JAN_ALT_MENU = ["Medieval feast plate, roast roots and green herb sauce","Mead with lemon","Citrus honey soda, same goblet","Figgy pudding with orange cream","Pudding when the axe is offered","Mushroom feast plate, same green sauce","Feast plate, tomorrow lunch"];
 var JAN_ALT_ROBUST = [3,4,45,"feast plate makings; roots; green herbs; mead or citrus honey soda; figgy pudding","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in spice blends"];
+var FEB_MENUS = [
+["Eggs in toast with roasted peppers and strawberry basil salad", "Sparkling rosé", "Strawberry shrub soda, same coupe", "Cannoli with strawberries", "Cannoli when the moon gets big", "Tofu eggs in toast, same shine", "Pepper and egg toast, tomorrow"],
+["Tea sandoes with cucumber, egg, and strawberry jam", "Earl Grey gin fizz", "Strawberry Earl Grey soda, same teacup", "Strawberry cream scones", "Scone at the first dance", "Mushroom tea sandoes, same tray", "Scones and jam, tomorrow"],
+["Mutton, lettuce, and tomato sando with strawberry slaw", "Hard cider", "Sparkling strawberry cider, same mug", "Chocolate-covered strawberries", "Strawberry when the story gets to the good part", "Mushroom, lettuce, and tomato sando, same idea", "Sandwich, tomorrow"],
+["Resort plate, roast chicken and strawberry relish", "Watermelon cooler", "Strawberry watermelon soda, same glass", "Strawberry shortcake", "Shortcake when the lift gets practiced", "Cauliflower resort plate, same shine", "Chicken and relish sando, tomorrow"],
+["Vienna plate, schnitzel bites and strawberry salad", "Coffee ceremonial", "Berry cocoa, same cup", "Sachertorte with strawberries", "Cake when the train conversation deepens", "Mushroom schnitzel bites, same plate", "Schnitzel sando, tomorrow"],
+["Strawberry pancakes with whipped mascarpone", "Champagne", "Berry spritz, same flute", "Chocolate strawberries, hotel-style", "Strawberry at breakfast, proudly", "Oat pancakes with strawberry mascarpone, same pile", "Pancakes, tomorrow"],
+["Tagine with couscous and strawberry mint salad", "Whiskey sour", "Strawberry citrus sour soda, same rocks glass", "Orange and strawberry pastries", "Pastry when the plane waits in the fog", "Chickpea tagine, same couscous mound", "Tagine over couscous, tomorrow"],
+["Picnic sandoes with strawberry lemonade slaw", "Lemonade with a kick", "Strawberry lemonade, same jar", "Strawberry hand pies", "Hand pie when the boombox goes up", "Veggie picnic sandoes, same wrap", "Picnic sando, tomorrow"],
+["Bookshop tray, tomato soup and strawberry jam toast", "Pimm's-style strawberry cup", "Strawberry cucumber soda, same highball", "Fudgy brownie with strawberries", "Brownie when the press conference starts", "Soup and jam toast carry the hero", "Soup and toast, tomorrow"],
+["Camp beans, cornbread, and strawberry skillet cobbler", "Black coffee, campfire strong", "Berry cocoa, same mug", "Extra cobbler, quietly", "Cobbler when the tent goes quiet", "Beans and cornbread carry the hero", "Beans over cornbread, tomorrow"],
+["Summer pasta with tomatoes, basil, and strawberry salad", "White wine", "Strawberry basil spritz, same glass", "Strawberry granita", "Granita when the orchard gets warm", "Gluten-free pasta, same shine", "Pasta salad, tomorrow"],
+["Fried chicken with strawberry pepper jelly", "Sweet tea bold", "Strawberry sweet tea, same jar", "Strawberry shortcake, rain or shine", "Shortcake when the rain starts", "Mushroom fried plate, same pepper jelly", "Chicken and jelly sando, tomorrow"],
+null,
+["Tea tray, cucumber sandoes and strawberry tarts", "Champagne", "Berry spritz, same coupe", "Strawberry tart, for two", "Tart when the drawing starts", "Mushroom tea sandoes, same tray", "Tea sandoes, tomorrow"],
+["Flapjacks with strawberries, on repeat", "Black coffee, refilled", "Berry cocoa, same mug", "Strawberry pie slice", "Pie when the day repeats", "Oat flapjacks with strawberries, same pile", "Flapjacks, tomorrow"],
+["LA tacos with strawberry agua fresca salsa", "Margarita", "Strawberry agua fresca, same glass", "Strawberry churros", "Churro when the audition lands", "Mushroom tacos, same salsa brightness", "Tacos, tomorrow"],
+["Paris omelette with strawberry jam and greens", "Cafe creme twisted", "Strawberry cafe soda, same glass", "Creme brulee with strawberries", "Brulee crack when the gnome travels", "Chickpea omelette, same plate", "Omelette sando, tomorrow"],
+["Picnic bento, rice bowls and strawberry pickles", "Sparkling sake-style soda", "Berry soda, same glass", "Strawberry mochi", "Mochi when the voice gets close", "Tofu rice bowls, same boxes", "Rice bowl, tomorrow"],
+["Camp supper, beans and strawberry biscuits", "Strawberry milk, grown-up", "Strawberry oat milk, same cup", "S'mores with strawberry jam", "S'more when the cove is found", "Beans and biscuits carry the hero", "Biscuits and jam, tomorrow"],
+["Dumplings with chili crisp and strawberry cucumber salad", "Lychee cocktail", "Strawberry lychee soda, same coupe", "Strawberry shaved ice", "Shaved ice when the wedding gets grand", "Mushroom dumplings, same shine", "Dumplings, tomorrow"],
+["Oysters, brown bread, and strawberry mignonette", "White wine", "Strawberry shrub soda, same glass", "Strawberry fool", "Fool when the portrait sitting ends", "Mushroom caps with strawberry mignonette, same ceremony", "Brown bread and fool, tomorrow"],
+["Lamb chops with Yorkshire pudding and strawberry mint sauce", "Dark ale", "Strawberry malt soda, same pint glass", "Strawberry fool with cream", "Fool when the farm thaws", "Mushroom chops, same cup", "Lamb sando, tomorrow"],
+["Reunion plate, burgers and strawberry milkshakes", "Milkshake spiked", "Strawberry oat shake, same glass", "Strawberry pie", "Pie when the memories argue", "Mushroom burgers, same shake", "Burger, tomorrow"],
+["Vespa picnic, Roman sandoes and strawberry gelato", "Aperitivo spritz", "Berry spritz soda, same tumbler", "Strawberry gelato, again", "Gelato when the Vespa wobbles", "Veggie Roman sandoes, same paper", "Sandwich, tomorrow"],
+["Seed loaf with strawberry jam and garden salad", "Herbal tea with honey", "Strawberry herbal soda, same mug", "Strawberry sunflower cookies", "Cookie when the hearse gets playful", "Seed loaf already carries the hero", "Seed loaf toast, tomorrow"],
+["Spaghetti strained with a tennis racket, strawberry salad", "Martini", "Strawberry olive soda, same glass", "Strawberry gelatin mold, office party style", "Gelatin when the key changes hands", "Gluten-free spaghetti, same ceremony", "Spaghetti frittata, tomorrow"],
+["Cabaret plate, steak frites and strawberry tart", "Absinthe-style green cocktail", "Strawberry mint soda, same coupe", "Strawberry tart with a sparkler mood", "Tart when the curtain rises", "Mushroom steak frites, same plate", "Steak frites sando, tomorrow"],
+["Paris croque with strawberry salad", "Coffee, round two", "Berry cocoa, same cup", "Strawberry tart from the window", "Tart when the boat passes", "Mushroom croque, same top", "Croque, tomorrow"]
+];
+var FEB_MENU_ROBUST = [
+[2, 2, 20, "eggs or tofu; toast; roasted peppers; strawberries and basil; cannoli bits", "Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame, bread"],
+[2, 2, 25, "tea sando bits; strawberry jam; Earl Grey; scones; cream", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, bread"],
+[2, 2, 15, "sandwich bits; lettuce and tomato; strawberries; cider; chocolate", "Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: nuts in chocolate"],
+[3, 2, 40, "roast chicken or cauliflower; strawberry relish bits; watermelon; shortcake bits; greens", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, relish spices"],
+[3, 2, 35, "schnitzel bits; strawberry salad; coffee; cocoa; sachertorte", "Contains: wheat, milk, egg, soy. May contain: tree nuts. Unknown: sesame, breading"],
+[3, 2, 20, "pancake bits; strawberries; mascarpone; champagne or spritz bits; chocolate", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, pancake mix"],
+[2, 2, 40, "tagine bits; couscous; strawberries and mint; citrus; pastries", "Contains: wheat, milk, egg. May contain: tree nuts, sesame. Unknown: peanut in pastries"],
+[1, 2, 15, "picnic sando bits; strawberries; lemonade; slaw bits; hand pies", "Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: nuts in pies"],
+[2, 2, 20, "tomato soup; toast; strawberry jam; cucumber; brownie bits", "Contains: wheat, milk, egg, soy. May contain: peanut, tree nuts. Unknown: sesame, bread"],
+[1, 2, 35, "beans; cornbread bits; strawberries; coffee; cocoa", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, cornbread mix"],
+[2, 2, 25, "pasta; tomatoes and basil; strawberries; white wine or spritz bits; granita bits", "Contains: wheat, milk. May contain: egg, soy. Unknown: sesame, pasta"],
+[2, 2, 35, "fried chicken or mushrooms; strawberry pepper jelly; sweet tea; shortcake bits; greens", "Contains: wheat, milk, egg. May contain: soy, peanut. Unknown: sesame, breading"],
+null,
+[3, 2, 20, "tea sando bits; strawberry tarts; champagne or spritz bits; cucumber; cream", "Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame, bread"],
+[1, 2, 20, "flapjack bits; strawberries; coffee; cocoa; pie slice", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, flapjack mix"],
+[2, 2, 25, "taco bits; strawberry salsa bits; margarita or agua fresca bits; churros; lime", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, tortillas"],
+[2, 2, 20, "omelette bits; strawberry jam; greens; cafe bits; creme brulee", "Contains: milk, egg, wheat. May contain: soy. Unknown: sesame, jam toast"],
+[2, 2, 25, "rice bowl bits; strawberry pickles; soda; mochi; herbs", "Contains: soy, sesame, milk. May contain: wheat, egg. Unknown: nuts in mochi"],
+[1, 2, 25, "beans; biscuit bits; strawberries; milk or oat milk; s'mores bits", "Contains: wheat, milk, egg, soy. May contain: peanut, tree nuts. Unknown: sesame, biscuits"],
+[2, 2, 30, "dumplings; chili crisp; strawberry cucumber salad; lychee soda; shaved ice bits", "Contains: wheat, soy, sesame. May contain: egg, peanut. Unknown: crustacean shellfish in dumplings"],
+[3, 2, 20, "oysters or mushroom caps; brown bread; strawberries; white wine or shrub soda; fool bits", "Contains: shellfish, wheat, milk. May contain: egg, soy. Unknown: sesame, bread"],
+[3, 2, 40, "lamb or mushrooms; Yorkshire bits; strawberry mint sauce; ale or malt soda; fool bits", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, sauce"],
+[2, 2, 25, "burger bits; strawberries; milkshake bits; pie; greens", "Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: nuts in pie"],
+[2, 2, 15, "Roman sando bits; strawberries; gelato; spritz bits; greens", "Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame, bread"],
+[1, 2, 20, "seed loaf bits; strawberry jam; salad; herbal tea; cookies", "Contains: wheat, milk, egg, sesame. May contain: soy, tree nuts. Unknown: peanut in cookies"],
+[2, 2, 25, "spaghetti; strawberry salad; martini or soda bits; gelatin mold bits; herbs", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, pasta"],
+[3, 2, 35, "steak or mushroom frites bits; strawberry tart; cocktail or soda bits; greens; herbs", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, tart shell"],
+[2, 2, 20, "croque bits; strawberry salad; coffee; cocoa; tart", "Contains: wheat, milk, egg. May contain: soy. Unknown: sesame, bread"]
+];
+var FEB_ALT_MENU = ["Mystic slice, cheese pizza with strawberry hot honey", "Root beer float", "Strawberry root beer soda, same glass", "Strawberry cannoli pizza, sweet slice", "Sweet slice when the shop sign glows", "Mushroom cheese pizza, same drizzle", "Cold pizza, tomorrow"];
+var FEB_ALT_ROBUST = [2, 2, 25, "pizza bits; strawberries and hot honey; root beer; float bits; cannoli bits", "Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame, crust"];
 function menuForNight(set, day, swapped){
   if(set === "dec"){
     if(swapped) return day === 6 ? { m: ALT_MENU_84, r: ALT_MENU_ROBUST } : null;
@@ -4195,6 +4257,11 @@ function menuForNight(set, day, swapped){
     if(swapped) return day === 31 ? { m: JAN_ALT_MENU, r: JAN_ALT_ROBUST } : null;
     var jm = JAN_MENUS[day - 1];
     return jm ? { m: jm, r: JAN_MENU_ROBUST[day - 1] } : null;
+  }
+  if(set === "feb"){
+    if(swapped) return day === 1 ? { m: FEB_ALT_MENU, r: FEB_ALT_ROBUST } : null;
+    var fm = FEB_MENUS[day - 1];
+    return fm ? { m: fm, r: FEB_MENU_ROBUST[day - 1] } : null;
   }
   return null;
 }
@@ -4228,7 +4295,7 @@ function robustFoldHtml(r, set, day, swap, leftovers, recipe){
   return html + orderPathHtml(set, day) + '</details>';
 }
 function menuCardHtml(set, day, swapped, hidden){
-  if(set !== "dec" && set !== "jan") return "";
+  if(set !== "dec" && set !== "jan" && set !== "feb") return "";
   if(hidden) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>Sealed with the envelope. The menu is part of the surprise, and the runner still gets covered.</p></div>';
   var picked = menuForNight(set, day, swapped);
   if(!picked) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>' + (day === 13 ? "Mystery menu, so it stays the runner's call tonight." : "Alternate night, so the menu is the runner's call tonight.") + ' Hero, drink, sweet, one bag, no homework.</p>' +
