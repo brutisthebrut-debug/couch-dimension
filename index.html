@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 92, built Dec 14, 2026 -->
+<!-- Couch Dimension build: Phase 93, built Dec 14, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>January menus got bleak. Citrus in everything.</li>
     <li>Every button got poked. Older diary nights fold up.</li>
     <li>Menus got muscles. Invite and split-pay drafts moved in.</li>
-    <li>Toy room tidy. Playhouse and Board fold up.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -4117,11 +4117,86 @@ null,
 ];
 var ALT_MENU_ROBUST = [2,4,25,"mince pies; pigs in blankets; strong tea; mulled wine or punch; Christmas pudding","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in spice blends"];
 var ALT_MENU_84 = ["Mince pies and pigs in blankets","Strong tea, or mulled wine for grown-ups","Alcohol-free mulled punch, same spices","Christmas pudding","Tea poured when the wrapping skills appear","Veggie mince pies","Pies, tomorrow lunch"];
+var JAN_MENUS = [
+["Antarctic canned stew with grapefruit slaw","Hot toddy with lemon","Citrus tea with lemon, same enamel mug","Blood-orange sorbet","Sorbet when the kennel goes quiet","Mushroom and white-bean stew, same tin-can spirit","Stew on toast, tomorrow lunch"],
+["Minnesota hotdish with a citrus cranberry relish","Black coffee, thermos strength","Cocoa with orange zest, same mug","Seven-layer bars","Bar when the wood chipper gets mentioned","Mushroom hotdish, same casserole silhouette","Hotdish, tomorrow lunch"],
+["Hotel club sandwich with grapefruit wedges","Bourbon with a lemon twist","Citrus shrub soda, same heavy glass","Red velvet cupcake","Cupcake when the ballroom fills","Grilled mushroom club, same stacked silhouette","Club sandwich, tomorrow lunch"],
+["Beans, cornbread, and winter greens with lemon","Sweet tea with a hard edge","Sweet tea and lemon, same mason jar","Blackberry cobbler","Cobbler when Ree starts asking questions","Beans and greens already carry the hero","Beans over cornbread, tomorrow lunch"],
+["Swedish meatballs with lingonberry and citrus pickles","Blood-orange soda with a dark cherry","Blood-orange soda plain, same tall glass","Pepparkakor, thin and sharp","Cookie when the snowman appears","Mushroom meatballs, same lingonberry shine","Meatball sandwich, tomorrow lunch"],
+["Goat cheese, black bread, and roasted roots with orange","Hard cider","Sparkling cider with orange peel, same cup","Blackberry fool","Fool when the goat starts staring","Whipped white beans, same tang and spread","Roots and bread, tomorrow lunch"],
+["Fondue with citrus salad, suburban and brittle","Whiskey sour","Citrus sour soda, same rocks glass","Key lime bars","Bar when the ice starts cracking","Cashew fondue, same long forks","Fondue toast, tomorrow lunch"],
+["Berlin sausage plate with pickled citrus onions","Dark beer","Dark malt soda with lemon, same stein","Sour cherry strudel","Strudel when the subway starts shaking","Smoked tofu sausage plate, same pickles","Sausage and onions, tomorrow lunch"],
+["Tiny roast chickens with lemon and herbs","Milk, cold and plain","Oat milk with citrus zest, same glass","Small lemon pie","Pie when dinner gets very quiet","Cauliflower roasts, same tiny ceremony","Chicken salad, tomorrow lunch"],
+["Swedish open sandwiches with citrus cured fish","Aquavit-style citrus tonic","Citrus tonic plain, same small glass","Cloudberries and cream","Berries when the faces start merging","Citrus beet sandwiches, same open face","Open sandwiches, tomorrow lunch"],
+["Picnic sausage, black bread, pickles, and grapefruit","Hot black tea","Hot citrus tea, same flask cup","Hard candy, pocket warm","Candy when the Zone gets close","Smoked tofu and pickles, same picnic paper","Bread and pickles, tomorrow lunch"],
+["Glasgow chips with citrus slaw and black pudding crumble","Orange soda, electric bright","Orange and lemon soda, same bottle shape","Scottish tablet","Tablet when the van door opens","Mushroom crumble over chips, same dark crunch","Chip butty, tomorrow lunch"],
+null,
+["Dinner-party pasta with lemon, herbs, and a comet of chili","White wine","Citrus spritz, same wine glass","Lemon olive-oil cake","Cake when the comet passes","Gluten-free pasta, same lemon shine","Pasta salad, tomorrow lunch"],
+["Spaghetti with citrus gremolata, eaten very precisely","Lemonade, sharp enough to argue","Lemonade with mint, same glass","Plain sponge cake","Cake when the rules get explained","Gluten-free spaghetti, same precise twirl","Spaghetti frittata, tomorrow lunch"],
+["Seafood bisque with grapefruit and fennel","Hotel breakfast coffee","Cocoa with orange zest, same cup","Citrus curd tart","Tart when the woods get loud","Mushroom bisque, same hotel bowl","Bisque over toast, tomorrow lunch"],
+["Farmhouse stew with lemon dumplings","Lemonade in a pitcher","Lemon and herb soda, same pitcher glass","Apple pie with citrus crumble","Pie when the house starts filling","Mushroom stew, same dumpling roof","Stew, tomorrow lunch"],
+["Canned tomato soup, ration crackers, and citrus wedges","Black tea, no ceremony","Citrus tea, same chipped mug","Hard lemon candies","Candy when the red door matters","Soup and crackers already carry the hero","Soup with grilled bread, tomorrow lunch"],
+["Mushroom risotto with grapefruit and herbs","Citrus gin fizz","Citrus fizz plain, same coupe","Shimmering berry jelly","Jelly when the lighthouse blooms","Risotto already carries the hero, check the stock","Risotto cakes, tomorrow lunch"],
+["Deli sandwich, pickles, and a grapefruit half","Black coffee, warehouse strength","Cocoa with orange peel, same mug","Birthday cake slice","Cake when the set keeps growing","Veggie deli sandwich, same pickle spear","Sandwich, tomorrow lunch"],
+["Diner ice-cream sundae supper with citrus fries","Milkshake with lemon cookie crumble","Oat-milk shake, same tall glass","Extra sundae, no explanation","Sundae when the road starts snowing","Dairy-free sundae, same long spoon","Fries and slaw, tomorrow lunch"],
+["Pub stew with soda bread and citrus butter","Stout","Dark citrus soda, same pint glass","Bread pudding with orange custard","Pudding when the pub goes silent","Mushroom pub stew, same soda bread","Stew on toast, tomorrow lunch"],
+["Trail stew with citrus dumplings, eaten with respect","Whiskey with lemon","Citrus shrub soda, same tin cup","Dried apple hand pies","Pie when the fort gets close","Bean and mushroom trail stew, same dumplings","Stew, tomorrow lunch"],
+["Forest mushroom toast with lingonberry and citrus","Aquavit-style citrus tonic","Citrus tonic plain, same small glass","Cinnamon buns","Bun when the border lights hum","Mushroom toast already carries the hero","Toast and pickles, tomorrow lunch"],
+["Chili with cornbread and grapefruit slaw","Black coffee","Cocoa with chili and orange, same mug","Huckleberry crisp","Crisp when the snow starts talking","Bean chili, same cornbread raft","Chili over cornbread, tomorrow lunch"],
+["Thanksgiving leftovers plate with citrus cranberry sauce","Coffee, refilled too often","Citrus cocoa, same mug","Pumpkin pie with orange cream","Pie when the basement door opens","Mushroom gravy plate, same leftovers architecture","Leftover sandwich, tomorrow lunch"],
+["Bison jerky, broth, and dried berries with citrus","Hot whiskey with lemon","Hot citrus tea, same tin cup","Berry pemmican-style bars","Bar when the river takes him","Mushroom jerky and broth, same trail ration","Broth and bread, tomorrow lunch"],
+["Lobster with citrus butter and hardtack crackers","Rum grog with lime","Lime grog soda, same enamel mug","Sea-salt caramels","Caramel when the light turns","Artichoke hearts with citrus butter, same claw ceremony","Lobster roll, tomorrow lunch"],
+["Black sesame noodles with citrus chili oil","Energy-bright citrus soda","Citrus soda plain, same can shape","Metallic-wrapped chocolates","Chocolate when the engine purrs","Gluten-free black sesame noodles, same shine","Noodle salad, tomorrow lunch"],
+["Wedding meatloaf with citrus glaze","Champagne","Citrus spritz, same flute","Wedding cake, eaten like a dare","Cake when the sky turns blue","Lentil loaf, same citrus glaze","Meatloaf sandwich, tomorrow lunch"],
+["Whole pie, Texas grapefruit, and no small talk","Black coffee","Cocoa with grapefruit zest, same mug","Second slice of pie","Pie when the sheet goes still","Gluten-free pie, same whole-pie commitment","Pie, tomorrow breakfast"]
+];
+var JAN_MENU_ROBUST = [
+[2,2,30,"stew makings; grapefruit; lemon; sorbet; mushrooms and beans","Contains: wheat. May contain: milk, soy. Unknown: sesame in spice blends"],
+[2,4,35,"hotdish makings; cranberry relish; coffee; cocoa; seven-layer bar makings","Contains: milk, wheat, egg, peanut, tree nuts. May contain: soy. Unknown: sesame in crackers"],
+[3,2,20,"club sandwich makings; grapefruit; bourbon or citrus shrub; soda; red velvet cupcake","Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: tree nuts at the bakery"],
+[1,4,40,"beans; cornbread makings; winter greens; lemon; blackberries","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in cornbread mix"],
+[2,2,30,"meatball makings; lingonberry; citrus pickles; blood-orange soda; pepparkakor","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in spice blends"],
+[2,2,35,"goat cheese or white beans; black bread; roots; orange; blackberries","Contains: milk, wheat. May contain: egg, soy. Unknown: sesame in bread"],
+[3,4,25,"fondue makings; citrus salad; whiskey sour or citrus soda; key lime bars; bread","Contains: milk, wheat, egg. May contain: tree nuts, soy. Unknown: sesame in bread"],
+[2,2,20,"sausage plate makings; pickled onions; dark beer or malt soda; lemon; sour cherry strudel","Contains: wheat, milk, egg. May contain: soy, sesame. Unknown: tree nuts in strudel"],
+[2,2,45,"tiny chickens or cauliflower; lemon; herbs; milk or oat milk; lemon pie","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in pie crust"],
+[3,2,20,"open sandwich makings; citrus cured fish or beets; citrus tonic; cloudberries; cream","Contains: fish, wheat, milk, egg. May contain: soy, sesame. Unknown: crustacean shellfish at the counter"],
+[1,2,10,"picnic sausage or smoked tofu; black bread; pickles; grapefruit; hard candy","Contains: wheat, soy. May contain: milk, egg, sesame. Unknown: peanut in candy"],
+[2,2,25,"chips; citrus slaw makings; black pudding or mushroom crumble; orange soda; tablet","Contains: milk, wheat. May contain: egg, soy. Unknown: sesame in slaw dressing"],
+null,
+[2,4,30,"pasta; lemon; herbs; chili; lemon cake makings","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in pasta"],
+[2,2,25,"spaghetti; citrus gremolata makings; lemonade; mint; sponge cake","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in pasta"],
+[3,2,35,"bisque makings; grapefruit; fennel; coffee or cocoa; citrus tart","Contains: crustacean shellfish, fish, milk, wheat, egg. May contain: soy. Unknown: sesame in tart shell"],
+[2,4,45,"stew makings; lemon dumpling makings; lemonade; herbs; apple pie","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in spice blends"],
+[1,2,10,"canned tomato soup; crackers; citrus; black tea; lemon candies","Contains: wheat. May contain: milk, soy. Unknown: sesame in crackers"],
+[2,2,40,"risotto makings; mushrooms; grapefruit; herbs; berry jelly makings","Contains: milk. May contain: egg, soy. Unknown: sesame in stock"],
+[2,2,10,"deli sandwich makings; pickles; grapefruit; coffee or cocoa; cake slice","Contains: wheat, milk, egg, soy. May contain: sesame. Unknown: peanut, tree nuts at the bakery"],
+[2,2,20,"sundae makings; fries; citrus; lemon cookies; oat milk","Contains: milk, wheat, egg, soy. May contain: peanut, tree nuts. Unknown: sesame in fries seasoning"],
+[2,4,45,"pub stew makings; soda bread; citrus butter; stout or dark soda; bread pudding","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in soda bread"],
+[2,2,40,"trail stew makings; citrus dumpling makings; whiskey or shrub soda; lemon; hand pies","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in spice blends"],
+[2,2,20,"mushrooms; toast; lingonberry; citrus tonic; cinnamon buns","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in buns"],
+[2,4,40,"chili makings; cornbread makings; grapefruit; coffee or cocoa; berry crisp makings","Contains: wheat, milk, egg. May contain: soy. Unknown: sesame in cornbread mix"],
+[2,4,25,"leftovers plate makings; citrus cranberry sauce; coffee; cocoa; pumpkin pie","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in stuffing"],
+[2,2,15,"jerky or mushroom jerky; broth; dried berries; citrus; tea or whiskey","Contains: soy. May contain: wheat, sesame. Unknown: peanut, tree nuts in bars"],
+[3,2,30,"lobster or artichoke hearts; citrus butter; crackers; rum or lime soda; caramels","Contains: crustacean shellfish, milk, wheat. May contain: egg, soy. Unknown: sesame in crackers"],
+[2,2,20,"black sesame noodles; citrus chili oil; citrus soda; chocolates; herbs","Contains: wheat, soy, sesame, milk. May contain: egg, peanut. Unknown: tree nuts in chocolates"],
+[3,4,45,"meatloaf or lentil loaf makings; citrus glaze; champagne or spritz makings; wedding cake; salad","Contains: wheat, milk, egg, soy. May contain: tree nuts. Unknown: sesame in glaze"],
+[2,2,10,"whole pie; Texas grapefruit; coffee; cocoa; oat milk","Contains: wheat, milk, egg. May contain: soy, tree nuts. Unknown: sesame in pie crust"]
+];
+var JAN_ALT_MENU = ["Medieval feast plate, roast roots and green herb sauce","Mead with lemon","Citrus honey soda, same goblet","Figgy pudding with orange cream","Pudding when the axe is offered","Mushroom feast plate, same green sauce","Feast plate, tomorrow lunch"];
+var JAN_ALT_ROBUST = [3,4,45,"feast plate makings; roots; green herbs; mead or citrus honey soda; figgy pudding","Contains: wheat, milk, egg. May contain: tree nuts, soy. Unknown: sesame in spice blends"];
 function menuForNight(set, day, swapped){
-  if(set !== "dec") return null;
-  if(swapped) return day === 6 ? { m: ALT_MENU_84, r: ALT_MENU_ROBUST } : null;
-  var m = DEC_MENUS[day - 1];
-  return m ? { m: m, r: DEC_MENU_ROBUST[day - 1] } : null;
+  if(set === "dec"){
+    if(swapped) return day === 6 ? { m: ALT_MENU_84, r: ALT_MENU_ROBUST } : null;
+    var m = DEC_MENUS[day - 1];
+    return m ? { m: m, r: DEC_MENU_ROBUST[day - 1] } : null;
+  }
+  if(set === "jan"){
+    if(swapped) return day === 31 ? { m: JAN_ALT_MENU, r: JAN_ALT_ROBUST } : null;
+    var jm = JAN_MENUS[day - 1];
+    return jm ? { m: jm, r: JAN_MENU_ROBUST[day - 1] } : null;
+  }
+  return null;
 }
 function orderPathHtml(set, day){
   var run = frAll()[set + "-" + day] || {};
@@ -4153,7 +4228,7 @@ function robustFoldHtml(r, set, day, swap, leftovers, recipe){
   return html + orderPathHtml(set, day) + '</details>';
 }
 function menuCardHtml(set, day, swapped, hidden){
-  if(set !== "dec") return "";
+  if(set !== "dec" && set !== "jan") return "";
   if(hidden) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>Sealed with the envelope. The menu is part of the surprise, and the runner still gets covered.</p></div>';
   var picked = menuForNight(set, day, swapped);
   if(!picked) return '<div class="menu-section" id="menuCard"><h4>&#127869; Tonight menu</h4><p>' + (day === 13 ? "Mystery menu, so it stays the runner's call tonight." : "Alternate night, so the menu is the runner's call tonight.") + ' Hero, drink, sweet, one bag, no homework.</p>' +
