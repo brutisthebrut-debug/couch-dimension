@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 88, built Dec 13, 2026 -->
+<!-- Couch Dimension build: Phase 89, built Dec 14, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -866,6 +866,16 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .icon-btn-big.labeled{font-size:1.2rem}
 .top-rated-card{padding:14px;border:var(--b3);border-radius:14px;margin:12px 0;overflow-wrap:anywhere}
 .top-rated-card p{margin:4px 0}
+/* Phase 89: months fold. Month folds, diary filter chips,
+   memories fold, highest rated wraps. */
+.month-fold{margin-top:14px}
+.month-fold>summary h2{font-size:1.35rem}
+.diary-filters{align-items:stretch}
+.diary-filters select{font:inherit;padding:10px;border:var(--b3);border-radius:999px;background:#fff;min-height:44px}
+.diary-filters #diarySearch{border-radius:999px;min-height:44px}
+.diary-chip{display:flex;align-items:center;gap:6px;padding:8px 12px;border:var(--b3);border-radius:999px;background:#fff;font-weight:800;min-height:44px;box-sizing:border-box}
+.diary-chip input{width:20px;height:20px;flex:none}
+.diary-memories{margin-top:14px}
 /* Phase 87: five tabs. Keyboard hint desktop only, tagline
    for first visits, badges ride the tabs, toys in Playhouse. */
 @media (pointer:coarse),(max-width:43.75rem){.kbd-hint{display:none}}
@@ -985,27 +995,27 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <div class="month-strip" id="monthStrip" role="group" aria-label="Month"></div>
 <div class="mood-row" id="moodRow" role="group" aria-label="Browse nights by mood"></div>
 <div id="monthToy" class="mt12"></div>
-<section id="decemberSection">
-  <h2>The 31 nights</h2>
+<details class="fold month-fold" id="decemberSection" open>
+  <summary><h2>The 31 nights</h2></summary>
   <p class="muted">Tap a night to check in. Streaming was checked Nov 30, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="dec">Calendar view</button></div>
   <div class="night-picker" id="pickerDec"></div>
   <div class="grid" id="calendarGrid"></div>
-</section>
-<section id="januarySection" class="hidden">
-  <h2>January nights: Bleak and Weird</h2>
+</details>
+<details class="fold month-fold" id="januarySection">
+  <summary><h2>January nights: Bleak and Weird</h2></summary>
   <p class="muted">The 31-night January challenge, same as December: poster, swap, check in with proof. Streaming was checked Dec 2, 2026 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="jan">Calendar view</button></div>
   <div class="night-picker" id="pickerJan"></div>
   <div class="grid" id="januaryGrid"></div>
-</section>
-<section id="februarySection" class="hidden">
-  <h2>February nights: Romance</h2>
+</details>
+<details class="fold month-fold" id="februarySection">
+  <summary><h2>February nights: Romance</h2></summary>
   <p class="muted">The 28-night February challenge, same as December and January: poster, swap, check in with proof. Streaming will be verified in January 2027 on JustWatch US, and catalogs rotate, so confirm in the app on the night itself.</p>
   <div class="actions"><button type="button" class="btn gs" data-cal-toggle="feb">Calendar view</button></div>
   <div class="night-picker" id="pickerFeb"></div>
   <div class="grid" id="februaryGrid"></div>
-</section>
+</details>
 </div>
 <div class="screen" id="screen-diary">
 <section>
@@ -1018,7 +1028,7 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
     <button class="btn gs" id="downloadDiaryBtn">Download diary</button>
     <button class="btn gs" data-yearbook-open>Yearbook</button>
   </div>
-  <div class="flex mt8">
+  <div class="flex mt8 diary-filters" role="group" aria-label="Filter the diary">
     <input id="diarySearch" type="search" placeholder="Search diary" aria-label="Search diary by film title or note" autocomplete="off" enterkeyhint="search">
     <select id="diaryStars" aria-label="Filter diary by stars">
       <option value="0">Any stars</option>
@@ -1036,30 +1046,31 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
       <option value="weird">Something weird</option>
       <option value="bleak">Something bleak</option>
     </select>
-    <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="diaryBonusOnly"> Bonus only</label>
+    <label class="small diary-chip"><input type="checkbox" id="diaryBonusOnly"> Bonus only</label>
   </div>
   <div id="diaryHint"></div>
   <div id="diaryTopCard"></div>
-  <div id="verdictWallBox"></div>
   <div id="diaryList"></div>
-  <div id="rewindStripDiary"></div>
-  <div id="rewindSlideshowBox"></div>
+  <details class="fold diary-memories" id="diaryMemories">
+    <summary><h3>Memories</h3></summary>
+    <p class="ms">The Verdict Wall, the rewind strip, and the slideshow. Browsing, one tap open.</p>
+    <div id="verdictWallBox"></div>
+    <div id="rewindStripDiary"></div>
+    <div id="rewindSlideshowBox"></div>
+  </details>
 </section>
-<section>
-  <h2>Swap history</h2>
+<details class="fold" id="diaryExtras">
+  <summary><h2>More diary</h2></summary>
+  <h3>Swap history</h3>
   <p class="ms">Nights you swapped, and what you watched instead.</p>
   <div id="swapHistoryBox"></div>
-</section>
-<section>
-  <h2>Watched together</h2>
+  <h3>Watched together</h3>
   <p class="ms">Nights you both checked in, with both star ratings side by side.</p>
   <div id="bothWatchedBox"></div>
-</section>
-<section>
-  <h2>Streak calendar</h2>
+  <h3>Streak calendar</h3>
   <p class="ms">Checked-in nights, as dots on a tiny calendar.</p>
   <div id="streakCalendarBox"></div>
-</section>
+</details>
 </div>
 <div class="screen" id="screen-board">
 <section>
@@ -1223,18 +1234,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Months and Diary fold up tidy.</li>
     <li>The menu button works again. Sorry about that.</li>
     <li>Five tabs. The Game lives in the menu now.</li>
-    <li>Tonight puts the film first. Imagine that.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 13, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 14, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2013%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2014%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -2731,8 +2742,8 @@ var CONFLICT_NOTES = {
   "jan-3": "JustWatch US listed rent only on Dec 2, while earlier checks list HBO Max and AMC+, and one aggregator lists Philo only. Verify on the night.",
   "jan-1-alt": "JustWatch US says rent only. Other listings claim HBO Max and AMC+."
 };
-var NOW_PLAYING = {"checkedAt": "2026-12-13T08:45:56-06:00", "checkedDate": "2026-12-13", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-07"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 3:00 PM", "Dec 14, 7:00 PM", "Dec 15, 10:30 PM", "Dec 16, 10:30 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 13, 11:15 AM", "Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 11:45 AM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 12:00 PM", "Dec 14, 4:00 PM", "Dec 15, 4:15 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 10:45 PM", "Dec 14, 10:15 PM", "Dec 15, 10:45 PM", "Dec 16, 11:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 13, 2:50 PM", "Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 13, 7:15 PM", "Dec 15, 2:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 13, 10:10 PM", "Dec 15, 9:40 PM", "Dec 16, 12:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 13, 3:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 9:25 PM", "Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 10};
-var NOW_PLAYING_CHECKED = "Dec 13";
+var NOW_PLAYING = {"checkedAt": "2026-12-14T08:45:55-06:00", "checkedDate": "2026-12-14", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": {"date": "2026-12-14", "status": 200, "bytes": 9884, "hasGraphql": false, "scriptCount": 1, "changed": false, "note": "endpoint shape unchanged since the last retry"}, "violetCrownRetryDue": true, "violetCrownLastRetry": "2026-12-14"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 14, 7:00 PM", "Dec 15, 10:30 PM", "Dec 16, 10:30 PM", "Dec 22, 6:20 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 14, 7:00 PM", "Dec 15, 7:00 PM", "Dec 22, 4:30 PM", "Dec 22, 7:30 PM", "Dec 23, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 14, 7:00 PM", "Dec 22, 6:00 PM", "Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 11:45 AM", "Dec 16, 6:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 4:00 PM", "Dec 15, 4:15 PM", "Dec 16, 7:00 PM", "Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 14, 10:15 PM", "Dec 15, 10:45 PM", "Dec 16, 11:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 21, 7:30 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 16, 7:45 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 7:00 PM"], "note": "Movie Party"}]}, {"title": "Eyes Wide Shut", "month": "dec", "day": 30, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 15, 2:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 15, 9:40 PM", "Dec 16, 12:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 14, 6:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 14, 9:25 PM", "Dec 15, 7:00 PM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:40 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}], "totalMatches": 10};
+var NOW_PLAYING_CHECKED = "Dec 14";
 
 /* Phase 60, Enh 26: verified JustWatch links for the main films, baked Dec 7, 2026. Every URL was fetched and its page title and year checked against the film; a film whose page could not be verified gets no entry and no link. The four hand-verified alt links stay in the film entries. */
 var JW_LINKS = {"dec-1": "https://www.justwatch.com/us/movie/frank-capras-its-a-wonderful-life", "dec-10": "https://www.justwatch.com/us/movie/the-nightmare-before-christmas", "dec-11": "https://www.justwatch.com/us/movie/national-lampoons-christmas-vacation", "dec-12": "https://www.justwatch.com/us/movie/carol", "dec-13": "https://www.justwatch.com/us/movie/home-alone", "dec-14": "https://www.justwatch.com/us/movie/krampus", "dec-15": "https://www.justwatch.com/us/movie/edward-scissorhands", "dec-16": "https://www.justwatch.com/us/movie/scrooged", "dec-17": "https://www.justwatch.com/us/movie/the-shop-around-the-corner", "dec-18": "https://www.justwatch.com/us/movie/batman-returns", "dec-19": "https://www.justwatch.com/us/movie/happiest-season", "dec-2": "https://www.justwatch.com/us/movie/die-hard-1988", "dec-20": "https://www.justwatch.com/us/movie/the-holiday", "dec-21": "https://www.justwatch.com/us/movie/tokyo-godfathers", "dec-22": "https://www.justwatch.com/us/movie/white-christmas", "dec-23": "https://www.justwatch.com/us/movie/miracle-on-34th-street", "dec-24": "https://www.justwatch.com/us/movie/scrooge", "dec-25": "https://www.justwatch.com/us/movie/the-santa-clause", "dec-26": "https://www.justwatch.com/us/movie/tangerine", "dec-27": "https://www.justwatch.com/us/movie/violent-night", "dec-28": "https://www.justwatch.com/us/movie/trading-places", "dec-29": "https://www.justwatch.com/us/movie/single-all-the-way-2021", "dec-3": "https://www.justwatch.com/us/movie/the-muppet-christmas-carol", "dec-30": "https://www.justwatch.com/us/movie/eyes-wide-shut", "dec-31": "https://www.justwatch.com/us/movie/when-harry-met-sally", "dec-4": "https://www.justwatch.com/us/movie/gremlins-1", "dec-5": "https://www.justwatch.com/us/movie/elf", "dec-6": "https://www.justwatch.com/us/movie/klaus", "dec-7": "https://www.justwatch.com/us/movie/a-christmas-story-1983", "dec-8": "https://www.justwatch.com/us/movie/black-christmas-1974", "dec-9": "https://www.justwatch.com/us/movie/love-actually", "feb-1": "https://www.justwatch.com/us/movie/moonstruck", "feb-10": "https://www.justwatch.com/us/movie/bbm", "feb-11": "https://www.justwatch.com/us/movie/call-me-by-your-name", "feb-12": "https://www.justwatch.com/us/movie/the-notebook-2004", "feb-13": "https://www.justwatch.com/us/movie/eternal-sunshine-of-the-spotless-mind", "feb-14": "https://www.justwatch.com/us/movie/titanic-1997", "feb-15": "https://www.justwatch.com/us/movie/groundhog-day", "feb-16": "https://www.justwatch.com/us/movie/la-la-land", "feb-17": "https://www.justwatch.com/us/movie/amelie", "feb-18": "https://www.justwatch.com/us/movie/her", "feb-19": "https://www.justwatch.com/us/movie/moonrise-kingdom", "feb-2": "https://www.justwatch.com/us/movie/pride-and-prejudice-2005", "feb-20": "https://www.justwatch.com/us/movie/crazy-rich-asians", "feb-21": "https://www.justwatch.com/us/movie/portrait-of-a-lady-on-fire", "feb-22": "https://www.justwatch.com/us/movie/gods-own-country-2017", "feb-23": "https://www.justwatch.com/us/movie/the-way-we-were", "feb-24": "https://www.justwatch.com/us/movie/roman-holiday", "feb-25": "https://www.justwatch.com/us/movie/harold-and-maude", "feb-26": "https://www.justwatch.com/us/movie/the-apartment", "feb-27": "https://www.justwatch.com/us/movie/moulin-rouge-2001", "feb-28": "https://www.justwatch.com/us/movie/before-sunset", "feb-3": "https://www.justwatch.com/us/movie/the-princess-bride", "feb-4": "https://www.justwatch.com/us/movie/danse-lascive", "feb-5": "https://www.justwatch.com/us/movie/before-sunrise", "feb-6": "https://www.justwatch.com/us/movie/pretty-woman", "feb-7": "https://www.justwatch.com/us/movie/casablanca", "feb-8": "https://www.justwatch.com/us/movie/say-anything", "feb-9": "https://www.justwatch.com/us/movie/notting-hill", "jan-1": "https://www.justwatch.com/us/movie/thing-the", "jan-10": "https://www.justwatch.com/us/movie/persona", "jan-11": "https://www.justwatch.com/us/movie/stalker-1979", "jan-12": "https://www.justwatch.com/us/movie/under-the-skin", "jan-13": "https://www.justwatch.com/us/movie/enemy-2013", "jan-14": "https://www.justwatch.com/us/movie/coherence", "jan-15": "https://www.justwatch.com/us/movie/the-killing-of-a-sacred-deer", "jan-16": "https://www.justwatch.com/us/movie/the-lobster", "jan-17": "https://www.justwatch.com/us/movie/mother-2017", "jan-18": "https://www.justwatch.com/us/movie/it-comes-at-night", "jan-19": "https://www.justwatch.com/us/movie/annihilation", "jan-2": "https://www.justwatch.com/us/movie/fargo", "jan-20": "https://www.justwatch.com/us/movie/synecdoche-new-york", "jan-21": "https://www.justwatch.com/us/movie/im-thinking-of-ending-things", "jan-22": "https://www.justwatch.com/us/movie/the-banshees-of-inisherin", "jan-23": "https://www.justwatch.com/us/movie/ravenous", "jan-24": "https://www.justwatch.com/us/movie/border", "jan-25": "https://www.justwatch.com/us/movie/wind-river-2017", "jan-26": "https://www.justwatch.com/us/movie/prisoners", "jan-27": "https://www.justwatch.com/us/movie/the-revenant", "jan-28": "https://www.justwatch.com/us/movie/the-lighthouse-2019", "jan-29": "https://www.justwatch.com/us/movie/titane", "jan-3": "https://www.justwatch.com/us/movie/the-shining", "jan-30": "https://www.justwatch.com/us/movie/melancholia", "jan-31": "https://www.justwatch.com/us/movie/a-ghost-story-2017", "jan-4": "https://www.justwatch.com/us/movie/winters-bone", "jan-5": "https://www.justwatch.com/us/movie/let-the-right-one-in", "jan-6": "https://www.justwatch.com/us/movie/the-witch-2016", "jan-7": "https://www.justwatch.com/us/movie/the-ice-storm", "jan-8": "https://www.justwatch.com/us/movie/possession-1981", "jan-9": "https://www.justwatch.com/us/movie/eraserhead"};
@@ -6532,9 +6543,9 @@ function showMonth(m){
   renderMonthToy();
   if(ambienceOn()) startAmbience(m);
   var d = $("decemberSection"), j = $("januarySection"), fb = $("februarySection");
-  if(d) d.classList.toggle("hidden", m !== "dec");
-  if(j) j.classList.toggle("hidden", m !== "jan");
-  if(fb) fb.classList.toggle("hidden", m !== "feb");
+  if(d) d.open = (m === "dec");
+  if(j) j.open = (m === "jan");
+  if(fb) fb.open = (m === "feb");
   renderMonthStrip();
   renderNightPickers();
   if(landingMonth){ landingMonth = m; renderMonthLanding(); }
@@ -6563,7 +6574,7 @@ function renderNightPickers(){
     films.forEach(function(f){
       var entry = diary[f.day];
       var isTonight = (t.set === set && f.day === t.day);
-      html += '<button type="button" data-jump-night="' + set + '-' + f.day + '" class="' + (entry ? "done" : "") + (isTonight ? " today" : "") + '" aria-label="' + esc(f.title) + '">' + f.day + '</button>';
+      html += '<button type="button" data-jump-night="' + set + '-' + f.day + '" class="' + (entry ? "done" : "") + (isTonight ? " today" : "") + '" aria-label="' + esc(mysteryHiddenFor(set, f.day) ? "Mystery Movie Night" : f.title) + '">' + f.day + '</button>';
     });
     return html;
   }
@@ -10973,9 +10984,7 @@ function renderCalendar(){
       (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="dec">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-swap="' + f.day + '" data-set="dec">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
-      '<button class="btn gs" data-film="dec-' + f.day + '">Film page</button>' +
-      '<button class="btn gs" data-share-night="dec" data-day="' + f.day + '">Share</button></div>' +
+      '<button class="btn gs" data-film="dec-' + f.day + '">Film page</button></div>' +
       '</div>';
   });
   $("calendarGrid").innerHTML = html;
@@ -11016,9 +11025,7 @@ function renderJanuary(){
       (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="jan">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-swap="' + f.day + '" data-set="jan">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
-      '<button class="btn gs" data-film="jan-' + f.day + '">Film page</button>' +
-      '<button class="btn gs" data-share-night="jan" data-day="' + f.day + '">Share</button></div>' +
+      '<button class="btn gs" data-film="jan-' + f.day + '">Film page</button></div>' +
       '</div>';
   });
   $("januaryGrid").innerHTML = html;
@@ -11059,9 +11066,7 @@ function renderFebruary(){
       (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
       '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="feb">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-swap="' + f.day + '" data-set="feb">' + (swapped ? 'Unswap' : 'Swap alternate') + '</button>' +
-      '<button class="btn gs" data-film="feb-' + f.day + '">Film page</button>' +
-      '<button class="btn gs" data-share-night="feb" data-day="' + f.day + '">Share</button></div>' +
+      '<button class="btn gs" data-film="feb-' + f.day + '">Film page</button></div>' +
       '</div>';
   });
   $("februaryGrid").innerHTML = html;
@@ -11540,7 +11545,8 @@ function renderDiary(){
   var pageItems55 = page55 ? items.filter(function(it){ return it.set === page55; }) : [];
   var topCard = $("diaryTopCard");
   if(topCard) topCard.innerHTML = topRatedCardHtml(pid, page55);
-  var html = diaryMonthJumpHtml(items) + photoWallHtml(pid, pageItems55, bonusWallFor(pid, page55));
+  var wall89 = photoWallHtml(pid, pageItems55, bonusWallFor(pid, page55));
+  var html = diaryMonthJumpHtml(items) + (wall89 ? '<details class="fold diary-memories"><summary><h3>Photo wall</h3></summary>' + wall89.replace("<h3>Photo wall</h3>", "") + '</details>' : "");
   var lastMonth39 = "";
   var kernelDone67 = false;
   pageItems55.forEach(function(it){
