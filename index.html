@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 102, built Dec 16, 2026 -->
+<!-- Couch Dimension build: Phase 103, built Dec 16, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Safe links, safe backup. Deep links land right, exports keep secrets, imports ask first.</li>
     <li>Fresh date. The calendar got a haircut, streaks work past the date line.</li>
     <li>Cleanup. Same couch, fewer cobwebs, streaks survive daylight saving.</li>
-    <li>Hundred. One hundred phases, one couch, still goofy.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -6811,8 +6811,9 @@ function postTonightCache(reg){
 var installPrompt=null;
 function installNoteText(ua,st){ return (!st&&/iphone|ipad|ipod/i.test(ua||""))?"On iPhone, tap Share, then Add to Home Screen to install, right from Safari.":""; }
 function installOffer(e){ if(e)e.preventDefault(); installPrompt=e; var b=$("installBtn"); if(b)b.classList.remove("hidden"); return true; }
-function installTap(){ if(!installPrompt)return false; installPrompt.prompt(); installPrompt=null; var b=$("installBtn"); if(b)b.classList.add("hidden"); return true; }
-function installInit(){ var b=$("installBtn"); if(b)b.addEventListener("click",installTap); if(window.addEventListener)window.addEventListener("beforeinstallprompt",installOffer); var nv=typeof navigator!=="undefined"?navigator:{},n=$("installNote"),t=installNoteText(nv.userAgent,nv.standalone); if(n&&t){n.textContent=t;n.hidden=false;} }
+function installHide(){ installPrompt=null; var b=$("installBtn"); if(b)b.classList.add("hidden"); var n=$("installNote"); if(n)n.hidden=true; }
+function installTap(){ if(!installPrompt)return false; var p=installPrompt; try { var r=p.prompt(); installHide(); if(r&&r.catch)r.catch(function(){}); if(p.userChoice&&p.userChoice.catch)p.userChoice.catch(function(){}); } catch(e){} return true; }
+function installInit(){ var b=$("installBtn"); if(b)b.addEventListener("click",installTap); if(window.addEventListener){ window.addEventListener("beforeinstallprompt",installOffer); window.addEventListener("appinstalled",installHide); } var nv=typeof navigator!=="undefined"?navigator:{},n=$("installNote"),t=installNoteText(nv.userAgent,nv.standalone); if(n&&t){n.textContent=t;n.hidden=false;} }
 function offlineCacheInit(){
   try {
     if(typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
@@ -10682,7 +10683,7 @@ function entryLink(set, day, pid){
 }
 function parseEntryHash(h){
   try {
-    var m = (h || "").match(/^#\/diary\/(dec|jan|feb)-(\d+)\/([A-Za-z0-9-]+)$/);
+    var m = (h || "").match(/^#\/diary\/(dec|jan|feb)-(\d+)\/([A-Za-z0-9_-]+)$/);
     if(m){ var d = Number(m[2]); if(d >= 1 && d <= filmOf(m[1]).length && pById(m[3])) return { set: m[1], day: d, pid: m[3] }; }
   } catch(e){}
   return null;
@@ -11702,22 +11703,25 @@ function applyFilmHash(){
   } catch(e){}
   return false;
 }
-function openFilm(set, day){
+function openFilm(set, day, fromHash){
   if(mHidden(set, day)){
     toast("That night is still a mystery. Reveal it on Tonight first.");
     viewSet = set; viewDay = day; sHash(); showScr("tonight"); rTon();
-    return;
+    return false;
   }
-  filmReturn = currentScreen;
-  if(currentScreen === "tonight"){ var v = vNight(); filmReturnNight = { set: v.set, day: v.day }; }
-  else filmReturnNight = null;
+  if(!(fromHash && currentScreen === "film")){
+    filmReturn = currentScreen;
+    if(currentScreen === "tonight"){ var v = vNight(); filmReturnNight = { set: v.set, day: v.day }; }
+    else filmReturnNight = null;
+  }
   filmSet = set; filmDay = day;
-  try { if(typeof history !== "undefined" && history.pushState) history.pushState(null, "", filmHash(set, day)); } catch(e){}
+  try { if(typeof history !== "undefined" && history.pushState && (typeof location === "undefined" || location.hash !== filmHash(set, day))) history.pushState(null, "", filmHash(set, day)); } catch(e){}
   showScr("film");
   renderFilm(set, day);
   storm(fEmoji(set, day, false), 20);
   sfx("sparkle");
   playReelChange();
+  return true;
 }
 function backFromFilm(){
   playReelChange();
@@ -12385,11 +12389,11 @@ function renderDiary(){
       (isVerdictWinner(it.set, it.day, pid) ? ' <span class="pill">Verdict Wall winner</span>' : '') +
       '<p class="ms">Checked in ' + esc(fDate(it.e.ts)) + (sched ? ' <span class="pill">' + esc(sched) + '</span>' : '') + '</p>' +
       (it.e.note ? '<p>&ldquo;' + esc(it.e.note) + '&rdquo;</p>' : '') +
-      (it.e.second ? '<p class="ms">Second showing: ' + esc(it.e.second.film || '') + ', ' + starTxt(it.e.second.stars || 0) + (it.e.second.note ? ' &ldquo;' + esc(it.e.second.note) + '&rdquo;' : '') + '</p>' : '') +
+      (it.e.second ? '<p class="ms">Second showing: ' + esc(hidden ? 'Mystery Movie Night' : (it.e.second.film || '')) + ', ' + starTxt(it.e.second.stars || 0) + (it.e.second.note ? ' &ldquo;' + esc(it.e.second.note) + '&rdquo;' : '') + '</p>' : '') +
       (hidden ? '' : '<div class="actions"><button class="btn gs" data-film="' + it.set + '-' + it.day + '">Film page</button><button class="btn gs" data-share-card="' + it.set + '" data-day="' + it.day + '" data-share-pid="' + esc(pid) + '">Share card</button><button class="btn gs" data-entry-link="' + it.set + '" data-day="' + it.day + '" data-entry-pid="' + esc(pid) + '">Copy entry link</button>' + (pid === meId() ? '<button class="btn gs" data-diary-edit="' + it.set + '-' + it.day + '">Edit check-in</button>' : '') + '<button class="btn gs" data-watch-again="' + it.set + '-' + it.day + '">Watch it again</button></div>') +
       reactionsHtml(pid, it.set, it.day, it.e) +
-      '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + photoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
-      '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + videoSlotHtml(it.e, pid, it.set, it.day) + '</div>' +
+      '<div data-photo-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + (hidden ? '' : photoSlotHtml(it.e, pid, it.set, it.day)) + '</div>' +
+      '<div data-video-slot="' + esc(pid) + ':' + it.set + '-' + it.day + '">' + (hidden ? '' : videoSlotHtml(it.e, pid, it.set, it.day)) + '</div>' +
       '</div>';
     kernelDone67 = true;
     html += bonusForNightHtml(it.set, it.day, pid);
@@ -13012,14 +13016,80 @@ function saveCheckin(){
     if(isNewCheckin && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
   });
 }
+function diaryEntryClean(e, day, hidden, strict){
+  function bad(msg){ if(strict) throw new Error(msg); return false; }
+  if(!e || typeof e !== "object" || Array.isArray(e)){ bad("a night in that file is not readable"); return null; }
+  var out = { day: day };
+  if(e.film != null && (typeof e.film !== "string" || e.film.length > 200)) bad("a film title in that file is not readable");
+  out.film = hidden ? "Mystery Movie Night" : (typeof e.film === "string" ? e.film.slice(0, 200) : "");
+  ["swapped", "rewatch", "photo", "video"].forEach(function(k){
+    if(e[k] != null && typeof e[k] !== "boolean") bad("a check-in flag in that file is not readable");
+    out[k] = !!e[k];
+  });
+  if(e.stars != null && (typeof e.stars !== "number" || !Number.isFinite(e.stars) || e.stars < 0 || e.stars > 5)) bad("a star rating in that file is not readable");
+  out.stars = (typeof e.stars === "number" && Number.isFinite(e.stars)) ? Math.min(5, Math.max(0, e.stars)) : 0;
+  if(e.note != null && (typeof e.note !== "string" || e.note.length > 10000)) bad("a note in that file is not readable");
+  out.note = typeof e.note === "string" ? e.note.slice(0, 10000) : "";
+  var tsOk = typeof e.ts === "string" && e.ts.length <= 64 && !isNaN(new Date(e.ts).getTime()) && new Date(e.ts).getTime() <= Date.now() + 86400000;
+  if(e.ts != null && e.ts !== "" && !tsOk) bad("a date in that file is not readable");
+  out.ts = tsOk ? e.ts : "";
+  ["photoUrl", "videoUrl"].forEach(function(k){
+    if(hidden) return;
+    var u = e[k];
+    if(u == null || u === "") return;
+    var ok = false;
+    try { ok = typeof u === "string" && u.length <= 2048 && new URL(u).protocol === "https:"; } catch(err){ ok = false; }
+    if(!ok){ bad("a media link in that file is not safe to import"); return; }
+    out[k] = u;
+  });
+  if(e.snack != null && (typeof e.snack !== "string" || e.snack.length > 80)) bad("a snack in that file is not readable");
+  if(typeof e.snack === "string" && e.snack) out.snack = e.snack.slice(0, 80);
+  if(e.reactions != null){
+    if(typeof e.reactions !== "object" || Array.isArray(e.reactions)) bad("reactions in that file are not readable");
+    else {
+      var reactions = {}, keys = Object.keys(e.reactions);
+      if(keys.length > 50) bad("reactions in that file are not readable");
+      keys.forEach(function(pid){
+        var v = e.reactions[pid];
+        if(!/^[A-Za-z0-9_-]{1,64}$/.test(pid) || ["heart", "laugh", "wow", "applause"].indexOf(v) < 0) bad("reactions in that file are not readable");
+        else reactions[pid] = v;
+      });
+      if(Object.keys(reactions).length) out.reactions = reactions;
+    }
+  }
+  if(e.second != null){
+    if(typeof e.second !== "object" || Array.isArray(e.second)) bad("a second showing in that file is not readable");
+    else {
+      var s = e.second;
+      if(s.film != null && (typeof s.film !== "string" || s.film.length > 200)) bad("a second-showing title in that file is not readable");
+      if(s.stars != null && (typeof s.stars !== "number" || !Number.isFinite(s.stars) || s.stars < 0 || s.stars > 5)) bad("a second-showing rating in that file is not readable");
+      if(s.note != null && (typeof s.note !== "string" || s.note.length > 10000)) bad("a second-showing note in that file is not readable");
+      var stsOk = typeof s.ts === "string" && s.ts.length <= 64 && !isNaN(new Date(s.ts).getTime()) && new Date(s.ts).getTime() <= Date.now() + 86400000;
+      if(s.ts != null && s.ts !== "" && !stsOk) bad("a second-showing date in that file is not readable");
+      out.second = { film: hidden ? "Mystery Movie Night" : (typeof s.film === "string" ? s.film.slice(0, 200) : ""),
+        stars: (typeof s.stars === "number" && Number.isFinite(s.stars)) ? Math.min(5, Math.max(0, s.stars)) : 0,
+        note: typeof s.note === "string" ? s.note.slice(0, 10000) : "", ts: stsOk ? s.ts : "" };
+    }
+  }
+  return out;
+}
+function exportDiarySet(set, diary){
+  var out = {};
+  Object.keys(diary || {}).forEach(function(day){
+    var e = diary[day], n = Number(day);
+    if(!e || typeof e !== "object" || !Number.isInteger(n)) return;
+    out[day] = diaryEntryClean(e, n, mHidden(set, n) || mHidden(set, Number(e.day)), false);
+  });
+  return out;
+}
 function exportDiary(){
   var players = allP().filter(function(p){ return !p.imported; });
   var mine = curP();
   var outPlayers = players.map(function(p){
-    return { id: p.id, name: p.name, diary: dFor(p.id), janDiary: dJanFor(p.id), febDiary: dFebFor(p.id) };
+    return { id: p.id, name: p.name, diary: exportDiarySet("dec", dFor(p.id)), janDiary: exportDiarySet("jan", dJanFor(p.id)), febDiary: exportDiarySet("feb", dFebFor(p.id)) };
   });
   var data = { app:"couch-dimension", version:2, exportedAt:new Date().toISOString(), players: outPlayers,
-    player:{ id:mine.id, name:mine.name }, diary: dFor(mine.id), janDiary: dJanFor(mine.id), febDiary: dFebFor(mine.id) };
+    player:{ id:mine.id, name:mine.name }, diary: exportDiarySet("dec", dFor(mine.id)), janDiary: exportDiarySet("jan", dJanFor(mine.id)), febDiary: exportDiarySet("feb", dFebFor(mine.id)) };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -13069,27 +13139,68 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   saveDiaryFebAll(allF);
   return { added: added + addedJ + addedF, updated: updated + updatedJ + updatedF };
 }
+function importDiaryPlan(data){
+  if(!data || data.app !== "couch-dimension") throw new Error("not a Couch Dimension diary file");
+  var raw = [];
+  if(Array.isArray(data.players)) raw = data.players;
+  else if(data.player && data.diary) raw = [{ id: data.player.id || ("imported-" + String(data.player.name || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-")).slice(0, 64), name: data.player.name, diary: data.diary, janDiary: data.janDiary, febDiary: data.febDiary }];
+  else throw new Error("not a Couch Dimension diary file");
+  if(!raw.length) throw new Error("that file has no players in it");
+  if(raw.length > 20) throw new Error("that file has too many players in it");
+  var seen = Object.create(null), plan = [], nights = 0;
+  raw.forEach(function(pl){
+    if(!pl || typeof pl !== "object" || Array.isArray(pl)) throw new Error("a player in that file is not readable");
+    if(typeof pl.id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(pl.id) || pl.id === "__proto__" || pl.id === "constructor" || pl.id === "prototype") throw new Error("a player id in that file is not safe to import");
+    var id = pl.id, seenKey = id.toLowerCase();
+    if(seen[seenKey]) throw new Error("that file lists one player twice");
+    seen[seenKey] = true;
+    if(pl.name != null && typeof pl.name !== "string") throw new Error("a player name in that file is not readable");
+    var name = String(pl.name || "Imported player").trim().slice(0, 80) || "Imported player";
+    var clean = { id: id, name: name, diary: {}, janDiary: {}, febDiary: {} };
+    [["dec", pl.diary, "diary"], ["jan", pl.janDiary, "janDiary"], ["feb", pl.febDiary, "febDiary"]].forEach(function(pair){
+      var diary = pair[1] == null ? {} : pair[1];
+      if(!diary || typeof diary !== "object" || Array.isArray(diary)) throw new Error("a diary in that file is not readable");
+      Object.keys(diary).forEach(function(dayKey){
+        var day = Number(dayKey), e = diary[dayKey];
+        if(!Number.isInteger(day) || String(day) !== dayKey || day < 1 || day > filmOf(pair[0]).length || !e || typeof e !== "object" || Array.isArray(e) || e.day !== day) throw new Error("a night in that file does not match this couch");
+        clean[pair[2]][dayKey] = diaryEntryClean(e, day, false, true);
+        nights++;
+      });
+    });
+    plan.push(clean);
+  });
+  var localIds = {}, existing = [], updates = 0;
+  allP().forEach(function(p){ if(!p.imported) localIds[p.id] = p.name; });
+  plan.forEach(function(pl){
+    if(!localIds[pl.id]) return;
+    existing.push(localIds[pl.id]);
+    [["dec", pl.diary], ["jan", pl.janDiary], ["feb", pl.febDiary]].forEach(function(pair){
+      var old = diaryOf(pair[0], pl.id);
+      Object.keys(pair[1]).forEach(function(day){
+        if(old[day] && new Date(pair[1][day].ts || 0) > new Date(old[day].ts || 0)) updates++;
+      });
+    });
+  });
+  return { players: plan, nights: nights, existing: existing, updates: updates };
+}
 function importDiaryFile(file){
   var r = new FileReader();
   r.onload = function(){
     try {
-      var data = JSON.parse(r.result);
-      if(!data || data.app !== "couch-dimension") throw new Error("not a Couch Dimension diary file");
-      var totalAdded = 0, totalUpdated = 0, names = [];
-      if(Array.isArray(data.players)){
-        data.players.forEach(function(pl){
-          if(!pl || !pl.id) return;
-          var res = mergeImportedPlayer(pl.id, pl.name || "Imported player", pl.diary, pl.janDiary, pl.febDiary);
-          totalAdded += res.added; totalUpdated += res.updated; names.push(pl.name || "Imported player");
-        });
-      } else if(data.player && data.diary){
-        var id = data.player.id || ("imported-" + String(data.player.name || "player").toLowerCase().replace(/[^a-z0-9]+/g, "-"));
-        var res2 = mergeImportedPlayer(id, data.player.name || "Imported player", data.diary, data.janDiary, data.febDiary);
-        totalAdded += res2.added; totalUpdated += res2.updated; names.push(data.player.name || "Imported player");
-      } else {
-        throw new Error("not a Couch Dimension diary file");
+      if(typeof r.result === "string" && r.result.length > 2000000) throw new Error("that file is too big to import");
+      var plan = importDiaryPlan(JSON.parse(r.result));
+      var names = plan.players.map(function(pl){ return pl.name; });
+      var msg = "Import " + plan.nights + " night" + (plan.nights === 1 ? "" : "s") + " for " + names.join(", ") + "? Nothing is deleted; a newer check-in for a night wins.";
+      if(plan.existing.length) msg += " Heads up: " + plan.existing.join(", ") + " already " + (plan.existing.length === 1 ? "lives" : "live") + " on this couch, and " + plan.updates + " imported night" + (plan.updates === 1 ? "" : "s") + " would update existing check-ins.";
+      if(typeof confirm !== "function" || !confirm(msg)){
+        $("importStatus").textContent = "Import cancelled. Nothing changed.";
+        return;
       }
-      if(!names.length) throw new Error("that file has no players in it");
+      var totalAdded = 0, totalUpdated = 0;
+      plan.players.forEach(function(pl){
+        var res = mergeImportedPlayer(pl.id, pl.name, pl.diary, pl.janDiary, pl.febDiary);
+        totalAdded += res.added; totalUpdated += res.updated;
+      });
       $("importStatus").textContent = "Imported " + names.join(", ") + ": " + totalAdded + " new nights, " + totalUpdated + " updated. Nothing was deleted; a newer check-in for a night wins.";
       rAll();
     } catch(err){
@@ -13668,8 +13779,8 @@ rAll();
 premiereCheck();
 welcomeShow();
 holidayEggs();
-if(routedFilm) openFilm(filmSet, filmDay);
-else if(typeof location !== "undefined" && invalidHash(location.hash)) invalidHashToast();
+var routedFilmOpen = routedFilm ? openFilm(filmSet, filmDay, true) : false;
+if(!routedFilm && typeof location !== "undefined" && invalidHash(location.hash)) invalidHashToast();
 refreshBugReportLink();
 syncInit(); installInit();
 window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
@@ -13678,8 +13789,8 @@ if(typeof window !== "undefined" && window.addEventListener) window.addEventList
 if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ chicagoRolloverCheck(); nyeTick(); intermissionTick(); } });
 if(typeof setInterval === "function") setInterval(chicagoRolloverCheck, 30000);
 window.addEventListener("hashchange", function(){
-  if(applyFilmHash()){ showScr("film"); renderFilm(filmSet, filmDay); storm(fEmoji(filmSet, filmDay, false), 20); return; }
-  var en = parseEntryHash(location.hash);
+  if(applyFilmHash()){ openFilm(filmSet, filmDay, true); return; }
+  var en = applyEntryHash();
   if(en){ showScr("diary"); rDiary(); highlightDiaryEntry(en.set, en.day); return; }
   if(applyNightHash()){ showScr("tonight"); rTon(); return; }
   if(applyGameHash()) return;
@@ -13730,8 +13841,8 @@ var cdIdle = (typeof requestIdleCallback === "function") ? requestIdleCallback :
 try { if(document.readyState === "complete") autoLiteCheck(autoLiteLoadMs()); } catch(e){}
 updateOfflineBanner();
 updatePendingSyncLine();
-showScr("tonight");
-applyGameHash();
+if(routedFilmOpen) showScr("film");
+else { showScr("tonight"); applyGameHash(); }
 cdIdle(function(){ showMonth(currentMonth); startCouchieCreak(); startVacuumWatch(); scheduleReminder(); });
 var routedEntry = applyEntryHash();
 if(routedEntry){ showScr("diary"); rDiary(); highlightDiaryEntry(routedEntry.set, routedEntry.day); }
