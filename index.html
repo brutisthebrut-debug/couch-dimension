@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 103, built Dec 16, 2026 -->
+<!-- Couch Dimension build: Phase 104, built Dec 16, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Steady screen. Focus lands in the room, lights down keeps the phone awake, search errors say so.</li>
     <li>Safe links, safe backup. Deep links land right, exports keep secrets, imports ask first.</li>
     <li>Fresh date. The calendar got a haircut, streaks work past the date line.</li>
-    <li>Cleanup. Same couch, fewer cobwebs, streaks survive daylight saving.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5137,18 +5137,56 @@ function setScreeningPaused(on){
 function pauseRowHtml(){
   return '<div class="pause-row"><button type="button" class="btn pink pause-btn" id="screeningPauseBtn" data-screening-pause aria-label="' + (screeningPaused ? "Resume the night" : "Pause the night") + '">' + (screeningPaused ? "\u25B6 Paused. Tap to resume." : "\u23F8 Pause the night") + '</button><p class="ms" id="pauseStateLine">' + (screeningPaused ? "Paused. The countdowns are frozen and the sounds are off until you resume." : "Going for popcorn? Pause freezes the countdowns and silences the sounds.") + '</p></div>';
 }
+var wakeLockSentinel = null;
+var wakeLockPending = false;
+var wakeLockGen = 0;
+function wakeLockRelease(s){
+  try { if(s && s.release){ var r = s.release(); if(r && r.catch) r.catch(function(){}); } } catch(e){}
+}
+function wakeLockSync(){
+  try {
+    if(wakeLockSentinel && wakeLockSentinel.released) wakeLockSentinel = null;
+    if(lightsDown && typeof navigator !== "undefined" && navigator.wakeLock && navigator.wakeLock.request){
+      if(wakeLockSentinel || wakeLockPending) return;
+      wakeLockPending = true;
+      var gen = ++wakeLockGen;
+      navigator.wakeLock.request("screen").then(function(s){
+        if(gen !== wakeLockGen || !lightsDown){
+          wakeLockPending = false;
+          wakeLockRelease(s);
+          wakeLockSync();
+          return;
+        }
+        wakeLockPending = false;
+        wakeLockSentinel = s;
+        if(s && s.addEventListener) s.addEventListener("release", function(){ if(wakeLockSentinel === s) wakeLockSentinel = null; });
+      }).catch(function(){
+        var stale = gen !== wakeLockGen;
+        wakeLockPending = false;
+        if(stale) wakeLockSync();
+      });
+    } else {
+      wakeLockGen++;
+      if(wakeLockSentinel){
+        var held = wakeLockSentinel; wakeLockSentinel = null;
+        wakeLockRelease(held);
+      }
+    }
+  } catch(e){ wakeLockPending = false; }
+}
 function toggleLightsDown(){
   lightsDown = !lightsDown;
   try { if(document.body && document.body.classList) document.body.classList.toggle("lights-down", lightsDown); } catch(e){}
   var b = $("lightsDownBtn");
-  if(b) b.textContent = lightsDown ? "Lights up" : "Lights down";
+  if(b){ b.textContent = lightsDown ? "Lights up" : "Lights down"; if(b.setAttribute) b.setAttribute("aria-pressed", lightsDown ? "true" : "false"); }
+  wakeLockSync();
   if(lightsDown){ try { reveal(document.querySelector(".poster-stage")); } catch(e){} }
   toast(lightsDown ? "Lights down. The poster stays lit, the check-in stays in reach." : "Lights up. Welcome back.");
   if(!lightsDown) usherHide();
   return lightsDown;
 }
 function lightsDownHtml(){
-  return '<div class="actions lights-down-row"><button type="button" class="btn ghost" id="lightsDownBtn" data-lights-down>' + (lightsDown ? "Lights up" : "Lights down") + '</button></div>';
+  return '<div class="actions lights-down-row"><button type="button" class="btn ghost" id="lightsDownBtn" data-lights-down aria-pressed="' + (lightsDown ? "true" : "false") + '">' + (lightsDown ? "Lights up" : "Lights down") + '</button></div>';
 }
 function screeningCountdownHtml(set, day){
   if(mHidden(set, day)) return "";
@@ -5551,12 +5589,16 @@ function bonusSearch(q, signal){
   }
   return attempt(0);
 }
+function bonusJson(r){
+  if(r && r.ok === false) throw new Error("bonus search http " + (r.status || "error"));
+  return r.json();
+}
 function bonusSearchOnce(query, full, signal){
-  return fetch(full ? BONUS_SEARCH_URL + "?action=query&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=20&format=json&origin=*" : bonusSearchUrl(query), signal ? { signal: signal } : undefined).then(function(r){ return r.json(); }).then(function(j){
+  return fetch(full ? BONUS_SEARCH_URL + "?action=query&list=search&srsearch=" + encodeURIComponent(query) + "&srlimit=20&format=json&origin=*" : bonusSearchUrl(query), signal ? { signal: signal } : undefined).then(bonusJson).then(function(j){
     var cands = bonusParseSearch(j);
     if(!cands.length) return [];
     var ids = cands.map(function(c){ return c.qid; });
-    return fetch(bonusEntitiesUrl(ids), signal ? { signal: signal } : undefined).then(function(r2){ return r2.json(); }).then(function(j2){
+    return fetch(bonusEntitiesUrl(ids), signal ? { signal: signal } : undefined).then(bonusJson).then(function(j2){
       var genreIds = [];
       cands.forEach(function(c){
         var e = (j2.entities || {})[c.qid];
@@ -5566,7 +5608,7 @@ function bonusSearchOnce(query, full, signal){
       var labels52 = bonusGenreLabelCache();
       var missing52 = genreIds.filter(function(id){ return !labels52[id]; });
       if(!missing52.length) return bonusParseEntities(j2, cands, labels52);
-      return fetch(bonusGenreLabelsUrl(missing52), signal ? { signal: signal } : undefined).then(function(r3){ return r3.json(); }).then(function(j3){
+      return fetch(bonusGenreLabelsUrl(missing52), signal ? { signal: signal } : undefined).then(bonusJson).then(function(j3){
         var fresh52 = bonusParseGenreLabels(j3);
         Object.keys(fresh52).forEach(function(id){ labels52[id] = fresh52[id]; });
         bonusGenreLabelCacheSave(labels52);
@@ -7295,6 +7337,14 @@ function taglineSync(){
   if(typeof document !== "undefined" && document.body && document.body.classList) document.body.classList.toggle("returning", !!lsGet("cd_welcome", false));
 }
 function showScreen(name, focusIt){
+  var stranded = false;
+  try {
+    var ae = (typeof document !== "undefined") ? document.activeElement : null;
+    if(ae && ae !== document.body && typeof ae.closest === "function"){
+      var host = ae.closest(".screen");
+      stranded = !!ae.closest("#drawer") || !!(host && host.id !== "screen-" + name);
+    }
+  } catch(e){ stranded = false; }
   currentScreen = name;
   if(typeof document !== "undefined" && document.body && document.body.setAttribute) document.body.setAttribute("data-current-screen", name);
   taglineSync();
@@ -7312,7 +7362,8 @@ function showScreen(name, focusIt){
   if(name === "board") lsSet("cd_dot_board", 0);
   closeDrawer();
   try { if(typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); } catch(e){}
-  if(focusIt){ for(var f = 0; f < screens.length; f++){ if(screens[f].id === "screen-" + name && screens[f].focus){ try { screens[f].focus({ preventScroll: true }); } catch(e){ screens[f].focus(); } } } }
+  try { if(typeof document !== "undefined") document.title = screenDisplayName(name) + " | Couch Dimension"; } catch(e){}
+  if(focusIt || stranded){ for(var f = 0; f < screens.length; f++){ if(screens[f].id === "screen-" + name && screens[f].focus){ try { screens[f].focus({ preventScroll: true }); } catch(e){ screens[f].focus(); } } } }
   updateDrawerDots();
   refreshBugReportLink();
   watchOffview();
@@ -7327,7 +7378,7 @@ function screenDisplayName(name){
   if(name === "film") return "Film page";
   if(name === "profile") return "Profile";
   if(name === "bonus") return "Bonus shelf";
-  return name || "Tonight";
+  return "Tonight";
 }
 function bugDateStr(){
   var d = chicagoToday();
@@ -13786,7 +13837,7 @@ syncInit(); installInit();
 window.addEventListener("online", function(){ updateOfflineBanner(); updatePendingSyncLine(); if(syncDb){ syncFlushPending(); syncPushPlayers(); } else { syncInit(); } });
 window.addEventListener("offline", function(){ updateOfflineBanner(); updatePendingSyncLine(); });
 if(typeof window !== "undefined" && window.addEventListener) window.addEventListener("pageshow", function(e){ if(e && e.persisted){ chicagoRolloverCheck(); rAll(); } });
-if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ chicagoRolloverCheck(); nyeTick(); intermissionTick(); } });
+if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", function(){ if(!document.hidden){ chicagoRolloverCheck(); nyeTick(); intermissionTick(); wakeLockSync(); } });
 if(typeof setInterval === "function") setInterval(chicagoRolloverCheck, 30000);
 window.addEventListener("hashchange", function(){
   if(applyFilmHash()){ openFilm(filmSet, filmDay, true); return; }
