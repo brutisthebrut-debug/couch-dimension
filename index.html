@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 107, built Dec 17, 2026 -->
+<!-- Couch Dimension build: Phase 110, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,18 +1255,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
-    <li>Light couch. Posters travel light, share cancels stay cancelled, share hiccups fall back kindly.</li>
-    <li>Careful couch. Diary photos load lazily, unreadable saved notes speak up before anything overwrites them.</li>
-    <li>Honest couch. Storage hiccups speak up, back-button wake-ups refresh, shares skip error pages.</li>
+    <li>Sealed couch. The pushed notes keep every Mystery Night sealed, no spoilers in the paperwork.</li>
+    <li>Fresh couch. Tonight page caught up to Friday, picture sizes mind their manners.</li>
+    <li>Snug couch. Little posters load little, bonus posters fit their shelf, stills travel lighter.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 17, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 18, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2017%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2018%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -2812,7 +2812,7 @@ function thumbUrlFor(url, px){
   if(rest.indexOf("thumb/") === 0) return url.replace(/\/[^\/]*$/, "/" + px + "px-" + file.replace(/^\d+px-/, ""));
   return m[1] + "thumb/" + rest + "/" + px + "px-" + file;
 }
-function posterHtml(title, year, eager, blurUp){
+function posterHtml(title, year, eager, blurUp, slot){
   var url = posterFor(title, year);
   if(url){
     var cls = "poster";
@@ -2825,10 +2825,10 @@ function posterHtml(title, year, eager, blurUp){
         extra = ' style="background-image:url(\'' + esc(thumb) + '\');background-size:cover;background-position:center"';
       }
     }
-    var t250 = thumbUrlFor(url, 250), t500 = thumbUrlFor(url, 500);
-    if(t250 && t500){
-      src = t500;
-      extra += ' srcset="' + esc(t250) + ' 250w, ' + esc(t500) + ' 500w" sizes="(max-width: 480px) 80vw, 400px" data-full="' + esc(url) + '"';
+    var tA = thumbUrlFor(url, slot ? 160 : 250), tB = thumbUrlFor(url, slot ? 250 : 500);
+    if(tA && tB){
+      src = slot ? tA : tB;
+      extra += ' srcset="' + esc(tA) + (slot ? ' 160w, ' : ' 250w, ') + esc(tB) + (slot ? ' 250w" sizes="' + esc(slot) + '"' : ' 500w" sizes="(max-width: 480px) 80vw, 400px"') + ' data-full="' + esc(url) + '"';
     }
     return '<img class="' + cls + '" src="' + esc(src) + '" alt="Poster for ' + esc(title) + '" width="500" height="750" decoding="async" loading="' + (eager ? "eager" : "lazy") + '"' + (eager ? ' fetchpriority="high"' : '') + extra + ' onerror="if(this.dataset.full && !this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=this.dataset.full}else{var d=document.createElement(\'div\');d.className=\'poster-fallback\';d.textContent=this.alt.replace(/^Poster for /,\'\');this.replaceWith(d)}">';
   }
@@ -5516,7 +5516,10 @@ function bonusPosterUrl(filename, width){
   return "https://upload.wikimedia.org/wikipedia/commons/thumb/" + md5[0] + "/" + md5.slice(0, 2) + "/" + encodeURIComponent(name) + "/" + w + "px-" + encodeURIComponent(name);
 }
 function bonusPosterHtml(b){
-  if(b.poster) return '<img class="bonus-poster" src="' + esc(b.poster) + '" alt="Poster for ' + esc(b.title) + '" width="96" height="144" decoding="async" loading="lazy">';
+  if(b.poster){
+    var thumb = thumbUrlFor(b.poster, 192);
+    return '<img class="bonus-poster" src="' + esc(thumb || b.poster) + '"' + (thumb ? ' data-full="' + esc(b.poster) + '" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.full}"' : '') + ' alt="Poster for ' + esc(b.title) + '" width="96" height="144" decoding="async" loading="lazy">';
+  }
   return '<p class="ms">No poster on file for this film.</p>';
 }
 function bonusDocId(set, day, pid, millis){ return set + "__" + day + "__" + pid + "__" + millis; }
@@ -7678,7 +7681,7 @@ function rewindGo(suffix){
 }
 function filmStillHtml(f){
   if(!f || !f.still) return "";
-  return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' decoding="async" loading="lazy" onerror="this.closest(\'.film-still\') && this.closest(\'.film-still\').remove()"><figcaption class="ms">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
+  return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' decoding="async" loading="lazy"><figcaption class="ms">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
 }
 function trailerBoxHtml(f){
   if(!f) return "";
@@ -8297,7 +8300,7 @@ function swapPreviewHtml(set, day){
   var streamLine = t.stream ? '<p><b>Stream:</b> ' + esc(t.stream) + '</p>' : '<p class="ms">No stream line on file for this one.</p>';
   var trailerPart = t.trailer ? '<button type="button" class="btn" data-swap-trailer="' + set + '-' + day + '">Watch the trailer</button><div id="swapPreviewTrailer"></div>' : '<p class="ms">No official trailer on file for this one.</p>';
   return '<div class="swap-preview" role="group" aria-label="Swap preview"><h3>' + (t.isAlt ? 'Swap to the alternate?' : 'Back to the main film?') + '</h3>' +
-    posterH(t.title, t.year, false) +
+    posterH(t.title, t.year, false, false, "140px") +
     '<p><b>' + esc(t.title) + ' (' + t.year + ')</b>' + (t.isAlt && f.alt.reason ? ' ' + esc(f.alt.reason) : '') + '</p>' +
     streamLine + trailerPart +
     '<div class="actions mt10"><button type="button" class="btn" data-swap-confirm>' + (t.isAlt ? 'Swap to the alternate' : 'Back to the main film') + '</button>' +
@@ -9569,7 +9572,7 @@ function couchieDreamHtml(d){
   var s = watchedDreamStills();
   if(!s.length) return "";
   var pick = s[Math.floor(Math.random() * s.length)];
-  return '<div class="couchie-dream"><img src="' + esc(pick) + '" alt="Couchie dreams of a film you watched"' + stillImgAttrs(pick) + ' decoding="async" loading="lazy"><p class="ms">Couchie is dreaming of a film you watched.</p></div>';
+  return '<div class="couchie-dream"><img src="' + esc(pick) + '" alt="Couchie dreams of a film you watched"' + stillImgAttrs(pick, "240px") + ' decoding="async" loading="lazy"><p class="ms">Couchie is dreaming of a film you watched.</p></div>';
 }
 function napMinsToday(d){
   var n = d || new Date();
@@ -10717,7 +10720,7 @@ function slideshowNights(){
   }).slice(-7);
 }
 function rewindSlideHtml(n, i, total){
-  return '<div class="rewind-slide">' + posterH(n.title, n.year || "", false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') + '<b>' + esc((mShort(n.set)) + n.day + ': ' + n.title) + '</b> ' + starTxt(n.stars) + (n.rewatch ? ' <span class="pill">rewatch</span>' : '') + '<p>' + (n.note ? '&ldquo;' + esc(n.note) + '&rdquo;' : '<span class="ms">No note on this one.</span>') + '</p>' + '<p class="ms">Slide ' + (i+1) + ' of ' + total + '</p>' + '<div class="actions"><button type="button" class="btn gs" data-rewind-prev>Back</button><button type="button" class="btn gs" data-rewind-next>Next</button><button type="button" class="btn gs" data-rewind-stop>Stop the rewind</button></div></div>';
+  return '<div class="rewind-slide">' + posterH(n.title, n.year || "", false, false, "64px").replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"') + '<b>' + esc((mShort(n.set)) + n.day + ': ' + n.title) + '</b> ' + starTxt(n.stars) + (n.rewatch ? ' <span class="pill">rewatch</span>' : '') + '<p>' + (n.note ? '&ldquo;' + esc(n.note) + '&rdquo;' : '<span class="ms">No note on this one.</span>') + '</p>' + '<p class="ms">Slide ' + (i+1) + ' of ' + total + '</p>' + '<div class="actions"><button type="button" class="btn gs" data-rewind-prev>Back</button><button type="button" class="btn gs" data-rewind-next>Next</button><button type="button" class="btn gs" data-rewind-stop>Stop the rewind</button></div></div>';
 }
 function renderRewindSlideshow(){
   var box = $("rewindSlideshowBox");
@@ -10962,7 +10965,7 @@ function calGridHtml(set){
     if(hidden){
       html += '<button type="button" class="cal-cell" data-jump-night="' + set + '-' + f.day + '" aria-label="' + esc(mShort(set)) + f.day + ': Mystery Movie Night"><b>' + f.day + '</b><span class="cal-mystery">?</span><span>Mystery Movie Night</span></button>';
     } else {
-      html += '<button type="button" class="cal-cell" data-film="' + set + '-' + f.day + '" aria-label="' + esc(mShort(set)) + f.day + ': ' + esc(f.title) + '"><b>' + f.day + '</b><span class="cal-thumb">' + posterH(f.title, f.year, false) + '</span><span>' + esc(f.title) + '</span>' + (watched ? '<span class="cal-watched">Watched</span>' : '') + (isTonight ? '<span class="cal-watched">Tonight</span>' : '') + (swapFor(set, pid, f.day) ? '<span class="cal-watched">Swapped</span>' : '') + '</button>';
+      html += '<button type="button" class="cal-cell" data-film="' + set + '-' + f.day + '" aria-label="' + esc(mShort(set)) + f.day + ': ' + esc(f.title) + '"><b>' + f.day + '</b><span class="cal-thumb">' + posterH(f.title, f.year, false, false, "(max-width: 480px) 14vw, 90px") + '</span><span>' + esc(f.title) + '</span>' + (watched ? '<span class="cal-watched">Watched</span>' : '') + (isTonight ? '<span class="cal-watched">Tonight</span>' : '') + (swapFor(set, pid, f.day) ? '<span class="cal-watched">Swapped</span>' : '') + '</button>';
     }
     html += '</td>';
     cell++;
@@ -11342,8 +11345,11 @@ function surpriseSnack(){
   toast("Surprise: a " + pick.label.toLowerCase() + " rain.");
   return pick.id;
 }
-function stillImgAttrs(still){
-  if(still && still.indexOf("https://image.tmdb.org/t/p/w1280/") === 0) return ' width="1280" height="720"';
+function stillImgAttrs(still, slot){
+  if(still && still.indexOf("https://image.tmdb.org/t/p/w1280/") === 0){
+    var small = "https://image.tmdb.org/t/p/w780/" + still.slice(33);
+    return ' width="1280" height="720" srcset="' + esc(small) + ' 780w, ' + esc(still) + ' 1280w" sizes="' + esc(slot || "(max-width: 640px) 92vw, 560px") + '" data-full="' + esc(still) + '" onerror="if(this.dataset.full && !this.dataset.r){this.dataset.r=1;this.removeAttribute(\'srcset\');this.src=this.dataset.full}else{var f=this.closest(\'.film-still\');if(f)f.remove();else this.remove()}"';
+  }
   return "";
 }
 function liteOn(){ return lsGet("cd_lite", false) === true; }
@@ -11708,7 +11714,7 @@ function renderFilm(set, day){
     trailerBoxHtml(f) +
     trailerTogetherHtml(set, day) +
     '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.reason ? '. ' + esc(f.alt.reason) : '') + (f.alt.stream ? ' Stream: ' + esc(f.alt.stream) + '.' : '') + (f.alt.jw ? ' <a href="' + esc(f.alt.jw) + '" target="_blank" rel="noopener" aria-label="Every option on JustWatch (opens in new tab)">Every option on JustWatch</a>' : '') +
-    '<div class="film-alt-poster">' + posterH(f.alt.title, f.alt.year, false) + '</div>' +
+    '<div class="film-alt-poster">' + posterH(f.alt.title, f.alt.year, false, false, "140px") + '</div>' +
     '<p class="film-emoji small" aria-hidden="true">' + esc(f.alt.emoji || "") + '</p>' + altFanHtml(set, day) +
     '<div class="actions"><button class="btn gs" data-film-swap>' + (swapped ? 'Back to the main film' : 'Swap in the alternate') + '</button></div>' + swapPreviewHtml(set, day) + '</div>' +
     altExtrasHtml(set, day) +
@@ -12204,7 +12210,7 @@ function monthLandingHtml(id){
     '<p class="landing-theme">' + esc(m.theme) + '</p>' +
     '<p class="landing-vibe">' + esc(monthVibe(m.id)) + '</p>' +
     '<p class="landing-explainer">' + esc(monthExplainer(m.id)) + '</p>' +
-    '<div class="landing-poster">' + posterH(m.anchor.title, m.anchor.year, false) + '</div>' +
+    '<div class="landing-poster">' + posterH(m.anchor.title, m.anchor.year, false, false, "180px") + '</div>' +
     '<div class="landing-note"><p class="m0"><b>Anchor film:</b> ' + esc(m.anchor.title) + ' (' + m.anchor.year + ')</p>' +
     (live
       ? '<p style="margin:6px 0 0"><b>' + cNights(m.id) + ' of ' + m.days + ' nights</b> watched so far.</p>'
@@ -12248,7 +12254,7 @@ function renderHub(){
   var html = "";
   HUB.forEach(function(m){
     html += '<div class="hub-card theme-' + m.id + (m.live ? ' live' : '') + '">' +
-      posterH(m.anchor.title, m.anchor.year, false) +
+      posterH(m.anchor.title, m.anchor.year, false, false, "(max-width: 480px) 42vw, 220px") +
       '<div class="hub-month mt10">' + esc(m.label) + '</div>' +
       '<div class="hub-theme">' + esc(m.theme) + '</div>' +
       '<p class="ms">' + m.days + ' nights, one a night.</p>' +
@@ -12450,7 +12456,7 @@ function renderDiary(){
     if(it.set !== lastMonth39){ html += '<h3 class="diary-month" id="diary-month-' + it.set + '">' + diaryMonthLabel(it.set) + '</h3>'; lastMonth39 = it.set; }
     if(it.bonusOnly){ var bh67 = bonusOnlyDiaryHtml(it, pid); if(!kernelDone67){ bh67 = bh67.replace(/(<div class="diary-entry"[^>]*>)/, "$1" + kernelDiaryHtml()); kernelDone67 = true; } html += bh67; return; }
     html += '<div class="diary-entry" id="diary-entry-' + it.set + '-' + it.day + '">' + (kernelDone67 ? '' : kernelDiaryHtml()) +
-      (hidden ? '<span class="mystery-q" aria-hidden="true">?</span>' : posterH(shown.title, shown.year, false).replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"')) +
+      (hidden ? '<span class="mystery-q" aria-hidden="true">?</span>' : posterH(shown.title, shown.year, false, false, "64px").replace('class="poster"', 'class="poster diary-thumb" style="width:64px;display:inline-block;vertical-align:middle;margin-right:10px"')) +
       (hidden ? '<b>' + label + ': Mystery Movie Night</b> ' : '<b>' + label + ': ' + esc(shown.title) + ' (' + shown.year + ')</b> ' + (genre39 ? '<span class="pill genre-tag">' + esc(genre39) + '</span> ' : '') + starTxt(it.e.stars || 0)) +
       ' <span class="pill">' + entryPoints(it.e) + ' pts</span>' +
       (it.e.snack ? ' ' + snackPill(it.e.snack) : '') +
