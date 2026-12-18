@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 113, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 114, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Thorough couch. Removing a player retries a failed photo cleanup, and old tabs step aside for updates.</li>
     <li>Unstuck couch. Photo storage that stalls now settles kindly, so check-ins never hang forever.</li>
     <li>Trusty couch. Notification taps stay on the couch, cached posters finish saving.</li>
-    <li>Patient couch. Slow shares and slow searches give up kindly instead of hanging forever.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -8934,15 +8934,40 @@ function syncQueueRemovePlayer(pid){
   syncSavePending(loadPend().filter(function(item){ return item.pid !== pid; }));
 }
 function idbDelPlayer(pid){
-  idb().then(function(db){
-    var tx = db.transaction("media", "readwrite");
-    var store = tx.objectStore("media");
-    if(!store.getAllKeys) return;
-    var req = store.getAllKeys();
-    req.onsuccess = function(){
-      (req.result || []).forEach(function(k){ if(String(k).indexOf(pid + ":") === 0){ try { store.delete(k); } catch(e){} } });
+  var attempt = function(tries){
+    var settled = false;
+    var fail = function(){
+      if(settled) return;
+      settled = true;
+      if(tries < 1) attempt(tries + 1);
     };
-  }).catch(function(){});
+    idb().then(function(db){
+      var tx = db.transaction("media", "readwrite");
+      var store = tx.objectStore("media");
+      tx.oncomplete = function(){ settled = true; };
+      tx.onabort = fail;
+      var mine = function(k){ return String(k).indexOf(pid + ":") === 0; };
+      if(store.getAllKeys){
+        var req = store.getAllKeys();
+        req.onsuccess = function(){
+          (req.result || []).forEach(function(k){ if(mine(k)){ try { store.delete(k); } catch(e){} } });
+        };
+        req.onerror = fail;
+      } else if(store.openCursor){
+        var cur = store.openCursor();
+        cur.onsuccess = function(){
+          var c = cur.result;
+          if(!c) return;
+          if(mine(c.key)){ try { store.delete(c.key); } catch(e){} }
+          c.continue();
+        };
+        cur.onerror = fail;
+      } else {
+        settled = true;
+      }
+    }).catch(fail);
+  };
+  attempt(0);
 }
 function purgePlayerLocal(pid){
   savePlayers(loadPlayers().filter(function(x){ return x.id !== pid; }));
@@ -9168,6 +9193,7 @@ function idb(){
       var db = r.result;
       if(blocked){ try { db.close(); } catch(e){} return; }
       db.onclose = function(){ if(idbPromise === p) idbPromise = null; };
+      db.onversionchange = function(){ if(idbPromise === p) idbPromise = null; try { db.close(); } catch(e){} };
       res(db);
     };
     r.onerror = function(){ rej(r.error); };
