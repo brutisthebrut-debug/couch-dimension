@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 110, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 111, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Patient couch. Slow shares and slow searches give up kindly instead of hanging forever.</li>
     <li>Sealed couch. The pushed notes keep every Mystery Night sealed, no spoilers in the paperwork.</li>
     <li>Fresh couch. Tonight page caught up to Friday, picture sizes mind their manners.</li>
-    <li>Snug couch. Little posters load little, bonus posters fit their shelf, stills travel lighter.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5821,12 +5821,16 @@ function renderBonusWatch(){
   }
 }
 function bonusOpen(set, day){
+  bonusSearchSeq++;
+  if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusCtx = bonusCtxReset(set, day);
   rBonusWatch();
   var input = $("bonusSearchInput");
   if(input){ try { input.focus(); } catch(e){} }
 }
 function bonusClose(){
+  bonusSearchSeq++;
+  if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusCtx = bonusCtxReset(null, 0);
   rBonusWatch();
 }
@@ -5844,13 +5848,18 @@ function bonusRunSearch(){
   var seq = ++bonusSearchSeq;
   if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusSearchAbort = (typeof AbortController === "function") ? new AbortController() : null;
-  bonusSearch(q, bonusSearchAbort ? bonusSearchAbort.signal : null).then(function(results){
+  var ctrl = bonusSearchAbort;
+  var timedOut = false;
+  var searchTimer = ctrl ? setTimeout(function(){ timedOut = true; ctrl.abort(); }, 12000) : null;
+  bonusSearch(q, ctrl ? ctrl.signal : null).then(function(results){
+    if(searchTimer) clearTimeout(searchTimer);
     if(seq !== bonusSearchSeq) return;
     bonusCtx.results = results;
     bonusCtx.state = results.length ? "results" : "none";
     rBonusWatch();
   }).catch(function(err){
-    if(seq !== bonusSearchSeq || (err && err.name === "AbortError")) return;
+    if(searchTimer) clearTimeout(searchTimer);
+    if(seq !== bonusSearchSeq || (err && err.name === "AbortError" && !timedOut)) return;
     bonusCtx.state = "error";
     bonusCtx.results = [];
     rBonusWatch();
@@ -7170,7 +7179,9 @@ function shareMedia(url, kind, name, pid, set, day){
     return;
   }
   if(typeof navigator !== "undefined" && navigator.canShare && typeof fetch === "function"){
-    fetch(url).then(function(r){ if(r && r.ok === false) throw new Error("share media http " + (r.status || "error")); return r.blob(); }).then(shareFile).catch(function(){ shareUrlOnly(); });
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var shareTimer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function(r){ if(r && r.ok === false) throw new Error("share media http " + (r.status || "error")); return r.blob(); }).then(function(blob){ if(shareTimer) clearTimeout(shareTimer); shareFile(blob); }).catch(function(){ if(shareTimer) clearTimeout(shareTimer); shareUrlOnly(); });
   } else {
     shareUrlOnly();
   }
