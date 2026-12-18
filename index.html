@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 114, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 115, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Precise couch. Bonus searches keep their genre labels honest, stale typing timers retire, and stubborn photo deletes retry.</li>
     <li>Thorough couch. Removing a player retries a failed photo cleanup, and old tabs step aside for updates.</li>
     <li>Unstuck couch. Photo storage that stalls now settles kindly, so check-ins never hang forever.</li>
-    <li>Trusty couch. Notification taps stay on the couch, cached posters finish saving.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5627,7 +5627,7 @@ function bonusSearchOnce(query, full, signal){
         Object.keys(fresh52).forEach(function(id){ labels52[id] = fresh52[id]; });
         bonusGenreLabelCacheSave(labels52);
         return bonusParseEntities(j2, cands, labels52);
-      }).catch(function(){ return bonusParseEntities(j2, cands, labels52); });
+      }).catch(function(e){ if(e && e.name === "AbortError") throw e; return bonusParseEntities(j2, cands, labels52); });
     });
   });
 }
@@ -5821,6 +5821,7 @@ function renderBonusWatch(){
   }
 }
 function bonusOpen(set, day){
+  if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   bonusSearchSeq++;
   if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusCtx = bonusCtxReset(set, day);
@@ -5829,6 +5830,7 @@ function bonusOpen(set, day){
   if(input){ try { input.focus(); } catch(e){} }
 }
 function bonusClose(){
+  if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   bonusSearchSeq++;
   if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusCtx = bonusCtxReset(null, 0);
@@ -5838,6 +5840,7 @@ var bonusSearchSeq = 0;
 var bonusSearchAbort = null;
 var bonusSearchTimer = null;
 function bonusRunSearch(){
+  if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   var input = $("bonusSearchInput");
   var q = input ? input.value.trim() : bonusCtx.q;
   if(!q){ toast("Type a film title first."); return; }
@@ -8950,7 +8953,7 @@ function idbDelPlayer(pid){
       if(store.getAllKeys){
         var req = store.getAllKeys();
         req.onsuccess = function(){
-          (req.result || []).forEach(function(k){ if(mine(k)){ try { store.delete(k); } catch(e){} } });
+          (req.result || []).forEach(function(k){ if(mine(k)){ try { store.delete(k); } catch(e){ fail(); } } });
         };
         req.onerror = fail;
       } else if(store.openCursor){
@@ -8958,8 +8961,8 @@ function idbDelPlayer(pid){
         cur.onsuccess = function(){
           var c = cur.result;
           if(!c) return;
-          if(mine(c.key)){ try { store.delete(c.key); } catch(e){} }
-          c.continue();
+          if(mine(c.key)){ try { store.delete(c.key); } catch(e){ fail(); } }
+          try { c.continue(); } catch(e){ fail(); }
         };
         cur.onerror = fail;
       } else {
