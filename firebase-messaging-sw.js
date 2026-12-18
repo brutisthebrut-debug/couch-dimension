@@ -31,7 +31,13 @@ messaging.onBackgroundMessage(function(payload){
 });
 self.addEventListener("notificationclick", function(event){
   event.notification.close();
-  var target = (event.notification.data && event.notification.data.url) || self.registration.scope;
+  var scope = self.registration.scope;
+  var rawTarget = event.notification.data && event.notification.data.url;
+  var target = scope;
+  try {
+    var parsedTarget = (typeof rawTarget === "string" && !/[\s\u0000-\u001f\u007f]/.test(rawTarget)) ? new URL(rawTarget) : null;
+    if(parsedTarget && parsedTarget.href.indexOf(scope) === 0) target = parsedTarget.href;
+  } catch(e){}
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(list){
     for(var i = 0; i < list.length; i++){
       if(list[i].url.indexOf(self.registration.scope) === 0 && "focus" in list[i]) return list[i].focus();
@@ -105,7 +111,7 @@ self.addEventListener("message", function(event){
    because that branch is checked first. */
 /* Phase 82: caches versioned by build stamp; activate
    deletes older cd caches, tonight date cache kept. */
-var CD_BUILD = "p111";
+var CD_BUILD = "p112";
 var CD_SEARCH_CACHE = "cd-search-" + CD_BUILD;
 var CD_SEARCH_TTL_MS = 24 * 60 * 60 * 1000;
 var CD_POSTER_CACHE = "cd-posters-" + CD_BUILD;
@@ -119,14 +125,19 @@ function cdSearchFresh(res){
     return (Date.now() - t) < CD_SEARCH_TTL_MS;
   } catch(e){ return false; }
 }
-function cdSearchFetch(req){
+function cdCachePut(event, cache, req, res){
+  try {
+    var put = cache.put(req, res.clone());
+    if(put && put.catch) put = put.catch(function(){});
+    if(event && event.waitUntil) event.waitUntil(put);
+  } catch(e){}
+}
+function cdSearchFetch(req, event){
   return caches.open(CD_SEARCH_CACHE).then(function(cache){
     return cache.match(req).then(function(hit){
       if(hit && cdSearchFresh(hit)) return hit;
       return fetch(req).then(function(res){
-        if(res && res.ok){
-          try { cache.put(req, res.clone()); } catch(e){}
-        }
+        if(res && res.ok) cdCachePut(event, cache, req, res);
         return res;
       }).catch(function(){
         if(hit) return hit;
@@ -138,14 +149,12 @@ function cdSearchFetch(req){
 function cdPosterCacheable(url){
   return url.indexOf("https://upload.wikimedia.org/") === 0 || url.indexOf("https://thumb.wikimedia.org/") === 0;
 }
-function cdPosterFetch(req){
+function cdPosterFetch(req, event){
   return caches.open(CD_POSTER_CACHE).then(function(cache){
     return cache.match(req).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(res){
-        if(res && (res.ok || res.type === "opaque")){
-          try { cache.put(req, res.clone()); } catch(e){}
-        }
+        if(res && (res.ok || res.type === "opaque")) cdCachePut(event, cache, req, res);
         return res;
       });
     });
@@ -154,8 +163,8 @@ function cdPosterFetch(req){
 self.addEventListener("fetch", function(event){
   if(!event.request || event.request.method !== "GET") return;
   if(cdTonightUrls.indexOf(event.request.url) === -1){
-    if(cdSearchCacheable(event.request.url)){ event.respondWith(cdSearchFetch(event.request)); return; }
-    if(cdPosterCacheable(event.request.url)){ event.respondWith(cdPosterFetch(event.request)); return; }
+    if(cdSearchCacheable(event.request.url)){ event.respondWith(cdSearchFetch(event.request, event)); return; }
+    if(cdPosterCacheable(event.request.url)){ event.respondWith(cdPosterFetch(event.request, event)); return; }
     return;
   }
   if(cdTonightDate !== cdTodayStr()) return;
@@ -163,7 +172,7 @@ self.addEventListener("fetch", function(event){
     return cache.match(event.request).then(function(hit){
       if(hit) return hit;
       return fetch(event.request).then(function(res){
-        if(res && (res.ok || res.type === "opaque")) cache.put(event.request, res.clone());
+        if(res && (res.ok || res.type === "opaque")) cdCachePut(event, cache, event.request, res);
         return res;
       });
     });
