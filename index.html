@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 115, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 116, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Surefooted couch. Countdowns unwedge, poster flips land on the tapped night, and shortcut keys stay out of open overlays.</li>
     <li>Precise couch. Bonus searches keep their genre labels honest, stale typing timers retire, and stubborn photo deletes retry.</li>
     <li>Thorough couch. Removing a player retries a failed photo cleanup, and old tabs step aside for updates.</li>
-    <li>Unstuck couch. Photo storage that stalls now settles kindly, so check-ins never hang forever.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5248,6 +5248,7 @@ function screeningCountdownStep(){
 function stopScreeningCountdown(){
   if(screeningCountTimer && typeof clearInterval === "function"){ try { clearInterval(screeningCountTimer); } catch(e){} }
   screeningCountTimer = null;
+  screeningCount = 0;
 }
 function remoteHtml(set, day){
   return '<div class="remote-control" role="group" aria-label="Remote control"><span class="remote-label" aria-hidden="true">REMOTE</span>' +
@@ -8282,10 +8283,10 @@ function flipPoster(){
   sfx("sparkle");
   buzz(12);
   flipBusy = true;
+  var v = vNight();
+  var pid = meId();
   setTimeout(function(){
     flipBusy = false;
-    var v = vNight();
-    var pid = meId();
     var was66 = swapFor(v.set, pid, v.day);
     setSwappedFor(v.set, pid, v.day, !was66);
     noteAltFan(v.set, v.day, was66, swapFor(v.set, pid, v.day));
@@ -13885,7 +13886,7 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
   if((e.key === "Enter" || e.key === " ") && e.target && e.target.hasAttribute && e.target.hasAttribute("data-mystery-reveal")){ e.preventDefault(); revealMysteryAnimated(e.target.getAttribute("data-mystery-set") || "dec", Number(e.target.getAttribute("data-mystery-day") || 1), e.target); return; }
   if((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")){ if(checkinDay != null || overlayList().some(function(el){ return el.id !== "drawer"; })) return; e.preventDefault(); openDrawer(); var fs100 = $("filmSearchInput"); if(fs100 && fs100.focus) fs100.focus(); return; }
-  if(checkinDay != null) return;
+  if(checkinDay != null || overlayList().length) return;
   var tag = e.target && e.target.tagName;
   if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable)) return;
   if(e.target && e.target.closest && e.target.closest(".tabs") && (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "ArrowLeft" || e.key === "ArrowUp")){
