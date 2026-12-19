@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 119, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 120, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Uncrossed couch. Undo toasts and plain toasts stop hiding each other, rewind slides get a full turn after a tap, and bonus photo previews let go when the form closes.</li>
     <li>Encore couch. Wiggles, spins, flashes, and jump scares restart cleanly when you tap again mid-animation.</li>
     <li>Untangled couch. Booth frames survive a second pick, stale strips stand down, and snack rains no longer clear each other early.</li>
-    <li>Guarded couch. Recording waits for one camera, stale photo encodes stand down, and charades timers retire on restart.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2796,7 +2796,7 @@ function announce(m){ if(announceBusy){ if(announceQueue[announceQueue.length - 
 function announceShow(m){ var a = $("announcer"); if(!a) return; announceBusy = true; a.textContent = ""; void a.offsetWidth; a.textContent = m; clearTimeout(announceTimer); announceTimer = setTimeout(function(){ announceBusy = false; if(announceQueue.length) announceShow(announceQueue.shift()); }, 1200); }
 function toast(msg){ var m = String(msg); announce(m); toastShow(m); }
 function shareCancelled(e){ return !!(e && e.name === "AbortError"); }
-function toastShow(msg){var t=$("toast");if(!t)return; t.textContent=""; void t.offsetWidth; t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+function toastShow(msg){var t=$("toast");if(!t)return; if(typeof bonusUndoExpire === "function" && typeof bonusUndoBid !== "undefined" && bonusUndoBid) bonusUndoExpire(); t.textContent=""; void t.offsetWidth; t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600); }
 function reveal(el){ if(el && el.scrollIntoView){ try { el.scrollIntoView({ behavior: mOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
 function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return iso; } }
 function starsText(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "★" : "☆"; } return s; }
@@ -5824,10 +5824,12 @@ function renderBonusWatch(){
     });
   }
 }
+function bonusRevokePreview(){ try { if(bonusCtx && bonusCtx.photoPreview) URL.revokeObjectURL(bonusCtx.photoPreview); } catch(e){} if(bonusCtx) bonusCtx.photoPreview = ""; }
 function bonusOpen(set, day){
   if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   bonusSearchSeq++;
   if(bonusSearchAbort) bonusSearchAbort.abort();
+  bonusRevokePreview();
   bonusCtx = bonusCtxReset(set, day);
   rBonusWatch();
   var input = $("bonusSearchInput");
@@ -5837,6 +5839,7 @@ function bonusClose(){
   if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   bonusSearchSeq++;
   if(bonusSearchAbort) bonusSearchAbort.abort();
+  bonusRevokePreview();
   bonusCtx = bonusCtxReset(null, 0);
   rBonusWatch();
 }
@@ -5887,7 +5890,7 @@ function bonusLogPicked(qid){
   bonusCtx.picked = found;
   bonusCtx.formStars = 0;
   bonusCtx.photoBlob = null;
-  bonusCtx.photoPreview = "";
+  bonusRevokePreview();
   bonusCtx.state = "form";
   rBonusWatch();
   var firstStar = document.querySelector && document.querySelector('[data-bonus-star="1"]');
@@ -5953,6 +5956,7 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   var ts = new Date().toISOString();
   var doc = bonusDocFromFields(bid, pid, set, day, r, stars || 0, "", ts);
   bonusCache[bid] = { bid: bid, playerId: pid, set: set, day: day, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, photoUrl: "", photoPending: !!photoBlob, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts, pending: true };
+  bonusRevokePreview();
   bonusCtx = bonusCtxReset(null, 0);
   rBonusWatch(); rDiary(); renderBonusView();
   if(!syncDb){
@@ -5989,10 +5993,11 @@ function bonusUndoExpire(){
 }
 function bonusShowUndo(bid, title, year, fits){
   bonusUndoExpire();
-  bonusUndoBid = bid;
+  clearTimeout(toastTimer);
   var msg = "Bonus watch logged: " + title + " (" + year + "). " + (fits ? "It fits the theme, so it counts: 10 points." : "Off theme, so it just logs, no points.");
   var t = $("toast");
   if(!t) return;
+  bonusUndoBid = bid;
   t.textContent = msg;
   t.classList.add("show");
   t.innerHTML = esc(msg) + ' <button type="button" class="btn small" data-bonus-undo="' + esc(bid) + '">Undo</button>';
@@ -10814,6 +10819,7 @@ function rewindStep(dir){
   var total = rewindShow.nights.length;
   rewindShow.i = (rewindShow.i + dir + total) % total;
   renderRewindSlideshow();
+  if(rewindShow.timer && typeof setInterval === "function"){ try { clearInterval(rewindShow.timer); } catch(e){} rewindShow.timer = setInterval(function(){ if(rewindShow) rewindStep(1); }, 3500); }
 }
 function stopRewindSlideshow(){
   if(rewindShow && rewindShow.timer){ try { clearInterval(rewindShow.timer); } catch(e){} }
@@ -13641,7 +13647,7 @@ function bindGlobalClicks(e){
   if(has("data-bonus-star")){ bonusSetStars(attr("data-bonus-star")); return; }
   if(has("data-bonus-photo")){ bonusPickPhoto(); return; }
   if(has("data-bonus-log")){ bonusSubmitForm(); return; }
-  if(has("data-bonus-form-cancel")){ if(bonusCtx && bonusCtx.picked){ bonusCtx.picked = null; bonusCtx.formStars = 0; bonusCtx.photoBlob = null; bonusCtx.photoPreview = ""; bonusCtx.state = "results"; rBonusWatch(); } return; }
+  if(has("data-bonus-form-cancel")){ if(bonusCtx && bonusCtx.picked){ bonusCtx.picked = null; bonusCtx.formStars = 0; bonusCtx.photoBlob = null; bonusRevokePreview(); bonusCtx.state = "results"; rBonusWatch(); } return; }
   if(has("data-ticket-save")){ shareTicketCard(attr("data-ticket-save") || "dec", Number(attr("data-day") || 1)); return; }
   if(has("data-film")){ var fp = (attr("data-film") || "dec-1").split("-"); openFilm(fp[0], Number(fp[1])); return; }
   if(has("data-film-back")){ backFromFilm(); return; }
