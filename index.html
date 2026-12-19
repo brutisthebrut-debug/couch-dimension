@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 118, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 119, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Encore couch. Wiggles, spins, flashes, and jump scares restart cleanly when you tap again mid-animation.</li>
     <li>Untangled couch. Booth frames survive a second pick, stale strips stand down, and snack rains no longer clear each other early.</li>
     <li>Guarded couch. Recording waits for one camera, stale photo encodes stand down, and charades timers retire on restart.</li>
-    <li>Surefooted couch. Countdowns unwedge, poster flips land on the tapped night, and shortcut keys stay out of open overlays.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -6558,6 +6558,17 @@ function logSnackdex(type){
     lsSet("cd_snackdex", m);
   } catch(err){}
 }
+var pulseTimers119 = (typeof WeakMap === "function") ? new WeakMap() : null;
+function pulseClass(el, cls, ms){
+  if(!el || !el.classList) return;
+  try {
+    var timers = pulseTimers119 ? pulseTimers119.get(el) : null;
+    if(!timers){ timers = {}; if(pulseTimers119) pulseTimers119.set(el, timers); }
+    if(timers[cls] && typeof clearTimeout === "function") clearTimeout(timers[cls]);
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    timers[cls] = setTimeout(function(){ try { el.classList.remove(cls); } catch(e){} }, ms);
+  } catch(e){}
+}
 function fxSweepLater(bits, ms){
   setTimeout(function(){ bits.forEach(function(b){ try { if(b.remove) b.remove(); } catch(e){} }); }, ms);
 }
@@ -7127,7 +7138,7 @@ function mysteryTap(){
     if(!mOK()){ toast("The mystery icon wiggled quietly."); return; }
     var shelf = null;
     try { shelf = document.querySelector(".concession-shelf"); } catch(err){}
-    if(shelf && shelf.classList){ reveal(shelf); shelf.classList.add("wiggle"); setTimeout(function(){ shelf.classList.remove("wiggle"); }, 700); }
+    if(shelf && shelf.classList){ reveal(shelf); pulseClass(shelf, "wiggle", 700); }
     buzz(12);
   }
 }
@@ -7140,9 +7151,9 @@ function delight(el, quiet){
   if(pick === 0){ snackRain(4); }
   else if(pick === 1){ eBurst(["\uD83C\uDF7F", "\uD83C\uDF6C", "\uD83E\uDD64", "\uD83C\uDFAC", "\u2b50"][Math.floor(Math.random() * 5)]); }
   else if(pick === 2){
-    if(el && el.classList){ el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650); }
+    if(el && el.classList) pulseClass(el, "wiggle", 650);
   } else if(quiet && el && el.classList){
-    el.classList.add("wiggle"); setTimeout(function(){ el.classList.remove("wiggle"); }, 650);
+    pulseClass(el, "wiggle", 650);
   } else {
     toast(MYSTERY_QUIPS[Math.floor(Math.random() * MYSTERY_QUIPS.length)]);
   }
@@ -9477,12 +9488,7 @@ function cyclePlayer(quiet){
   var next = list[(i + 1) % list.length];
   setCurrentPlayerId(next.id); lsSet("cd_pt_used", true);
   var b = $("playerToggleBtn");
-  if(b){
-    b.classList.remove("switch-spin");
-    void b.offsetWidth;
-    b.classList.add("switch-spin");
-    setTimeout(function(){ b.classList.remove("switch-spin"); }, 550);
-  }
+  if(b) pulseClass(b, "switch-spin", 550);
   rAll();
   if(!quiet){ toast("Playing as " + next.name + " now."); sfx("pop"); }
   return next;
@@ -9689,7 +9695,7 @@ function vacuumTick(now){
   var wk = vacuumWeekKey(new Date(t));
   if(lsGet("cd_vacuum", "") === wk) return false;
   lsSet("cd_vacuum", wk);
-  try { document.body.classList.add("vacuum-chase"); setTimeout(function(){ document.body.classList.remove("vacuum-chase"); }, 8000); } catch(e){}
+  try { pulseClass(document.body, "vacuum-chase", 8000); } catch(e){}
   return true;
 }
 function startVacuumWatch(){
@@ -10119,8 +10125,7 @@ function filmToy2Effect(key, set, day){
   if(key === "jumpscare"){
     var fv = $("filmView");
     if(fv && fv.classList && mOK()){
-      fv.classList.add("jumpscare");
-      setTimeout(function(){ if(fv.classList) fv.classList.remove("jumpscare"); }, 650);
+      pulseClass(fv, "jumpscare", 650);
     }
     sfx("scream"); buzz(30); toast("Boo.");
     return;
@@ -10841,8 +10846,7 @@ function highlightDiaryEntry(set, day){
   if(!el){ toast("That night is not in this diary yet."); return; }
   try { openFold(el); } catch(e){}
   try { if(el.scrollIntoView) el.scrollIntoView({ block: "center" }); } catch(e){}
-  el.classList.add("diary-flash");
-  setTimeout(function(){ try { el.classList.remove("diary-flash"); } catch(e){} }, 2600);
+  pulseClass(el, "diary-flash", 2600);
 }
 function copyEntryLink(set, day, pid){
   var link = entryLink(set, day, pid);
@@ -12822,8 +12826,7 @@ function openCheckin(set, day, mediaFocus){
     var ms = $("mediaSection");
     if(ms){
       if(ms.scrollIntoView) ms.scrollIntoView({ block: "nearest" });
-      ms.classList.add("flash");
-      setTimeout(function(){ ms.classList.remove("flash"); }, 1400);
+      pulseClass(ms, "flash", 1400);
     }
     if(mediaFocus === "photo"){
       var pi = $("photoInput");
