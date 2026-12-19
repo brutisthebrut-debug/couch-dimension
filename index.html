@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 121, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 122, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Settled couch. Coming attractions stop when the reel closes, the New Year countdown survives a zoom, and scroll watching lets go of old decorations.</li>
     <li>Neat couch. Announcements cannot strand out of order, the season download lets go of its file link, and photo slots load once.</li>
     <li>Uncrossed couch. Undo toasts and plain toasts stop hiding each other, rewind slides get a full turn after a tap, and bonus photo previews let go when the form closes.</li>
-    <li>Encore couch. Wiggles, spins, flashes, and jump scares restart cleanly when you tap again mid-animation.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -7399,6 +7399,7 @@ var offviewObserver = null;
 function watchOffview(){
   if(typeof IntersectionObserver !== "function" || !document.querySelectorAll) return;
   if(!offviewObserver) offviewObserver = new IntersectionObserver(function(entries){ entries.forEach(function(en){ en.target.classList.toggle("offview", !en.isIntersecting); }); }, { rootMargin: "80px" });
+  else if(offviewObserver.disconnect) offviewObserver.disconnect();
   document.querySelectorAll(".deco-star,.bulb-strip,.flip,.presence-dot,.marquee-scroll,.snow-layer,.premiere-strip,.couchie-wave").forEach(function(el){ offviewObserver.observe(el); });
 }
 function taglineSync(){
@@ -7917,6 +7918,7 @@ function zoomOut(){
   yearZoomMonth = null;
   yearAllRendered = false;
   renderYearView();
+  if(yearViewOpen) startNyeTicker();
   var view = $("yearView");
   if(view){ view.classList.remove("year-view-anim"); void view.offsetWidth; view.classList.add("year-view-anim"); }
 }
@@ -8151,6 +8153,8 @@ function reelSkip(){
 function reelEnd(){
   var m = $("reelModal");
   if(m && m.classList) m.classList.remove("open");
+  var box = $("reelBox");
+  if(box) box.innerHTML = "";
   reelList = []; reelIdx = 0;
   showScr("tonight");
   rTon();
