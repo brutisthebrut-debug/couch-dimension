@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 117, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 118, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Untangled couch. Booth frames survive a second pick, stale strips stand down, and snack rains no longer clear each other early.</li>
     <li>Guarded couch. Recording waits for one camera, stale photo encodes stand down, and charades timers retire on restart.</li>
     <li>Surefooted couch. Countdowns unwedge, poster flips land on the tapped night, and shortcut keys stay out of open overlays.</li>
-    <li>Precise couch. Bonus searches keep their genre labels honest, stale typing timers retire, and stubborn photo deletes retry.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -6558,6 +6558,9 @@ function logSnackdex(type){
     lsSet("cd_snackdex", m);
   } catch(err){}
 }
+function fxSweepLater(bits, ms){
+  setTimeout(function(){ bits.forEach(function(b){ try { if(b.remove) b.remove(); } catch(e){} }); }, ms);
+}
 function snackRainRare(type, n){
   var found = null;
   SNACKDEX_TYPES.forEach(function(t){ if(t.id === type) found = t; });
@@ -6568,6 +6571,7 @@ function snackRainRare(type, n){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
+    var bits118 = [];
     for(var j = 0; j < n; j++){
       var b = document.createElement("span");
       b.className = "fx-bit fx-fall";
@@ -6577,9 +6581,9 @@ function snackRainRare(type, n){
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
         b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       }
-      box.appendChild(b);
+      box.appendChild(b); bits118.push(b);
     }
-    setTimeout(function(){ box.innerHTML = ""; }, 4200);
+    fxSweepLater(bits118, 4200);
   } catch(err){}
 }
 function snackdexHtml(){
@@ -7074,6 +7078,7 @@ function snackRain(n, when){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
+    var bits118 = [];
     for(var i = 0; i < count; i++){
       var b = document.createElement("span");
       b.className = "fx-bit fx-fall";
@@ -7084,9 +7089,9 @@ function snackRain(n, when){
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
         b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       }
-      box.appendChild(b);
+      box.appendChild(b); bits118.push(b);
     }
-    setTimeout(function(){ box.innerHTML = ""; }, 4200);
+    fxSweepLater(bits118, 4200);
   } catch(e){}
   refreshSnackCount();
   buzz(12);
@@ -7310,6 +7315,7 @@ function confetti(){
     var box = $("fx");
     if(!box || !document.createElement) return;
     var colors = ["#e10600", "#ffe600", "#0057ff", "#ff0a8a", "#39ff6a", "#a020f0", "#00f0ff"];
+    var bits118 = [];
     for(var i = 0; i < 28; i++){
       var b = document.createElement("span");
       b.className = "fx-bit";
@@ -7321,9 +7327,9 @@ function confetti(){
         b.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 60) + "px");
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
       }
-      box.appendChild(b);
+      box.appendChild(b); bits118.push(b);
     }
-    setTimeout(function(){ box.innerHTML = ""; }, 1100);
+    fxSweepLater(bits118, 1100);
   } catch(e){}
 }
 function emojiParts(emojis){
@@ -7348,6 +7354,7 @@ function emojiStorm(emojis, n){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
+    var bits118 = [];
     for(var i = 0; i < count; i++){
       var b = document.createElement("span");
       b.className = "fx-bit fx-fall fx-emoji";
@@ -7357,9 +7364,9 @@ function emojiStorm(emojis, n){
         b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
         b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       }
-      box.appendChild(b);
+      box.appendChild(b); bits118.push(b);
     }
-    setTimeout(function(){ box.innerHTML = ""; }, 4200);
+    fxSweepLater(bits118, 4200);
   } catch(e){}
 }
 function emojiBurst(emojis){ storm(emojis, 10); }
@@ -10504,19 +10511,21 @@ function boothShotReady(blob){
 }
 function boothMakeStrip(){
   if(boothShots.length < 2) return;
+  var seq118 = photoEncodeSeq;
   var urls = boothShots.slice(0, BOOTH_SHOTS).map(function(b){ try { return URL.createObjectURL(b); } catch(e){ return ""; } });
   var loaded = 0, imgs = [];
   urls.forEach(function(u, i){
     var im = new Image();
     im.onload = function(){
       imgs[i] = im; loaded++;
-      if(loaded === urls.length) boothFinishStrip(imgs, urls);
+      if(loaded === urls.length) boothFinishStrip(imgs, urls, seq118);
     };
-    im.onerror = function(){ loaded++; if(loaded === urls.length) boothFinishStrip(imgs, urls); };
+    im.onerror = function(){ loaded++; if(loaded === urls.length) boothFinishStrip(imgs, urls, seq118); };
     im.src = u;
   });
 }
-function boothFinishStrip(imgs, urls){
+function boothFinishStrip(imgs, urls, seq118){
+  if(seq118 !== photoEncodeSeq){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); return; }
   var first = imgs[0];
   if(!first || !first.width){ toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
   var max = 1200, w = first.width, h = first.height;
@@ -10542,6 +10551,7 @@ function boothFinishStrip(imgs, urls){
   ctx.textAlign = "left";
   urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
   c.toBlob(function(b){
+    if(seq118 !== photoEncodeSeq) return;
     if(b){
       pendingPhoto = b;
       var url = URL.createObjectURL(b);
@@ -13024,7 +13034,7 @@ function mediaOverlayTitle(){
   return (swapped ? f.alt : f).title;
 }
 function mediaOverlayLabel(){ return checkinDay == null ? "" : ((mShort(checkinSet)) + checkinDay); }
-function fileToJpegBlob(file){
+function fileToJpegBlob(file, overlay118){
   return new Promise(function(res, rej){
     var img = new Image();
     var url = URL.createObjectURL(file);
@@ -13038,7 +13048,7 @@ function fileToJpegBlob(file){
       if(canvasFilterSupported() && filterCss()){ try { fctx.filter = filterCss(); } catch(e){} }
       fctx.drawImage(img, 0, 0, w, h);
       try { fctx.filter = "none"; } catch(e){}
-      drawOverlay(fctx, w, h, mediaOverlay, mediaOverlayTitle(), mediaOverlayLabel());
+      drawOverlay(fctx, w, h, overlay118 === undefined ? mediaOverlay : overlay118, mediaOverlayTitle(), mediaOverlayLabel());
       URL.revokeObjectURL(url);
       c.toBlob(function(b){ b ? res(b) : rej(new Error("could not encode photo")); }, "image/jpeg", 0.85);
     };
@@ -13780,13 +13790,10 @@ $("photoInput").addEventListener("change", function(){
   var seq117 = ++photoEncodeSeq;
   var pc81 = $("photoChosen"); if(pc81) pc81.textContent = "Picked: " + (file.name || "photo") + ". Save to attach it.";
   if(boothMode){
-    var keepOverlay = mediaOverlay;
-    mediaOverlay = "";
-    fileToJpegBlob(file).then(function(blob){
+    fileToJpegBlob(file, "").then(function(blob){
       if(seq117 !== photoEncodeSeq) return;
-      mediaOverlay = keepOverlay;
       boothShotReady(blob);
-    }).catch(function(err){ if(seq117 !== photoEncodeSeq) return; mediaOverlay = keepOverlay; showPlainError("photo"); });
+    }).catch(function(err){ if(seq117 === photoEncodeSeq) showPlainError("photo"); });
     return;
   }
   fileToJpegBlob(file).then(function(blob){
