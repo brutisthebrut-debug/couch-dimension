@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 116, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 117, built Dec 18, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Guarded couch. Recording waits for one camera, stale photo encodes stand down, and charades timers retire on restart.</li>
     <li>Surefooted couch. Countdowns unwedge, poster flips land on the tapped night, and shortcut keys stay out of open overlays.</li>
     <li>Precise couch. Bonus searches keep their genre labels honest, stale typing timers retire, and stubborn photo deletes retry.</li>
-    <li>Thorough couch. Removing a player retries a failed photo cleanup, and old tabs step aside for updates.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -3913,6 +3913,7 @@ function charadesChoices(answer){
 }
 function charadesStop(){ if(charadesTimer && typeof clearInterval === "function"){ try { clearInterval(charadesTimer); } catch(e){} } charadesTimer = null; }
 function charadesStart(set, day){
+  charadesStop();
   var t = (set && day) ? { set:set, day:day } : tSet();
   var genre = charadesGenreFor(t.set, t.day);
   if(!genre){ charades = null; renderCharades(); return false; }
@@ -5812,12 +5813,14 @@ function renderBonusWatch(){
     pi.addEventListener("change", function(){
       var file = pi.files && pi.files[0];
       if(!file) return;
+      var seq117 = ++bonusPhotoSeq, ctx117 = bonusCtx;
       bonusPhotoToJpegBlob(file).then(function(blob){
+        if(seq117 !== bonusPhotoSeq || bonusCtx !== ctx117) return;
         try { if(bonusCtx.photoPreview) URL.revokeObjectURL(bonusCtx.photoPreview); } catch(e){}
         bonusCtx.photoBlob = blob; bonusCtx.photoName = file.name || "picked photo";
         try { bonusCtx.photoPreview = URL.createObjectURL(blob); } catch(e){ bonusCtx.photoPreview = ""; }
         rBonusWatch();
-      }).catch(function(){ toast("That photo did not load. Try another one."); });
+      }).catch(function(){ if(seq117 === bonusPhotoSeq && bonusCtx === ctx117) toast("That photo did not load. Try another one."); });
     });
   }
 }
@@ -12693,7 +12696,7 @@ function returnSheetFocus(){
   sheetReturnFocus = null;
 }
 var checkinSet = "dec", checkinDay = null, checkinStars = 0, pendingPhoto = null, pendingVideo = null;
-var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null;
+var mediaStream = null, mediaRecorder = null, recChunks = [], recTimer = null, recStarting = false, recStartSeq = 0;
 var confessionalMode = false;
 var recMaxMs = 30000;
 function genreCalibrationHtml(set, day, pid, genre){
@@ -12733,7 +12736,7 @@ function openCheckin(set, day, mediaFocus){
   if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
   checkinSet = set;
   checkinDay = day;
-  pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null;
+  pendingPhoto = null; pendingVideo = null; pendingPhotoSrc = null; photoEncodeSeq++;
   directorCredit = "";
   singalongMode = false;
   var dp48 = $("directorPick");
@@ -12857,6 +12860,7 @@ function dismissHint(){
 function closeCheckin(discardDraft){
   if(discardDraft && !checkinSecond) clearSheetDraft(checkinSet, checkinDay, meId());
   else if(!checkinSecond) saveSheetDraft();
+  photoEncodeSeq++;
   stopRecording(true);
   boothMode = false; boothShots = [];
   var modal43 = $("checkinModal");
@@ -12905,7 +12909,7 @@ var FILTERS = {
 };
 var OVERLAYS = { clapper: "Clapperboard", strip: "Film-strip border", marquee: "Marquee", selfie: "Couch Selfie Frame", booth: "Photo Booth Frame" };
 var mediaFilter = "", mediaOverlay = "";
-var pendingPhotoSrc = null;
+var pendingPhotoSrc = null, photoEncodeSeq = 0, bonusPhotoSeq = 0;
 var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
 function filterCss(){ return mediaFilter && FILTERS[mediaFilter] ? FILTERS[mediaFilter].css : ""; }
 function canvasFilterSupported(){
@@ -12949,11 +12953,13 @@ function setMediaOverlay(id){
 }
 function reencodePendingPhoto(){
   if(!pendingPhotoSrc) return;
-  fileToJpegBlob(pendingPhotoSrc).then(function(blob){
+  var seq117 = ++photoEncodeSeq, src117 = pendingPhotoSrc;
+  fileToJpegBlob(src117).then(function(blob){
+    if(seq117 !== photoEncodeSeq) return;
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
     $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
-  }).catch(function(err){ showPlainError("photo"); });
+  }).catch(function(err){ if(seq117 === photoEncodeSeq) showPlainError("photo"); });
 }
 function drawOverlay(ctx, w, h, overlay, title, label){
   if(!overlay || !ctx) return;
@@ -13041,6 +13047,7 @@ function fileToJpegBlob(file){
   });
 }
 function stopRecording(silent){
+  recStartSeq++; recStarting = false;
   confessionalMode = false; singalongMode = false; recMaxMs = 30000;
   if(recTimer){ clearTimeout(recTimer); recTimer = null; }
   if(recRaf){ try { cancelAnimationFrame(recRaf); } catch(e){} recRaf = 0; }
@@ -13770,27 +13777,35 @@ $("photoInput").addEventListener("change", function(){
   var file = $("photoInput").files && $("photoInput").files[0];
   if(!file) return;
   pendingPhotoSrc = file;
+  var seq117 = ++photoEncodeSeq;
   var pc81 = $("photoChosen"); if(pc81) pc81.textContent = "Picked: " + (file.name || "photo") + ". Save to attach it.";
   if(boothMode){
     var keepOverlay = mediaOverlay;
     mediaOverlay = "";
     fileToJpegBlob(file).then(function(blob){
+      if(seq117 !== photoEncodeSeq) return;
       mediaOverlay = keepOverlay;
       boothShotReady(blob);
-    }).catch(function(err){ mediaOverlay = keepOverlay; showPlainError("photo"); });
+    }).catch(function(err){ if(seq117 !== photoEncodeSeq) return; mediaOverlay = keepOverlay; showPlainError("photo"); });
     return;
   }
   fileToJpegBlob(file).then(function(blob){
+    if(seq117 !== photoEncodeSeq) return;
     pendingPhoto = blob;
     var url = URL.createObjectURL(blob);
     $("photoPreview").innerHTML = '<img src="' + url + '" alt="Photo reaction preview">';
     var lpsPhoto = $("latePhotoStatus");
     if(lpsPhoto) lpsPhoto.textContent = "Photo picked. Save the check-in to attach it to this night.";
-  }).catch(function(err){ showPlainError("photo"); });
+  }).catch(function(err){ if(seq117 === photoEncodeSeq) showPlainError("photo"); });
 });
 $("recStartBtn").addEventListener("click", function(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ $("recStatus").textContent = "Video recording is not available in this browser. A photo reaction still counts."; return; }
+  if(recStarting || mediaStream) return;
+  recStarting = true;
+  var seq117 = ++recStartSeq;
   navigator.mediaDevices.getUserMedia({ video:true, audio:true }).then(function(stream){
+    if(seq117 === recStartSeq) recStarting = false;
+    if(seq117 !== recStartSeq){ stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); return; }
     mediaStream = stream;
     var pv = $("recPreview");
     var useCanvas = canvasCaptureSupported() && canvasFilterSupported();
@@ -13849,6 +13864,8 @@ $("recStartBtn").addEventListener("click", function(){
     $("recStatus").textContent = "Recording. Tap stop when you are done (" + (recMaxMs / 1000) + " seconds max).";
     recTimer = setTimeout(function(){ stopRecording(); $("recStartBtn").classList.remove("hidden"); $("recStopBtn").classList.add("hidden"); }, recMaxMs);
   }).catch(function(){
+    if(seq117 === recStartSeq) recStarting = false;
+    if(seq117 !== recStartSeq) return;
     $("recStatus").textContent = "Camera or microphone permission was not given. A photo reaction still counts.";
   });
 });
