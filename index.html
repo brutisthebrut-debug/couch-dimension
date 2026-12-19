@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 122, built Dec 18, 2026 -->
+<!-- Couch Dimension build: Phase 124, built Dec 19, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,18 +1255,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>New day couch. Tonight page caught up to Saturday, and one stubborn video cannot stop the others from pausing.</li>
+    <li>Hushed couch. Trailers stop when you leave Tonight or a film page, reaction videos pause when you switch screens, and a recorded playback pauses when the check-in sheet closes.</li>
     <li>Settled couch. Coming attractions stop when the reel closes, the New Year countdown survives a zoom, and scroll watching lets go of old decorations.</li>
-    <li>Neat couch. Announcements cannot strand out of order, the season download lets go of its file link, and photo slots load once.</li>
-    <li>Uncrossed couch. Undo toasts and plain toasts stop hiding each other, rewind slides get a full turn after a tap, and bonus photo previews let go when the form closes.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 18, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 19, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2018%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2019%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -7405,6 +7405,21 @@ function watchOffview(){
 function taglineSync(){
   if(typeof document !== "undefined" && document.body && document.body.classList) document.body.classList.toggle("returning", !!lsGet("cd_welcome", false));
 }
+function hushScreenMedia(name){
+  try {
+    if(name !== "tonight"){
+      var tr = $("tonightTrailerInline");
+      if(tr && tr.innerHTML && tr.innerHTML.indexOf("iframe") >= 0){ var v = vNight(); tr.innerHTML = mHidden(v.set, v.day) ? "" : tonightTrailerFacadeHtml(filmOf(v.set)[v.day-1]); }
+      stopProjectorFlicker();
+    }
+    if(name !== "film"){
+      var tb = $("trailerBox");
+      if(tb && tb.innerHTML && tb.innerHTML.indexOf("iframe") >= 0 && filmSet && filmDay) tb.outerHTML = trailerBoxHtml(filmOf(filmSet)[filmDay-1]);
+    }
+    var vids = document.querySelectorAll ? document.querySelectorAll("video") : [];
+    for(var i = 0; i < vids.length; i++){ var host = vids[i].closest ? vids[i].closest(".screen") : null; if(host && host.id !== "screen-" + name && vids[i].pause){ try { vids[i].pause(); } catch(e124){} } }
+  } catch(e){}
+}
 function showScreen(name, focusIt){
   var stranded = false;
   try {
@@ -7418,6 +7433,7 @@ function showScreen(name, focusIt){
   if(typeof document !== "undefined" && document.body && document.body.setAttribute) document.body.setAttribute("data-current-screen", name);
   taglineSync();
   if(name !== "diary") stopRewindSlideshow();
+  hushScreenMedia(name);
   if(!screenEls || !screenEls.length){
     screenEls = document.querySelectorAll(".screen");
     tabEls = document.querySelectorAll("#screenNav [data-screen]");
@@ -12892,6 +12908,8 @@ function closeCheckin(discardDraft){
   else if(!checkinSecond) saveSheetDraft();
   photoEncodeSeq++;
   stopRecording(true);
+  var pb123 = $("recPlayback");
+  if(pb123 && pb123.pause){ try { pb123.pause(); } catch(e123){} }
   boothMode = false; boothShots = [];
   var modal43 = $("checkinModal");
   if(modal43 && modal43.classList) modal43.classList.remove("second-mode");
