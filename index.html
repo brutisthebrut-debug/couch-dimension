@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 125, built Dec 19, 2026 -->
+<!-- Couch Dimension build: Phase 126, built Dec 19, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Loose ends couch. Recorded playbacks let go of the take they replace, photos stop loading into rooms you already left, and the ambience hum always stops when told.</li>
     <li>Next day couch. A page left open past midnight gets its evening reminder back, and photo previews let go of the picture they replace.</li>
     <li>New day couch. Tonight page caught up to Saturday, and one stubborn video cannot stop the others from pausing.</li>
-    <li>Hushed couch. Trailers stop when you leave Tonight or a film page, reaction videos pause when you switch screens, and a recorded playback pauses when the check-in sheet closes.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2936,7 +2936,7 @@ function hydrateWallSlots(container){
       var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
       var set = sd[0], day = Number(sd[1]);
       iGet(pid, set, day, kind).then(function(blob){
-        if(!blob){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
+        if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
         var url = URL.createObjectURL(blob);
         var img = document.createElement("img");
         img.src = url;
@@ -7231,7 +7231,7 @@ function hydrateMediaSlots(container){
       var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
       var set = sd[0], day = Number(sd[1]);
       iGet(pid, set, day, kind).then(function(blob){
-        if(!blob){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
+        if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
         var url = URL.createObjectURL(blob);
         var el;
         if(kind === "photo"){ el = document.createElement("img"); el.alt = "Photo reaction"; }
@@ -7900,14 +7900,12 @@ function startAmbience(month){
 }
 function stopAmbience(){
   if(ambienceNodes){
-    try {
-      if(ambienceNodes.timer) clearInterval(ambienceNodes.timer);
-      if(ambienceNodes.lfo) ambienceNodes.lfo.stop();
-      if(ambienceNodes.src) ambienceNodes.src.stop();
-      ambienceNodes.oscs.forEach(function(o){ try { o.stop(); } catch(e){} });
-      if(audioCtx) ambienceNodes.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-    } catch(e){}
-    ambienceNodes = null;
+    var nodes126 = ambienceNodes; ambienceNodes = null;
+    try { if(nodes126.timer) clearInterval(nodes126.timer); } catch(e126){}
+    try { if(nodes126.lfo) nodes126.lfo.stop(); } catch(e126){}
+    try { if(nodes126.src) nodes126.src.stop(); } catch(e126){}
+    nodes126.oscs.forEach(function(o){ try { o.stop(); } catch(e126){} });
+    try { if(audioCtx && nodes126.gain) nodes126.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3); } catch(e126){}
   }
   ambienceMonth = null;
   lsSet("cd_ambience", false);
@@ -12424,6 +12422,7 @@ function idbGetMedia(pid, set, day, kind){
 function mediaUrlFallback(el, pid, set, day, kind){
   el.onerror = null;
   iGet(pid, set, day, kind).then(function(blob){
+    if(el.isConnected === false) return;
     if(blob){ el.src = URL.createObjectURL(blob); }
     else if(el.parentNode){ el.parentNode.removeChild(el); }
   });
@@ -12838,7 +12837,7 @@ function openCheckin(set, day, mediaFocus){
   var pcReset = $("photoChosen"); if(pcReset) pcReset.textContent = entry && entry.photo ? "A photo is already saved. Picking a new one replaces it." : "No photo picked yet.";
   photoPreviewClear125(); $("photoPreview").innerHTML = entry && entry.photo ? '<p class="ms">A photo reaction is already saved for this night. Uploading a new one replaces it.</p>' : "";
   $("videoPreview").innerHTML = entry && entry.video ? '<p class="ms">A video reaction is already saved for this night. Recording a new one replaces it.</p>' : "";
-  $("recPlayback").classList.add("hidden");
+  recPlaybackClear126(); $("recPlayback").classList.add("hidden");
   $("recPreview").classList.add("hidden");
   $("recStopBtn").classList.add("hidden");
   $("recStartBtn").classList.remove("hidden");
@@ -12907,8 +12906,7 @@ function closeCheckin(discardDraft){
   else if(!checkinSecond) saveSheetDraft();
   photoEncodeSeq++; photoPreviewClear125();
   stopRecording(true);
-  var pb123 = $("recPlayback");
-  if(pb123 && pb123.pause){ try { pb123.pause(); } catch(e123){} }
+  recPlaybackClear126();
   boothMode = false; boothShots = [];
   var modal43 = $("checkinModal");
   if(modal43 && modal43.classList) modal43.classList.remove("second-mode");
@@ -12960,6 +12958,9 @@ var pendingPhotoSrc = null, photoEncodeSeq = 0, bonusPhotoSeq = 0;
 var photoPreviewUrl125 = "";
 function photoPreviewShow125(blob, alt){ try { if(photoPreviewUrl125) URL.revokeObjectURL(photoPreviewUrl125); } catch(e125){} photoPreviewUrl125 = URL.createObjectURL(blob); var pv125 = $("photoPreview"); if(pv125) pv125.innerHTML = '<img src="' + photoPreviewUrl125 + '" alt="' + alt + '">'; }
 function photoPreviewClear125(){ try { if(photoPreviewUrl125) URL.revokeObjectURL(photoPreviewUrl125); } catch(e125){} photoPreviewUrl125 = ""; }
+var recPlaybackUrl126 = "";
+function recPlaybackShow126(blob){ try { if(recPlaybackUrl126) URL.revokeObjectURL(recPlaybackUrl126); } catch(e126){} recPlaybackUrl126 = URL.createObjectURL(blob); var pb126 = $("recPlayback"); if(pb126){ pb126.src = recPlaybackUrl126; pb126.classList.remove("hidden"); } }
+function recPlaybackClear126(){ try { if(recPlaybackUrl126) URL.revokeObjectURL(recPlaybackUrl126); } catch(e126){} recPlaybackUrl126 = ""; var pb126 = $("recPlayback"); if(pb126){ if(pb126.pause){ try { pb126.pause(); } catch(e126){} } if(pb126.removeAttribute) pb126.removeAttribute("src"); } }
 var recCanvas = null, recCanvasCtx = null, recCanvasStream = null, recRaf = 0, recVideoEl = null;
 function filterCss(){ return mediaFilter && FILTERS[mediaFilter] ? FILTERS[mediaFilter].css : ""; }
 function canvasFilterSupported(){
@@ -13897,10 +13898,7 @@ $("recStartBtn").addEventListener("click", function(){
     mediaRecorder.onstop = function(){
       var blob = new Blob(recChunks, { type: mediaRecorder.mimeType || "video/webm" });
       pendingVideo = blob;
-      var url = URL.createObjectURL(blob);
-      var pb = $("recPlayback");
-      pb.src = url;
-      pb.classList.remove("hidden");
+      recPlaybackShow126(blob);
       $("recStatus").textContent = (singalongMode ? "Singalong recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can hear it." : "Video reaction recorded, about " + Math.round(blob.size / 1024) + " KB. It uploads with your check-in so the other player can see it.") + ((!singalongMode && !useCanvas && (mediaFilter || mediaOverlay)) ? " This browser recorded it plain; the filter shows in the preview only." : "");
     };
     mediaRecorder.start();
