@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 126, built Dec 19, 2026 -->
+<!-- Couch Dimension build: Phase 127, built Dec 19, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>No stranded couch. A hum that fails halfway still stops, a recording that cannot start lets the camera go, and a photo that cannot be read says so instead of waiting forever.</li>
     <li>Loose ends couch. Recorded playbacks let go of the take they replace, photos stop loading into rooms you already left, and the ambience hum always stops when told.</li>
     <li>Next day couch. A page left open past midnight gets its evening reminder back, and photo previews let go of the picture they replace.</li>
-    <li>New day couch. Tonight page caught up to Saturday, and one stubborn video cannot stop the others from pausing.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5917,6 +5917,7 @@ function bonusPhotoToJpegBlob(file){
     var img = new Image();
     var url = URL.createObjectURL(file);
     img.onload = function(){
+     try {
       try { URL.revokeObjectURL(url); } catch(e){}
       var max = 1080; /* Phase 52, Eff 2: bonus photos shrink to 1080px before upload. */
       var w = img.naturalWidth || img.width;
@@ -5932,6 +5933,7 @@ function bonusPhotoToJpegBlob(file){
         if(blob) resolve(blob);
         else reject(new Error("no blob"));
       }, "image/jpeg", 0.85);
+     } catch(e127){ reject(e127); }
     };
     img.onerror = function(){
       try { URL.revokeObjectURL(url); } catch(e){}
@@ -7834,6 +7836,7 @@ function startAmbience(month){
     g.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + 1.5);
     g.connect(audioCtx.destination);
     var nodes = { gain: g, timer: null, src: null, filter: null, lfo: null, oscs: [] };
+    ambienceNodes = nodes;
     if(a.kind === "rain" || a.kind === "waves" || a.kind === "fire" || a.kind === "wind" || a.kind === "hum"){
       var len = audioCtx.sampleRate * 2;
       var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -7896,7 +7899,7 @@ function startAmbience(month){
     ambienceNodes = nodes; ambienceMonth = month;
     lsSet("cd_ambience", true);
     return true;
-  } catch(e){ return false; }
+  } catch(e){ stopAmbience(); return false; }
 }
 function stopAmbience(){
   if(ambienceNodes){
@@ -13079,6 +13082,7 @@ function fileToJpegBlob(file, overlay118){
     var img = new Image();
     var url = URL.createObjectURL(file);
     img.onload = function(){
+     try {
       var max = 1200, w = img.width, h = img.height;
       var s = Math.min(1, max / Math.max(w, h));
       w = Math.round(w * s); h = Math.round(h * s);
@@ -13091,6 +13095,7 @@ function fileToJpegBlob(file, overlay118){
       drawOverlay(fctx, w, h, overlay118 === undefined ? mediaOverlay : overlay118, mediaOverlayTitle(), mediaOverlayLabel());
       URL.revokeObjectURL(url);
       c.toBlob(function(b){ b ? res(b) : rej(new Error("could not encode photo")); }, "image/jpeg", 0.85);
+     } catch(e127){ try { URL.revokeObjectURL(url); } catch(e127b){} rej(e127); }
     };
     img.onerror = function(){ URL.revokeObjectURL(url); rej(new Error("could not read that photo")); };
     img.src = url;
@@ -13890,7 +13895,7 @@ $("recStartBtn").addEventListener("click", function(){
       pv.srcObject = stream;
     }
     pv.classList.remove("hidden");
-    pv.play().catch(function(){});
+    var pvPlay127 = pv.play(); if(pvPlay127 && pvPlay127.catch) pvPlay127.catch(function(){});
     recChunks = [];
     try { mediaRecorder = new MediaRecorder(recStream); }
     catch(err){ $("recStatus").textContent = "Video recording is not available in this browser. A photo reaction still counts."; stopRecording(true); return; }
@@ -13907,9 +13912,11 @@ $("recStartBtn").addEventListener("click", function(){
     $("recStatus").textContent = "Recording. Tap stop when you are done (" + (recMaxMs / 1000) + " seconds max).";
     recTimer = setTimeout(function(){ stopRecording(); $("recStartBtn").classList.remove("hidden"); $("recStopBtn").classList.add("hidden"); }, recMaxMs);
   }).catch(function(){
-    if(seq117 === recStartSeq) recStarting = false;
-    if(seq117 !== recStartSeq) return;
-    $("recStatus").textContent = "Camera or microphone permission was not given. A photo reaction still counts.";
+    var cur127 = seq117 === recStartSeq;
+    var hadStream127 = cur127 && !!mediaStream;
+    if(cur127){ recStarting = false; if(mediaStream) stopRecording(); }
+    if(!cur127) return;
+    $("recStatus").textContent = hadStream127 ? "Video recording could not start in this browser. A photo reaction still counts." : "Camera or microphone permission was not given. A photo reaction still counts.";
   });
 });
 $("confessionalBtn").addEventListener("click", function(){
