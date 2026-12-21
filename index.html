@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 127, built Dec 19, 2026 -->
+<!-- Couch Dimension build: Phase 129, built Dec 20, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,18 +1255,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Soft landing couch. A booth strip preview that cannot show still ends booth mode, and a card or wrap-up image that cannot be made says so instead of failing quietly.</li>
+    <li>Clean exit couch. A booth strip that cannot finish lets go of its shots, and stopping a recording reaches every camera track.</li>
     <li>No stranded couch. A hum that fails halfway still stops, a recording that cannot start lets the camera go, and a photo that cannot be read says so instead of waiting forever.</li>
-    <li>Loose ends couch. Recorded playbacks let go of the take they replace, photos stop loading into rooms you already left, and the ambience hum always stops when told.</li>
-    <li>Next day couch. A page left open past midnight gets its evening reminder back, and photo previews let go of the picture they replace.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 19, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 20, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2019%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2020%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -3069,7 +3069,7 @@ function shareWrapUp(){
     }
     saveWrap();
   }
-  if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+  if(canvas.toBlob){ try { canvas.toBlob(done, "image/png"); } catch(e129){ toast("The wrap-up image could not be made in this browser."); } }
   else { toast("The wrap-up image could not be made in this browser."); }
 }
 var presenceMap = {};
@@ -6494,7 +6494,7 @@ function shareCheckinCard(set, day, pid, verdictMonth, ticket){
       ctx.fillText("One movie a night, all year.", 540, 940);
       ctx.fillStyle = "#0057ff";
       ctx.fillText("COUCH DIMENSION", 540, 1000);
-      if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+      if(canvas.toBlob){ try { canvas.toBlob(done, "image/png"); } catch(e129){ toast("The card image could not be made in this browser."); } }
       else { toast("The card image could not be made in this browser."); }
       return;
     }
@@ -6536,7 +6536,7 @@ function shareCheckinCard(set, day, pid, verdictMonth, ticket){
     ctx.fillStyle = "#141414"; ctx.font = "700 40px sans-serif";
     ctx.fillText("One movie a night, all year.", 540, 940);
     if(p){ ctx.fillStyle = "#0057ff"; ctx.fillText(titleFor(pid), 540, 1000); }
-    if(canvas.toBlob){ canvas.toBlob(done, "image/png"); }
+    if(canvas.toBlob){ try { canvas.toBlob(done, "image/png"); } catch(e129){ toast("The card image could not be made in this browser."); } }
     else { toast("The card image could not be made in this browser."); }
   }
   if(stillUrl && !ticket && typeof Image !== "undefined"){
@@ -10554,6 +10554,7 @@ function boothMakeStrip(){
   var urls = boothShots.slice(0, BOOTH_SHOTS).map(function(b){ try { return URL.createObjectURL(b); } catch(e){ return ""; } });
   var loaded = 0, imgs = [];
   urls.forEach(function(u, i){
+   try {
     var im = new Image();
     im.onload = function(){
       imgs[i] = im; loaded++;
@@ -10561,10 +10562,12 @@ function boothMakeStrip(){
     };
     im.onerror = function(){ loaded++; if(loaded === urls.length) boothFinishStrip(imgs, urls, seq118); };
     im.src = u;
+   } catch(e128){ loaded++; if(loaded === urls.length) boothFinishStrip(imgs, urls, seq118); }
   });
 }
 function boothFinishStrip(imgs, urls, seq118){
   if(seq118 !== photoEncodeSeq){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); return; }
+ try {
   var first = imgs[0];
   if(!first || !first.width){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
   var max = 1200, w = first.width, h = first.height;
@@ -10591,6 +10594,7 @@ function boothFinishStrip(imgs, urls, seq118){
   urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
   c.toBlob(function(b){
     if(seq118 !== photoEncodeSeq) return;
+   try {
     if(b){
       pendingPhoto = b;
       photoPreviewShow125(b, "Photo booth strip preview");
@@ -10598,8 +10602,10 @@ function boothFinishStrip(imgs, urls, seq118){
     } else {
       toast("The strip did not come together. The first shot is still saved as the photo.");
     }
+   } catch(e129){ try { toast(b ? "Strip ready. Save the check-in to keep it." : "The strip did not come together. The first shot is still saved as the photo."); } catch(e){} }
     boothMode = false;
   }, "image/jpeg", 0.85);
+ } catch(e128){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; }
 }
 var verdictMonth = null;
 var streakMonth = null;
@@ -13106,11 +13112,11 @@ function stopRecording(silent){
   confessionalMode = false; singalongMode = false; recMaxMs = 30000;
   if(recTimer){ clearTimeout(recTimer); recTimer = null; }
   if(recRaf){ try { cancelAnimationFrame(recRaf); } catch(e){} recRaf = 0; }
-  if(recCanvasStream){ recCanvasStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); recCanvasStream = null; }
+  if(recCanvasStream){ try { recCanvasStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); } catch(e128){} recCanvasStream = null; }
   if(recVideoEl){ try { recVideoEl.pause(); } catch(e){} recVideoEl.srcObject = null; recVideoEl = null; }
   recCanvas = null; recCanvasCtx = null;
   if(mediaRecorder && mediaRecorder.state !== "inactive"){ try { mediaRecorder.stop(); } catch(e){} }
-  if(mediaStream){ mediaStream.getTracks().forEach(function(t){ t.stop(); }); mediaStream = null; }
+  if(mediaStream){ try { mediaStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} }); } catch(e128){} mediaStream = null; }
   var pv = $("recPreview");
   if(pv.srcObject){ pv.srcObject = null; }
   pv.classList.add("hidden");
