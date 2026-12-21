@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 133, built Dec 20, 2026 -->
+<!-- Couch Dimension build: Phase 135, built Dec 21, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,18 +1255,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>No encore couch. A bonus watch you remove or undo while it is still sending stays removed, instead of coming back when the sync echo lands.</li>
+    <li>Tidy reel couch. Photo and video reactions keep one copy each while you browse, instead of piling up a fresh copy every time a screen refreshes.</li>
     <li>Right night couch. If you move on while a check-in photo or video is still saving, the check-in still lands on its own night and the curtain does not chase you to the new screen.</li>
-    <li>Curtain courtesy couch. If you move to another screen while the curtain is closing, it lets you stay there instead of pulling you back to the film page.</li>
-    <li>Patient clock couch. The screening countdown, charades clock, and tape rewind wait while you are on another screen, then pick up where they left off when you come back.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 20, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 21, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2020%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2021%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -2925,6 +2925,18 @@ function photoWallHtml(pid, items, bonus){
   return html + '</div>';
 }
 var hydratedSlots121 = (typeof WeakSet === "function") ? new WeakSet() : null;
+var mediaUrlCache134 = {};
+function mediaObjectUrl134(pid, set, day, kind, blob){
+  var k = pid + ":" + set + "-" + day + ":" + kind;
+  if(!mediaUrlCache134[k]) mediaUrlCache134[k] = URL.createObjectURL(blob);
+  return mediaUrlCache134[k];
+}
+function mediaUrlForget134(key){
+  var u = mediaUrlCache134[key];
+  if(!u) return;
+  delete mediaUrlCache134[key];
+  setTimeout(function(){ try { URL.revokeObjectURL(u); } catch(e134){} }, 5000);
+}
 function hydrateWallSlots(container){
   if(!container || !container.querySelectorAll) return;
   var slots = container.querySelectorAll("[data-wall-slot]");
@@ -2938,7 +2950,7 @@ function hydrateWallSlots(container){
       var set = sd[0], day = Number(sd[1]);
       iGet(pid, set, day, kind).then(function(blob){
         if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
-        var url = URL.createObjectURL(blob);
+        var url = mediaObjectUrl134(pid, set, day, kind, blob);
         var img = document.createElement("img");
         img.src = url;
         img.alt = "Photo reaction";
@@ -6024,11 +6036,18 @@ function bonusUndo(bid){
   var pid = b.playerId, set = b.set, day = b.day;
   delete bonusCache[bid];
   rBonusWatch(); rDiary(); renderBonusView();
+  var queued135 = syncLoadPending().some(function(i){ return i.op === "bonus" && i.cid === bid && !i.remove; });
   sqRm(pid, set, day, "bonus", bid);
   sqRm(pid, set, day, "bonusPhoto", bid);
   iDel(mediaKey(pid, set, day, "bonus-" + bid));
   if(syncDb){
-    syncDb.collection("bonusWatches").doc(bid).set({ deleted: true }, { merge: true }).catch(function(){});
+    try {
+      syncDb.collection("bonusWatches").doc(bid).set({ deleted: true }, { merge: true }).catch(function(){
+        if(!queued135) sqAdd(pid, set, day, "bonus", null, { cid: bid, remove: true });
+      });
+    } catch(e){
+      if(!queued135) sqAdd(pid, set, day, "bonus", null, { cid: bid, remove: true });
+    }
   }
   toast("Bonus watch undone.");
 }
@@ -6100,7 +6119,7 @@ function bonusRemove(bid){
   sqRm(b.playerId, b.set, b.day, "bonus", bid);
   sqRm(b.playerId, b.set, b.day, "bonusPhoto", bid);
   iDel(mediaKey(b.playerId, b.set, b.day, "bonus-" + bid)).catch(function(){});
-  if(wasPending) return;
+  if(wasPending && !syncDb) return;
   if(!syncDb){
     sqAdd(b.playerId, b.set, b.day, "bonus", null, { cid: bid, remove: true });
     return;
@@ -7242,7 +7261,7 @@ function hydrateMediaSlots(container){
       var set = sd[0], day = Number(sd[1]);
       iGet(pid, set, day, kind).then(function(blob){
         if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
-        var url = URL.createObjectURL(blob);
+        var url = mediaObjectUrl134(pid, set, day, kind, blob);
         var el;
         if(kind === "photo"){ el = document.createElement("img"); el.alt = "Photo reaction"; }
         else { el = document.createElement("video"); el.controls = true; el.playsInline = true; }
@@ -9010,7 +9029,7 @@ function idbDelPlayer(pid){
     idb().then(function(db){
       var tx = db.transaction("media", "readwrite");
       var store = tx.objectStore("media");
-      tx.oncomplete = function(){ settled = true; };
+      tx.oncomplete = function(){ settled = true; Object.keys(mediaUrlCache134).forEach(function(k){ if(k.indexOf(pid + ":") === 0) mediaUrlForget134(k); }); };
       tx.onabort = fail;
       var mine = function(k){ return String(k).indexOf(pid + ":") === 0; };
       if(store.getAllKeys){
@@ -9275,7 +9294,7 @@ function idbPut(key, blob){
     tx.objectStore("media").put(blob, key);
     tx.oncomplete = res; tx.onerror = function(){ rej(tx.error); };
     tx.onabort = function(){ rej(tx.error || new Error("IndexedDB aborted")); };
-  }); });
+  }); }).then(function(){ mediaUrlForget134(key); });
 }
 function idbGet(key){
   return idb().then(function(db){ return new Promise(function(res, rej){
@@ -9291,7 +9310,7 @@ function idbDel(key){
     var tx = db.transaction("media", "readwrite");
     tx.objectStore("media").delete(key);
     tx.oncomplete = res; tx.onerror = res; tx.onabort = res;
-  }); }).catch(function(){});
+  }); }).catch(function(){}).then(function(){ mediaUrlForget134(key); });
 }
 function bonusCountedNightKeys(pid){
   var out = {};
@@ -12440,7 +12459,7 @@ function mediaUrlFallback(el, pid, set, day, kind){
   el.onerror = null;
   iGet(pid, set, day, kind).then(function(blob){
     if(el.isConnected === false) return;
-    if(blob){ el.src = URL.createObjectURL(blob); }
+    if(blob){ el.src = mediaObjectUrl134(pid, set, day, kind, blob); }
     else if(el.parentNode){ el.parentNode.removeChild(el); }
   });
 }
