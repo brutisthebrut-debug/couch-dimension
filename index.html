@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 129, built Dec 20, 2026 -->
+<!-- Couch Dimension build: Phase 130, built Dec 20, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Steady share couch. A share sheet that cannot open falls back to saving the image, and a save that cannot start says so instead of failing quietly.</li>
     <li>Soft landing couch. A booth strip preview that cannot show still ends booth mode, and a card or wrap-up image that cannot be made says so instead of failing quietly.</li>
     <li>Clean exit couch. A booth strip that cannot finish lets go of its shots, and stopping a recording reaches every camera track.</li>
-    <li>No stranded couch. A hum that fails halfway still stops, a recording that cannot start lets the camera go, and a photo that cannot be read says so instead of waiting forever.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -2796,6 +2796,7 @@ function announce(m){ if(announceBusy){ if(announceQueue[announceQueue.length - 
 function announceShow(m){ var a = $("announcer"); if(!a){ announceBusy = false; announceQueue = []; return; } announceBusy = true; a.textContent = ""; void a.offsetWidth; a.textContent = m; clearTimeout(announceTimer); announceTimer = setTimeout(function(){ announceBusy = false; if(announceQueue.length) announceShow(announceQueue.shift()); }, 1200); }
 function toast(msg){ var m = String(msg); announce(m); toastShow(m); }
 function shareCancelled(e){ return !!(e && e.name === "AbortError"); }
+function canShareFile130(file){ try { return !!(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })); } catch(e130){ return false; } }
 function toastShow(msg){var t=$("toast");if(!t)return; if(typeof bonusUndoExpire === "function" && typeof bonusUndoBid !== "undefined" && bonusUndoBid) bonusUndoExpire(); t.textContent=""; void t.offsetWidth; t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600); }
 function reveal(el){ if(el && el.scrollIntoView){ try { el.scrollIntoView({ behavior: mOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
 function fmtDate(iso){ try { return new Date(iso).toLocaleString(undefined, {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}); } catch(e){ return iso; } }
@@ -3057,14 +3058,16 @@ function shareWrapUp(){
     var file = null;
     try { if(typeof File !== "undefined") file = new File([blob], "couch-dimension-wrap-up.png", { type: "image/png" }); } catch(e){}
     function saveWrap(){
+     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url; a.download = "couch-dimension-wrap-up.png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
       toast("Wrap-up image saved. Share it wherever you like.");
+     } catch(e130){ toast("The wrap-up image could not be saved in this browser."); }
     }
-    if(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })){
+    if(canShareFile130(file)){
       try { navigator.share({ files: [file], title: "Couch Dimension wrap-up" }).then(function(){ toast("Shared the wrap-up."); }).catch(function(e){ if(!shareCancelled(e)) saveWrap(); }); return; } catch(e){}
     }
     saveWrap();
@@ -6451,14 +6454,16 @@ function shareCheckinCard(set, day, pid, verdictMonth, ticket){
     var file = null;
     try { if(typeof File !== "undefined") file = new File([blob], "couch-dimension-card.png", { type: "image/png" }); } catch(err){}
     function saveCard(){
+     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url; a.download = "couch-dimension-card.png";
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
       toast("Card image saved. Share it wherever you like.");
+     } catch(e130){ toast("The card image could not be saved in this browser."); }
     }
-    if(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })){
+    if(canShareFile130(file)){
       try { navigator.share({ files: [file], title: "Couch Dimension card" }).then(function(){ toast("Shared the card."); }).catch(function(e){ if(!shareCancelled(e)) saveCard(); }); return; } catch(err){}
     }
     saveCard();
@@ -7200,7 +7205,7 @@ function shareMedia(url, kind, name, pid, set, day){
     try {
       if(typeof File !== "undefined") file = new File([blob], name, { type: blob.type || (kind === "photo" ? "image/jpeg" : "video/webm") });
     } catch(e){}
-    if(file && typeof navigator !== "undefined" && navigator.canShare && navigator.canShare({ files: [file] })){
+    if(canShareFile130(file)){
       try { navigator.share({ files: [file], title: "Couch Dimension reaction" }).then(function(){ toast("Shared."); }).catch(function(e){ if(!shareCancelled(e)) shareUrlOnly(); }); return; } catch(e){}
     }
     if(url){ shareUrlOnly(); return; }
