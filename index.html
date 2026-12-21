@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 132, built Dec 20, 2026 -->
+<!-- Couch Dimension build: Phase 133, built Dec 20, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,9 +1255,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Right night couch. If you move on while a check-in photo or video is still saving, the check-in still lands on its own night and the curtain does not chase you to the new screen.</li>
     <li>Curtain courtesy couch. If you move to another screen while the curtain is closing, it lets you stay there instead of pulling you back to the film page.</li>
     <li>Patient clock couch. The screening countdown, charades clock, and tape rewind wait while you are on another screen, then pick up where they left off when you come back.</li>
-    <li>Steady share couch. A share sheet that cannot open falls back to saving the image, and a save that cannot start says so instead of failing quietly.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -13134,6 +13134,7 @@ function saveCheckin(){
   if(checkinDay == null) return;
   var pid = meId();
   var savedSet = checkinSet, savedDay = checkinDay;
+  var savedScreen = currentScreen, savedFilm = filmSet + "-" + filmDay;
   var f = filmOf(checkinSet)[checkinDay-1];
   var d = diaryOf(checkinSet, pid);
   var old = d[checkinDay] || {};
@@ -13176,13 +13177,16 @@ function saveCheckin(){
   if(pendingPhoto) mediaBlobs.photo = pendingPhoto;
   if(pendingVideo) mediaBlobs.video = pendingVideo;
   Promise.all(jobs).then(function(){
-    d[checkinDay] = entry;
+    var fresh = diaryOf(savedSet, pid);
+    var freshEntry = fresh[savedDay] || {};
+    Object.keys(freshEntry).forEach(function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
+    fresh[savedDay] = entry;
     clearCrumbs();
     napStretch();
-    saveDiarySetFor(checkinSet, pid, d); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
-    syncPush(pid, checkinSet, checkinDay);
-    syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
-    closeCheckin(true);
+    saveDiarySetFor(savedSet, pid, fresh); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
+    syncPush(pid, savedSet, savedDay);
+    syncUploadMedia(pid, savedSet, savedDay, mediaBlobs);
+    if(checkinSet === savedSet && checkinDay === savedDay) closeCheckin(true);
     if(savedSet === tSet().set && savedDay === tSet().day) hideReminder();
     rAll();
     petBounce();
@@ -13200,16 +13204,19 @@ function saveCheckin(){
     if(maybeSnackVoteRain(savedSet, savedDay, true)) rAll();
     if(bothWatched){ conf(); sfx("fanfare"); }
     buzz(15);
-    if(isNewCheckin && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
+    if(isNewCheckin && currentScreen === savedScreen && filmSet + "-" + filmDay === savedFilm && checkinDay == null && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
   }).catch(function(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
-    d[checkinDay] = entry;
+    var fresh = diaryOf(savedSet, pid);
+    var freshEntry = fresh[savedDay] || {};
+    Object.keys(freshEntry).forEach(function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
+    fresh[savedDay] = entry;
     clearCrumbs();
     napStretch();
-    saveDiarySetFor(checkinSet, pid, d); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
-    syncPush(pid, checkinSet, checkinDay);
-    syncUploadMedia(pid, checkinSet, checkinDay, mediaBlobs);
-    closeCheckin(true);
+    saveDiarySetFor(savedSet, pid, fresh); try { if(typeof navigator !== "undefined" && navigator.storage && navigator.storage.persist){ var pp92 = navigator.storage.persist(); if(pp92 && pp92.catch) pp92.catch(function(){}); } } catch(e92){}
+    syncPush(pid, savedSet, savedDay);
+    syncUploadMedia(pid, savedSet, savedDay, mediaBlobs);
+    if(checkinSet === savedSet && checkinDay === savedDay) closeCheckin(true);
     if(savedSet === tSet().set && savedDay === tSet().day) hideReminder();
     rAll();
     petBounce();
@@ -13219,7 +13226,7 @@ function saveCheckin(){
     if(maybeSnackVoteRain(savedSet, savedDay, true)) rAll();
     eBurst(swapped ? (f.alt && f.alt.emoji ? f.alt.emoji : "") : (f.emoji || ""));
     if(isNewCheckin && bothWatchedTonight(savedSet, savedDay, pid)){ conf(); sfx("fanfare"); }
-    if(isNewCheckin && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
+    if(isNewCheckin && currentScreen === savedScreen && filmSet + "-" + filmDay === savedFilm && checkinDay == null && !curtainCall(savedSet, savedDay)) showCredits(savedSet, savedDay, pid);
   });
 }
 function diaryEntryClean(e, day, hidden, strict){
