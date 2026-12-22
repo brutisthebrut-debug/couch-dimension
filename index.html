@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 138, built Dec 21, 2026 -->
+<!-- Couch Dimension build: Phase 140, built Dec 22, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1255,18 +1255,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Remove retry couch. If you remove a bonus watch while its log is still sending, the removal now stays queued until it lands, instead of being cleared when the log finishes.</li>
+    <li>Alternate honesty couch. The Dec 6 alternate where-to-watch line now names its Peacock home and the free Roku Channel home instead of saying rent only, and flags that Peacock runs through Dec 31.</li>
     <li>Rewatch shelf couch. The Dec 15, Dec 16, and Dec 17 where-to-watch lines now match the verified record, so a rewatch points at homes that still have them and no free option that is gone.</li>
-    <li>Rental plan couch. The Dec 31 where-to-watch line no longer names subscription homes it left in mid-December and now says to plan a rental, and the Dec 24 and Dec 26 lines name every verified home, free ones included.</li>
-    <li>Channel guide couch. The where-to-watch lines for Dec 22 and Dec 23 now name the homes checked Dec 21, including the free ones, so the next two nights point at the right apps.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 21, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 22, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2021%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2022%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -1475,7 +1475,7 @@ var FILMS = [
 {day:3, emoji:"🐸🎩👻🎄", title:"The Muppet Christmas Carol", quote:"Bless us, every one.", year:1992, still:"https://image.tmdb.org/t/p/w1280/vB72692xGSputU8Dv4pvZNrdUf5.jpg", genre:"Family musical", stream:"Disney+", note:"", alt:{title:"A Muppet Family Christmas", year:1987, genre:"Family musical", emoji:"🐸🐷🎄", reason:"More Muppets, more Christmas, less Dickens.", stream:"No authorized US stream, rent, or buy home (music licensing). Physical media only."}},
 {day:4, emoji:"💧😈🎄🍿", title:"Gremlins", quote:"Never feed them after midnight.", year:1984, trailer:"gd20j2Hb-0Y", trailerChannel:"Warner Bros. Entertainment", trailerName:"Gremlins | Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5UX6M0aEphiW6Xmy5rpYX75glbo.jpg", genre:"Horror comedy", stream:"Max", note:"", alt:{title:"The Night Before", year:2015, genre:"Comedy", emoji:"🎉🎄🍻", reason:"Mischievous Christmas chaos with a warm heart underneath.", stream:"Philo, Starz; free with ads on Tubi (through Dec 31, 2026)"}},
 {day:5, emoji:"🍝🍬🎄🗽", title:"Elf", quote:"The best way to spread Christmas cheer is singing loud for all to hear.", year:2003, trailer:"14o38xfHlXc", trailerChannel:"Warner Bros. Entertainment", trailerName:"Elf | 4K Trailer | Warner Bros. Entertainment", still:"https://image.tmdb.org/t/p/w1280/5nhp41gx49vXjwXuDXJwQrRFsng.jpg", genre:"Comedy", stream:"Prime Video, Max, TNT/TBS/truTV (cable login)", note:"Listings conflict. Verify in the app before Dec 5.", alt:{title:"Fred Claus", year:2007, genre:"Comedy", emoji:"🎅😤🎄", reason:"Another fish-out-of-water Santa family comedy.", stream:"Disney+, Hulu; TNT, TBS, truTV with a cable login"}},
-{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", quote:"A true act of goodwill always sparks another.", year:2019, trailer:"taE3PwurhYM", trailerChannel:"Netflix", trailerName:"Klaus | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/cYQvXNPZLow73lhspVQ7CYlT3Mi.jpg", genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"No subscription home; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
+{day:6, emoji:"🎅✉️❄️🛷", title:"Klaus", quote:"A true act of goodwill always sparks another.", year:2019, trailer:"taE3PwurhYM", trailerChannel:"Netflix", trailerName:"Klaus | Official Trailer | Netflix", still:"https://image.tmdb.org/t/p/w1280/cYQvXNPZLow73lhspVQ7CYlT3Mi.jpg", genre:"Animated", stream:"Netflix", note:"", alt:{title:"Arthur Christmas", year:2011, genre:"Animated", emoji:"🎅✈️🎁", reason:"A different answer to how Santa reaches every kid.", stream:"Peacock; free with ads on The Roku Channel; rent about $3.99 on Amazon, Apple TV, Fandango at Home"}},
 {day:7, emoji:"👓🦵🎄🔫", title:"A Christmas Story", quote:"You'll shoot your eye out.", year:1983, still:"https://image.tmdb.org/t/p/w1280/iFFhLklSvISWFYvC2avDr9aJZK0.jpg", genre:"Family comedy", stream:"Hulu, Max, TNT/TBS/truTV; free with ads on Xumo Play", note:"", alt:{title:"A Christmas Story Christmas", year:2022, genre:"Family comedy", emoji:"🦵🎄😂", reason:"Ralphie all grown up, back in the same house.", stream:"HBO Max"}},
 {day:8, emoji:"🔪🎄☎️😱", title:"Black Christmas", quote:"The calls are coming from inside the house.", year:1974, trailer:"TbzMWFXkOaY", trailerChannel:"Arrow Video", trailerName:"Black Christmas | Official Trailer", still:"https://image.tmdb.org/t/p/w1280/7nxNnR9yftqVUoFvBdfr2akgu2A.jpg", genre:"Horror", stream:"Prime Video, Peacock, AMC+, Shudder; free with ads on Tubi, Roku Channel, Pluto TV, Kanopy, Hoopla", note:"", alt:{title:"Silent Night, Deadly Night", year:1984, genre:"Horror", emoji:"🔪🎅😱", reason:"The other notorious 80s Christmas slasher.", stream:"Prime Video, AMC+, Shudder, fuboTV, Night Flight Plus; free with ads on Tubi; free on Hoopla"}},
 {day:9, emoji:"❤️✈️🎄💌", title:"Love Actually", quote:"To me, you are perfect.", year:2003, trailer:"r3mJrSA1x5s", trailerChannel:"STUDIOCANAL", trailerName:"LOVE ACTUALLY | Official 20th Anniversary Trailer | STUDIOCANAL", still:"https://image.tmdb.org/t/p/w1280/xUWf5xX0AnZgAnYXAMk03zTbsef.jpg", genre:"Romance", stream:"Netflix, Peacock, Starz", note:"", alt:{title:"The Family Stone", year:2005, genre:"Romance", emoji:"🏠❤️🎄", reason:"A messy family Christmas with a big ensemble and real heart.", stream:"Prime Video, Hulu, Disney+"}},
@@ -2766,6 +2766,7 @@ var LEAVING_SOON = {
   "dec-11": "Hulu runs through end of 2026.",
   "dec-22": "One listing runs only through Dec 31, 2026.",
   "dec-4-alt": "Free with ads on Tubi only through Dec 31, 2026.",
+  "dec-6-alt": "Peacock runs through Dec 31, 2026; free with ads on The Roku Channel remains.",
   "jan-5-alt": "Free on Kanopy only through Feb 7, 2027."
 };
 var CONFLICT_NOTES = {
@@ -6069,7 +6070,7 @@ function bonusUploadPhoto(pid, set, day, bid, blob){
       rBonusWatch(); rDiary(); renderBonusView();
     });
   }).catch(function(){
-    sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
+    if(bonusCache[bid]) sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
   });
 }
 function syncFlushBonusPhoto(item){
@@ -6100,14 +6101,14 @@ function syncFlushBonus(item){
   if(!syncDb) return;
   if(item.remove){
     syncDb.collection("bonusWatches").doc(item.cid).set({ deleted: true }, { merge: true }).then(function(){
-      sqRm(item.pid, item.set, item.day, "bonus", item.cid);
+      sqRm(item.pid, item.set, item.day, "bonus", item.cid, true);
       syncMarkSynced();
     }).catch(function(){});
     return;
   }
   var doc = { playerId: item.pid, set: item.set, day: item.day, qid: item.qid, title: item.title, year: item.year, stars: item.stars || 0, photoUrl: "", genres: (item.genres || []).slice(0, 5), poster: item.poster || "", ts: item.ts };
   syncDb.collection("bonusWatches").doc(item.cid).set(doc, { merge: true }).then(function(){
-    sqRm(item.pid, item.set, item.day, "bonus", item.cid);
+    sqRm(item.pid, item.set, item.day, "bonus", item.cid, false);
     syncMarkSynced();
   }).catch(function(){});
 }
@@ -8775,7 +8776,7 @@ function starTxt(n){ return starsText(n); }
 function rTonight(){ return renderTonight(); }
 function playable(){ return playablePlayers(); }
 function sqAdd(a,b,c,d,e,f){ return syncQueueAdd(a,b,c,d,e,f); }
-function sqRemove(a,b,c,d,e){ return syncQueueRemove(a,b,c,d,e); }
+function sqRemove(a,b,c,d,e,f){ return syncQueueRemove(a,b,c,d,e,f); }
 function rDiary(){ return renderDiary(); }
 var mHidden=mysteryHiddenFor,allP=allPlayers,entriesFor=diaryEntriesFor,mediaKey=mediaStoreKey,reactN=reactionCountOf,dJanFor=diaryJanFor,dFebFor=diaryFebFor,loadJan=loadDiaryJanAll,loadFeb=loadDiaryFebAll,syncStat=syncSetStatus,swapFor=swappedFor,storm=emojiStorm,rAll=renderAll,showScr=showScreen,loadPend=syncLoadPending,isSat=isSaturdayNight,posterH=posterHtml,rBonusWatch=renderBonusWatch,fitsTheme=bonusFitsTheme,pStats=playerStats,rTon=rTonight,sqRm=sqRemove,mOK=motionOK,playP=playable,nightD=nightDate,rewindTxt=rewindPreviewText,curP=currentPlayer,otherP=otherPlayerFor,dFor=diaryFor,vNight=viewNight,sType=snackType,mById=monthById,fEmoji=filmEmojis,mLabel=monthLabel,fDate=fmtDate,conf=confetti,aTone=ambTone,loadAll=loadDiaryAll,nAttr=numAttr,ndISO=nightDateISO,sHash=syncNightHash,dKey=duelKey,iDel=idbDel,iGet=idbGetMedia,iPut=idbPut,eBurst=emojiBurst,cNights=couchNights,svFor=snackVotesFor,bNight=bonusForNight,frAll=foodRunAll,oHere=othersHere,wNights=watchedNights;
 var FIREBASE_CONFIG = {
@@ -8845,11 +8846,12 @@ function syncQueueAdd(pid, set, day, op, kinds, extra){
   syncSavePending(q);
   if(op === "set" || op === "delete") syncStat("Live sync is off right now. " + q.length + " check-in" + (q.length === 1 ? "" : "s") + " waiting to sync. They will send when you are back online.");
 }
-function syncQueueRemove(pid, set, day, op, cid){
+function syncQueueRemove(pid, set, day, op, cid, removeFlag){
   syncSavePending(loadPend().filter(function(item){
     if(item.pid !== pid || item.set !== set || item.day !== day) return true;
     if(op && item.op !== op) return true;
     if(cid && item.cid !== cid) return true;
+    if(removeFlag !== undefined && !!item.remove !== removeFlag) return true;
     return false;
   }));
 }
