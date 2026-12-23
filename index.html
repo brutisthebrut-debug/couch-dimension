@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 146, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 147, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1268,9 +1268,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Reload note couch. Tell Finch now remembers notes queued before a reload too, so the identical note in the same build no longer files twice. After an update, a genuinely recurring report can file again.</li>
     <li>Third note couch. Tell Finch now remembers every note filed this visit, so filing one note, then a different one, then the first again no longer files the first twice.</li>
     <li>Second home couch. Christmas Day now names Disney+ and fuboTV, because the Dec 23 check corroborated a second subscription home, and tonight's theater listings are fresh from this morning.</li>
-    <li>Second note couch. Tell Finch now says nobody yet when no player is picked instead of leaving the player blank, and saving the identical note again after closing and reopening the sheet no longer files it twice.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -11276,11 +11276,13 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 146 };
+    player: p ? p.name : "nobody yet", phase: 147 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
 }
+function finchSeedFiledTexts(){ finchQueue().forEach(function(item){ if(item && typeof item.text === "string") finchFiledTexts[finchExactText(item, item.text)] = 1; }); }
+finchSeedFiledTexts();
 function finchRenderQueue(){
   var q = finchQueue(), line = $("finchQueueLine"), note = $("finchDockNote");
   var msg = q.length + (q.length === 1 ? " note" : " notes") + " received on this device, " + q.length + " queued for Finch. Finch sees them only when you copy or share the exact text over.";
@@ -11332,7 +11334,7 @@ function finchSave(){
     finchStatus("This browser would not save it for later, rude. It is kept for this visit only, and your words are still in the box and in the exact text below, so copy or share them before you close.");
     return exact;
   }
-  finchSavedOk = true; q.forEach(function(item){ finchFiledTexts[finchExactText(item, item.text)] = 1; });
+  finchSavedOk = true; q.forEach(function(item){ if(item && typeof item.text === "string") finchFiledTexts[finchExactText(item, item.text)] = 1; });
   if(box) box.value = "";
   finchRenderQueue(); finchPreview();
   finchStatus("Got it. Received on this device and queued for Finch. Copy or share the exact text so it actually reaches me.");
