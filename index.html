@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 148, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 149, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1268,9 +1268,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Live count couch. Tell Finch now updates the queued note count in an already open dock when another tab files, so the number you see is the number queued.</li>
     <li>Two-tab note couch. Tell Finch now hears notes filed in another tab too, so the identical note in the same build no longer files twice across tabs.</li>
     <li>Reload note couch. Tell Finch now remembers notes queued before a reload too, so the identical note in the same build no longer files twice. After an update, a genuinely recurring report can file again.</li>
-    <li>Third note couch. Tell Finch now remembers every note filed this visit, so filing one note, then a different one, then the first again no longer files the first twice.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -11276,14 +11276,14 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 148 };
+    player: p ? p.name : "nobody yet", phase: 149 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
 }
 function finchSeedFiledTexts(){ finchQueue().forEach(function(item){ if(item && typeof item.text === "string") finchFiledTexts[finchExactText(item, item.text)] = 1; }); }
 finchSeedFiledTexts();
-if(typeof window !== "undefined" && window.addEventListener) window.addEventListener("storage", function(e){ if(e && e.key && e.key !== "cd_finch_feedback") return; if("cd_finch_feedback" in memStore) return; finchSeedFiledTexts(); });
+if(typeof window !== "undefined" && window.addEventListener) window.addEventListener("storage", function(e){ if(e && e.key && e.key !== "cd_finch_feedback") return; if("cd_finch_feedback" in memStore) return; finchSeedFiledTexts(); finchRenderQueue(); });
 function finchRenderQueue(){
   var q = finchQueue(), line = $("finchQueueLine"), note = $("finchDockNote");
   var msg = q.length + (q.length === 1 ? " note" : " notes") + " received on this device, " + q.length + " queued for Finch. Finch sees them only when you copy or share the exact text over.";
