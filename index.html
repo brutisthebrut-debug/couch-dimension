@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 143, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 144, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1268,9 +1268,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Second note couch. Tell Finch now says nobody yet when no player is picked instead of leaving the player blank, and saving the identical note again after closing and reopening the sheet no longer files it twice.</li>
     <li>Tell Finch couch. A Tell Finch button in the menu opens a small sheet in my actual voice, saves your note on this device with the screen, night, player, and phase attached, and shows the exact text before you copy or share it to me. Nothing sends itself.</li>
     <li>Compact bar couch. The sticky check-in card is now a slim two-row bar, so tonight's poster gets the screen back and every action stays one thumb away.</li>
-    <li>Newer retry couch. If you change a check-in, note, vote, or pick while an older save is still sending, the newer save now stays queued until it lands, instead of being cleared or replaced when the older save finishes.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -11270,13 +11270,13 @@ function copyText(txt, msg){
   toast(txt);
 }
 function copyTonightSummary(set, day){ copyText(tonightSummaryText(set, day, meId()), "Tonight summary copied. Paste it in a text."); }
-var finchCtx = null, finchSavedText = "", finchSavedOk = false;
+var finchCtx = null, finchSavedText = "", finchSavedOk = false, finchFiledText = "";
 function finchQueue(){ var q = lsGet("cd_finch_feedback", []); return Array.isArray(q) ? q : []; }
 function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "", phase: 143 };
+    player: p ? p.name : "nobody yet", phase: 144 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11322,8 +11322,9 @@ function finchSave(){
   var ctx = finchCtx || finchContext();
   var exact = finchExactText(ctx, text);
   if(exact === finchSavedText && finchSavedOk){ finchStatus("Already saved and queued. Same note, no double filing. Copy or share it when ready."); return exact; }
+  if(exact === finchFiledText){ finchSavedText = exact; finchSavedOk = true; if(box) box.value = ""; finchRenderQueue(); finchPreview(); finchStatus("Already saved and queued. Same note, no double filing. Copy or share it when ready."); return exact; }
   var q = finchQueue(), last = q[q.length - 1];
-  var already = exact === finchSavedText && last && last.text === text && last.screen === ctx.screen && last.night === ctx.night && last.player === ctx.player && last.phase === ctx.phase;
+  var already = last && last.text === text && last.screen === ctx.screen && last.night === ctx.night && last.player === ctx.player && last.phase === ctx.phase;
   if(!already) q.push({ text: text, screen: ctx.screen, night: ctx.night, player: ctx.player, phase: ctx.phase, ts: new Date().toISOString(), status: "queued" });
   finchSavedText = exact;
   if(!lsSet("cd_finch_feedback", q)){
@@ -11331,7 +11332,7 @@ function finchSave(){
     finchStatus("This browser would not save it for later, rude. It is kept for this visit only, and your words are still in the box and in the exact text below, so copy or share them before you close.");
     return exact;
   }
-  finchSavedOk = true;
+  finchSavedOk = true; finchFiledText = exact;
   if(box) box.value = "";
   finchRenderQueue(); finchPreview();
   finchStatus("Got it. Received on this device and queued for Finch. Copy or share the exact text so it actually reaches me.");
