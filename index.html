@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 141, built Dec 22, 2026 -->
+<!-- Couch Dimension build: Phase 143, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -168,7 +168,7 @@ footer li{margin:4px 0}
 .media-section .media-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .media-section .media-big{flex:1}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.night-view .tonight-cta{position:sticky;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:var(--b3);border-radius:16px;padding:10px;margin-top:12px;box-shadow:var(--s4d)}
+.night-view .tonight-cta{position:sticky;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:var(--b3);border-radius:16px;padding:8px;margin-top:12px;box-shadow:var(--s4d)}
 .night-nav .btn{min-width:44px;min-height:44px}
 .marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:#c40026;text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
 .bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
@@ -690,8 +690,13 @@ body.film-grain #filmGrain{display:block}
 .icon-btn.small,.icon-btn.gs{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
-.night-view .tonight-cta .actions{display:flex;gap:10px;flex-wrap:wrap}
-.night-view .tonight-cta .actions .cta-text{flex:1 1 auto}
+.night-view .tonight-cta .cta-row{display:flex;gap:8px}
+.night-view .tonight-cta .cta-main .btn{min-height:48px;min-width:0;padding:8px 6px;line-height:1.1}
+.night-view .tonight-cta .cta-checkin{flex:1.5 1 0;font-size:.94rem}
+.night-view .tonight-cta .cta-media{flex:1 1 0;font-size:.9rem}
+.night-view .tonight-cta .cta-sub{margin-top:6px}
+.night-view .tonight-cta .cta-sub .btn{flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;font-size:.82rem;line-height:1.15}
+.night-view .tonight-cta .cta-sub .cta-icon{flex:0 0 44px}
 @keyframes icon-wiggle{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
 .concession-shelf{display:flex;gap:8px;border:var(--b3);border-radius:16px;padding:10px;margin:12px 0;background:var(--grad);box-shadow:var(--s4d)}
 .snack-tile{flex:1 1 0;min-width:0;min-height:56px;font-size:1.6rem;line-height:1;background:#fff;border:var(--b3);border-radius:12px;cursor:pointer;box-shadow:var(--s2);padding:6px 2px}
@@ -912,7 +917,12 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 .fold>summary h2,.fold>summary h3{margin:0}
 .fold>summary:focus-visible{outline:4px solid var(--blue);outline-offset:3px;border-radius:12px}
 @media (min-width:64rem){.night-view{grid-auto-flow:dense}.night-view:has(.envelope)>.poster-stage{grid-row:span 3}.night-view:has(.envelope)>.hero-title,.night-view:has(.envelope)>.popcorn-garland{grid-column:1}}
-@media (max-width:43.75rem){.poster-stage{max-width:min(220px,60vw)}.zigzag{height:10px;margin:8px auto 2px}.memphis-strip{height:8px}.night-view .tonight-cta{padding:8px}.night-view .tonight-cta .actions .cta-text{flex:1 1 40%}.media-cta{margin:8px 0}.media-cta .media-big{min-height:48px}}
+@media (max-width:43.75rem){.poster-stage{max-width:min(220px,60vw)}.zigzag{height:10px;margin:8px auto 2px}.memphis-strip{height:8px}.night-view .tonight-cta{padding:8px}}
+#finchModal{z-index:80}
+.finch-dock-btn{width:100%;min-height:48px}
+.finch-actions .btn{flex:1 1 40%;min-height:48px}
+.finch-sheet textarea{min-height:110px;box-sizing:border-box}
+.finch-context{font-weight:800;color:var(--ink)}
 /* one-tap stars, poster, swap preview, swapped night, late photo */
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -959,6 +969,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
   <p class="ms" id="installNote" hidden></p>
   <p class="ms" id="pushNote"></p>
   <div id="fanMailBox"></div>
+  <p class="drawer-sec">Tell Finch</p>
+  <button class="btn pink finch-dock-btn" id="finchDockBtn" aria-label="Tell Finch, leave feedback from this screen" aria-haspopup="dialog">Tell Finch</button>
+  <p class="ms" id="finchDockNote">Feedback saves on this device first. You copy or share it to Finch. Nothing sends itself.</p>
   <p class="drawer-sec">Sync</p>
   <p class="ms" id="pendingSyncLine" hidden></p>
   <p class="ms" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
@@ -1255,18 +1268,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tell Finch couch. A Tell Finch button in the menu opens a small sheet in my actual voice, saves your note on this device with the screen, night, player, and phase attached, and shows the exact text before you copy or share it to me. Nothing sends itself.</li>
+    <li>Compact bar couch. The sticky check-in card is now a slim two-row bar, so tonight's poster gets the screen back and every action stays one thumb away.</li>
     <li>Newer retry couch. If you change a check-in, note, vote, or pick while an older save is still sending, the newer save now stays queued until it lands, instead of being cleared or replaced when the older save finishes.</li>
-    <li>Remove retry couch. If you remove a bonus watch while its log is still sending, the removal now stays queued until it lands, instead of being cleared when the log finishes.</li>
-    <li>Alternate honesty couch. The Dec 6 alternate where-to-watch line now names its Peacock home and the free Roku Channel home instead of saying rent only, and flags that Peacock runs through Dec 31.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 22, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 23, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2022%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2023%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -1413,6 +1426,27 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
       <button class="btn ghost icon-btn labeled" id="cancelCheckinBtn" aria-label="Cancel">&#10006; Cancel</button>
       <button class="btn ghost icon-btn small hidden" id="deleteCheckinBtn" aria-label="Delete this check-in">&#128465;</button>
     </div>
+  </div>
+</div>
+<div class="modal" id="finchModal" role="dialog" aria-modal="true" aria-labelledby="finchTitle">
+  <div class="sheet finch-sheet">
+    <h2 id="finchTitle">Tell Finch</h2>
+    <p class="ms" id="finchIntro">Broke, ugly, brilliant? Say it plain. This saves on this device first, nothing sends itself, and there is no fake live chat pretending to be me. Copy or share the exact text and I will work the queue like a person with a list.</p>
+    <p class="ms finch-context" id="finchContext"></p>
+    <label for="finchText">Your feedback</label>
+    <textarea id="finchText" rows="4" maxlength="1000" placeholder="The thing, where it bit you, what you wanted instead." aria-describedby="finchIntro finchStatus"></textarea>
+    <p class="ms" id="finchStatus" role="status"></p>
+    <div class="flex mt14 finch-actions">
+      <button type="button" class="btn" id="finchSaveBtn">Save it</button>
+      <button type="button" class="btn pink" id="finchCopyBtn">Copy exact text</button>
+      <button type="button" class="btn blue" id="finchShareBtn">Share exact text</button>
+      <button type="button" class="btn ghost" id="finchCloseBtn">Close</button>
+    </div>
+    <details class="fold" id="finchQueueFold">
+      <summary>Queue on this device</summary>
+      <p class="ms" id="finchQueueLine"></p>
+      <pre class="food-preview" id="finchPreview"></pre>
+    </details>
   </div>
 </div>
 <div class="modal" id="removeModal" role="dialog" aria-modal="true" aria-labelledby="removeTitle">
@@ -11236,6 +11270,82 @@ function copyText(txt, msg){
   toast(txt);
 }
 function copyTonightSummary(set, day){ copyText(tonightSummaryText(set, day, meId()), "Tonight summary copied. Paste it in a text."); }
+var finchCtx = null, finchSavedText = "", finchSavedOk = false;
+function finchQueue(){ var q = lsGet("cd_finch_feedback", []); return Array.isArray(q) ? q : []; }
+function finchContext(){
+  var v = vNight(), p = currentPlayer();
+  return { screen: screenDisplayName(currentScreen),
+    night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
+    player: p ? p.name : "", phase: 143 };
+}
+function finchExactText(ctx, text){
+  return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
+}
+function finchRenderQueue(){
+  var q = finchQueue(), line = $("finchQueueLine"), note = $("finchDockNote");
+  var msg = q.length + (q.length === 1 ? " note" : " notes") + " received on this device, " + q.length + " queued for Finch. Finch sees them only when you copy or share the exact text over.";
+  if(line) line.textContent = q.length ? msg : "Nothing queued yet. Quiet couch. Suspicious, but quiet.";
+  if(note) note.textContent = q.length ? msg : "Feedback saves on this device first. You copy or share it to Finch. Nothing sends itself.";
+}
+function finchPreview(){
+  var box = $("finchText"), pre = $("finchPreview");
+  if(!pre) return "";
+  var text = box ? box.value.trim() : "";
+  var exact = text ? finchExactText(finchCtx || finchContext(), text) : finchSavedText;
+  pre.textContent = exact || "Your exact text will show here before you copy or share it. No surprise wording, no corporate host.";
+  return exact;
+}
+function finchStatus(msg){ var s = $("finchStatus"); if(s) s.textContent = msg; }
+function openFinch(){
+  finchCtx = finchContext(); finchSavedText = ""; finchSavedOk = false;
+  var c = $("finchContext");
+  if(c) c.textContent = "From " + finchCtx.screen + ", " + finchCtx.night + ", playing as " + finchCtx.player + ", Phase " + finchCtx.phase + ". That context rides along. Film titles do not.";
+  finchStatus("");
+  finchRenderQueue(); finchPreview();
+  var m = $("finchModal"); if(m) m.classList.add("open");
+  overlaySync();
+  var box = $("finchText"); if(box && box.focus) box.focus();
+}
+function closeFinch(){
+  var m = $("finchModal"); if(m) m.classList.remove("open");
+  overlaySync();
+  var b = $("finchDockBtn"); if(b && b.focus) b.focus();
+}
+function finchSave(){
+  var box = $("finchText"), text = box ? box.value.trim() : "";
+  if(!text){
+    if(finchSavedText){ finchStatus("Already saved and queued. Same note, no double filing. Copy or share it when ready."); return finchSavedText; }
+    finchStatus("Give me one honest sentence first. Even 'this button is lying to me' counts.");
+    if(box && box.focus) box.focus();
+    return null;
+  }
+  var ctx = finchCtx || finchContext();
+  var exact = finchExactText(ctx, text);
+  if(exact === finchSavedText && finchSavedOk){ finchStatus("Already saved and queued. Same note, no double filing. Copy or share it when ready."); return exact; }
+  var q = finchQueue(), last = q[q.length - 1];
+  var already = exact === finchSavedText && last && last.text === text && last.screen === ctx.screen && last.night === ctx.night && last.player === ctx.player && last.phase === ctx.phase;
+  if(!already) q.push({ text: text, screen: ctx.screen, night: ctx.night, player: ctx.player, phase: ctx.phase, ts: new Date().toISOString(), status: "queued" });
+  finchSavedText = exact;
+  if(!lsSet("cd_finch_feedback", q)){
+    finchSavedOk = false; finchRenderQueue(); finchPreview();
+    finchStatus("This browser would not save it for later, rude. It is kept for this visit only, and your words are still in the box and in the exact text below, so copy or share them before you close.");
+    return exact;
+  }
+  finchSavedOk = true;
+  if(box) box.value = "";
+  finchRenderQueue(); finchPreview();
+  finchStatus("Got it. Received on this device and queued for Finch. Copy or share the exact text so it actually reaches me.");
+  toast("Tell Finch note queued on this device.");
+  return exact;
+}
+function finchCopy(){
+  var exact = finchSave(); if(!exact) return;
+  copyText(exact, "Exact text copied. Paste it to Finch wherever you talk to me.");
+}
+function finchShare(){
+  var exact = finchSave(); if(!exact) return;
+  shareOrCopyText(exact, "Exact text copied. Paste it to Finch wherever you talk to me.");
+}
 var REMINDER_HOUR = 19;
 var REMINDER_HOUR_2 = 20;
 var reminderDismissed = false;
@@ -11693,14 +11803,14 @@ function renderTonight(){
     repairHtml(pid) +
     couchFillLine(v.set) +
     '<div class="couch-says"><p class="ms">' + esc(fortuneFor(n)) + '</p><p class="ms">' + esc(wisdomPick()) + '</p></div>' +
-    '<div class="tonight-cta">' + '<div class="actions"><button class="btn cta-text' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-    '<button class="btn ghost cta-text" data-bonus-open data-set="' + v.set + '" data-day="' + v.day + '" aria-label="Log a bonus watch">Log a bonus watch</button>' +
-    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-start-film aria-label="Start the film">Start the film</button>') +
-    ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
-    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '">Flip to the ' + (swapped ? 'main film' : 'alternate') + '</button>') +
-    (isToday ? '' : '<button class="btn ghost cta-text" data-back-tonight aria-label="Back to tonight">Back to tonight</button>') + '</div>' +
-    '<div class="media-cta"><button type="button" class="btn pink media-big icon-btn labeled" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247; Photo</button>' +
-    '<button type="button" class="btn blue media-big icon-btn labeled" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909; Video</button></div></div>' +
+    '<div class="tonight-cta"><div class="cta-row cta-main"><button class="btn cta-text cta-checkin' + (showHint ? ' hint-pulse' : '') + '" data-checkin="' + v.day + '" data-set="' + v.set + '" aria-label="' + (entry ? 'Edit check-in' : 'Check in') + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
+    '<button type="button" class="btn pink cta-media icon-btn labeled" data-media-photo="' + v.day + '" data-set="' + v.set + '" aria-label="Add photo" data-delight>&#128247; Photo</button>' +
+    '<button type="button" class="btn blue cta-media icon-btn labeled" data-media-video="' + v.day + '" data-set="' + v.set + '" aria-label="Record video" data-delight>&#127909; Video</button></div>' +
+    '<div class="cta-row cta-sub"><button class="btn ghost cta-text" data-bonus-open data-set="' + v.set + '" data-day="' + v.day + '" aria-label="Log a bonus watch">Bonus watch</button>' +
+    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-start-film aria-label="Start the film">Start film</button>') +
+    ((!entry && !swapped && !mysteryHidden && !doOverUsed(pid, v.set)) ? '<button class="btn ghost icon-btn cta-icon" data-do-over aria-label="Use your do-over token, once a month" data-delight>&#127922;</button>' : '') +
+    (mysteryHidden ? '' : '<button class="btn ghost cta-text" data-flip aria-label="Flip to the ' + (swapped ? 'main film' : 'alternate') + '">Flip ' + (swapped ? 'main film' : 'alternate') + '</button>') +
+    (isToday ? '' : '<button class="btn ghost cta-text" data-back-tonight aria-label="Back to tonight">Tonight</button>') + '</div></div>' +
     '<div id="nightReactions">' + nightReactionsHtml(v.set, v.day) + '</div>' +
     '<div id="nightComments">' + commentsHtml(v.set, v.day) + '</div>' +
     tonightBonusCountHtml(v.set, v.day) +
@@ -14007,7 +14117,7 @@ $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
   if(e.key === "Tab" && (checkinDay != null || overlayList().length)){ if(checkinDay != null) sheetTrapTab(e); else overlayTrap(e); return; }
-  if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
+  if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin,finchModal:closeFinch}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
   if((e.key === "Enter" || e.key === " ") && e.target && e.target.hasAttribute && e.target.hasAttribute("data-mystery-reveal")){ e.preventDefault(); revealMysteryAnimated(e.target.getAttribute("data-mystery-set") || "dec", Number(e.target.getAttribute("data-mystery-day") || 1), e.target); return; }
   if((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")){ if(checkinDay != null || overlayList().some(function(el){ return el.id !== "drawer"; })) return; e.preventDefault(); openDrawer(); var fs100 = $("filmSearchInput"); if(fs100 && fs100.focus) fs100.focus(); return; }
   if(checkinDay != null || overlayList().length) return;
@@ -14060,6 +14170,14 @@ $("fortBtn").addEventListener("click", toggleFort);
 $("blanketBtn").addEventListener("click", function(){ setBlanket(!blanketOn()); toast(blanketOn() ? "The blanket on. Softer colors, quieter sounds." : "The blanket off."); });
 $("pushBtn").addEventListener("click", pushToggle);
 $("burgerBtn").addEventListener("click", toggleDrawer);
+$("finchDockBtn").addEventListener("click", openFinch);
+$("finchCloseBtn").addEventListener("click", closeFinch);
+$("finchSaveBtn").addEventListener("click", finchSave);
+$("finchCopyBtn").addEventListener("click", finchCopy);
+$("finchShareBtn").addEventListener("click", finchShare);
+$("finchText").addEventListener("input", finchPreview);
+$("finchModal").addEventListener("click", function(e){ if(e.target === $("finchModal")) closeFinch(); });
+finchRenderQueue();
 $("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
 $("switchPlayerCheckinBtn").addEventListener("click", switchPlayerInCheckin);
 $("drawerBackdrop").addEventListener("click", closeDrawer);
