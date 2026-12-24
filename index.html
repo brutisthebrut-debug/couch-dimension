@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 154, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 155, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1268,9 +1268,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Older backup couch. A kept-aside value now joins an older corrupt backup instead of overwriting it, so both preserved values survive the save.</li>
     <li>Second try couch. A kept-aside couch note now stays kept aside if its backup write fails, so the next save retries the backup instead of losing it.</li>
     <li>Wrong shape couch. Tell Finch now keeps a saved queue in the wrong shape aside before saving over it, instead of losing it silently.</li>
-    <li>Kept aside couch. Tell Finch now keeps an unreadable saved queue aside before a retry saves over it, instead of losing it silently.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -8785,7 +8785,7 @@ var lsFailWarned = false;
 var lsCorrupt = {};
 var lsCorruptWarned = false;
 function lsGet(k, fb){ if(k in memStore) return memStore[k]; var v; try { v = localStorage.getItem(k); } catch(e){ return fb; } if(v === null) return fb; var c = lsCache[k]; if(c && c.raw === v) return c.val; try { var parsed = JSON.parse(v); if(parsed === null || typeof parsed !== "object") lsCache[k] = { raw: v, val: parsed }; return parsed; } catch(e){ if(!(k in lsCorrupt)) lsCorrupt[k] = v; if(!lsCorruptWarned){ lsCorruptWarned = true; try { setTimeout(function(){ toast("One saved couch note on this device could not be read. It is kept aside before anything saves over it, so export a backup from Diary."); }, 0); } catch(e2){} } return fb; } }
-function lsSet(k, v){ try { var raw = JSON.stringify(v); var kept = false; if(k in lsCorrupt){ try { localStorage.setItem(k + "_corrupt_backup", lsCorrupt[k]); kept = true; } catch(e2){} } localStorage.setItem(k, raw); if(kept) delete lsCorrupt[k]; if(v === null || typeof v !== "object") lsCache[k] = { raw: raw, val: v }; else delete lsCache[k]; delete memStore[k]; return true; } catch(e){ memStore[k] = v; delete lsCache[k]; if(!lsFailWarned){ lsFailWarned = true; try { setTimeout(function(){ toast("This browser would not save on this device. Your couch is kept for this visit only, so export a backup from Diary."); }, 0); } catch(e2){} } return false; } }
+function lsSet(k, v){ try { var raw = JSON.stringify(v); var kept = false; if(k in lsCorrupt){ try { var old = null; try { old = localStorage.getItem(k + "_corrupt_backup"); } catch(e3){} localStorage.setItem(k + "_corrupt_backup", old && lsCorrupt[k] && old !== lsCorrupt[k] && old.split("\n").indexOf(lsCorrupt[k]) < 0 ? old + "\n" + lsCorrupt[k] : (old || lsCorrupt[k])); kept = true; } catch(e2){} } localStorage.setItem(k, raw); if(kept) delete lsCorrupt[k]; if(v === null || typeof v !== "object") lsCache[k] = { raw: raw, val: v }; else delete lsCache[k]; delete memStore[k]; return true; } catch(e){ memStore[k] = v; delete lsCache[k]; if(!lsFailWarned){ lsFailWarned = true; try { setTimeout(function(){ toast("This browser would not save on this device. Your couch is kept for this visit only, so export a backup from Diary."); }, 0); } catch(e2){} } return false; } }
 function loadPlayers(){ var p = lsGet("cd_players", null); if(!p){ p = [{id:"daniel", name:"Daniel"}, {id:"keller", name:"Keller"}]; lsSet("cd_players", p); } return p; }
 function savePlayers(p){ lsSet("cd_players", p); }
 function loadImported(){ return lsGet("cd_imported", {}); }
@@ -11277,7 +11277,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 154 };
+    player: p ? p.name : "nobody yet", phase: 155 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
