@@ -1,0 +1,7 @@
+# Names only. Copy to .dev.vars for local wrangler dev and replace every value.
+# Never commit .dev.vars. Production values go in Cloudflare secrets.
+WEB3FORMS_ACCESS_KEY="replace-me"
+TURNSTILE_SECRET_KEY="replace-me"
+RECEIPT_HMAC_KEY="replace-with-at-least-32-random-characters"
+DANIEL_PASSCODE_HASH="pbkdf2-sha256$100000$replace-with-output-from-hash-passcode-script"
+KELLER_PASSCODE_HASH="pbkdf2-sha256$100000$replace-with-output-from-hash-passcode-script"

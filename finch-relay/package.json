@@ -1,0 +1,1 @@
+{"name":"couch-dimension-finch-relay","private":true,"scripts":{"hash-passcode":"node scripts/hash-passcode.mjs","test":"node --test"},"type":"module"}

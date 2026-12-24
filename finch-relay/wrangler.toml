@@ -1,0 +1,29 @@
+name = "couch-dimension-finch-relay"
+main = "src/worker.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://brutisthebrut-debug.github.io"
+TURNSTILE_HOSTNAME = "brutisthebrut-debug.github.io"
+
+# Daniel replaces the KV namespace id after creating the free namespace.
+# Secrets are never written here. Use wrangler secret put or the dashboard.
+[[kv_namespaces]]
+binding = "RECEIPTS"
+id = "8d312f983da64f32bf1043f9c3e016aa"
+
+# Namespace ids are account-local integers. Change them if either collides
+# with another rate limiter already in Daniel's Cloudflare account.
+[[ratelimits]]
+name = "AUTH_LIMITER"
+namespace_id = "157001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "SUBMIT_LIMITER"
+namespace_id = "157002"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = true
