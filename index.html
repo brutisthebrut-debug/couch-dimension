@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 160, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 162, built Dec 24, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -102,7 +102,7 @@ tr.leader td{font-weight:700}
 .swap-preview{border:var(--b3);border-radius:14px;padding:12px;margin:10px 0;background:#fff;box-shadow:var(--s4)}
 .swap-preview img.poster{width:140px;height:210px;object-fit:cover;margin:6px auto}
 .swap-preview .poster-fallback{width:140px;height:210px;margin:6px auto;font-size:.85rem}
-input[type=text],input[type=search],textarea{width:100%;background:#fff;color:var(--ink);border:var(--b3);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
+input[type=text],input[type=search],input[type=number],input[type=url],textarea{width:100%;background:#fff;color:var(--ink);border:var(--b3);border-radius:12px;padding:10px;font-size:1rem;font-family:inherit}
 select{min-height:44px;font-size:1rem;border:var(--b3);border-radius:12px;padding:8px 10px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:64px;resize:vertical}
 label{display:block;font-weight:700;margin:12px 0 4px}
@@ -935,6 +935,10 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 .finch-dock-btn{width:100%;min-height:48px}
 .finch-actions .btn{flex:1 1 40%;min-height:48px}
 .finch-sheet textarea{min-height:110px;box-sizing:border-box}
+.modal{top:var(--cd-vv-top,0px);bottom:auto;height:var(--cd-vv-h,100dvh);padding-top:calc(12px + env(safe-area-inset-top));scroll-padding-bottom:76px}
+.modal .sheet,.modal-card{max-height:calc(var(--cd-vv-h,100dvh) - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:76px}
+.finch-actions,.checkin-actions{position:sticky;bottom:0;z-index:2;background:var(--panel);padding:10px 0}
+.drawer{top:var(--cd-vv-top,0px);bottom:auto;height:var(--cd-vv-h,100dvh)}
 .finch-context{font-weight:800;color:var(--ink)}
 /* one-tap stars, poster, swap preview, swapped night, late photo */
 </style>
@@ -1281,18 +1285,18 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Film page couch. Typing a night note or reply on a film page now keeps your words, focus, and caret when the page refreshes, instead of dropping the keyboard mid-thought.</li>
+    <li>Keyboard couch. Tell Finch, check-in, and the menu now stay above the phone keyboard with Save and Email reachable, and typed notes keep their place when the couch refreshes.</li>
     <li>Bonus keyboard couch. Bonus watch search now opens as a sheet that stays above the phone keyboard, with the search box first and the results and Log it buttons reachable without dismissing the keyboard.</li>
-    <li>Narrow couch. On a very narrow phone the slim bar now squeezes Check in, Photo, and Video instead of clipping More off the edge, so every bar button stays reachable.</li>
-    <li>Start badge couch. A pink Start film badge now sits on the poster, so starting the film is one tap from landing and the slim bar stays exactly as it was.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
   <p>If the app itself fails to load, <a href="tonight.html">tonight.html</a> still names tonight's film and where to watch it. It is rebuilt from the same film list on every push.</p>
   <h3>Last verified</h3>
-  <p id="lastVerifiedLine">Last checked end to end: Dec 23, 2026.</p>
+  <p id="lastVerifiedLine">Last checked end to end: Dec 24, 2026.</p>
   <h3>Report a bug</h3>
   <p>Something looks wrong? Tell Daniel. The email opens pre-addressed to him with the screen you are on and today's date filled in.</p>
-  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2023%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
+  <p><a class="btn" id="bugReportLink" href="mailto:brutisthebrut@gmail.com?subject=Couch%20Dimension%20bug%20on%20Game%20(About)&amp;body=Screen%3A%20Game%20(About)%0ADate%3A%20Dec%2024%2C%202026%0A%0AWhat%20went%20wrong%3A%0A">Report a bug</a></p>
   <p class="ms">Built by Finch for Daniel Marlin and Keller Davis, December 2026.</p>
 </details>
 </div>
@@ -2822,8 +2826,8 @@ var CONFLICT_NOTES = {
   "jan-3": "JustWatch US listed rent only on Dec 2, while earlier checks list HBO Max and AMC+, and one aggregator lists Philo only. Verify on the night.",
   "jan-1-alt": "JustWatch US says rent only. Other listings claim HBO Max and AMC+."
 };
-var NOW_PLAYING = {"checkedAt": "2026-12-23T08:45:57-06:00", "checkedDate": "2026-12-23", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-21"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 23, 4:00 PM", "Dec 24, 10:00 AM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 23, 7:30 PM", "Dec 24, 10:20 AM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 23, 4:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 23, 4:00 PM", "Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 23, 7:00 PM", "Dec 24, 11:25 AM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 23, 7:00 PM"], "note": "Movie Party"}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 12:00 PM", "Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:45 PM", "Dec 30, 11:15 AM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:10 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:45 PM", "Dec 30, 11:15 AM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:10 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "Green Room", "month": "jan", "day": 18, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 22, 10:10 PM"], "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}, {"title": "Chicago", "month": "feb", "day": 27, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Feb 1, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Feb 3, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Feb 1, 7:00 PM"], "note": "Movie Party"}]}], "totalMatches": 11};
-var NOW_PLAYING_CHECKED = "Dec 23";
+var NOW_PLAYING = {"checkedAt": "2026-12-24T08:46:03-06:00", "checkedDate": "2026-12-24", "sources": {"alamo": "ok", "afs": "ok", "violetCrown": "unavailable: no stable fetchable feed found Dec 2, 2026; the site is a JS app backed by an undocumented GraphQL endpoint and no queries are guessed", "alamoHousesChecked": ["Alamo Drafthouse South Lamar", "Alamo Drafthouse Mueller", "Alamo Drafthouse Village", "Alamo Drafthouse Lakeline", "Alamo Drafthouse Slaughter Lane"], "alamoHousesFailed": [], "violetCrownRetry": null, "violetCrownRetryDue": false, "violetCrownLastRetry": "2026-12-21"}, "matches": [{"title": "Elf", "month": "dec", "day": 5, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 24, 10:00 AM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 24, 10:20 AM"], "note": null}]}, {"title": "National Lampoon's Christmas Vacation", "month": "dec", "day": 11, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 24, 11:25 AM"], "note": null}]}, {"title": "When Harry Met Sally...", "month": "dec", "day": 31, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 30, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 30, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 30, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 12:00 PM", "Dec 30, 7:00 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 1, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:45 PM", "Dec 30, 11:15 AM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:10 PM"], "note": null}]}, {"title": "The Shining", "month": "jan", "day": 3, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 29, 6:45 PM", "Dec 30, 11:15 AM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:30 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 29, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 29, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 29, 7:00 PM", "Dec 30, 10:10 PM"], "note": null}]}, {"title": "Stalker", "month": "jan", "day": 11, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Jan 2 - Jan 10", "note": null}]}, {"title": "Green Room", "month": "jan", "day": 18, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 22, 10:10 PM"], "note": null}]}, {"title": "The Green Knight", "month": "jan", "day": 31, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Jan 24, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Jan 24, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Jan 24, 7:15 PM"], "note": null}]}, {"title": "The Way We Were", "month": "feb", "day": 23, "kind": "main", "screenings": [{"theater": "AFS Cinema", "url": "https://austinfilm.org/screenings/", "times": [], "dates": "Feb 12 - Feb 17", "note": null}]}, {"title": "The Apartment", "month": "feb", "day": 26, "kind": "main", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Dec 28, 7:00 PM"], "note": null}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Dec 28, 7:30 PM"], "note": null}, {"theater": "Alamo Drafthouse South Lamar", "url": "https://drafthouse.com/austin/theater/south-lamar", "times": ["Dec 28, 7:15 PM"], "note": null}, {"theater": "Alamo Drafthouse Village", "url": "https://drafthouse.com/austin/theater/village", "times": ["Dec 28, 7:00 PM"], "note": null}]}, {"title": "Chicago", "month": "feb", "day": 27, "kind": "alt", "screenings": [{"theater": "Alamo Drafthouse Lakeline", "url": "https://drafthouse.com/austin/theater/lakeline", "times": ["Feb 1, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Mueller", "url": "https://drafthouse.com/austin/theater/mueller", "times": ["Feb 3, 7:00 PM"], "note": "Movie Party"}, {"theater": "Alamo Drafthouse Slaughter Lane", "url": "https://drafthouse.com/austin/theater/slaughter-lane", "times": ["Feb 1, 7:00 PM"], "note": "Movie Party"}]}], "totalMatches": 11};
+var NOW_PLAYING_CHECKED = "Dec 24";
 
 /* Phase 60, Enh 26: verified JustWatch links for the main films, baked Dec 7, 2026. Every URL was fetched and its page title and year checked against the film; a film whose page could not be verified gets no entry and no link. The four hand-verified alt links stay in the film entries. */
 var JW_LINKS = {"dec-1": "https://www.justwatch.com/us/movie/frank-capras-its-a-wonderful-life", "dec-10": "https://www.justwatch.com/us/movie/the-nightmare-before-christmas", "dec-11": "https://www.justwatch.com/us/movie/national-lampoons-christmas-vacation", "dec-12": "https://www.justwatch.com/us/movie/carol", "dec-13": "https://www.justwatch.com/us/movie/home-alone", "dec-14": "https://www.justwatch.com/us/movie/krampus", "dec-15": "https://www.justwatch.com/us/movie/edward-scissorhands", "dec-16": "https://www.justwatch.com/us/movie/scrooged", "dec-17": "https://www.justwatch.com/us/movie/the-shop-around-the-corner", "dec-18": "https://www.justwatch.com/us/movie/batman-returns", "dec-19": "https://www.justwatch.com/us/movie/happiest-season", "dec-2": "https://www.justwatch.com/us/movie/die-hard-1988", "dec-20": "https://www.justwatch.com/us/movie/the-holiday", "dec-21": "https://www.justwatch.com/us/movie/tokyo-godfathers", "dec-22": "https://www.justwatch.com/us/movie/white-christmas", "dec-23": "https://www.justwatch.com/us/movie/miracle-on-34th-street", "dec-24": "https://www.justwatch.com/us/movie/scrooge", "dec-25": "https://www.justwatch.com/us/movie/the-santa-clause", "dec-26": "https://www.justwatch.com/us/movie/tangerine", "dec-27": "https://www.justwatch.com/us/movie/violent-night", "dec-28": "https://www.justwatch.com/us/movie/trading-places", "dec-29": "https://www.justwatch.com/us/movie/single-all-the-way-2021", "dec-3": "https://www.justwatch.com/us/movie/the-muppet-christmas-carol", "dec-30": "https://www.justwatch.com/us/movie/eyes-wide-shut", "dec-31": "https://www.justwatch.com/us/movie/when-harry-met-sally", "dec-4": "https://www.justwatch.com/us/movie/gremlins-1", "dec-5": "https://www.justwatch.com/us/movie/elf", "dec-6": "https://www.justwatch.com/us/movie/klaus", "dec-7": "https://www.justwatch.com/us/movie/a-christmas-story-1983", "dec-8": "https://www.justwatch.com/us/movie/black-christmas-1974", "dec-9": "https://www.justwatch.com/us/movie/love-actually", "feb-1": "https://www.justwatch.com/us/movie/moonstruck", "feb-10": "https://www.justwatch.com/us/movie/bbm", "feb-11": "https://www.justwatch.com/us/movie/call-me-by-your-name", "feb-12": "https://www.justwatch.com/us/movie/the-notebook-2004", "feb-13": "https://www.justwatch.com/us/movie/eternal-sunshine-of-the-spotless-mind", "feb-14": "https://www.justwatch.com/us/movie/titanic-1997", "feb-15": "https://www.justwatch.com/us/movie/groundhog-day", "feb-16": "https://www.justwatch.com/us/movie/la-la-land", "feb-17": "https://www.justwatch.com/us/movie/amelie", "feb-18": "https://www.justwatch.com/us/movie/her", "feb-19": "https://www.justwatch.com/us/movie/moonrise-kingdom", "feb-2": "https://www.justwatch.com/us/movie/pride-and-prejudice-2005", "feb-20": "https://www.justwatch.com/us/movie/crazy-rich-asians", "feb-21": "https://www.justwatch.com/us/movie/portrait-of-a-lady-on-fire", "feb-22": "https://www.justwatch.com/us/movie/gods-own-country-2017", "feb-23": "https://www.justwatch.com/us/movie/the-way-we-were", "feb-24": "https://www.justwatch.com/us/movie/roman-holiday", "feb-25": "https://www.justwatch.com/us/movie/harold-and-maude", "feb-26": "https://www.justwatch.com/us/movie/the-apartment", "feb-27": "https://www.justwatch.com/us/movie/moulin-rouge-2001", "feb-28": "https://www.justwatch.com/us/movie/before-sunset", "feb-3": "https://www.justwatch.com/us/movie/the-princess-bride", "feb-4": "https://www.justwatch.com/us/movie/danse-lascive", "feb-5": "https://www.justwatch.com/us/movie/before-sunrise", "feb-6": "https://www.justwatch.com/us/movie/pretty-woman", "feb-7": "https://www.justwatch.com/us/movie/casablanca", "feb-8": "https://www.justwatch.com/us/movie/say-anything", "feb-9": "https://www.justwatch.com/us/movie/notting-hill", "jan-1": "https://www.justwatch.com/us/movie/thing-the", "jan-10": "https://www.justwatch.com/us/movie/persona", "jan-11": "https://www.justwatch.com/us/movie/stalker-1979", "jan-12": "https://www.justwatch.com/us/movie/under-the-skin", "jan-13": "https://www.justwatch.com/us/movie/enemy-2013", "jan-14": "https://www.justwatch.com/us/movie/coherence", "jan-15": "https://www.justwatch.com/us/movie/the-killing-of-a-sacred-deer", "jan-16": "https://www.justwatch.com/us/movie/the-lobster", "jan-17": "https://www.justwatch.com/us/movie/mother-2017", "jan-18": "https://www.justwatch.com/us/movie/it-comes-at-night", "jan-19": "https://www.justwatch.com/us/movie/annihilation", "jan-2": "https://www.justwatch.com/us/movie/fargo", "jan-20": "https://www.justwatch.com/us/movie/synecdoche-new-york", "jan-21": "https://www.justwatch.com/us/movie/im-thinking-of-ending-things", "jan-22": "https://www.justwatch.com/us/movie/the-banshees-of-inisherin", "jan-23": "https://www.justwatch.com/us/movie/ravenous", "jan-24": "https://www.justwatch.com/us/movie/border", "jan-25": "https://www.justwatch.com/us/movie/wind-river-2017", "jan-26": "https://www.justwatch.com/us/movie/prisoners", "jan-27": "https://www.justwatch.com/us/movie/the-revenant", "jan-28": "https://www.justwatch.com/us/movie/the-lighthouse-2019", "jan-29": "https://www.justwatch.com/us/movie/titane", "jan-3": "https://www.justwatch.com/us/movie/the-shining", "jan-30": "https://www.justwatch.com/us/movie/melancholia", "jan-31": "https://www.justwatch.com/us/movie/a-ghost-story-2017", "jan-4": "https://www.justwatch.com/us/movie/winters-bone", "jan-5": "https://www.justwatch.com/us/movie/let-the-right-one-in", "jan-6": "https://www.justwatch.com/us/movie/the-witch-2016", "jan-7": "https://www.justwatch.com/us/movie/the-ice-storm", "jan-8": "https://www.justwatch.com/us/movie/possession-1981", "jan-9": "https://www.justwatch.com/us/movie/eraserhead"};
@@ -4666,9 +4670,15 @@ function foodRerenderCard(set, day, cardEl){
   var open = foodOpenFolds(cardEl);
   var typed = splitInputState(set, day);
   if(typed) splitTyped91 = typed;
+  var linkEl = $("foodLinkInput");
+  var linkTyped = linkEl ? linkEl.value : null;
+  var keep161 = cdKeepFocus(typeof document !== "undefined" ? document.activeElement : null);
   cardEl.outerHTML = foodCardHtml(set, day);
   foodRestoreFolds(open);
   splitRestoreInputs(typed);
+  var linkEl2 = $("foodLinkInput");
+  if(linkEl2 && linkTyped !== null) linkEl2.value = linkTyped;
+  cdRestoreFocus(keep161);
 }
 function omwHtml(set, day, run){
   var omw = run && run.omw;
@@ -5929,6 +5939,16 @@ function bonusViewportWatch(){
   bonusViewportWatching = true;
   vv.addEventListener("resize", bonusViewportSync);
   vv.addEventListener("scroll", bonusViewportSync);
+}
+function cdKeepFocus(el, id){
+  try { return (el && (id || el.id) && typeof document !== "undefined" && document.activeElement === el) ? { id: id || el.id, caret: typeof el.selectionStart === "number" ? el.selectionStart : null } : null; } catch(e){ return (el && (id || el.id) && document.activeElement === el) ? { id: id || el.id, caret: null } : null; }
+}
+function cdRestoreFocus(k){
+  if(!k || !k.id) return;
+  var el = $(k.id);
+  if(!el || !el.focus) return;
+  try { el.focus({ preventScroll: true }); } catch(e){ try { el.focus(); } catch(e2){} }
+  if(k.caret !== null && el.setSelectionRange){ try { el.setSelectionRange(k.caret, k.caret); } catch(e3){} }
 }
 function bonusOpen(set, day){
   if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
@@ -8403,7 +8423,7 @@ function closeDrawer(){
 function toggleDrawer(){ if(drawerOpenState) closeDrawer(); else openDrawer(); }
 function overlayList(){if(!document.querySelectorAll)return[];return Array.prototype.slice.call(document.querySelectorAll(".modal.open,.lightbox:not(.hidden),.credits-overlay:not(.hidden),#yearbookOverlay,.drawer.open"));}
 var overlayStack=[];
-function overlaySync(){var list=overlayList(),top=list[list.length-1]||null;if(!top&&!overlayStack.length)return;var sel=top&&top.id==="drawer"?"header,main,footer,.tabs,.burger,.player-toggle,.skip":".wrap,.tabs,.burger,.player-toggle,.skip";var bg=document.querySelectorAll?document.querySelectorAll(".wrap,header,main,footer,.tabs,.burger,.player-toggle,.skip"):[];for(var i=0;i<bg.length;i++)bg[i].inert=!!top&&bg[i].matches(sel);while(overlayStack.length&&list.indexOf(overlayStack[overlayStack.length-1].el)<0){var done=overlayStack.pop(),back=done.el.id==="drawer"?$("burgerBtn"):done.back;if(!list.length&&back&&back.focus)back.focus();}if(top&&(!overlayStack.length||overlayStack[overlayStack.length-1].el!==top)){overlayStack.push({el:top,back:top.id==="checkinModal"?sheetReturnFocus:document.activeElement});if(top.id!=="checkinModal"){if(!top.getAttribute("tabindex"))top.setAttribute("tabindex","-1");var els=top.querySelectorAll?Array.prototype.slice.call(top.querySelectorAll("button,input,select,textarea,a[href],[tabindex]")).filter(function(el){return!el.disabled&&el.getAttribute("tabindex")!=="-1"&&!(el.closest&&el.closest(".hidden"));}):[];if(els[0]&&els[0].focus)els[0].focus();else if(top.focus)top.focus();}}}
+function overlaySync(){bonusViewportWatch();var list=overlayList(),top=list[list.length-1]||null;if(!top&&!overlayStack.length)return;var sel=top&&top.id==="drawer"?"header,main,footer,.tabs,.burger,.player-toggle,.skip":".wrap,.tabs,.burger,.player-toggle,.skip";var bg=document.querySelectorAll?document.querySelectorAll(".wrap,header,main,footer,.tabs,.burger,.player-toggle,.skip"):[];for(var i=0;i<bg.length;i++)bg[i].inert=!!top&&bg[i].matches(sel);while(overlayStack.length&&list.indexOf(overlayStack[overlayStack.length-1].el)<0){var done=overlayStack.pop(),back=done.el.id==="drawer"?$("burgerBtn"):done.back;if(!list.length&&back&&back.focus)back.focus();}if(top&&(!overlayStack.length||overlayStack[overlayStack.length-1].el!==top)){overlayStack.push({el:top,back:top.id==="checkinModal"?sheetReturnFocus:document.activeElement});if(top.id!=="checkinModal"){if(!top.getAttribute("tabindex"))top.setAttribute("tabindex","-1");var els=top.querySelectorAll?Array.prototype.slice.call(top.querySelectorAll("button,input,select,textarea,a[href],[tabindex]")).filter(function(el){return!el.disabled&&el.getAttribute("tabindex")!=="-1"&&!(el.closest&&el.closest(".hidden"));}):[];if(els[0]&&els[0].focus)els[0].focus();else if(top.focus)top.focus();}}}
 function overlayTrap(e){var top=(overlayStack.length?overlayStack[overlayStack.length-1].el:overlayList().pop());if(!top||!top.querySelectorAll)return false;var els=Array.prototype.slice.call(top.querySelectorAll("button,input,select,textarea,a[href],[tabindex]")).filter(function(el){ return !el.disabled && !(el.closest&&el.closest(".hidden")) && el.getAttribute("tabindex")!=="-1"; }); if(!els.length){ e.preventDefault(); return true; } var idx=els.indexOf(document.activeElement); if(idx===-1 || (!e.shiftKey && idx===els.length-1) || (e.shiftKey && idx===0)){ e.preventDefault(); els[e.shiftKey?els.length-1:0].focus(); return true; } return false; }
 if(typeof MutationObserver!=="undefined" && document.body && document.body.nodeType===1){ new MutationObserver(overlaySync).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"],childList:true}); }
 function updateDrawerDots(){
@@ -8627,7 +8647,8 @@ function postComment(){
   var cid = "local-" + Date.now() + "-" + Math.floor(Math.random() * 100000);
   commentsCache[k].push({ id: cid, playerId: pid, set: v.set, day: v.day, text: text, ts: ts, pending: true });
   renderComments();
-  if(input) input.value = "";
+  var input2 = $("commentInput");
+  if(input2) input2.value = "";
   var doc = { playerId: pid, set: v.set, day: v.day, text: text, ts: ts };
   if(!syncDb){ sqAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); return; }
   try {
@@ -8766,9 +8787,11 @@ function renderComments(){
   var draft = "";
   var input = $("commentInput");
   if(input) draft = input.value;
+  var keep161 = cdKeepFocus(input, "commentInput");
   box.innerHTML = commentsHtml(v.set, v.day);
   var input2 = $("commentInput");
   if(input2 && draft) input2.value = draft;
+  cdRestoreFocus(keep161);
 }
 var REACTION_EMOJIS = { heart: "\u2764\ufe0f", laugh: "\ud83d\ude02", wow: "\ud83d\ude2e", applause: "\ud83d\udc4f" };
 function toggleReaction(ownerPid, set, day, emoji){
@@ -10454,12 +10477,14 @@ function renderNightNotes(){
   var replyDraft = "";
   var replyInput = $("noteReplyInput");
   if(replyInput) replyDraft = replyInput.value;
+  var keep161 = cdKeepFocus(input, "nightNoteInput") || cdKeepFocus(replyInput, "noteReplyInput");
   box.innerHTML = nightNotesHtml(filmSet || "dec", filmDay || 1);
   var input2 = $("nightNoteInput");
   if(input2 && draft) input2.value = draft;
   var replyInput2 = $("noteReplyInput");
   if(replyInput2 && replyDraft) replyInput2.value = replyDraft;
   wireNightNoteCounter();
+  cdRestoreFocus(keep161);
 }
 var WHEEL_COSTUMES = {
   dec: { label: "Christmas", emoji: "🎄🎅❄️" },
@@ -11324,7 +11349,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 160 };
+    player: p ? p.name : "nobody yet", phase: 162 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11404,7 +11429,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 160)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 162)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -11805,6 +11830,13 @@ function renderTonight(){
   var draft = "";
   var oldInput = $("commentInput");
   if(oldInput) draft = oldInput.value;
+  var keep161 = cdKeepFocus(typeof document !== "undefined" ? document.activeElement : null);
+  var typed161 = {};
+  ["marqueeInput", "foodLinkInput"].forEach(function(id){ var el161 = $(id); if(el161) typed161[id] = el161.value; });
+  var bonusEl161 = $("bonusSearchInput");
+  if(bonusEl161) bonusCtx.q = bonusEl161.value;
+  var split161 = splitInputState(v.set, v.day);
+  if(split161) splitTyped91 = split161;
   var pst = pStats(pid);
   var st = pst.streak;
   var showHint = !lsGet("cd_hint_seen", false) && !entry;
@@ -11893,12 +11925,15 @@ function renderTonight(){
   }
   var newInput = $("commentInput");
   if(newInput && draft) newInput.value = draft;
+  ["marqueeInput", "foodLinkInput"].forEach(function(id){ var el161 = $(id); if(el161 && typed161[id] != null) el161.value = typed161[id]; });
+  cdRestoreFocus(keep161);
   hydrateMediaSlots($("tonight"));
   startIntermissionTicker();
   rBonusWatch();
   tidyHints();
 }
 var filmSet = null, filmDay = null, filmReturn = "tonight", filmReturnNight = null;
+var filmRendered162 = null;
 function filmEmojis(set, day, alt){
   if(mHidden(set, day)) return "\uD83C\uDF7F\uD83C\uDF6C\uD83E\uDD64\uD83C\uDFAC\u2b50";
   var f = filmOf(set)[day-1];
@@ -12008,6 +12043,14 @@ function filmBonusHistoryHtml(title, year){
 function renderFilm(set, day){
   var f = filmOf(set)[day-1];
   if(!f) return;
+  var same162 = (filmRendered162 === set + "-" + day);
+  var keep162 = same162 ? cdKeepFocus(typeof document !== "undefined" ? document.activeElement : null) : null;
+  var replyDraft162 = "";
+  var oldReply162 = $("noteReplyInput");
+  if(oldReply162 && same162) replyDraft162 = oldReply162.value;
+  var bonusEl162 = $("bonusSearchInput");
+  if(bonusEl162 && same162) bonusCtx.q = bonusEl162.value;
+  filmRendered162 = set + "-" + day;
   filmSet = set; filmDay = day;
   if(mHidden(set, day)){
     $("filmView").innerHTML = '<button type="button" class="btn gs" data-film-back>&#9664; Back</button>' +
@@ -12069,12 +12112,15 @@ function renderFilm(set, day){
     upNextHtml(set, day);
   var noteDraft = "";
   var oldNoteInput = $("nightNoteInput");
-  if(oldNoteInput) noteDraft = oldNoteInput.value;
+  if(oldNoteInput && same162) noteDraft = oldNoteInput.value;
   $("filmView").innerHTML = html;
   if(watchAgain39){ var waEl39 = $("watchAgainStream"); if(waEl39 && waEl39.scrollIntoView){ try { waEl39.scrollIntoView({ behavior: mOK() ? "smooth" : "auto", block: "center" }); } catch(e){} } }
   var newNoteInput = $("nightNoteInput");
   if(newNoteInput && noteDraft) newNoteInput.value = noteDraft;
+  var newReply162 = $("noteReplyInput");
+  if(newReply162 && replyDraft162) newReply162.value = replyDraft162;
   wireNightNoteCounter();
+  cdRestoreFocus(keep162);
   hydrateMediaSlots($("filmView"));
   rBonusWatch();
   if(trailerAuto && trailerAuto.set === set && trailerAuto.day === day){ trailerAuto = null; playTrailer(set, day); }
