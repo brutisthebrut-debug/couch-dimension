@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 158, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 159, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -690,12 +690,13 @@ body.film-grain #filmGrain{display:block}
 .icon-btn.small,.icon-btn.gs{min-width:44px;min-height:44px;font-size:1.15rem;padding:6px 8px}
 .icon-btn-big{min-width:76px;min-height:68px;font-size:2rem}
 .icon-btn.wiggle,.concession-shelf.wiggle{animation:icon-wiggle .6s ease-in-out}
-.night-view .tonight-cta .cta-row{display:grid;grid-template-columns:minmax(68px,1.35fr) minmax(58px,1fr) minmax(58px,1fr) 52px;gap:6px;align-items:stretch}
+.night-view .tonight-cta .cta-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) 52px;gap:6px;align-items:stretch}
 .night-view .tonight-cta .cta-main .btn,.night-view .tonight-cta .cta-more>summary{min-height:48px;min-width:0;padding:6px 4px;line-height:1.1}
 .night-view .tonight-cta .cta-checkin{font-size:.94rem}
 .night-view .tonight-cta .cta-media{font-size:.86rem}
 .night-view .tonight-cta .cta-more{min-width:0}
 .night-view .tonight-cta .cta-more>summary{display:flex;align-items:center;justify-content:center;cursor:pointer;list-style:none;font-size:.86rem}
+@media (max-width:18.75rem){.night-view .tonight-cta .cta-checkin{font-size:.82rem}.night-view .tonight-cta .cta-media,.night-view .tonight-cta .cta-more>summary{font-size:.78rem}}
 .night-view .tonight-cta .cta-more>summary::-webkit-details-marker{display:none}
 .night-view .tonight-cta .cta-more>summary::after{content:"\25be";margin-left:2px}.night-view .tonight-cta .cta-more[open]>summary{background:var(--y)}.night-view .tonight-cta .cta-more[open]>summary::after{transform:rotate(180deg)}
 .night-view .tonight-cta .cta-sub{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:21;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:var(--b3);border-radius:16px;padding:6px;box-shadow:var(--s4d)}
@@ -1272,9 +1273,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Narrow couch. On a very narrow phone the slim bar now squeezes Check in, Photo, and Video instead of clipping More off the edge, so every bar button stays reachable.</li>
     <li>Start badge couch. A pink Start film badge now sits on the poster, so starting the film is one tap from landing and the slim bar stays exactly as it was.</li>
     <li>Feedback door couch. Tell Finch now sits near the top of the menu, right after search, so leaving Finch a note no longer means scrolling past every mode toggle first.</li>
-    <li>Slim bar, email Finch couch. The sticky bottom bar is now one slim row with More for the extra actions, and Tell Finch can open a prefilled email to Finch for one tap to send in your mail app.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -11282,7 +11283,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 158 };
+    player: p ? p.name : "nobody yet", phase: 159 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11362,7 +11363,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 158)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 159)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
