@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 156, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 157, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -950,6 +950,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
   <p class="drawer-sec">Find a film, a month, or a screen</p>
   <input id="filmSearchInput" class="film-search-input" type="search" placeholder="Search films and screens" aria-label="Search films, months, and screens" autocomplete="off" enterkeyhint="search">
   <div id="filmSearchResults"></div>
+  <p class="drawer-sec">Tell Finch</p>
+  <button class="btn pink finch-dock-btn" id="finchDockBtn" aria-label="Tell Finch, leave feedback from this screen" aria-haspopup="dialog">Tell Finch</button>
+  <p class="ms" id="finchDockNote">Feedback saves on this device first. Email, copy, or share it to Finch. Email opens your mail app; nothing sends itself.</p>
   <p class="drawer-sec">Players, tap a name to switch</p>
   <div class="versus" id="versus"></div>
   <p class="ms" id="presenceLine"></p>
@@ -972,9 +975,6 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
   <p class="ms" id="installNote" hidden></p>
   <p class="ms" id="pushNote"></p>
   <div id="fanMailBox"></div>
-  <p class="drawer-sec">Tell Finch</p>
-  <button class="btn pink finch-dock-btn" id="finchDockBtn" aria-label="Tell Finch, leave feedback from this screen" aria-haspopup="dialog">Tell Finch</button>
-  <p class="ms" id="finchDockNote">Feedback saves on this device first. Email, copy, or share it to Finch. Email opens your mail app; nothing sends itself.</p>
   <p class="drawer-sec">Sync</p>
   <p class="ms" id="pendingSyncLine" hidden></p>
   <p class="ms" id="syncCaughtUpLine" hidden>✓ All caught up. Everything is synced.</p>
@@ -1271,9 +1271,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Feedback door couch. Tell Finch now sits near the top of the menu, right after search, so leaving Finch a note no longer means scrolling past every mode toggle first.</li>
     <li>Slim bar, email Finch couch. The sticky bottom bar is now one slim row with More for the extra actions, and Tell Finch can open a prefilled email to Finch for one tap to send in your mail app.</li>
     <li>Older backup couch. A kept-aside value now joins an older corrupt backup instead of overwriting it, so both preserved values survive the save.</li>
-    <li>Second try couch. A kept-aside couch note now stays kept aside if its backup write fails, so the next save retries the backup instead of losing it.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -11281,7 +11281,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 156 };
+    player: p ? p.name : "nobody yet", phase: 157 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11361,7 +11361,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 156)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 157)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
