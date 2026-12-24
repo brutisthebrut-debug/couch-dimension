@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 162, built Dec 24, 2026 -->
+<!-- Couch Dimension build: Phase 163, built Dec 24, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1285,9 +1285,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Second value couch. If a saved note on this device is unreadable twice over, both copies now stay kept aside before anything saves over them, instead of only the first.</li>
     <li>Film page couch. Typing a night note or reply on a film page now keeps your words, focus, and caret when the page refreshes, instead of dropping the keyboard mid-thought.</li>
     <li>Keyboard couch. Tell Finch, check-in, and the menu now stay above the phone keyboard with Save and Email reachable, and typed notes keep their place when the couch refreshes.</li>
-    <li>Bonus keyboard couch. Bonus watch search now opens as a sheet that stays above the phone keyboard, with the search box first and the results and Log it buttons reachable without dismissing the keyboard.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -8854,7 +8854,8 @@ var lsCache = {};
 var lsFailWarned = false;
 var lsCorrupt = {};
 var lsCorruptWarned = false;
-function lsGet(k, fb){ if(k in memStore) return memStore[k]; var v; try { v = localStorage.getItem(k); } catch(e){ return fb; } if(v === null) return fb; var c = lsCache[k]; if(c && c.raw === v) return c.val; try { var parsed = JSON.parse(v); if(parsed === null || typeof parsed !== "object") lsCache[k] = { raw: v, val: parsed }; return parsed; } catch(e){ if(!(k in lsCorrupt)) lsCorrupt[k] = v; if(!lsCorruptWarned){ lsCorruptWarned = true; try { setTimeout(function(){ toast("One saved couch note on this device could not be read. It is kept aside before anything saves over it, so export a backup from Diary."); }, 0); } catch(e2){} } return fb; } }
+function lsKeepAside(k, v){ if(!(k in lsCorrupt)) lsCorrupt[k] = v; else if(lsCorrupt[k] !== v && lsCorrupt[k].split("\n").indexOf(v) < 0) lsCorrupt[k] += "\n" + v; }
+function lsGet(k, fb){ if(k in memStore) return memStore[k]; var v; try { v = localStorage.getItem(k); } catch(e){ return fb; } if(v === null) return fb; var c = lsCache[k]; if(c && c.raw === v) return c.val; try { var parsed = JSON.parse(v); if(parsed === null || typeof parsed !== "object") lsCache[k] = { raw: v, val: parsed }; return parsed; } catch(e){ lsKeepAside(k, v); if(!lsCorruptWarned){ lsCorruptWarned = true; try { setTimeout(function(){ toast("One saved couch note on this device could not be read. It is kept aside before anything saves over it, so export a backup from Diary."); }, 0); } catch(e2){} } return fb; } }
 function lsSet(k, v){ try { var raw = JSON.stringify(v); var kept = false; if(k in lsCorrupt){ try { var old = null; try { old = localStorage.getItem(k + "_corrupt_backup"); } catch(e3){} localStorage.setItem(k + "_corrupt_backup", old && lsCorrupt[k] && old !== lsCorrupt[k] && old.split("\n").indexOf(lsCorrupt[k]) < 0 ? old + "\n" + lsCorrupt[k] : (old || lsCorrupt[k])); kept = true; } catch(e2){} } localStorage.setItem(k, raw); if(kept) delete lsCorrupt[k]; if(v === null || typeof v !== "object") lsCache[k] = { raw: raw, val: v }; else delete lsCache[k]; delete memStore[k]; return true; } catch(e){ memStore[k] = v; delete lsCache[k]; if(!lsFailWarned){ lsFailWarned = true; try { setTimeout(function(){ toast("This browser would not save on this device. Your couch is kept for this visit only, so export a backup from Diary."); }, 0); } catch(e2){} } return false; } }
 function loadPlayers(){ var p = lsGet("cd_players", null); if(!p){ p = [{id:"daniel", name:"Daniel"}, {id:"keller", name:"Keller"}]; lsSet("cd_players", p); } return p; }
 function savePlayers(p){ lsSet("cd_players", p); }
@@ -11343,13 +11344,13 @@ function copyText(txt, msg){
 }
 function copyTonightSummary(set, day){ copyText(tonightSummaryText(set, day, meId()), "Tonight summary copied. Paste it in a text."); }
 var finchCtx = null, finchSavedText = "", finchSavedOk = false, finchFiledTexts = {};
-function finchKeepAside(other){ if(other !== null && !Array.isArray(other) && !("cd_finch_feedback" in lsCorrupt)) lsCorrupt["cd_finch_feedback"] = JSON.stringify(other); }
+function finchKeepAside(other){ if(other !== null && !Array.isArray(other)) lsKeepAside("cd_finch_feedback", JSON.stringify(other)); }
 function finchQueue(){ var q = lsGet("cd_finch_feedback", null); if(Array.isArray(q)) return q; finchKeepAside(q); return []; }
 function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 162 };
+    player: p ? p.name : "nobody yet", phase: 163 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11429,7 +11430,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 162)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 163)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
