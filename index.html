@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 159, built Dec 23, 2026 -->
+<!-- Couch Dimension build: Phase 160, built Dec 23, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -251,6 +251,14 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
   .bonus-stars{display:flex;gap:8px;font-size:30px;line-height:1;margin:8px 0;}
   .bonus-stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:30px;color:var(--m);}
   .bonus-stars button.on{color:#f5b301;}
+.bonus-sheet{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:calc(var(--cd-vv-top,0px) + 62px + env(safe-area-inset-top));max-height:calc(var(--cd-vv-h,100dvh) - 72px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;z-index:55;margin:0;box-shadow:8px 8px 0 rgba(36,19,53,.9);scroll-padding-top:76px;scroll-padding-bottom:76px}
+.bonus-search-row{position:sticky;top:-12px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#fff;padding:12px 0 8px;margin:-4px 0 0}
+.bonus-search-row input{min-height:48px;min-width:0}
+.bonus-search-row .btn{min-height:48px}
+.bonus-sheet .bonus-results{max-height:max(120px,calc(var(--cd-vv-h,100dvh) - 210px));overflow:auto;overscroll-behavior:contain;scroll-padding-bottom:56px}
+.bonus-sheet .bonus-pick .btn{min-height:44px}
+.bonus-actions{position:sticky;bottom:-12px;z-index:2;background:#fff;padding:8px 0 12px;margin:0 0 -12px}
+@media (min-width:64rem){.bonus-sheet{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100vw - 24px))}}
 #fairyLights{display:none;position:fixed;top:0;left:0;right:0;z-index:65;pointer-events:none;text-align:center;font-size:1.1rem;letter-spacing:8px;line-height:1.4;padding:2px 0}
 body.couch-fort #fairyLights{display:block}
 body.couch-fort{background-color:#3a2a18}
@@ -1273,9 +1281,9 @@ body:not([data-current-screen="tonight"]) header .sub{display:none}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Bonus keyboard couch. Bonus watch search now opens as a sheet that stays above the phone keyboard, with the search box first and the results and Log it buttons reachable without dismissing the keyboard.</li>
     <li>Narrow couch. On a very narrow phone the slim bar now squeezes Check in, Photo, and Video instead of clipping More off the edge, so every bar button stays reachable.</li>
     <li>Start badge couch. A pink Start film badge now sits on the poster, so starting the film is one tap from landing and the slim bar stays exactly as it was.</li>
-    <li>Feedback door couch. Tell Finch now sits near the top of the menu, right after search, so leaving Finch a note no longer means scrolling past every mode toggle first.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -5715,39 +5723,43 @@ function bonusTitlesFor(set, day, pid){
 }
 function bonusWatchHtml(set, day){
   var list = bNight(set, day);
-  var html = '<div class="bonus-box"><h3>Bonus watch</h3>' + hintHtml("bonus", "Off-list? Search and pick.");
+  var active = bonusCtx.set === set && bonusCtx.day === day;
+  var listHtml = "";
   if(list.length){
     list.forEach(function(b){
       var p = pById(b.playerId);
-      html += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+      listHtml += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
     });
   } else {
-    html += '<p class="ms">No bonus watch logged for this night yet. Watched something off the list? Log it here.</p>';
+    listHtml = '<p class="ms">No bonus watch logged for this night yet. Watched something off the list? Log it here.</p>';
   }
-  if(bonusCtx.set === set && bonusCtx.day === day){
-    if(bonusCtx.state === "searching"){
-      html += '<p class="ms" id="bonusSearchStatus" role="status">Searching...</p>';
-    } else if(bonusCtx.state === "none"){
-      html += '<p class="ms" id="bonusSearchStatus" role="status">No films found for that title, even with looser spellings and a deeper search tried. Try the full title.</p>';
-    } else if(bonusCtx.state === "error"){
-      html += '<p class="ms" id="bonusSearchStatus" role="status">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
-    } else if(bonusCtx.state === "results" && bonusCtx.results.length){
-      html += '<div class="bonus-results">';
-      bonusCtx.results.forEach(function(r){
-        if(bonusResultMasked(set, day, r)){
-          html += '<p class="bonus-pick"><b>Mystery Movie Night</b> <span class="pill">Sealed</span></p>';
-        } else {
-          html += '<p class="bonus-pick"><b>' + esc(r.title) + '</b> <span class="pill">' + esc(r.type || "Film") + '</span><span class="pill">' + r.year + '</span>' + bonusTagsHtml(r.genres) + (r.desc ? ' <span class="ms">' + esc(r.desc) + '</span>' : '') + ' <button type="button" class="btn small" data-bonus-pick="' + esc(r.qid) + '">Log it</button></p>';
-        }
-      });
-      html += '</div>';
-    }
+  var html = '<div class="bonus-box' + (active ? ' bonus-sheet' : '') + '"><h3>Bonus watch</h3>';
+  if(active){
     if(bonusCtx.state === "form" && bonusCtx.picked){
       html += bonusFormHtml(set, day);
     } else {
-      html += '<div class="flex"><input type="search" id="bonusSearchInput" maxlength="120" placeholder="Search a film title" aria-label="Search a film title" autocomplete="off" enterkeyhint="search" aria-describedby="bonusSearchStatus" value="' + esc(bonusCtx.q) + '"><button class="btn small" data-bonus-search>Search</button><button class="btn gs" data-bonus-cancel>Close</button></div>';
+      html += '<div class="bonus-search-row"><input type="search" id="bonusSearchInput" maxlength="120" placeholder="Search a film title" aria-label="Search a film title" autocomplete="off" enterkeyhint="search" aria-describedby="bonusSearchStatus" value="' + esc(bonusCtx.q) + '"><button class="btn small" data-bonus-search>Search</button><button class="btn gs" data-bonus-cancel>Close</button></div>';
+      if(bonusCtx.state === "searching"){
+        html += '<p class="ms" id="bonusSearchStatus" role="status">Searching...</p>';
+      } else if(bonusCtx.state === "none"){
+        html += '<p class="ms" id="bonusSearchStatus" role="status">No films found for that title, even with looser spellings and a deeper search tried. Try the full title.</p>';
+      } else if(bonusCtx.state === "error"){
+        html += '<p class="ms" id="bonusSearchStatus" role="status">The search did not work right now. Check the connection and try again.</p><button type="button" class="btn small" data-bonus-retry>Try again</button>';
+      } else if(bonusCtx.state === "results" && bonusCtx.results.length){
+        html += '<div class="bonus-results">';
+        bonusCtx.results.forEach(function(r){
+          if(bonusResultMasked(set, day, r)){
+            html += '<p class="bonus-pick"><b>Mystery Movie Night</b> <span class="pill">Sealed</span></p>';
+          } else {
+            html += '<p class="bonus-pick"><b>' + esc(r.title) + '</b> <span class="pill">' + esc(r.type || "Film") + '</span><span class="pill">' + r.year + '</span>' + bonusTagsHtml(r.genres) + (r.desc ? ' <span class="ms">' + esc(r.desc) + '</span>' : '') + ' <button type="button" class="btn small" data-bonus-pick="' + esc(r.qid) + '">Log it</button></p>';
+          }
+        });
+        html += '</div>';
+      }
     }
   }
+  html += hintHtml("bonus", "Off-list? Search and pick.");
+  html += listHtml;
   html += '<div class="actions"><button type="button" class="btn gs" data-bonus-view>See all bonus watches</button></div>';
   html += '</div>';
   return html;
@@ -5850,7 +5862,7 @@ function bonusFormHtml(set, day){
   if(bonusCtx.photoPreview){
     html += '<p><img class="bonus-thumb" src="' + esc(bonusCtx.photoPreview) + '" alt="Bonus watch photo preview"></p>';
   }
-  html += '<div class="flex"><label class="btn small" for="bonusPhotoInput" style="display:inline-block">' + (bonusCtx.photoBlob ? "Change photo" + (bonusCtx.photoName ? ": " + esc(bonusCtx.photoName) : "") : "Add a photo (from your library)") + '</label><button type="button" class="btn small" data-bonus-log>Log bonus watch</button><button type="button" class="btn gs" data-bonus-form-cancel>Back</button></div>';
+  html += '<div class="flex bonus-actions"><label class="btn small" for="bonusPhotoInput" style="display:inline-block">' + (bonusCtx.photoBlob ? "Change photo" + (bonusCtx.photoName ? ": " + esc(bonusCtx.photoName) : "") : "Add a photo (from your library)") + '</label><button type="button" class="btn small" data-bonus-log>Log bonus watch</button><button type="button" class="btn gs" data-bonus-form-cancel>Back</button></div>';
   html += '<input type="file" id="bonusPhotoInput" accept="image/*" class="file-hidden">';
   html += '</div>';
   return html;
@@ -5860,6 +5872,8 @@ function renderBonusWatch(){
   if(!box) return;
   var input = $("bonusSearchInput");
   if(input) bonusCtx.q = input.value;
+  var wasFocused = !!(input && typeof document !== "undefined" && document.activeElement === input);
+  var caret = wasFocused && typeof input.selectionStart === "number" ? input.selectionStart : null;
   var set = null;
   var day = 0;
   if(box.getAttribute){
@@ -5870,12 +5884,20 @@ function renderBonusWatch(){
   if(!set && bonusCtx && bonusCtx.set){ set = bonusCtx.set; day = bonusCtx.day || 1; }
   if(!set){ set = "dec"; day = day || 1; }
   box.innerHTML = bonusWatchHtml(set, day);
+  bonusViewportSync();
   var input2 = $("bonusSearchInput");
   if(input2){
     input2.value = bonusCtx.q || "";
     input2.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); bonusRunSearch(); } });
     input2.addEventListener("input", bonusSearchDebounced);
+    input2.addEventListener("focus", bonusViewportSync);
+    if(wasFocused){
+      try { input2.focus({ preventScroll: true }); } catch(e){ try { input2.focus(); } catch(e2){} }
+      if(caret !== null && input2.setSelectionRange){ try { input2.setSelectionRange(caret, caret); } catch(e3){} }
+    }
   }
+  var resultsBox = box.querySelector ? box.querySelector(".bonus-results") : null;
+  if(resultsBox) resultsBox.scrollTop = 0;
   var pi = $("bonusPhotoInput");
   if(pi){
     pi.addEventListener("change", function(){
@@ -5893,15 +5915,31 @@ function renderBonusWatch(){
   }
 }
 function bonusRevokePreview(){ try { if(bonusCtx && bonusCtx.photoPreview) URL.revokeObjectURL(bonusCtx.photoPreview); } catch(e){} if(bonusCtx) bonusCtx.photoPreview = ""; }
+var bonusViewportWatching = false;
+function bonusViewportSync(){
+  var vv = typeof window !== "undefined" ? window.visualViewport : null;
+  if(!vv || typeof document === "undefined" || !document.documentElement || !document.documentElement.style || !document.documentElement.style.setProperty) return;
+  document.documentElement.style.setProperty("--cd-vv-h", Math.round(vv.height) + "px");
+  document.documentElement.style.setProperty("--cd-vv-top", Math.round(vv.offsetTop || 0) + "px");
+}
+function bonusViewportWatch(){
+  bonusViewportSync();
+  var vv = typeof window !== "undefined" ? window.visualViewport : null;
+  if(!vv || bonusViewportWatching || !vv.addEventListener) return;
+  bonusViewportWatching = true;
+  vv.addEventListener("resize", bonusViewportSync);
+  vv.addEventListener("scroll", bonusViewportSync);
+}
 function bonusOpen(set, day){
   if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
   bonusSearchSeq++;
   if(bonusSearchAbort) bonusSearchAbort.abort();
   bonusRevokePreview();
   bonusCtx = bonusCtxReset(set, day);
+  bonusViewportWatch();
   rBonusWatch();
   var input = $("bonusSearchInput");
-  if(input){ try { input.focus(); } catch(e){} }
+  if(input){ try { input.focus({ preventScroll: true }); } catch(e){ try { input.focus(); } catch(e2){} } }
 }
 function bonusClose(){
   if(bonusSearchTimer){ clearTimeout(bonusSearchTimer); bonusSearchTimer = null; }
@@ -5960,6 +5998,7 @@ function bonusLogPicked(qid){
   bonusCtx.photoBlob = null;
   bonusRevokePreview();
   bonusCtx.state = "form";
+  bonusViewportSync();
   rBonusWatch();
   var firstStar = document.querySelector && document.querySelector('[data-bonus-star="1"]');
   if(firstStar && firstStar.focus) firstStar.focus();
@@ -5970,6 +6009,8 @@ function bonusSetStars(n){
   if(isNaN(v) || v < 1 || v > 5) return;
   bonusCtx.formStars = v;
   rBonusWatch();
+  var star = document.querySelector && document.querySelector('[data-bonus-star="' + v + '"]');
+  if(star && star.focus){ try { star.focus({ preventScroll: true }); } catch(e){ star.focus(); } }
 }
 function bonusPickPhoto(){
   var pi = $("bonusPhotoInput");
@@ -11283,7 +11324,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 159 };
+    player: p ? p.name : "nobody yet", phase: 160 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -11363,7 +11404,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 159)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 160)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -14144,7 +14185,7 @@ $("h2hA").addEventListener("change", renderHeadToHead);
 $("h2hB").addEventListener("change", renderHeadToHead);
 document.addEventListener("keydown", function(e){
   if(e.key === "Tab" && (checkinDay != null || overlayList().length)){ if(checkinDay != null) sheetTrapTab(e); else overlayTrap(e); return; }
-  if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin,finchModal:closeFinch}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
+  if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else if(bonusCtx&&bonusCtx.set)bonusClose();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin,finchModal:closeFinch}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
   if((e.key === "Enter" || e.key === " ") && e.target && e.target.hasAttribute && e.target.hasAttribute("data-mystery-reveal")){ e.preventDefault(); revealMysteryAnimated(e.target.getAttribute("data-mystery-set") || "dec", Number(e.target.getAttribute("data-mystery-day") || 1), e.target); return; }
   if((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")){ if(checkinDay != null || overlayList().some(function(el){ return el.id !== "drawer"; })) return; e.preventDefault(); openDrawer(); var fs100 = $("filmSearchInput"); if(fs100 && fs100.focus) fs100.focus(); return; }
   if(checkinDay != null || overlayList().length) return;
