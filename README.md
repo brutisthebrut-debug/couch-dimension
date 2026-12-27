@@ -2408,3 +2408,12 @@ Size by section: head 144,342, data 79,406, middle 1, app 652,091, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+## Phase 167: Lean couch
+
+Dec 27, 2026, America/Chicago: Phase 166 is live at commit d74f3587, 875,891 raw bytes, headroom 24,109. Three audit lanes substantiated the next reclaim with no behavior or taste cut. The three month list renderers merge into one renderMonthCards with three wrappers keeping their public names, grid and list containers, December unconditional stream line, swapped, tonight, entry, mystery, and alternate output exact. Safe CSS reclaim removes only dead selectors with zero class tokens anywhere, an exact duplicate keyframes and landscape rule, and whole rules or declarations shadowed by later same-specificity winners, each anchor asserted once in the build. The 195 byte reduced-motion shadowed rules are deliberately not touched: deleting them cements a bug and fixing them changes reduced-motion behavior, so that is a Daniel director call, named and queued. Dock merge, food single home, and intermission remain director calls, not clean builds, and January streaming re-check is held to Dec 31 to Jan 1 so it is not done twice. Tracker process Eff 8 one build command run-phase.py and Eff 10 drift check check-drift.py ship at zero site bytes. Stamp Phase 167 built Dec 27, 2026, whatsNew Lean, Roomy, Clear, fallback and Now Playing Dec 27 honest drift +0, service worker cache p167, checklist 167. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 870,290 raw bytes and 235,956 gzip bytes: wire about 629 ms, parse about 131 ms, combined 760 ms against 2,000, raw headroom 29,710, warning crossed by 51,090, ceilings unmoved. Size pins roll to at most 870,290 same strength, whatsNew shifts with Holiday dropping, stamp, cache, checklist, and phase literals roll to 167. Verified by validate-v2.js section 184.
+
+Size by section: head 143,277, data 79,406, middle 1, app 647,555, tail 17, script tags 34 bytes. Total 870,290 bytes raw, 235,956 bytes gzip. Phase 167 net -5601 bytes over the previous file (875,891 bytes, Phase 166 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 166, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 167, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -77,7 +77,6 @@ p{margin:6px 0}
 .card.done{border-color:var(--green)}
 .day{font-size:.8rem;color:var(--m);letter-spacing:.08em;text-transform:uppercase}
 .title{font-size:1.08rem;font-weight:800;margin:2px 0}
-.meta{color:var(--m);font-size:.88rem}
 .stream{font-size:.88rem;margin-top:6px}
 .stream b{color:var(--purple);font-weight:700}
 .note{font-size:.85rem;color:var(--blue);margin-top:4px}
@@ -115,7 +114,6 @@ label{display:block;font-weight:700;margin:12px 0 4px}
 .diary-entry:first-child{border-top:0}
 .diary-entry img,.diary-entry video{max-width:100%;height:auto;display:block}
 footer{margin-top:24px;color:var(--m);font-size:.88rem}
-footer li{margin:4px 0}
 .flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .hidden{display:none}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--y);color:var(--ink);border:var(--b3);font-weight:800;border-radius:999px;padding:10px 18px;z-index:100;display:none;box-shadow:var(--s4)}
@@ -124,9 +122,6 @@ footer li{margin:4px 0}
 .toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;background:#ffe9f6;border:var(--b3)}
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:var(--b3)}
-.hero{display:flex;gap:20px;align-items:flex-start}
-.hero .hero-title{font-size:1.6rem;font-weight:800;margin:2px 0}
-@media (max-width:37.5rem){ .hero{flex-direction:column} }
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:12px}
 .hub-card{background:var(--panel2);border:var(--b3);border-radius:16px;padding:14px;box-shadow:var(--s4d)}
 .hub-card.live{border-color:var(--red)}
@@ -159,8 +154,6 @@ footer li{margin:4px 0}
 .media-actions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .landing-stars{text-align:center;font-size:1.6rem;letter-spacing:.35em}
 .landing-stars .s1{color:var(--pink)} .landing-stars .s2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4{color:var(--purple)} .landing-stars .s5{color:var(--green)}
-.media-cta{display:flex;gap:10px;margin:12px 0}
-.media-cta .media-big{flex:1;min-height:56px;font-size:1.05rem}
 .media-big{font-size:1.05rem;min-height:56px;padding:12px 14px}
 .media-section{margin-top:14px;background:linear-gradient(135deg,#fff0f8,#eaf7ff,#fffbe0);border:3px dashed var(--pink);border-radius:16px;padding:16px;box-shadow:0 0 18px rgba(255,10,138,.25)}
 .media-section.flash{animation:media-flash .45s ease-in-out 3}
@@ -172,7 +165,6 @@ footer li{margin:4px 0}
 .night-nav .btn{min-width:44px;min-height:44px}
 .marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:#c40026;text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
 .bulb-strip{height:16px;margin:8px auto;max-width:340px;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);background-size:64px 16px;background-position:0 0,16px 0,32px 0,48px 0;animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
-@keyframes bulb-chase{to{background-position:64px 0,80px 0,96px 0,112px 0}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
 .fx-bit{position:absolute;left:50%;top:42%;width:10px;height:14px;border-radius:2px;animation:fx-burst .95s ease-out forwards}
 @keyframes fx-burst{to{transform:translate(var(--dx,0px),var(--dy,-80px)) rotate(var(--rot,180deg)) scale(.6);opacity:0}}
@@ -250,7 +242,6 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
   .bonus-form{border:var(--b1);border-radius:14px;padding:12px;margin:8px 0;}
   .bonus-stars{display:flex;gap:8px;font-size:30px;line-height:1;margin:8px 0;}
   .bonus-stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:30px;color:var(--m);}
-  .bonus-stars button.on{color:#f5b301;}
 .bonus-sheet{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:calc(var(--cd-vv-top,0px) + 62px + env(safe-area-inset-top));max-height:calc(var(--cd-vv-h,100dvh) - 72px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;z-index:55;margin:0;box-shadow:8px 8px 0 rgba(36,19,53,.9);scroll-padding-top:76px;scroll-padding-bottom:76px}
 .bonus-search-row{position:sticky;top:-12px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:#fff;padding:12px 0 8px;margin:-4px 0 0}
 .bonus-search-row input{min-height:48px;min-width:0}
@@ -356,7 +347,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .drawer-row .d-ico{font-size:1.3rem;line-height:1}
 .drawer-row .d-shape{margin-left:auto;width:18px;height:18px;border:var(--b3);border-radius:50%;flex:none}
 .drawer-dot{margin-left:auto;width:14px;height:14px;border-radius:50%;background:var(--red);border:var(--b2);display:none;flex:none}
-.drawer-dot.show{display:block}
 .drawer-badge{margin-left:auto;background:var(--red);color:var(--ink);border:var(--b2);border-radius:999px;padding:1px 9px;font-size:.85rem;font-weight:800;display:none;flex:none}
 .drawer-badge.show{display:inline-block}
 .drawer-sec{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin:18px 0 4px}
@@ -373,7 +363,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
   section{padding:16px}
   .sheet{padding:16px}
   .modal{padding:calc(70px + env(safe-area-inset-top)) 8px calc(16px + env(safe-area-inset-bottom))}
-  .bulb-strip{max-width:280px}
   #leaderboardTable thead{display:none}
   #leaderboardTable tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;border-bottom:2px solid #ead9ff;padding:8px 0}
   #leaderboardTable td{border-bottom:0;padding:4px 6px}
@@ -805,7 +794,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 96px)}
 .badge-pill{min-height:44px}
 .bonus-stars button{min-width:44px;min-height:44px}
 .couch-pet-btn{min-width:44px;min-height:44px}
-@media (max-width:43.75rem){header{padding-top:48px;padding-bottom:0}.sub{font-size:.85rem;margin-top:2px}.zigzag{margin:6px auto 2px;height:8px}.memphis-strip{margin-top:4px;height:10px}.poster-stage{max-width:min(260px,68vw)}}
+@media (max-width:43.75rem){header{padding-bottom:0}.sub{font-size:.85rem;margin-top:2px}.memphis-strip{margin-top:4px;height:10px}}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--y);scroll-margin:96px 12px calc(var(--tab-h) + 24px)}
 button:not(.burger,.player-toggle,.trailer-play):active{transform:translate(2px,2px)}.trailer-play:active{transform:translate(-50%,-50%) translate(2px,2px)}
 button:disabled{cursor:not-allowed}
@@ -821,20 +810,18 @@ body:has(.modal.open,.drawer.open){overflow:hidden}.drawer,.modal{overscroll-beh
 .tabs{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
 .burger{left:max(12px,env(safe-area-inset-left))}.player-toggle{right:max(12px,env(safe-area-inset-right))}
 @media (hover:hover) and (pointer:fine){.btn:hover,.tabs button:hover,.drawer-row:hover,.card:hover,.hub-card:hover{transform:translate(-1px,-1px);box-shadow:var(--s4)}}
-@media (min-width:68.75rem){.tabs{left:50%;right:auto;transform:translateX(-50%);width:min(1060px,100%);border:var(--b4);border-bottom:0;border-radius:16px 16px 0 0}}
 #screen-game p{max-width:68ch}.diary-entry,.hub-card{content-visibility:auto;contain-intrinsic-size:auto 180px}
 @media (forced-colors:active){.tabs button.active,.btn.on,.stars button.on{forced-color-adjust:none;background:Highlight;color:HighlightText}.meter-fill{background:Highlight}:focus-visible{outline:3px solid Highlight}}
 /* Phase 74: tidy couch. z bands: sticky 10-20, lights 40-45, chrome 50-71, overlays 80-150, fx 200, credits 300. */
 body{--b4:4px solid var(--line);--b3:3px solid var(--line);--b2:2px solid var(--line);--b1:1px solid var(--line);--grad:linear-gradient(135deg,#ffe600,#ff0a8a 55%,#0057ff);--s1:1px 1px 0 var(--line);--s2:2px 2px 0 var(--line);--s3:3px 3px 0 var(--line);--s4:4px 4px 0 var(--line);--s4d:4px 4px 0 rgba(36,19,53,.85);--s6d:6px 6px 0 rgba(36,19,53,.9)}
 body.lite *,body.lite *::before,body.lite *::after{animation:none!important;transition:none!important}
 body.lite *:not(:focus-visible){box-shadow:none!important}
-@media (max-width:22.5rem){.tabs{gap:4px}.tabs button{font-size:.66rem;padding:4px 1px}}
-@media (orientation:landscape) and (max-height:500px){header{padding-top:10px}h1{font-size:1.6rem}.poster-stage{max-width:170px}:root{--tab-h:56px}.tabs button{min-height:44px}}
+@media (max-width:22.5rem){.tabs{gap:4px}}
+@media (orientation:landscape) and (max-height:500px){h1{font-size:1.6rem}.poster-stage{max-width:170px}:root{--tab-h:56px}.tabs button{min-height:44px}}
 .month-strip,.sneak-strip{scroll-snap-type:x proximity;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
 .month-strip button,.sneak-tile{scroll-snap-align:start}
 @media (pointer:coarse){.ycell{min-width:44px;min-height:44px}}
 textarea{max-height:40dvh}
-.modal{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
 .modal input,.modal textarea{scroll-margin-bottom:calc(var(--tab-h) + 24px)}
 .film-still img{aspect-ratio:16/9;object-fit:cover}
 .reaction-frame img,.reaction-frame video,.comment img,.comment video{aspect-ratio:4/3;object-fit:contain}
@@ -867,7 +854,7 @@ input,textarea{caret-color:var(--pink)}
 @layer overrides;
 .grid,.hub-grid{container-type:inline-size}
 @container (max-width:25rem){.grid .card,.hub-grid .hub-card{padding:10px}}
-@layer overrides{@media (max-width:37.5rem){.checkin-actions{position:sticky;bottom:0;background:var(--panel);padding:10px 0;z-index:2}}.file-chosen{font-weight:800}}
+@layer overrides{.file-chosen{font-weight:800}}
 .player-toggle.pt-small{min-height:44px;padding:2px 10px}.player-toggle.pt-small .pt-label{display:none}
 /* Phase 85: hardening. Modal cards get a card, fixed chrome
    hides while a modal or the drawer is open, drawer Close
@@ -1333,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Lean couch. The three month lists now share one renderer and dead styles were swept out, so the couch is lighter with every card, badge, and stream line exactly the same.</li>
     <li>Roomy couch. The film list stores its repeated web addresses and the February placeholder once instead of hundreds of times, so the couch has room to grow again. Every poster, link, and stream line is exactly the same.</li>
     <li>Clear couch. Tonight folds its repeats behind one tap each: who watched and the ticket, the forecast, and streak and couch wisdom. The dock, the film, and check-in stay loud, and nothing was cut.</li>
-    <li>Holiday couch. Christmas Eve gets Santa sleigh, Mrs Claus, a package under the tree, and opt-in fireplace crackle, major holidays celebrate all season, and the concession hint is readable at last.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -10536,7 +10523,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 166 };
+    player: p ? p.name : "nobody yet", phase: 167 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10616,7 +10603,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 166)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 167)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -11401,129 +11388,51 @@ function renderLeaderboard(){
   });
   $("leaderboardTable").innerHTML = html + '</tbody>';
 }
-function renderCalendar(){
-  if(calGridOn){ $("calendarGrid").innerHTML = calGridHtml("dec"); return; }
+function renderMonthCards(set){
+  var gridId = set === "jan" ? "calendarGridJan" : (set === "feb" ? "calendarGridFeb" : "calendarGrid");
+  if(calGridOn){ $(gridId).innerHTML = calGridHtml(set); return; }
   var pid = meId();
-  var diary = dFor(pid);
+  var diary = diarySetFor(set, pid);
   var t = tSet();
   var n = chicagoToday();
   var html = "";
-  FILMS.forEach(function(f){
-    if(mHidden("dec", f.day)){
+  filmsFor(set).forEach(function(f){
+    if(mHidden(set, f.day)){
       html += '<div class="card mystery" data-day="' + f.day + '">' +
         '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
-        '<div class="day mt8">Dec ' + f.day + '</div>' +
+        '<div class="day mt8">' + monthShort(set) + f.day + '</div>' +
         '<div class="title">Mystery Movie Night</div>' +
         '<p class="ms">The film stays secret until you reveal it on Tonight.</p>' +
-        '<div class="actions"><button class="btn small" data-jump-night="dec-' + f.day + '">Reveal on Tonight</button></div>' +
+        '<div class="actions"><button class="btn small" data-jump-night="' + set + '-' + f.day + '">Reveal on Tonight</button></div>' +
         '</div>';
       return;
     }
     var entry = diary[f.day];
-    var swapped = isSwapped(pid, f.day);
+    var swapped = swappedFor(set, pid, f.day);
     var shown = swapped ? f.alt : f;
-    var isTonight = (t.set === "dec" && n.getFullYear() === 2026 && n.getMonth() === 11 && f.day === t.day);
-    html += '<div class=\"card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '\" data-day=\"' + f.day + '\">' +
-      posterH(shown.title, shown.year, false) +
-      '<div class="day mt8">Dec ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
-      (isSat("dec", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
-      '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
-      ratingsHtml("dec", f.day) +
-      vibeHtml("dec", f.day) +
-      '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("dec", f.day) +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="ms">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("dec", f.day) +
-      checkmarksHtml("dec", f.day) +
-      (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
-      (swapped ? '<span class="badge swap">Swapped</span>' : '') +
-      '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="dec">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-film="dec-' + f.day + '">Film page</button></div>' +
-      '</div>';
-  });
-  $("calendarGrid").innerHTML = html;
-}
-function renderJanuary(){
-  if(calGridOn){ $("calendarGridJan").innerHTML = calGridHtml("jan"); return; }
-  var pid = meId();
-  var diary = dJanFor(pid);
-  var t = tSet();
-  var n = chicagoToday();
-  var html = "";
-  JAN_FILMS.forEach(function(f){
-    if(mHidden("jan", f.day)){
-      html += '<div class="card mystery" data-day="' + f.day + '">' +
-        '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
-        '<div class="day mt8">Jan ' + f.day + '</div>' +
-        '<div class="title">Mystery Movie Night</div>' +
-        '<p class="ms">The film stays secret until you reveal it on Tonight.</p>' +
-        '<div class="actions"><button class="btn small" data-jump-night="jan-' + f.day + '">Reveal on Tonight</button></div>' +
-        '</div>';
-      return;
-    }
-    var entry = diary[f.day];
-    var swapped = isJanSwapped(pid, f.day);
-    var shown = swapped ? f.alt : f;
-    var isTonight = (t.set === "jan" && n.getFullYear() === 2027 && n.getMonth() === 0 && f.day === t.day);
-    html += '<div class=\"card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '\" data-day=\"' + f.day + '\">' +
-      posterH(shown.title, shown.year, false) +
-      '<div class="day mt8">Jan ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
-      (isSat("jan", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
-      '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
-      ratingsHtml("jan", f.day) +
-      vibeHtml("jan", f.day) +
-      (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("jan", f.day) +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="ms">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("jan", f.day) +
-      checkmarksHtml("jan", f.day) +
-      (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
-      (swapped ? '<span class="badge swap">Swapped</span>' : '') +
-      '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="jan">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-film="jan-' + f.day + '">Film page</button></div>' +
-      '</div>';
-  });
-  $("januaryGrid").innerHTML = html;
-}
-function renderFebruary(){
-  if(calGridOn){ $("calendarGridFeb").innerHTML = calGridHtml("feb"); return; }
-  var pid = meId();
-  var diary = dFebFor(pid);
-  var t = tSet();
-  var n = chicagoToday();
-  var html = "";
-  FEB_FILMS.forEach(function(f){
-    if(mHidden("feb", f.day)){
-      html += '<div class="card mystery" data-day="' + f.day + '">' +
-        '<div class="mystery-card small"><div class="mystery-q" aria-hidden="true">?</div><p><b>Mystery Movie Night</b></p></div>' +
-        '<div class="day mt8">Feb ' + f.day + '</div>' +
-        '<div class="title">Mystery Movie Night</div>' +
-        '<p class="ms">The film stays secret until you reveal it on Tonight.</p>' +
-        '<div class="actions"><button class="btn small" data-jump-night="feb-' + f.day + '">Reveal on Tonight</button></div>' +
-        '</div>';
-      return;
-    }
-    var entry = diary[f.day];
-    var swapped = isFebSwapped(pid, f.day);
-    var shown = swapped ? f.alt : f;
-    var isTonight = (t.set === "feb" && n.getFullYear() === 2027 && n.getMonth() === 1 && f.day === t.day);
+    var isTonight = (t.set === set && n.getFullYear() === monthYear(set) && n.getMonth() === monthIndex(set) && f.day === t.day);
     html += '<div class="card' + (isTonight ? ' tonight' : '') + (entry ? ' done' : '') + '" data-day="' + f.day + '">' +
       posterH(shown.title, shown.year, false) +
-      '<div class="day mt8">Feb ' + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
-      (isSat("feb", f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
+      '<div class="day mt8">' + monthShort(set) + f.day + (isTonight ? ' &middot; Tonight' : '') + '</div>' +
+      (isSat(set, f.day) ? '<span class="badge df">Double feature Saturday</span>' : '') +
       '<div class="title">' + esc(shown.title) + ' (' + shown.year + ')</div>' +
-      ratingsHtml("feb", f.day) +
-      vibeHtml("feb", f.day) +
-      (f.stream ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
-      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml("feb", f.day) +
-      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="ms">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml("feb", f.day) +
-      checkmarksHtml("feb", f.day) +
+      ratingsHtml(set, f.day) +
+      vibeHtml(set, f.day) +
+      ((set === "dec" || f.stream) ? '<div class="stream"><b>Stream:</b> ' + esc(f.stream) + '</div>' : '') +
+      (f.note ? '<div class="note">' + esc(f.note) + '</div>' : '') + streamExtrasHtml(set, f.day) +
+      '<div class="alt"><b>Alternate:</b> ' + esc(f.alt.title) + ' (' + f.alt.year + ')' + (f.alt.stream ? ' <span class="ms">Stream: ' + esc(f.alt.stream) + '</span>' : '') + '</div>' + altExtrasHtml(set, f.day) +
+      checkmarksHtml(set, f.day) +
       (entry ? '<span class="badge">Checked in ' + starTxt(entry.stars || 0) + '</span>' : '') +
       (swapped ? '<span class="badge swap">Swapped</span>' : '') +
-      '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="feb">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
-      '<button class="btn gs" data-film="feb-' + f.day + '">Film page</button></div>' +
+      '<div class="actions"><button class="btn small" data-checkin="' + f.day + '" data-set="' + set + '">' + (entry ? 'Edit check-in' : 'Check in') + '</button>' +
+      '<button class="btn gs" data-film="' + set + '-' + f.day + '">Film page</button></div>' +
       '</div>';
   });
-  $("februaryGrid").innerHTML = html;
+  $(set === "jan" ? "januaryGrid" : (set === "feb" ? "februaryGrid" : "calendarGrid")).innerHTML = html;
 }
+function renderCalendar(){ renderMonthCards("dec"); }
+function renderJanuary(){ renderMonthCards("jan"); }
+function renderFebruary(){ renderMonthCards("feb"); }
 function nowPlayingMatch(set, day, alt){
   if(typeof NOW_PLAYING === "undefined" || !NOW_PLAYING.matches) return null;
   for(var i = 0; i < NOW_PLAYING.matches.length; i++){
