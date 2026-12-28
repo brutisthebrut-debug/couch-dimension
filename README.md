@@ -2472,3 +2472,14 @@ Size by section: head 143,293, data 79,406, middle 1, app 631,556, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+## Phase 173: Folded couch
+
+What changed: invite fold, fx fall, progress ring, bonus head, clipboard links, and merge-diary loops share helpers exact-preserve.
+
+Dec 27, 2026, America/Chicago: Phase 172 is live at commit b3d0f7a8, 854,307 raw bytes, headroom 45,693. Three audit lanes substantiated the named residuals. inviteFold173 is the one invitation preview fold for Tonight and next night, same ids, summary, exact text note, preview, and share and copy buttons. fxFall173 is the one falling-bit loop for rare snack rain, snack rain, and emoji storm, same class, text, snackdex logging order, random position, rotation, and delay order, append order, and sweep. ring173 is the one progress ring for the year and month, same circumference and offset arithmetic. bonusHead173 and bonusRemove173 share the bonus title, year, tags, stars, and remove button across the bonus surfaces. shareNight and copyEntryLink now go through the existing copyText clipboard helper, same messages and fallback toast. mergeDiary173 shares the December, January, and February import merge loops, same load, merge, save order per month and newer check-in wins. Tracker stale flips: Phase 172 heading and row Building to Live at commit b3d0f7a8 without recounting, Phase 173 Building row added. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 173 built Dec 27, 2026, whatsNew Folded, Hushed, Tuned, fallback and Now Playing Dec 27 honest drift +0, service worker cache p173, checklist 173. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 850,775 raw bytes and 235,562 gzip bytes: wire about 628 ms, parse about 128 ms, combined 756 ms against 2,000, raw headroom 49,225, warning crossed by 31,575, ceilings unmoved. Size pins roll to at most 850,775 same strength, whatsNew shifts with Tidy dropping, stamp, cache, checklist, and phase literals roll to 173 same strength. Verified by validate-v2.js section 190.
+
+Size by section: head 143,328, data 79,406, middle 1, app 627,989, tail 17, script tags 34 bytes. Total 850,775 bytes raw, 235,562 bytes gzip. Phase 173 net -3532 bytes over the previous file (854,307 bytes, Phase 172 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+

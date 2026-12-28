@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 172, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 173, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1320,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Folded couch. Invitation previews, falling snacks and emojis, progress rings, bonus heads, clipboard links, and diary imports now share small helpers, so the couch is lighter with every invite, rain, ring, and import exactly the same.</li>
     <li>Hushed couch. Applause, fireplace crackle, and room ambience now share noise helpers, and month jumps, player lists, and the guess pool share small helpers too, so the couch is lighter with every clap, crackle, and jump exactly the same.</li>
     <li>Tuned couch. Sound effects, the head to head race, and presence now share small helpers, so the couch is lighter with every sound, row, and hello exactly the same.</li>
-    <li>Tidy couch. Diary loops, the Wheel landing, sync subscriptions, photo slots, and the room toggles now share small helpers, so the couch is lighter with every night, spin, and toggle exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1929,6 +1929,12 @@ function noiseLoop172(buf,g,type,freq,q){var src=audioCtx.createBufferSource();s
 function gainFade172(g,vol,dur){g.gain.value=0.0001;g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+dur);return g;}
 function scrollStart172(el){if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:(typeof mOK==="function"&&mOK())?"smooth":"auto",block:"start"});}catch(e){}}}
 function playerOpts172(players){return players.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+(p.imported?' (imported)':'')+'</option>';}).join("");}
+function inviteFold173(id,summary,preview,txt,set,day){return '<details class="food-fold" id="'+id+'"><summary>'+summary+'</summary>'+'<p class="ms">Exact text below, made on this device. No address in it, the app sends nothing, you choose where it goes.</p>'+'<pre class="food-preview" id="'+preview+'">'+esc(txt)+'</pre>'+'<div class="actions"><button type="button" class="btn small" data-invite-share data-set="'+set+'" data-day="'+day+'">Share invitation</button>'+'<button type="button" class="btn small" data-invite-copy data-set="'+set+'" data-day="'+day+'">Copy invitation</button></div></details>';}
+function ring173(frac){var circ=2*Math.PI*19;var off=circ*(1-frac);return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>';}
+function fxFall173(box,count,cls,textFn,afterFn){var bits=[];for(var i=0;i<count;i++){var b=document.createElement("span");b.className=cls;b.textContent=textFn(i);if(afterFn)afterFn(i);if(b.style.setProperty){b.style.setProperty("--x",Math.round(Math.random()*92)+"%");b.style.setProperty("--rot",Math.round(Math.random()*540-270)+"deg");b.style.animationDelay=(Math.random()*0.7).toFixed(2)+"s";}box.appendChild(b);bits.push(b);}fxSweepLater(bits,4200);}
+function bonusHead173(b,tags){return '<b>'+esc(b.title)+' ('+b.year+')</b>'+(tags?bonusTagsHtml(b.genres||[]):'')+(b.stars?' <span aria-label="'+b.stars+' out of 5 stars">'+starTxt(b.stars)+'</span>':'');}
+function bonusRemove173(b){return b.playerId===meId()?' <button type="button" class="btn gs" data-bonus-remove="'+esc(b.bid)+'">Remove</button>':'';}
+function mergeDiary173(id,diary,load,save){var all=load();if(!all[id])all[id]={};var added=0,updated=0;eachKey(diary||{},function(day){var e=diary[day];if(!e||!e.day)return;var old=all[id][day];if(!old){all[id][day]=e;added++;}else if(new Date(e.ts||0)>new Date(old.ts||0)){all[id][day]=e;updated++;}});save(all);return [added,updated];}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -3498,11 +3504,7 @@ function inviteTap(set, day, what){
 }
 function inviteHtml(set, day, swapped, hidden){
   var txt = inviteText(set, day, swapped, hidden);
-  return '<details class="food-fold" id="inviteFold"><summary>Invitation demo: preview, share, copy</summary>' +
-    '<p class="ms">Exact text below, made on this device. No address in it, the app sends nothing, you choose where it goes.</p>' +
-    '<pre class="food-preview" id="invitePreview">' + esc(txt) + '</pre>' +
-    '<div class="actions"><button type="button" class="btn small" data-invite-share data-set="' + set + '" data-day="' + day + '">Share invitation</button>' +
-    '<button type="button" class="btn small" data-invite-copy data-set="' + set + '" data-day="' + day + '">Copy invitation</button></div></details>';
+  return inviteFold173("inviteFold", "Invitation demo: preview, share, copy", "invitePreview", txt, set, day);
 }
 var splitTyped91 = null;
 function splitTotalText(raw){
@@ -3986,11 +3988,7 @@ function nextInviteFoldHtml(set, day, hidden){
       '<p class="ms">The draft waits until a runner is actually named, so it never names the wrong person. Lock the night or name the runner in the host checklist, then the exact preview appears here. The app sends nothing.</p></details>';
   }
   var txt = inviteText(set, day, swapFor(set, meId(), day), hidden);
-  return '<details class="food-fold" id="nextInviteFold"><summary>Invitation draft for next night: exact preview</summary>' +
-    '<p class="ms">Exact text below, made on this device. No address in it, the app sends nothing, you choose where it goes.</p>' +
-    '<pre class="food-preview" id="nextInvitePreview">' + esc(txt) + '</pre>' +
-    '<div class="actions"><button type="button" class="btn small" data-invite-share data-set="' + set + '" data-day="' + day + '">Share invitation</button>' +
-    '<button type="button" class="btn small" data-invite-copy data-set="' + set + '" data-day="' + day + '">Copy invitation</button></div></details>';
+  return inviteFold173("nextInviteFold", "Invitation draft for next night: exact preview", "nextInvitePreview", txt, set, day);
 }
 function nextLockHtml(set, day, entry, hiddenNext){
   if(!entry) return "";
@@ -4762,7 +4760,7 @@ function bonusWatchHtml(set, day){
   if(list.length){
     list.forEach(function(b){
       var p = pById(b.playerId);
-      listHtml += '<p class="bonus-line"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+      listHtml += '<p class="bonus-line"><span class="pill">Bonus watch</span> ' + bonusHead173(b) + (fitsTheme(b.set, b.genres) ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') + ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' + bonusThumbHtml(b) + bonusRemove173(b) + '</p>';
     });
   } else {
     listHtml = '<p class="ms">No bonus watch logged for this night yet. Watched something off the list? Log it here.</p>';
@@ -5293,7 +5291,7 @@ function bonusForNightHtml(set, day, pid){
   if(!list.length) return "";
   var html = "";
   list.forEach(function(b){
-    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+    html += '<p class="ms"><span class="pill">Bonus watch</span> ' + bonusHead173(b) + ' logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + bonusRemove173(b) + '</p>';
   });
   return html;
 }
@@ -5310,16 +5308,15 @@ function bonusOnlyDiaryHtml(it, pid){
   fitting.forEach(function(b, idx){
     var p = pById(b.playerId);
     html += '<div class="bonus-full">' + bonusPosterHtml(b) +
-      '<b>' + esc(b.title) + ' (' + b.year + ')</b>' + bonusTagsHtml(b.genres || []) +
-      (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') +
+      bonusHead173(b, 1) +
       ' <span class="pill">Bonus watch</span>' +
       (idx === 0 ? ' <span class="pill">10 pts</span>' : '') +
       ' <span class="ms">' + esc(p ? p.name : b.playerId) + (b.ts ? ' ' + esc(fDate(b.ts)) : '') + (b.pending ? ' <span class="pill">sending</span>' : '') + '</span>' +
       bonusThumbHtml(b) +
-      (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>';
+      bonusRemove173(b) + '</div>';
   });
   rest.forEach(function(b){
-    html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(b.title) + ' (' + b.year + ')</b>' + (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') + ' <span class="pill">Logs only</span> logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</p>';
+    html += '<p class="ms"><span class="pill">Bonus watch</span> ' + bonusHead173(b) + ' <span class="pill">Logs only</span> logged ' + esc(fDate(b.ts)) + (b.pending ? ' <span class="pill">sending</span>' : '') + bonusThumbHtml(b) + bonusRemove173(b) + '</p>';
   });
   if(!list.length && it.bonusTitles){
     html += '<p class="ms"><span class="pill">Bonus watch</span> <b>' + esc(it.bonusTitles) + '</b></p>';
@@ -5355,13 +5352,12 @@ function bonusViewHtml(){
     var p = pById(b.playerId);
     html += '<div class="diary-entry" id="bonus-entry-' + esc(b.bid) + '">' +
       bonusPosterHtml(b) +
-      '<b>' + esc(b.title) + ' (' + b.year + ')</b>' + bonusTagsHtml(b.genres || []) +
-      (b.stars ? ' <span aria-label="' + b.stars + ' out of 5 stars">' + starTxt(b.stars) + '</span>' : '') +
+      bonusHead173(b, 1) +
       ' <span class="pill">Bonus watch</span>' +
       (fits ? ' <span class="pill">Counts: 10 pts</span>' : ' <span class="pill">Logs only</span>') +
       '<p class="ms">' + esc(p ? p.name : b.playerId) + ' &middot; ' + esc(bonusNightLabel(b)) + ' &middot; ' + esc(mShort(b.set)) + b.day + (b.ts ? ' &middot; ' + esc(fDate(b.ts)) : '') + '</p>' +
       bonusThumbHtml(b) +
-      '<div class="actions"><button class="btn gs" data-film="' + b.set + '-' + b.day + '">Film page</button>' + (b.playerId === meId() ? ' <button type="button" class="btn gs" data-bonus-remove="' + esc(b.bid) + '">Remove</button>' : '') + '</div>' +
+      '<div class="actions"><button class="btn gs" data-film="' + b.set + '-' + b.day + '">Film page</button>' + bonusRemove173(b) + '</div>' +
       '</div>';
   });
   html += '<div class="actions"><button type="button" class="btn gs" data-bonus-back>Back</button></div>';
@@ -5697,19 +5693,7 @@ function snackRainRare(type, n){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
-    var bits118 = [];
-    for(var j = 0; j < n; j++){
-      var b = document.createElement("span");
-      b.className = "fx-bit fx-fall";
-      b.textContent = found.icon;
-      if(b.style.setProperty){
-        b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
-        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
-        b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
-      }
-      box.appendChild(b); bits118.push(b);
-    }
-    fxSweepLater(bits118, 4200);
+    fxFall173(box, n, "fx-bit fx-fall", function(){ return found.icon; });
   } catch(err){}
 }
 function snackdexHtml(){
@@ -6204,20 +6188,7 @@ function snackRain(n, when){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
-    var bits118 = [];
-    for(var i = 0; i < count; i++){
-      var b = document.createElement("span");
-      b.className = "fx-bit fx-fall";
-      b.textContent = w ? w.bits[i % w.bits.length] : SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length];
-      logSnackdex(w ? w.type : SNACK_BIT_TYPES[i % SNACK_BIT_TYPES.length]);
-      if(b.style.setProperty){
-        b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
-        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
-        b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
-      }
-      box.appendChild(b); bits118.push(b);
-    }
-    fxSweepLater(bits118, 4200);
+    fxFall173(box, count, "fx-bit fx-fall", function(i){ return w ? w.bits[i % w.bits.length] : SNACK_RAIN_BITS[i % SNACK_RAIN_BITS.length]; }, function(i){ logSnackdex(w ? w.type : SNACK_BIT_TYPES[i % SNACK_BIT_TYPES.length]); });
   } catch(e){}
   refreshSnackCount();
   buzz(12);
@@ -6417,19 +6388,7 @@ function emojiStorm(emojis, n){
   try {
     var box = $("fx");
     if(!box || !document.createElement) return;
-    var bits118 = [];
-    for(var i = 0; i < count; i++){
-      var b = document.createElement("span");
-      b.className = "fx-bit fx-fall fx-emoji";
-      b.textContent = parts[i % parts.length];
-      if(b.style.setProperty){
-        b.style.setProperty("--x", Math.round(Math.random() * 92) + "%");
-        b.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
-        b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
-      }
-      box.appendChild(b); bits118.push(b);
-    }
-    fxSweepLater(bits118, 4200);
+    fxFall173(box, count, "fx-bit fx-fall fx-emoji", function(i){ return parts[i % parts.length]; });
   } catch(e){}
 }
 function emojiBurst(emojis){ storm(emojis, 10); }
@@ -7545,14 +7504,7 @@ function goNight(set, day){
   showScr("tonight");
   rTon();
 }
-function shareNight(set, day){
-  var link = nightLink(set, day);
-  if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(link).then(function(){ toast("Night link copied. Send it to the other player."); }).catch(function(){ toast(link); });
-    return;
-  }
-  toast(link);
-}
+function shareNight(set, day){ copyText(nightLink(set, day), "Night link copied. Send it to the other player."); }
 var commentsCache = {};
 function commentKey(set, day){ return set + "-" + day; }
 var lastCommentsDocs = [];
@@ -8667,10 +8619,7 @@ function gameDayNumber(d){
   return day;
 }
 function progressRingHtml(){
-  var n = gameDayNumber(new Date());
-  var circ = 2 * Math.PI * 19;
-  var off = circ * (1 - n / 365);
-  return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+  return ring173(gameDayNumber(new Date()) / 365);
 }
 var FORTUNES = [
   "The couch says: watch the weird one.",
@@ -8710,10 +8659,7 @@ function weatherLineHtml(set, day, shown, mysteryHidden){
   return '<p class="weather-line">Tonight: 100 percent chance of ' + esc(shown.title) + '.</p>';
 }
 function monthRingHtml(set, day){
-  var days = monthDays(set);
-  var circ = 2 * Math.PI * 19;
-  var off = circ * (1 - day / days);
-  return '<svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="ring-bg"/><circle cx="22" cy="22" r="19" class="ring-fg" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+  return ring173(day / monthDays(set));
 }
 function monthRingText(set, day){
   return mShort(set).trim() + " " + day + " of " + monthDays(set);
@@ -9952,13 +9898,8 @@ function highlightDiaryEntry(set, day){
   pulseClass(el, "diary-flash", 2600);
 }
 function copyEntryLink(set, day, pid){
-  var link = entryLink(set, day, pid);
   var p = pById(pid);
-  if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(link).then(function(){ toast("Entry link copied. It opens " + (p ? p.name : "that player") + "'s check-in for " + (mShort(set)) + day + "."); }).catch(function(){ toast(link); });
-    return;
-  }
-  toast(link);
+  copyText(entryLink(set, day, pid), "Entry link copied. It opens " + (p ? p.name : "that player") + "'s check-in for " + (mShort(set)) + day + ".");
 }
 // Diary yearbook: the year as one printable page, local only.
 function yearbookHtml(){
@@ -10263,7 +10204,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 172 };
+    player: p ? p.name : "nobody yet", phase: 173 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10343,7 +10284,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 172)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 173)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -12346,40 +12287,10 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var imp = loadImported();
   imp[id] = { name:name, importedAt:new Date().toISOString() };
   saveImported(imp);
-  var all = loadAll();
-  if(!all[id]) all[id] = {};
-  var added = 0, updated = 0;
-  eachKey(diary || {},function(day){
-    var e = diary[day];
-    if(!e || !e.day) return;
-    var old = all[id][day];
-    if(!old){ all[id][day] = e; added++; }
-    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ all[id][day] = e; updated++; }
-  });
-  saveDiaryAll(all);
-  var allJ = loadJan();
-  if(!allJ[id]) allJ[id] = {};
-  var addedJ = 0, updatedJ = 0;
-  eachKey(janDiary || {},function(day){
-    var e = janDiary[day];
-    if(!e || !e.day) return;
-    var old = allJ[id][day];
-    if(!old){ allJ[id][day] = e; addedJ++; }
-    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allJ[id][day] = e; updatedJ++; }
-  });
-  saveDiaryJanAll(allJ);
-  var allF = loadFeb();
-  if(!allF[id]) allF[id] = {};
-  var addedF = 0, updatedF = 0;
-  eachKey(febDiary || {},function(day){
-    var e = febDiary[day];
-    if(!e || !e.day) return;
-    var old = allF[id][day];
-    if(!old){ allF[id][day] = e; addedF++; }
-    else if(new Date(e.ts || 0) > new Date(old.ts || 0)){ allF[id][day] = e; updatedF++; }
-  });
-  saveDiaryFebAll(allF);
-  return { added: added + addedJ + addedF, updated: updated + updatedJ + updatedF };
+  var dec173 = mergeDiary173(id, diary, loadAll, saveDiaryAll);
+  var jan173 = mergeDiary173(id, janDiary, loadJan, saveDiaryJanAll);
+  var feb173 = mergeDiary173(id, febDiary, loadFeb, saveDiaryFebAll);
+  return { added: dec173[0] + jan173[0] + feb173[0], updated: dec173[1] + jan173[1] + feb173[1] };
 }
 function importDiaryPlan(data){
   if(!data || data.app !== "couch-dimension") throw new Error("not a Couch Dimension diary file");
