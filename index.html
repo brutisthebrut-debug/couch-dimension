@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 173, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 174, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -170,8 +170,9 @@ footer{margin-top:24px;color:var(--m);font-size:.88rem}
 @keyframes fx-burst{to{transform:translate(var(--dx,0px),var(--dy,-80px)) rotate(var(--rot,180deg)) scale(.6);opacity:0}}
 .progress-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}
 .progress-ring{width:52px;height:52px;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:#141414;stroke-width:6}
-.ring-fg{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(225,6,0,.7))}
+.ring-bg,.ring-fg{fill:none;stroke-width:6}
+.ring-bg{stroke:#141414}
+.ring-fg{stroke:var(--red);stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(225,6,0,.7))}
 .progress-text{font-weight:800;margin:0}
 .streak-line{font-weight:800;margin:8px 0 0;font-size:1rem}
 .progress-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
@@ -236,8 +237,9 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
 .bonus-results{margin:8px 0}
   .bonus-pick{border:var(--b1);border-radius:14px;padding:10px 12px;margin:8px 0;}
   .bonus-tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:4px;}
-  .bonus-thumb{width:96px;height:96px;object-fit:cover;border-radius:10px;border:var(--b1);vertical-align:middle;}
-  .bonus-poster{width:96px;height:144px;object-fit:cover;border-radius:10px;border:var(--b1);vertical-align:middle;}
+  .bonus-thumb,.bonus-poster{width:96px;object-fit:cover;border-radius:10px;border:var(--b1);vertical-align:middle;}
+  .bonus-thumb{height:96px;}
+  .bonus-poster{height:144px;}
   .bonus-full{margin:10px 0;}
   .bonus-form{border:var(--b1);border-radius:14px;padding:12px;margin:8px 0;}
   .bonus-stars{display:flex;gap:8px;font-size:30px;line-height:1;margin:8px 0;}
@@ -628,7 +630,7 @@ body.film-grain #filmGrain{display:block}
 #diarySearch,#diaryStars{font:inherit;padding:10px;border:var(--b3);border-radius:10px;background:#fff}
 .top-rated-card{background:#fff8d6;box-shadow:4px 4px 0 #ffd23e}
 #diarySearch{flex:1;min-width:0}
-.fx-bit.fx-emoji{font-size:2rem;background:transparent;width:auto;height:auto}
+.fx-bit.fx-emoji{font-size:2rem}
 .film-hero{text-align:center;margin:10px 0}
 .film-poster-btn{background:none;border:0;padding:0;cursor:pointer;display:inline-block;max-width:340px;width:100%}
 .film-poster-btn .poster{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(225,6,0,.45)}
@@ -1320,9 +1322,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Shared couch. Media links, invitations, split drafts, Tell Finch text, diary exports, rings, and bonus posters now share small helpers, so the couch is lighter with every share, copy, and export exactly the same.</li>
     <li>Folded couch. Invitation previews, falling snacks and emojis, progress rings, bonus heads, clipboard links, and diary imports now share small helpers, so the couch is lighter with every invite, rain, ring, and import exactly the same.</li>
     <li>Hushed couch. Applause, fireplace crackle, and room ambience now share noise helpers, and month jumps, player lists, and the guess pool share small helpers too, so the couch is lighter with every clap, crackle, and jump exactly the same.</li>
-    <li>Tuned couch. Sound effects, the head to head race, and presence now share small helpers, so the couch is lighter with every sound, row, and hello exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1935,6 +1937,8 @@ function fxFall173(box,count,cls,textFn,afterFn){var bits=[];for(var i=0;i<count
 function bonusHead173(b,tags){return '<b>'+esc(b.title)+' ('+b.year+')</b>'+(tags?bonusTagsHtml(b.genres||[]):'')+(b.stars?' <span aria-label="'+b.stars+' out of 5 stars">'+starTxt(b.stars)+'</span>':'');}
 function bonusRemove173(b){return b.playerId===meId()?' <button type="button" class="btn gs" data-bonus-remove="'+esc(b.bid)+'">Remove</button>':'';}
 function mergeDiary173(id,diary,load,save){var all=load();if(!all[id])all[id]={};var added=0,updated=0;eachKey(diary||{},function(day){var e=diary[day];if(!e||!e.day)return;var old=all[id][day];if(!old){all[id][day]=e;added++;}else if(new Date(e.ts||0)>new Date(old.ts||0)){all[id][day]=e;updated++;}});save(all);return [added,updated];}
+function finchTap174(share){var exact=finchSave();if(!exact)return;shareOrCopyText(exact,"Exact text copied. Paste it to Finch wherever you talk to me.",share);}
+function exportPlayer174(p){return{id:p.id,name:p.name,diary:exportDiarySet("dec",dFor(p.id)),janDiary:exportDiarySet("jan",dJanFor(p.id)),febDiary:exportDiarySet("feb",dFebFor(p.id))};}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -3492,15 +3496,14 @@ function inviteText(set, day, swapped, hidden){
   lines.push("Want a night like this for your group? Reply and we will set it up.");
   return lines.join("\n");
 }
-function shareOrCopyText(txt, msg){
-  if(typeof navigator !== "undefined" && navigator.share && tryShare169({ title: "Couch Dimension", text: txt },"Shared. You picked where it went.",function(){copyText(txt,msg);})) return;
+function shareOrCopyText(txt, msg, share){
+  if(share !== false && typeof navigator !== "undefined" && navigator.share && tryShare169({ title: "Couch Dimension", text: txt },"Shared. You picked where it went.",function(){copyText(txt,msg);})) return;
   copyText(txt, msg);
 }
 function inviteTap(set, day, what){
   proofBump(what === "share" ? "inviteShare" : "inviteCopy");
   var txt = inviteText(set, day, swapFor(set, meId(), day), mHidden(set, day));
-  if(what === "share") shareOrCopyText(txt, "Invitation copied. Paste it wherever you like.");
-  else copyText(txt, "Invitation copied. Paste it wherever you like.");
+  shareOrCopyText(txt, "Invitation copied. Paste it wherever you like.", what === "share");
 }
 function inviteHtml(set, day, swapped, hidden){
   var txt = inviteText(set, day, swapped, hidden);
@@ -3657,8 +3660,7 @@ function splitTap(set, day, what){
   }
   proofBump(what === "share" ? "splitShare" : "splitCopy");
   var txt = splitText(set, day);
-  if(what === "share") shareOrCopyText(txt, "Split-pay draft copied. Daniel approves exact text before sending.");
-  else copyText(txt, "Split-pay draft copied. Daniel approves exact text before sending.");
+  shareOrCopyText(txt, "Split-pay draft copied. Daniel approves exact text before sending.", what === "share");
   return true;
 }
 function foodOpenFolds(cardEl){
@@ -6257,13 +6259,7 @@ function mediaActionsHtml(url, pid, set, day, kind){
 }
 function shareMedia(url, kind, name, pid, set, day){
   function shareUrlOnly(){
-    function copyOrOpen(){
-      if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(function(){ toast("Link copied. Paste it wherever you like."); }).catch(function(){ if(typeof window !== "undefined" && window.open) window.open(url, "_blank"); });
-        return;
-      }
-      if(typeof window !== "undefined" && window.open) window.open(url, "_blank");
-    }
+    function copyOrOpen(){ copyText(url, "Link copied. Paste it wherever you like.", true); }
     if(typeof navigator !== "undefined" && navigator.share && tryShare169({ title: "Couch Dimension reaction", url: url },"Shared.",copyOrOpen)) return;
     copyOrOpen();
   }
@@ -10189,12 +10185,13 @@ function tonightSummaryHtml(set, day, pid){
     '<p id="tonightSummaryText" style="margin:6px 0">' + esc(tonightSummaryText(set, day, pid)) + '</p>' +
     '<div class="actions"><button type="button" class="btn gs" data-copy-summary="' + set + '" data-day="' + day + '">Copy for a text</button></div></details>';
 }
-function copyText(txt, msg){
+function copyText(txt, msg, openFb){
+  function fb(){ if(openFb){ if(typeof window !== "undefined" && window.open) window.open(txt, "_blank"); } else toast(txt); }
   if(typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast(msg); }).catch(function(){ toast(txt); });
+    navigator.clipboard.writeText(txt).then(function(){ toast(msg); }).catch(fb);
     return;
   }
-  toast(txt);
+  fb();
 }
 function copyTonightSummary(set, day){ copyText(tonightSummaryText(set, day, meId()), "Tonight summary copied. Paste it in a text."); }
 var finchCtx = null, finchSavedText = "", finchSavedOk = false, finchFiledTexts = {};
@@ -10204,7 +10201,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 173 };
+    player: p ? p.name : "nobody yet", phase: 174 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10284,16 +10281,10 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 173)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 174)) + "&body=" + encodeURIComponent(exact);
 }
-function finchCopy(){
-  var exact = finchSave(); if(!exact) return;
-  copyText(exact, "Exact text copied. Paste it to Finch wherever you talk to me.");
-}
-function finchShare(){
-  var exact = finchSave(); if(!exact) return;
-  shareOrCopyText(exact, "Exact text copied. Paste it to Finch wherever you talk to me.");
-}
+function finchCopy(){ finchTap174(false); }
+function finchShare(){ finchTap174(true); }
 var REMINDER_HOUR = 19;
 var REMINDER_HOUR_2 = 20;
 var reminderDismissed = false;
@@ -12267,12 +12258,10 @@ function exportDiarySet(set, diary){
 }
 function exportDiary(){
   var players = allP().filter(function(p){ return !p.imported; });
-  var mine = curP();
-  var outPlayers = players.map(function(p){
-    return { id: p.id, name: p.name, diary: exportDiarySet("dec", dFor(p.id)), janDiary: exportDiarySet("jan", dJanFor(p.id)), febDiary: exportDiarySet("feb", dFebFor(p.id)) };
-  });
+  var mine = curP(), mine174;
+  var outPlayers = players.map(exportPlayer174);
   var data = { app:"couch-dimension", version:2, exportedAt:new Date().toISOString(), players: outPlayers,
-    player:{ id:mine.id, name:mine.name }, diary: exportDiarySet("dec", dFor(mine.id)), janDiary: exportDiarySet("jan", dJanFor(mine.id)), febDiary: exportDiarySet("feb", dFebFor(mine.id)) };
+    player:{ id:mine.id, name:mine.name }, diary: (mine174 = exportPlayer174(mine)).diary, janDiary: mine174.janDiary, febDiary: mine174.febDiary };
   var blob = new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);

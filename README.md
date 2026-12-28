@@ -2483,3 +2483,14 @@ Size by section: head 143,328, data 79,406, middle 1, app 627,989, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+## Phase 174: Shared couch
+
+What changed: media link copy-or-open, invite and split share flag, finch tap, CSS micro groups, and diary export player share helpers exact-preserve.
+
+Dec 27, 2026, America/Chicago: Phase 173 is live at commit 57633445, 850,775 raw bytes, headroom 49,225. Three audit lanes substantiated the named residuals. copyText gains an openFb flag so shareMedia copy-or-open shares the one clipboard guard, success toast, and fallback order, opening the link instead of toasting it only on the media path, silent when window.open is absent. shareOrCopyText gains a share flag so inviteTap and splitTap pass what equals share as a boolean, bogus values still copy, and finchTap174 shares the finch copy and share bodies with finchSave called once. CSS micro groups: fx-emoji drops three declarations shadowed by fx-fall at equal specificity, ring-bg and ring-fg share fill and stroke width, bonus-thumb and bonus-poster share width, fit, radius, border, and alignment with heights separate, cascade order unchanged. exportPlayer174 shares the diary export player triple, exportedAt still lands between the players map and the current player triple, distinct objects kept, reuse of the players entry rejected because the current player may be imported and absent from that list. Tracker flips: Phase 173 heading and row Building to Live at commit 57633445 without recounting, six Phase 165 deferral rows Queued to Live with recount, Phase 174 Building row added, counts Live 359, Building 1, Queued 59, Needs Daniel 7, Background 58, Done 3, total 487. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 174 built Dec 27, 2026, whatsNew Shared, Folded, Hushed, fallback and Now Playing Dec 27 honest drift +0, service worker cache p174, checklist 174. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 850,229 raw bytes and 235,630 gzip bytes: wire about 628 ms, parse about 128 ms, combined 756 ms against 2,000, raw headroom 49,771, warning crossed by 31,029, ceilings unmoved. Size pins roll to at most 850,229 same strength, whatsNew shifts with Tuned dropping, stamp, cache, checklist, and phase literals roll to 174 same strength. Verified by validate-v2.js section 191.
+
+Size by section: head 143,270, data 79,406, middle 1, app 627,501, tail 17, script tags 34 bytes. Total 850,229 bytes raw, 235,630 bytes gzip. Phase 174 net -546 bytes over the previous file (850,775 bytes, Phase 173 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
