@@ -2461,3 +2461,14 @@ Size by section: head 143,223, data 79,406, middle 1, app 633,102, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+## Phase 172: Hushed couch
+
+What changed: noise audio tiers, scroll-to-start, player options, and triple-month loops share helpers exact-preserve.
+
+Dec 27, 2026, America/Chicago: Phase 171 is live at commit 019ee579, 855,783 raw bytes, headroom 44,217. Three audit lanes substantiated the queued noise buffer, noise source plus filter, and fade-in audio tiers plus the top clean leftovers. noiseBuf172 is the one white-noise buffer fill for applause, fireplace crackle, and room ambience, same lengths, same channel, same random fill order. noiseLoop172 is the one looping noise source and filter chain for fireplace and ambience, same filter type, frequency, Q, connect order, and start, with the ambience filter table preserving rain, waves, fire, wind, and hum values exactly. gainFade172 is the one fade-in gain for fireplace, ambience, and drone oscillators, same starting value, target, duration, and caller connect order. scrollStart172 shares the four identical scroll-to-start jumps, same motion guard, block, and swallowed errors. playerOpts172 shares the head to head and diary player option lists byte for byte. stillFilms and the guess pool merge their remaining triple-month loops through SETS168 and filmOf, pool order and hidden-night masking unchanged. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 172 built Dec 27, 2026, whatsNew Hushed, Tuned, Tidy, fallback and Now Playing Dec 27 honest drift +0, service worker cache p172, checklist 172. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 854,307 raw bytes and 235,293 gzip bytes: wire about 627 ms, parse about 128 ms, combined 756 ms against 2,000, raw headroom 45,693, warning crossed by 35,107, ceilings unmoved. Size pins roll to at most 854,307 same strength, whatsNew shifts with Neat dropping, stamp, cache, checklist, and phase literals roll to 172 same strength. Verified by validate-v2.js section 189.
+
+Size by section: head 143,293, data 79,406, middle 1, app 631,556, tail 17, script tags 34 bytes. Total 854,307 bytes raw, 235,293 bytes gzip. Phase 172 net -1476 bytes over the previous file (855,783 bytes, Phase 171 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+

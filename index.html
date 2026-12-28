@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 171, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 172, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1320,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Hushed couch. Applause, fireplace crackle, and room ambience now share noise helpers, and month jumps, player lists, and the guess pool share small helpers too, so the couch is lighter with every clap, crackle, and jump exactly the same.</li>
     <li>Tuned couch. Sound effects, the head to head race, and presence now share small helpers, so the couch is lighter with every sound, row, and hello exactly the same.</li>
     <li>Tidy couch. Diary loops, the Wheel landing, sync subscriptions, photo slots, and the room toggles now share small helpers, so the couch is lighter with every night, spin, and toggle exactly the same.</li>
-    <li>Neat couch. Genre greetings, share buttons, and check-in saving now share small helpers, so the couch is lighter with every greeting, share, and save exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1924,6 +1924,11 @@ function audioInit171(){var AC=(typeof window!=="undefined")?(window.AudioContex
 function envPlay171(src,g,start,vol,atk,end,stop){g.gain.setValueAtTime(0.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+atk);g.gain.exponentialRampToValueAtTime(0.0001,end);src.connect(g);g.connect(audioCtx.destination);src.start(start);src.stop(stop);}
 function oscTone171(freq,start,dur,type,vol){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,start);envPlay171(o,g,start,vol,0.02,start+dur,start+dur+0.05);}
 function fadeOut171(n){try{if(audioCtx&&n.gain)n.gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.3);}catch(e){}}
+function noiseBuf172(len){var buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);var ch=buf.getChannelData(0);for(var i=0;i<len;i++)ch[i]=Math.random()*2-1;return buf;}
+function noiseLoop172(buf,g,type,freq,q){var src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;var flt=audioCtx.createBiquadFilter();flt.type=type;flt.frequency.value=freq;if(q!=null)flt.Q.value=q;src.connect(flt);flt.connect(g);src.start();return [src,flt];}
+function gainFade172(g,vol,dur){g.gain.value=0.0001;g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+dur);return g;}
+function scrollStart172(el){if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:(typeof mOK==="function"&&mOK())?"smooth":"auto",block:"start"});}catch(e){}}}
+function playerOpts172(players){return players.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+(p.imported?' (imported)':'')+'</option>';}).join("");}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -6336,10 +6341,7 @@ function sfx(kind){
     if(seq171)seq171.forEach(function(n){oscTone171(n[0],t+n[1],n[2],["sine","triangle","square","sawtooth"][n[3]],n[4]*soft);});
     else if(kind === "applause"){
       try {
-        var len = Math.floor(audioCtx.sampleRate * 0.05);
-        var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-        var ch = buf.getChannelData(0);
-        for(var ci = 0; ci < len; ci++) ch[ci] = Math.random() * 2 - 1;
+        var buf = noiseBuf172(Math.floor(audioCtx.sampleRate * 0.05));
         for(var cl = 0; cl < 14; cl++){
           var src = audioCtx.createBufferSource();
           src.buffer = buf;
@@ -6537,7 +6539,7 @@ function showMonth(m){
   renderNightPickers();
   if(landingMonth){ landingMonth = m; renderMonthLanding(); }
   var sec = $(m === "jan" ? "januarySection" : (m === "feb" ? "februarySection" : "decemberSection"));
-  if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:(typeof mOK === "function" && mOK()) ? "smooth" : "auto", block:"start"}); } catch(e){} }
+  scrollStart172(sec);
 }
 function monthStep(dir){
   var i = LIVE_MONTHS.indexOf(currentMonth);
@@ -6787,19 +6789,9 @@ function toggleHolidayFire(){
   if(muted()){ toast("Turn sound on first, then the fireplace can crackle."); return false; }
   try {
     if(!audioInit171()) return false;
-    var g = audioCtx.createGain();
-    g.gain.value = 0.0001;
-    g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 1.2);
+    var g = gainFade172(audioCtx.createGain(), 0.05, 1.2);
     g.connect(audioCtx.destination);
-    var len = audioCtx.sampleRate * 2;
-    var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-    var ch = buf.getChannelData(0);
-    for(var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-    var src = audioCtx.createBufferSource();
-    src.buffer = buf; src.loop = true;
-    var flt = audioCtx.createBiquadFilter();
-    flt.type = "bandpass"; flt.frequency.value = 1200; flt.Q.value = 0.8;
-    src.connect(flt); flt.connect(g); src.start();
+    var src = noiseLoop172(noiseBuf172(audioCtx.sampleRate * 2), g, "bandpass", 1200, 0.8)[0];
     var timer = typeof setInterval === "function" ? setInterval(function(){ if(audioCtx) ambTone(1800 + Math.random() * 1200, 0.05, "square", 0.03 + Math.random() * 0.04); }, 260) : null;
     holidayFireNodes = { gain: g, src: src, timer: timer };
   } catch(e){ holidayFireNodes = null; return false; }
@@ -6950,27 +6942,14 @@ function startAmbience(month){
   try {
     if(!audioInit171()) return false;
     var a = ambienceFor(month);
-    var g = audioCtx.createGain();
-    g.gain.value = 0.0001;
-    g.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + 1.5);
+    var g = gainFade172(audioCtx.createGain(), 0.1, 1.5);
     g.connect(audioCtx.destination);
     var nodes = { gain: g, timer: null, src: null, filter: null, lfo: null, oscs: [] };
     ambienceNodes = nodes;
     if(a.kind === "rain" || a.kind === "waves" || a.kind === "fire" || a.kind === "wind" || a.kind === "hum"){
-      var len = audioCtx.sampleRate * 2;
-      var buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      var d = buf.getChannelData(0);
-      for(var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-      var src = audioCtx.createBufferSource();
-      src.buffer = buf; src.loop = true;
-      var flt = audioCtx.createBiquadFilter();
-      if(a.kind === "rain"){ flt.type = "lowpass"; flt.frequency.value = 900; }
-      else if(a.kind === "waves"){ flt.type = "lowpass"; flt.frequency.value = 500; }
-      else if(a.kind === "fire"){ flt.type = "bandpass"; flt.frequency.value = 1200; flt.Q.value = 0.8; }
-      else if(a.kind === "wind"){ flt.type = "bandpass"; flt.frequency.value = 400; flt.Q.value = 2; }
-      else { flt.type = "lowpass"; flt.frequency.value = 300; }
-      src.connect(flt); flt.connect(g); src.start();
-      nodes.src = src; nodes.filter = flt;
+      var cfg172 = {rain:["lowpass",900],waves:["lowpass",500],fire:["bandpass",1200,0.8],wind:["bandpass",400,2],hum:["lowpass",300]}[a.kind];
+      var nf172 = noiseLoop172(noiseBuf172(audioCtx.sampleRate * 2), g, cfg172[0], cfg172[1], cfg172[2]);
+      nodes.src = nf172[0]; nodes.filter = nf172[1];
       if(a.kind === "waves" || a.kind === "wind"){
         var lfo = audioCtx.createOscillator();
         lfo.frequency.value = a.kind === "waves" ? 0.08 : 0.05;
@@ -6989,8 +6968,7 @@ function startAmbience(month){
       freqs.forEach(function(fr){
         var o = audioCtx.createOscillator(), og = audioCtx.createGain();
         o.type = "sine"; o.frequency.value = fr;
-        og.gain.value = 0.0001;
-        og.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 2);
+        gainFade172(og, 0.05, 2);
         o.connect(og); og.connect(g); o.start();
         nodes.oscs.push(o);
       });
@@ -7298,9 +7276,7 @@ function reelEnd(){
 var guessRound = null, guessResult = null;
 function stillFilms(){
   var out = [];
-  FILMS.forEach(function(f){ if(f.still && !mHidden("dec", f.day)) out.push({ set:"dec", day:f.day }); });
-  JAN_FILMS.forEach(function(f){ if(f.still && !mHidden("jan", f.day)) out.push({ set:"jan", day:f.day }); });
-  FEB_FILMS.forEach(function(f){ if(f.still && !mHidden("feb", f.day)) out.push({ set:"feb", day:f.day }); });
+  SETS168.forEach(function(set){ filmOf(set).forEach(function(f){ if(f.still && !mHidden(set, f.day)) out.push({ set:set, day:f.day }); }); });
   return out;
 }
 function guessNewRound(){
@@ -7309,9 +7285,7 @@ function guessNewRound(){
   var pick = stills[Math.floor(Math.random() * stills.length)];
   var f = filmOf(pick.set)[pick.day-1];
   var pool = [];
-  FILMS.forEach(function(x){ pool.push({ set: "dec", day: x.day, title: x.title }); });
-  JAN_FILMS.forEach(function(x){ pool.push({ set: "jan", day: x.day, title: x.title }); });
-  FEB_FILMS.forEach(function(x){ pool.push({ set: "feb", day: x.day, title: x.title }); });
+  SETS168.forEach(function(set){ filmOf(set).forEach(function(x){ pool.push({ set: set, day: x.day, title: x.title }); }); });
   var distract = [];
   var guard60 = 0;
   while(distract.length < 3 && guard60++ < 200){
@@ -10289,7 +10263,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 171 };
+    player: p ? p.name : "nobody yet", phase: 172 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10369,7 +10343,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 171)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 172)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -11429,20 +11403,20 @@ function showMonthLanding(id){
   renderMonthLanding();
   showScr("months");
   var box = $("monthLanding");
-  if(box && box.scrollIntoView){ try { box.scrollIntoView({behavior:(typeof mOK === "function" && mOK()) ? "smooth" : "auto", block:"start"}); } catch(e){} }
+  scrollStart172(box);
 }
 function hideMonthLanding(){
   landingMonth = null;
   renderMonthLanding();
   var y = $("yearSection");
-  if(y && y.scrollIntoView){ try { y.scrollIntoView({behavior:(typeof mOK === "function" && mOK()) ? "smooth" : "auto", block:"start"}); } catch(e){} }
+  scrollStart172(y);
 }
 function landingNights(id){
   var m = mById(id);
   if(!m || !m.live) return;
   showMonth(id);
   var sec = $(id === "jan" ? "januarySection" : (id === "feb" ? "februarySection" : "decemberSection"));
-  if(sec && sec.scrollIntoView){ try { sec.scrollIntoView({behavior:(typeof mOK === "function" && mOK()) ? "smooth" : "auto", block:"start"}); } catch(e){} }
+  scrollStart172(sec);
 }
 function renderHub(){
   var html = "";
@@ -11466,7 +11440,7 @@ function renderHeadToHead(){
   var players = allP();
   var aSel = $("h2hA"), bSel = $("h2hB");
   var prevA = aSel.value, prevB = bSel.value;
-  var opts = players.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.imported ? ' (imported)' : '') + '</option>'; }).join("");
+  var opts = playerOpts172(players);
   aSel.innerHTML = opts; bSel.innerHTML = opts;
   var ids = players.map(function(p){ return p.id; });
   aSel.value = ids.indexOf(prevA) >= 0 ? prevA : (ids[0] || "");
@@ -11589,7 +11563,7 @@ function renderDiary(){
   var players = allP();
   var cur = meId();
   var prev = viewer.value;
-  viewer.innerHTML = players.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.name) + (p.imported ? ' (imported)' : '') + '</option>'; }).join("");
+  viewer.innerHTML = playerOpts172(players);
   viewer.value = players.some(function(p){ return p.id === prev; }) ? prev : cur;
   var pid = viewer.value;
   var p = pById(pid);
