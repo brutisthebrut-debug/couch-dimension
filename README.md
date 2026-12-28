@@ -2449,3 +2449,15 @@ Size by section: head 143,233, data 79,406, middle 1, app 635,871, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+
+## Phase 171: Tuned couch
+
+What changed: audio helpers, head to head diary merge, and presence subscription share helpers exact-preserve.
+
+Dec 27, 2026, America/Chicago: Phase 170 is live at commit 877b960e, 858,562 raw bytes, headroom 41,438. Three audit lanes substantiated the queued audio package, the head to head diary merge, and the presence subscription. Audio subset A B C H ships: one audioInit171 context initializer at the same three call points inside the same try blocks, constructor lookup first even when a context exists, no error swallowed; the twelve sfx tone kinds become a local table with a strict own-property and string guard so unknown and inherited-property kinds stay silent no-ops after context init, applause and scratch keep their inner try blocks and share envPlay171; oscTone171 is the one oscillator body, ambTone keeps its name, null-context guard, and 0.06 default, timer tones still connect to destination bypassing master gain; fadeOut171 is the shared stop fade at the same positions, source stopped before fade exactly as before. Noise buffer, noise source, and fade-in tiers stay queued. Head to head rows merge through SETS168 and filmOf with the six diary loads verbatim in order, empty rows return before masking, hidden nights masked. Presence subscribes through syncSubscribeNightPicks with the beat as an after callback inside the same try, so a throwing collection or snapshot still means no beat, and the two presence filters reuse oHere. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 171 built Dec 27, 2026, whatsNew Tuned, Tidy, Neat, fallback and Now Playing Dec 27 honest drift +0, service worker cache p171, checklist 171. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 855,783 raw bytes and 235,232 gzip bytes: wire about 627 ms, parse about 128 ms, combined 756 ms against 2,000, raw headroom 44,217, warning crossed by 36,583, ceilings unmoved. Size pins roll to at most 855,783 same strength, whatsNew shifts with Trim dropping, stamp, cache, checklist, and phase literals roll to 171, sfx kind pins roll to table keys and the syncSubscribeNightPicks count rolls 7 to 8 same strength. Verified by validate-v2.js section 188.
+
+Size by section: head 143,223, data 79,406, middle 1, app 633,102, tail 17, script tags 34 bytes. Total 855,783 bytes raw, 235,232 bytes gzip. Phase 171 net -2779 bytes over the previous file (858,562 bytes, Phase 170 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 170, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 171, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1320,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tuned couch. Sound effects, the head to head race, and presence now share small helpers, so the couch is lighter with every sound, row, and hello exactly the same.</li>
     <li>Tidy couch. Diary loops, the Wheel landing, sync subscriptions, photo slots, and the room toggles now share small helpers, so the couch is lighter with every night, spin, and toggle exactly the same.</li>
     <li>Neat couch. Genre greetings, share buttons, and check-in saving now share small helpers, so the couch is lighter with every greeting, share, and save exactly the same.</li>
-    <li>Trim couch. Repeated month lists, key loops, button wiring, and the tap selector now share small helpers, so the couch is lighter with every screen and tap exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1920,6 +1920,10 @@ function eachDiary170(pid,fn){var ds=[dFor(pid),dJanFor(pid),dFebFor(pid)];SETS1
 function wheelLand170(pick,forBoth){recordLastSpin(pick,forBoth);if(olympicsNightCtx)olympicsMark(olympicsNightCtx.set,olympicsNightCtx.day,"wheel",meId(),true);var f=filmOf(pick.set)[pick.day-1];var label=(mShort(pick.set))+pick.day;var costume=wheelCostumeFor(pick.set);goNight(pick.set,pick.day);toast("The Wheel, in its "+costume.label+" costume, "+(forBoth?"picked one for both of you: ":"says: ")+label+", "+f.title+".");sfx("sparkle");storm(costume.emoji,16);conf();}
 function hydrate170(container,attr,media){if(!container||!container.querySelectorAll)return;var slots=container.querySelectorAll("[data-"+attr+"]");for(var i=0;i<slots.length;i++){(function(slot){if(hydratedSlots121&&hydratedSlots121.has(slot))return;var parts=(slot.getAttribute("data-"+attr)||"").split(":");if(parts.length<3)return;if(hydratedSlots121)hydratedSlots121.add(slot);var pid=parts[0],sd=parts[1].split("-"),kind=parts[2];var set=sd[0],day=Number(sd[1]);iGet(pid,set,day,kind).then(function(blob){if(!blob||slot.isConnected===false){if(hydratedSlots121)hydratedSlots121.delete(slot);return;}var url=mediaObjectUrl134(pid,set,day,kind,blob);var el;if(!media){el=document.createElement("img");el.src=url;el.alt="Photo reaction";}else{if(kind==="photo"){el=document.createElement("img");el.alt="Photo reaction";}else{el=document.createElement("video");el.controls=true;el.playsInline=true;}el.src=url;}slot.innerHTML="";slot.appendChild(el);if(media){var wrap=document.createElement("div");wrap.innerHTML=mediaActionsHtml("",pid,set,day,kind);var a=wrap.querySelector("a");if(a){a.href=url;a.removeAttribute("data-save-local");}slot.appendChild(wrap);}}).catch(function(){if(hydratedSlots121)hydratedSlots121.delete(slot);});})(slots[i]);}}
 function tog170(key,cls,btn,label,on,stop){lsSet(key,!!on);try{if(document.body&&document.body.classList)document.body.classList.toggle(cls,!!on);}catch(e){}if(stop&&on)stopAmbience();var b=$(btn);if(b)b.textContent=label+(on?" on":" off");pressState(btn,!!on);}
+function audioInit171(){var AC=(typeof window!=="undefined")?(window.AudioContext||window.webkitAudioContext):null;if(!AC)return false;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==="suspended")audioCtx.resume();return true;}
+function envPlay171(src,g,start,vol,atk,end,stop){g.gain.setValueAtTime(0.0001,start);g.gain.exponentialRampToValueAtTime(vol,start+atk);g.gain.exponentialRampToValueAtTime(0.0001,end);src.connect(g);g.connect(audioCtx.destination);src.start(start);src.stop(stop);}
+function oscTone171(freq,start,dur,type,vol){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.setValueAtTime(freq,start);envPlay171(o,g,start,vol,0.02,start+dur,start+dur+0.05);}
+function fadeOut171(n){try{if(audioCtx&&n.gain)n.gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.3);}catch(e){}}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -2255,16 +2259,10 @@ function syncApplyPresence(docs){
 function updatePresenceLine(){
   var el = $("presenceLine");
   if(!el) return;
-  var others = allP().filter(function(p){ return p.id !== meId() && !p.imported && presenceIsHere(p.id); });
+  var others = oHere();
   el.textContent = others.length ? others.map(function(p){ return p.name; }).join(" and ") + (others.length > 1 ? " are" : " is") + " here now." : "";
 }
-function syncSubscribePresence(){
-  if(!syncDb) return;
-  try {
-    syncDb.collection("presence").onSnapshot(function(snap){ syncApplyPresence(snap.docs); }, function(){});
-    presenceBeat();
-  } catch(e){}
-}
+function syncSubscribePresence(){ syncSubscribeNightPicks("presence", syncApplyPresence, presenceBeat); }
 function lastSpinGet(){ return lsGet("cd_last_spin", null); }
 function recordLastSpin(pick, forBoth){
   var f = filmOf(pick.set)[pick.day-1];
@@ -2565,9 +2563,9 @@ function syncNightPicks(docs, valid){
   });
   return next;
 }
-function syncSubscribeNightPicks(collection, apply){
+function syncSubscribeNightPicks(collection, apply, after){
   if(!syncDb) return;
-  try { syncDb.collection(collection).onSnapshot(function(snap){ apply(snap.docs); }, function(){}); } catch(e){}
+  try { syncDb.collection(collection).onSnapshot(function(snap){ apply(snap.docs); }, function(){}); if(after) after(); } catch(e){}
 }
 function syncWriteNightPick(collection, pid, set, day, entry){
   var patch = {};
@@ -6164,7 +6162,7 @@ function checkmarksHtml(set, day){
       html += '<div><span class="no">&#9675;</span> ' + esc(p.name) + ' has not checked in yet</div>';
     }
   });
-  var here = allP().filter(function(p){ return p.id !== meId() && !p.imported && presenceIsHere(p.id); });
+  var here = oHere();
   if(here.length) html += '<div><span class="presence-dot"></span> ' + esc(here.map(function(p){ return p.name; }).join(" and ")) + (here.length > 1 ? " are" : " is") + ' here now</div>';
   return html + '</div>';
 }
@@ -6331,33 +6329,11 @@ function sfx(kind){
   if(muted() || liteOn() || screeningPaused) return;
   var soft = blanketOn() ? 0.5 : 1;
   try {
-    var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
-    if(!AC) return;
-    if(!audioCtx) audioCtx = new AC();
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(!audioInit171()) return;
     var t = audioCtx.currentTime;
-    function tone(freq, start, dur, type, vol){
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type || "sine";
-      o.frequency.setValueAtTime(freq, start);
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime((vol || 0.15) * soft, start + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start(start); o.stop(start + dur + 0.05);
-    }
-    if(kind === "pop"){ tone(520, t, 0.08, "triangle", 0.18); tone(780, t + 0.05, 0.08, "triangle", 0.12); }
-    else if(kind === "gong"){ tone(98, t, 1.4, "sine", 0.25); tone(147, t + 0.05, 1.1, "sine", 0.15); tone(196, t + 0.1, 0.9, "sine", 0.1); tone(294, t + 0.15, 0.7, "sine", 0.08); }
-    else if(kind === "crunch"){ tone(300, t, 0.06, "square", 0.1); tone(220, t + 0.07, 0.06, "square", 0.09); tone(160, t + 0.14, 0.08, "square", 0.07); }
-    else if(kind === "creak"){ tone(180, t, 0.25, "sine", 0.06); tone(140, t + 0.2, 0.3, "sine", 0.05); }
-    else if(kind === "chime"){ tone(660, t, 0.15, "sine", 0.15); tone(880, t + 0.1, 0.2, "sine", 0.15); tone(1320, t + 0.2, 0.25, "sine", 0.1); tone(1760, t + 0.32, 0.2, "sine", 0.1); tone(2093, t + 0.42, 0.3, "sine", 0.08); }
-    else if(kind === "sparkle"){ tone(1568, t, 0.12, "sine", 0.1); tone(2093, t + 0.07, 0.15, "sine", 0.1); }
-    else if(kind === "fanfare"){ tone(523, t, 0.12, "triangle", 0.15); tone(659, t + 0.1, 0.12, "triangle", 0.15); tone(784, t + 0.2, 0.12, "triangle", 0.15); tone(1047, t + 0.3, 0.25, "triangle", 0.15); tone(1319, t + 0.42, 0.3, "sine", 0.1); }
-    else if(kind === "snackpop"){ tone(980, t, 0.07, "triangle", 0.14); tone(1240, t + 0.06, 0.08, "triangle", 0.1); }
-    else if(kind === "squeak"){ tone(1150, t, 0.09, "sine", 0.2); tone(1500, t + 0.08, 0.09, "sine", 0.18); tone(1150, t + 0.16, 0.08, "sine", 0.15); }
-    else if(kind === "airhorn"){ tone(220, t, 0.6, "sawtooth", 0.2); tone(277, t, 0.6, "sawtooth", 0.15); tone(330, t, 0.6, "sawtooth", 0.12); }
-    else if(kind === "scream"){ tone(1400, t, 0.15, "sawtooth", 0.16); tone(1100, t + 0.12, 0.15, "sawtooth", 0.16); tone(800, t + 0.24, 0.25, "sawtooth", 0.16); }
-    else if(kind === "trombone"){ tone(233, t, 0.25, "sawtooth", 0.16); tone(220, t + 0.25, 0.25, "sawtooth", 0.16); tone(208, t + 0.5, 0.25, "sawtooth", 0.16); tone(185, t + 0.75, 0.7, "sawtooth", 0.16); }
+    var tab171={pop:[[520,0,.08,1,.18],[780,.05,.08,1,.12]],gong:[[98,0,1.4,0,.25],[147,.05,1.1,0,.15],[196,.1,.9,0,.1],[294,.15,.7,0,.08]],crunch:[[300,0,.06,2,.1],[220,.07,.06,2,.09],[160,.14,.08,2,.07]],creak:[[180,0,.25,0,.06],[140,.2,.3,0,.05]],chime:[[660,0,.15,0,.15],[880,.1,.2,0,.15],[1320,.2,.25,0,.1],[1760,.32,.2,0,.1],[2093,.42,.3,0,.08]],sparkle:[[1568,0,.12,0,.1],[2093,.07,.15,0,.1]],fanfare:[[523,0,.12,1,.15],[659,.1,.12,1,.15],[784,.2,.12,1,.15],[1047,.3,.25,1,.15],[1319,.42,.3,0,.1]],snackpop:[[980,0,.07,1,.14],[1240,.06,.08,1,.1]],squeak:[[1150,0,.09,0,.2],[1500,.08,.09,0,.18],[1150,.16,.08,0,.15]],airhorn:[[220,0,.6,3,.2],[277,0,.6,3,.15],[330,0,.6,3,.12]],scream:[[1400,0,.15,3,.16],[1100,.12,.15,3,.16],[800,.24,.25,3,.16]],trombone:[[233,0,.25,3,.16],[220,.25,.25,3,.16],[208,.5,.25,3,.16],[185,.75,.7,3,.16]]};
+    var seq171=(typeof kind==="string"&&Object.prototype.hasOwnProperty.call(tab171,kind))?tab171[kind]:null;
+    if(seq171)seq171.forEach(function(n){oscTone171(n[0],t+n[1],n[2],["sine","triangle","square","sawtooth"][n[3]],n[4]*soft);});
     else if(kind === "applause"){
       try {
         var len = Math.floor(audioCtx.sampleRate * 0.05);
@@ -6370,11 +6346,7 @@ function sfx(kind){
           var g3 = audioCtx.createGain();
           var start = t + cl * 0.09 + Math.random() * 0.04;
           var vol = 0.22 * (1 - cl / 22) * soft;
-          g3.gain.setValueAtTime(0.0001, start);
-          g3.gain.exponentialRampToValueAtTime(Math.max(0.02, vol), start + 0.01);
-          g3.gain.exponentialRampToValueAtTime(0.0001, start + 0.06);
-          src.connect(g3); g3.connect(audioCtx.destination);
-          src.start(start); src.stop(start + 0.08);
+          envPlay171(src,g3,start,Math.max(0.02,vol),0.01,start+0.06,start+0.08);
         }
       } catch(e3){}
     }
@@ -6384,11 +6356,7 @@ function sfx(kind){
         o.type = "sawtooth";
         o.frequency.setValueAtTime(900, t);
         o.frequency.linearRampToValueAtTime(90, t + 0.35);
-        g2.gain.setValueAtTime(0.0001, t);
-        g2.gain.exponentialRampToValueAtTime(0.14 * soft, t + 0.02);
-        g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
-        o.connect(g2); g2.connect(audioCtx.destination);
-        o.start(t); o.stop(t + 0.42);
+        envPlay171(o,g2,t,0.14*soft,0.02,t+0.38,t+0.42);
       } catch(e2){}
     }
   } catch(e){}
@@ -6810,7 +6778,7 @@ function stopHolidayFire(){
   holidayFireNodes = null;
   try { clearInterval(n.timer); } catch(e){}
   try { n.src.stop(); } catch(e2){}
-  try { if(audioCtx && n.gain) n.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3); } catch(e3){}
+  fadeOut171(n);
   holidayFireBtnSync();
   return true;
 }
@@ -6818,10 +6786,7 @@ function toggleHolidayFire(){
   if(holidayFireNodes){ stopHolidayFire(); toast("Fireplace crackle off."); return false; }
   if(muted()){ toast("Turn sound on first, then the fireplace can crackle."); return false; }
   try {
-    var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
-    if(!AC) return false;
-    if(!audioCtx) audioCtx = new AC();
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(!audioInit171()) return false;
     var g = audioCtx.createGain();
     g.gain.value = 0.0001;
     g.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 1.2);
@@ -6978,26 +6943,12 @@ function ambienceFor(month){ return AMBIENCE[month] || AMBIENCE.dec; }
 var ambienceNodes = null;
 var ambienceMonth = null;
 function ambienceOn(){ return lsGet("cd_ambience", false) === true; }
-function ambTone(freq, dur, type, vol, when){
-  if(!audioCtx) return;
-  var t = (when == null ? audioCtx.currentTime : when);
-  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.type = type || "sine";
-  o.frequency.setValueAtTime(freq, t);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(g); g.connect(audioCtx.destination);
-  o.start(t); o.stop(t + dur + 0.05);
-}
+function ambTone(freq, dur, type, vol, when){ if(!audioCtx) return; oscTone171(freq, when == null ? audioCtx.currentTime : when, dur, type, vol || 0.06); }
 function startAmbience(month){
   if(muted()){ stopAmbience(); toast("Turn sound on first, then the couch can hum."); return false; }
   stopAmbience();
   try {
-    var AC = (typeof window !== "undefined") ? (window.AudioContext || window.webkitAudioContext) : null;
-    if(!AC) return false;
-    if(!audioCtx) audioCtx = new AC();
-    if(audioCtx.state === "suspended") audioCtx.resume();
+    if(!audioInit171()) return false;
     var a = ambienceFor(month);
     var g = audioCtx.createGain();
     g.gain.value = 0.0001;
@@ -7076,7 +7027,7 @@ function stopAmbience(){
     try { if(nodes126.lfo) nodes126.lfo.stop(); } catch(e126){}
     try { if(nodes126.src) nodes126.src.stop(); } catch(e126){}
     nodes126.oscs.forEach(function(o){ try { o.stop(); } catch(e126){} });
-    try { if(audioCtx && nodes126.gain) nodes126.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3); } catch(e126){}
+    fadeOut171(nodes126);
   }
   ambienceMonth = null;
   lsSet("cd_ambience", false);
@@ -10338,7 +10289,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 170 };
+    player: p ? p.name : "nobody yet", phase: 171 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10418,7 +10369,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 170)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 171)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -11535,20 +11486,13 @@ function renderHeadToHead(){
     return starTxt(e.stars || 0) + (e.note ? '<br><span class="small">&ldquo;' + esc(e.note) + '&rdquo;</span>' : '');
   }
   var rows = "";
-  FILMS.forEach(function(f){
-    var eA = dA[f.day], eB = dB[f.day];
-    if(!eA && !eB) return;
-    rows += '<tr><td>Dec ' + f.day + '</td><td>' + esc(mHidden("dec", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
-  });
-  JAN_FILMS.forEach(function(f){
-    var eA = jA[f.day], eB = jB[f.day];
-    if(!eA && !eB) return;
-    rows += '<tr><td>Jan ' + f.day + '</td><td>' + esc(mHidden("jan", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
-  });
-  FEB_FILMS.forEach(function(f){
-    var eA = fA[f.day], eB = fB[f.day];
-    if(!eA && !eB) return;
-    rows += '<tr><td>Feb ' + f.day + '</td><td>' + esc(mHidden("feb", f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+  var aD = [dA, jA, fA], bD = [dB, jB, fB];
+  SETS168.forEach(function(set, i){
+    filmOf(set).forEach(function(f){
+      var eA = aD[i][f.day], eB = bD[i][f.day];
+      if(!eA && !eB) return;
+      rows += '<tr><td>' + mShort(set) + f.day + '</td><td>' + esc(mHidden(set, f.day) ? "Mystery Movie Night" : f.title) + '</td><td>' + cell(eA) + '</td><td>' + cell(eB) + '</td></tr>';
+    });
   });
   if(!rows){ html += '<p class="muted">Nobody has checked in yet. The first check-in starts the race.</p>'; box.innerHTML = html; return; }
   html += '<div style="overflow-x:auto"><table><tr><th>Night</th><th>Film</th><th>' + esc(A.name) + '</th><th>' + esc(B.name) + '</th></tr>' + rows + '</table></div>';
