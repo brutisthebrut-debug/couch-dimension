@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 174, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 175, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -183,10 +183,9 @@ footer{margin-top:24px;color:var(--m);font-size:.88rem}
 .couch-pet.bounce{animation:pet-bounce .7s ease}
 @keyframes pet-bounce{0%{transform:scale(1)}30%{transform:scale(1.25) translateY(-10px)}60%{transform:scale(.95)}100%{transform:scale(1)}}
 .pet-say{font-weight:700;font-size:.9rem;margin:0}
-.kernel{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
+.kernel,.cushion{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
 .kernel.pop{animation:kernel-pop .6s ease}
 @keyframes kernel-pop{0%{transform:scale(.6)}50%{transform:scale(1.5) rotate(12deg)}100%{transform:scale(1)}}
-.cushion{font-size:1.6rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px}
 .cushion.squeak{animation:icon-wiggle .6s ease-in-out}
 .couch-pet-btn{position:relative;background:none;border:none;cursor:pointer;padding:2px}
 .couch-pet.trick-roll{animation:trick-roll 1.2s ease}
@@ -227,8 +226,7 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
 .ticket-label{font-weight:900;letter-spacing:2px;margin:0 0 6px}
 .ticket-film{font-size:1.2rem;margin:0 0 4px}
 .ticket-date,.ticket-names{margin:0 0 4px}
-.refill-row{text-align:center;margin:10px 0}
-.confetti-row{text-align:center;margin:10px 0}
+.refill-row,.confetti-row{text-align:center;margin:10px 0}
 .director-line{margin:10px 0}
 .director-line select{font:inherit;padding:6px 8px;border:var(--b2);border-radius:8px;background:#fff;max-width:100%}
 .stinger-line{font-weight:800;text-align:center}
@@ -438,8 +436,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .year-view-anim{animation:yearZoom .25s ease-out}
 @keyframes yearZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.year-view-anim{animation:none}}
-.year-toggle-row{margin-top:12px}
-#yearView{margin-top:12px}
+.year-toggle-row,#yearView{margin-top:12px}
 .year-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .year-legend{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
 .legend-item{display:flex;gap:6px;align-items:center;font-size:.85rem}
@@ -473,13 +470,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .intermission-trivia .trivia-q{font-weight:700}
 .applause-card{text-align:center;padding:20px}
 .applause-btn{font-size:1.4rem;padding:16px 28px;min-height:64px}
-#checkinModal.second-mode #mediaSection{display:none}
-#checkinModal.second-mode #deleteCheckinBtn{display:none}
-#checkinModal.second-mode #latePhotoRow{display:none}
-#checkinModal.second-mode #clearDraftBtn{display:none}
-#checkinModal.second-mode #draftNote{display:none}
-#checkinModal.second-mode .rewatch-line{display:none}
-#checkinModal.second-mode .director-line{display:none}
+#checkinModal.second-mode #mediaSection,#checkinModal.second-mode #deleteCheckinBtn,#checkinModal.second-mode #latePhotoRow,#checkinModal.second-mode #clearDraftBtn,#checkinModal.second-mode #draftNote,#checkinModal.second-mode .rewatch-line,#checkinModal.second-mode .director-line{display:none}
 .credits-roll.done{animation:none;transform:none}
 .screening-countdown{text-align:center;border:var(--b3);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:var(--s3)}
 .countdown-num{font-size:3.2rem;font-weight:800;margin:0;line-height:1}
@@ -678,8 +669,7 @@ body.film-grain #filmGrain{display:block}
 #screen-months.theme-oct .card,#screen-months.theme-oct .hub-card{background:#2c1a45;color:#f5e6ff;border-color:#ff7a1a}
 #screen-months.theme-oct .card .muted,#screen-months.theme-oct .hub-card .muted,#screen-months.theme-oct .card .ms,#screen-months.theme-oct .hub-card .ms{color:#c9a8e8}
 #screen-months.theme-oct .day{color:#ffb3d9}
-#screen-months.theme-oct .oct-fog{display:block}
-#screen-months.theme-oct .oct-bats{display:block}
+#screen-months.theme-oct .oct-fog,#screen-months.theme-oct .oct-bats{display:block}
 .oct-fog{display:none;position:relative;height:44px;overflow:hidden;border-radius:12px;margin-bottom:8px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);background-size:200% 100%;animation:fogdrift 9s linear infinite}
 .oct-bats{display:none;text-align:center;font-size:1.6rem;animation:batbob 3s ease-in-out infinite}
 @keyframes fogdrift{0%{background-position:0% 0}100%{background-position:200% 0}}
@@ -794,8 +784,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 96px)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .kernel,.cushion{min-width:44px;min-height:44px}
 .badge-pill{min-height:44px}
-.bonus-stars button{min-width:44px;min-height:44px}
-.couch-pet-btn{min-width:44px;min-height:44px}
+.bonus-stars button,.couch-pet-btn{min-width:44px;min-height:44px}
 @media (max-width:43.75rem){header{padding-bottom:0}.sub{font-size:.85rem;margin-top:2px}.memphis-strip{margin-top:4px;height:10px}}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--y);scroll-margin:96px 12px calc(var(--tab-h) + 24px)}
 button:not(.burger,.player-toggle,.trailer-play):active{transform:translate(2px,2px)}.trailer-play:active{transform:translate(-50%,-50%) translate(2px,2px)}
@@ -884,11 +873,9 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .food-card label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .activation-card{background:var(--y)}.proof-tally{background:var(--cyan);box-shadow:6px 6px 0 var(--pink)}.hundred-fold{background:var(--y);box-shadow:6px 6px 0 var(--pink)}.hundred-num{font-size:4rem;font-weight:900;line-height:1;color:var(--pink);text-shadow:3px 3px 0 var(--cyan);margin:4px 0}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.act-list{margin:6px 0;padding-left:22px;text-align:left}.act-list li{margin:6px 0}
 .picker-fold{margin:10px 0}.picker-fold summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.diary-older{margin-top:14px}.wall-pending{display:flex;align-items:center;justify-content:center;cursor:default}
-.race-card{margin-top:18px}
-.play-fold{margin-top:18px}
+.race-card,.play-fold{margin-top:18px}
 .play-fold h3{margin:14px 0 6px}
-.toy-tally{margin-top:14px}
-.checkin-more{margin-top:14px}
+.toy-tally,.checkin-more{margin-top:14px}
 .board-fold{margin-top:10px;padding:12px}
 #checkinModal.second-mode #checkinMore{display:none}
 /* Phase 89: months fold. Month folds, diary filter chips,
@@ -1322,9 +1309,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Framed couch. Photo frames, trailers, swipes, comments, notes, and bonus photos now share small helpers, so the couch is lighter with every frame, play, swipe, and post exactly the same.</li>
     <li>Shared couch. Media links, invitations, split drafts, Tell Finch text, diary exports, rings, and bonus posters now share small helpers, so the couch is lighter with every share, copy, and export exactly the same.</li>
     <li>Folded couch. Invitation previews, falling snacks and emojis, progress rings, bonus heads, clipboard links, and diary imports now share small helpers, so the couch is lighter with every invite, rain, ring, and import exactly the same.</li>
-    <li>Hushed couch. Applause, fireplace crackle, and room ambience now share noise helpers, and month jumps, player lists, and the guess pool share small helpers too, so the couch is lighter with every clap, crackle, and jump exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1939,6 +1926,12 @@ function bonusRemove173(b){return b.playerId===meId()?' <button type="button" cl
 function mergeDiary173(id,diary,load,save){var all=load();if(!all[id])all[id]={};var added=0,updated=0;eachKey(diary||{},function(day){var e=diary[day];if(!e||!e.day)return;var old=all[id][day];if(!old){all[id][day]=e;added++;}else if(new Date(e.ts||0)>new Date(old.ts||0)){all[id][day]=e;updated++;}});save(all);return [added,updated];}
 function finchTap174(share){var exact=finchSave();if(!exact)return;shareOrCopyText(exact,"Exact text copied. Paste it to Finch wherever you talk to me.",share);}
 function exportPlayer174(p){return{id:p.id,name:p.name,diary:exportDiarySet("dec",dFor(p.id)),janDiary:exportDiarySet("jan",dJanFor(p.id)),febDiary:exportDiarySet("feb",dFebFor(p.id))};}
+function postWrite175(coll,id,doc,render,queue){if(!syncDb){queue(true);return;}try{var w=id?syncDb.collection(coll).doc(id).set(doc,{merge:true}):syncDb.collection(coll).add(doc);w.then(function(){render();}).catch(function(){queue();});}catch(e){queue();}}
+function bonusQueue175(pid,set,day,bid,r,stars,ts,photoBlob,rm){if(rm)sqRm(pid,set,day,"bonus",bid);sqAdd(pid,set,day,"bonus",null,{cid:bid,qid:r.qid,title:r.title,year:r.year,stars:stars||0,genres:(r.genres||[]).slice(0,5),poster:r.poster||"",ts:ts});if(photoBlob){iPut(mediaKey(pid,set,day,"bonus-"+bid),photoBlob).catch(function(){});sqAdd(pid,set,day,"bonusPhoto",null,{cid:bid});}}
+function bonusPhoto175(pid,set,day,bid,blob,flush){var path="reactions/"+pid+"/"+set+"/"+day+"/"+Date.now()+".jpg";var ref=syncStorage.ref(path);if(!flush)iPut(mediaKey(pid,set,day,"bonus-"+bid),blob).catch(function(){});ref.put(blob).then(function(){return ref.getDownloadURL();}).then(function(url){return syncDb.collection("bonusWatches").doc(bid).set({photoUrl:url},{merge:true}).then(function(){if(bonusCache[bid]){bonusCache[bid].photoUrl=url;bonusCache[bid].photoPending=false;if(!flush)bonusCache[bid].pending=false;}if(flush){sqRm(pid,set,day,"bonusPhoto",bid);syncMarkSynced();}rBonusWatch();rDiary();renderBonusView();});}).catch(function(){if(!flush&&bonusCache[bid])sqAdd(pid,set,day,"bonusPhoto",null,{cid:bid});});}
+function swipe175(el,fn){var x0=null;el.addEventListener("touchstart",function(e){if(e.changedTouches&&e.changedTouches[0])x0=e.changedTouches[0].clientX;},{passive:true});el.addEventListener("touchend",function(e){if(x0==null)return;var x=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientX:x0;var dx=x-x0;x0=null;fn(dx);},{passive:true});}
+function trailerFacade175(f,tonight){if(!f)return "";if(!f.trailer)return tonight?"":'<p class="ms">No official trailer found for this film yet. The studio never posted one we could verify, so nothing is embedded here.</p>';var dur=tonight?"":trailerDurationText(f);return '<div class="trailer-box'+(tonight?" tonight-trailer":"")+'" id="'+(tonight?"tonightTrailerBox":"trailerBox")+'"><button type="button" class="trailer-facade" data-'+(tonight?"tonight-trailer-play":"trailer-play")+' aria-label="Play the official trailer for '+esc(f.title)+'">'+posterH(f.title,f.year,false)+'<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; '+esc(f.trailerChannel||"YouTube")+(dur?' &middot; '+dur:"")+"</span></button></div>";}
+function trailerGo175(set,day,mode){var f=filmOf(set)[day-1];if(!f||!f.trailer||(mode&&mHidden(set,day)))return false;var box=$(mode===0?"trailerBox":mode===1?"tonightTrailerInline":"tonightTrailerBox");if(!box)return false;box.innerHTML=mode===1?tonightTrailerFacadeHtml(f):trailerEmbedHtml(f.trailer);if(mode===1)stopProjectorFlicker();if(mode===2)startProjectorFlicker();if(mode!==2&&box.scrollIntoView)box.scrollIntoView({behavior:mOK()?"smooth":"auto",block:"center"});return true;}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -5114,29 +5107,14 @@ function bonusLogFromResult(set, day, r, stars, photoBlob){
   bonusRevokePreview();
   bonusCtx = bonusCtxReset(null, 0);
   rBonusWatch(); rDiary(); renderBonusView();
-  if(!syncDb){
-    sqAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
-    if(photoBlob){
-      iPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
-      sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
-    }
-    return bid;
-  }
+  if(!syncDb){ bonusQueue175(pid, set, day, bid, r, stars, ts, photoBlob, false); return bid; }
   try {
     syncDb.collection("bonusWatches").doc(bid).set(doc, { merge: true }).then(function(){ rBonusWatch(); rDiary(); }).catch(function(){
       if(!bonusCache[bid]) return;
-      sqRm(pid, set, day, "bonus", bid);
-      sqAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
+      bonusQueue175(pid, set, day, bid, r, stars, ts, null, true);
     });
     if(photoBlob) bonusUploadPhoto(pid, set, day, bid, photoBlob);
-  } catch(e){
-    sqRm(pid, set, day, "bonus", bid);
-    sqAdd(pid, set, day, "bonus", null, { cid: bid, qid: r.qid, title: r.title, year: r.year, stars: stars || 0, genres: (r.genres || []).slice(0, 5), poster: r.poster || "", ts: ts });
-    if(photoBlob){
-      iPut(mediaKey(pid, set, day, "bonus-" + bid), photoBlob).catch(function(){});
-      sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
-    }
-  }
+  } catch(e){ bonusQueue175(pid, set, day, bid, r, stars, ts, photoBlob, true); }
   return bid;
 }
 var bonusUndoBid = null;
@@ -5188,19 +5166,7 @@ function bonusUploadPhoto(pid, set, day, bid, blob){
     sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
     return;
   }
-  var path = "reactions/" + pid + "/" + set + "/" + day + "/" + Date.now() + ".jpg";
-  var ref = syncStorage.ref(path);
-  iPut(mediaKey(pid, set, day, "bonus-" + bid), blob).catch(function(){});
-  ref.put(blob).then(function(){
-    return ref.getDownloadURL();
-  }).then(function(url){
-    return syncDb.collection("bonusWatches").doc(bid).set({ photoUrl: url }, { merge: true }).then(function(){
-      if(bonusCache[bid]){ bonusCache[bid].photoUrl = url; bonusCache[bid].photoPending = false; bonusCache[bid].pending = false; }
-      rBonusWatch(); rDiary(); renderBonusView();
-    });
-  }).catch(function(){
-    if(bonusCache[bid]) sqAdd(pid, set, day, "bonusPhoto", null, { cid: bid });
-  });
+  bonusPhoto175(pid, set, day, bid, blob, false);
 }
 function syncFlushBonusPhoto(item){
   if(!syncDb || !syncStorage){
@@ -5212,18 +5178,7 @@ function syncFlushBonusPhoto(item){
   var day = item.day;
   iGet(pid, set, day, "bonus-" + bid).then(function(blob){
     if(!blob){ sqRm(pid, set, day, "bonusPhoto", bid); return; }
-    var path = "reactions/" + pid + "/" + set + "/" + day + "/" + Date.now() + ".jpg";
-    var ref = syncStorage.ref(path);
-    ref.put(blob).then(function(){
-      return ref.getDownloadURL();
-    }).then(function(url){
-      return syncDb.collection("bonusWatches").doc(bid).set({ photoUrl: url }, { merge: true }).then(function(){
-        if(bonusCache[bid]){ bonusCache[bid].photoUrl = url; bonusCache[bid].photoPending = false; }
-        sqRm(pid, set, day, "bonusPhoto", bid);
-        syncMarkSynced();
-        rBonusWatch(); rDiary(); renderBonusView();
-      });
-    }).catch(function(){});
+    bonusPhoto175(pid, set, day, bid, blob, true);
   }).catch(function(){});
 }
 function syncFlushBonus(item){
@@ -6830,48 +6785,15 @@ function filmStillHtml(f){
   if(!f || !f.still) return "";
   return '<figure class="film-still"><img src="' + esc(f.still) + '" alt="A still from ' + esc(f.title) + '"' + stillImgAttrs(f.still) + ' decoding="async" loading="lazy"><figcaption class="ms">A still from ' + esc(f.title) + ' (' + f.year + ')</figcaption></figure>';
 }
-function trailerBoxHtml(f){
-  if(!f) return "";
-  if(!f.trailer) return '<p class="ms">No official trailer found for this film yet. The studio never posted one we could verify, so nothing is embedded here.</p>';
-  var dur60 = trailerDurationText(f);
-  return '<div class="trailer-box" id="trailerBox"><button type="button" class="trailer-facade" data-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterH(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + (dur60 ? ' &middot; ' + dur60 : '') + '</span></button></div>';
-}
+function trailerBoxHtml(f){ return trailerFacade175(f, false); }
 function trailerEmbedHtml(id){
   return '<div class="trailer-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="Official trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
 }
-function playTrailer(set, day){
-  var f = filmOf(set)[day-1];
-  if(!f || !f.trailer) return false;
-  var box = $("trailerBox");
-  if(!box) return false;
-  box.innerHTML = trailerEmbedHtml(f.trailer);
-  if(box.scrollIntoView) box.scrollIntoView({ behavior: mOK() ? "smooth" : "auto", block: "center" });
-  return true;
-}
+function playTrailer(set, day){ return trailerGo175(set, day, 0); }
 var trailerAuto = null;
-function tonightTrailerFacadeHtml(f){
-  if(!f || !f.trailer) return "";
-  return '<div class="trailer-box tonight-trailer" id="tonightTrailerBox"><button type="button" class="trailer-facade" data-tonight-trailer-play aria-label="Play the official trailer for ' + esc(f.title) + '">' + posterH(f.title, f.year, false) + '<span class="trailer-play" aria-hidden="true">&#9654; Play trailer</span><span class="trailer-meta">Official trailer &middot; ' + esc(f.trailerChannel || "YouTube") + '</span></button></div>';
-}
-function showTonightTrailer(set, day){
-  var f = filmOf(set)[day-1];
-  if(!f || !f.trailer || mHidden(set, day)) return false;
-  var box = $("tonightTrailerInline");
-  if(!box) return false;
-  box.innerHTML = tonightTrailerFacadeHtml(f);
-  stopProjectorFlicker();
-  if(box.scrollIntoView) box.scrollIntoView({ behavior: mOK() ? "smooth" : "auto", block: "center" });
-  return true;
-}
-function playTonightTrailer(set, day){
-  var f = filmOf(set)[day-1];
-  if(!f || !f.trailer || mHidden(set, day)) return false;
-  var box = $("tonightTrailerBox");
-  if(!box) return false;
-  box.innerHTML = trailerEmbedHtml(f.trailer);
-  startProjectorFlicker();
-  return true;
-}
+function tonightTrailerFacadeHtml(f){ return trailerFacade175(f, true); }
+function showTonightTrailer(set, day){ return trailerGo175(set, day, 1); }
+function playTonightTrailer(set, day){ return trailerGo175(set, day, 2); }
 var AMBIENCE = {
   dec: { name: "Fireplace crackle", icon: "🔥", kind: "fire" },
   jan: { name: "Bleak rain", icon: "🌧️", kind: "rain" },
@@ -7552,10 +7474,7 @@ function postComment(){
   var input2 = $("commentInput");
   if(input2) input2.value = "";
   var doc = { playerId: pid, set: v.set, day: v.day, text: text, ts: ts };
-  if(!syncDb){ sqAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); return; }
-  try {
-    syncDb.collection("comments").add(doc).then(function(){ renderComments(); }).catch(function(){ sqAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); rollbackPendingComment(cid); });
-  } catch(e){ sqAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); rollbackPendingComment(cid); }
+  postWrite175("comments", null, doc, function(){ renderComments(); }, function(off){ sqAdd(pid, v.set, v.day, "comment", null, { cid: cid, text: text, ts: ts }); if(!off) rollbackPendingComment(cid); });
 }
 function rollbackPendingComment(cid){
   if(typeof navigator === "undefined" || navigator.onLine !== true) return;
@@ -9259,10 +9178,7 @@ function postNightNote(){
   notesCache[k] = { playerId: pid, set: set, day: day, text: text, ts: ts, pending: true };
   renderNightNotes();
   var doc = { playerId: pid, set: set, day: day, text: text, ts: ts };
-  if(!syncDb){ sqRm(pid, set, day, "note"); sqAdd(pid, set, day, "note", null, { text: text, ts: ts }); return; }
-  try {
-    syncDb.collection("nightNotes").doc(k).set(doc, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ if(!syncQueuedNewer(pid, set, day, "note", ts)){ sqRm(pid, set, day, "note"); sqAdd(pid, set, day, "note", null, { text: text, ts: ts }); } });
-  } catch(e){ if(!syncQueuedNewer(pid, set, day, "note", ts)){ sqRm(pid, set, day, "note"); sqAdd(pid, set, day, "note", null, { text: text, ts: ts }); } }
+  postWrite175("nightNotes", k, doc, function(){ renderNightNotes(); }, function(off){ if(off || !syncQueuedNewer(pid, set, day, "note", ts)){ sqRm(pid, set, day, "note"); sqAdd(pid, set, day, "note", null, { text: text, ts: ts }); } });
 }
 function postNoteReply(){
   var input = $("noteReplyInput");
@@ -9279,10 +9195,7 @@ function postNoteReply(){
   var reply = { playerId: pid, text: text, ts: ts };
   n.reply = reply;
   renderNightNotes();
-  if(!syncDb){ sqRm(pid, set, day, "noteReply"); sqAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); return; }
-  try {
-    syncDb.collection("nightNotes").doc(k).set({ reply: reply }, { merge: true }).then(function(){ renderNightNotes(); }).catch(function(){ sqRm(pid, set, day, "noteReply"); sqAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); });
-  } catch(e){ sqRm(pid, set, day, "noteReply"); sqAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); }
+  postWrite175("nightNotes", k, { reply: reply }, function(){ renderNightNotes(); }, function(){ sqRm(pid, set, day, "noteReply"); sqAdd(pid, set, day, "noteReply", null, { text: text, ts: ts, replyPlayer: pid }); });
 }
 function syncFlushNote(item){
   if(!syncDb) return;
@@ -9573,10 +9486,12 @@ function boothMakeStrip(){
   });
 }
 function boothFinishStrip(imgs, urls, seq118){
-  if(seq118 !== photoEncodeSeq){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); return; }
+  function revoke175(){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); }
+  function fail175(){ revoke175(); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; }
+  if(seq118 !== photoEncodeSeq){ revoke175(); return; }
  try {
   var first = imgs[0];
-  if(!first || !first.width){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
+  if(!first || !first.width){ fail175(); return; }
   var max = 1200, w = first.width, h = first.height;
   var s = Math.min(1, max / Math.max(w, h));
   w = Math.round(w * s); h = Math.round(h * s);
@@ -9584,7 +9499,7 @@ function boothFinishStrip(imgs, urls, seq118){
   var c = document.createElement("canvas");
   c.width = lay.width; c.height = lay.height;
   var ctx = c.getContext("2d");
-  if(!ctx){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; return; }
+  if(!ctx){ fail175(); return; }
   ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, lay.width, lay.height);
   var y = 0;
   imgs.forEach(function(im){
@@ -9598,7 +9513,7 @@ function boothFinishStrip(imgs, urls, seq118){
   ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(lay.bar * 0.24)) + "px system-ui, sans-serif";
   ctx.fillText("COUCH DIMENSION - PHOTO BOOTH", lay.width / 2, lay.height - lay.bar / 2 + Math.max(10, Math.round(lay.bar * 0.22)));
   ctx.textAlign = "left";
-  urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} });
+  revoke175();
   c.toBlob(function(b){
     if(seq118 !== photoEncodeSeq) return;
    try {
@@ -9612,7 +9527,7 @@ function boothFinishStrip(imgs, urls, seq118){
    } catch(e129){ try { toast(b ? "Strip ready. Save the check-in to keep it." : "The strip did not come together. The first shot is still saved as the photo."); } catch(e){} }
     boothMode = false;
   }, "image/jpeg", 0.85);
- } catch(e128){ urls.forEach(function(u){ try { URL.revokeObjectURL(u); } catch(e){} }); toast("The strip did not come together. The first shot is still saved as the photo."); boothMode = false; }
+ } catch(e128){ fail175(); }
 }
 var verdictMonth = null;
 var streakMonth = null;
@@ -10201,7 +10116,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 174 };
+    player: p ? p.name : "nobody yet", phase: 175 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10281,7 +10196,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 174)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 175)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){ finchTap174(false); }
 function finchShare(){ finchTap174(true); }
@@ -12029,7 +11944,7 @@ function drawOverlay(ctx, w, h, overlay, title, label){
     ctx.fillText("NOW SHOWING", w / 2, mh / 2 + 1); ctx.textAlign = "left";
     var d;
     for(d = 0; d < w; d += 24){ ctx.beginPath(); ctx.arc(d + 12, mh - 4, 3, 0, 6.284); ctx.fill(); }
-  } else if(overlay === "selfie"){
+  } else if(overlay === "selfie" || overlay === "booth"){
     var bw = Math.max(10, Math.round(w * 0.025));
     ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, w, bw); ctx.fillRect(0, h - bw, w, bw); ctx.fillRect(0, 0, bw, h); ctx.fillRect(w - bw, 0, bw, h);
     ctx.fillStyle = "#ffe600"; ctx.fillRect(bw, bw, w - 2 * bw, 3); ctx.fillRect(bw, h - bw - 3, w - 2 * bw, 3);
@@ -12038,18 +11953,7 @@ function drawOverlay(ctx, w, h, overlay, title, label){
     ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(sh * 0.38)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText((title || "").slice(0, 30), w / 2, h - sh / 2 - 6);
     ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(sh * 0.26)) + "px system-ui, sans-serif";
-    ctx.fillText("COUCH DIMENSION" + (label ? "  " + label : ""), w / 2, h - sh / 2 + Math.max(10, Math.round(sh * 0.24)));
-    ctx.textAlign = "left";
-  } else if(overlay === "booth"){
-    var bw2 = Math.max(10, Math.round(w * 0.025));
-    ctx.fillStyle = "#ff0a8a"; ctx.fillRect(0, 0, w, bw2); ctx.fillRect(0, h - bw2, w, bw2); ctx.fillRect(0, 0, bw2, h); ctx.fillRect(w - bw2, 0, bw2, h);
-    ctx.fillStyle = "#ffe600"; ctx.fillRect(bw2, bw2, w - 2 * bw2, 3); ctx.fillRect(bw2, h - bw2 - 3, w - 2 * bw2, 3);
-    var sh2 = Math.max(30, Math.round(h * 0.1));
-    ctx.fillStyle = "#141414"; ctx.fillRect(0, h - sh2, w, sh2);
-    ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(13, Math.round(sh2 * 0.38)) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText((title || "").slice(0, 30), w / 2, h - sh2 / 2 - 6);
-    ctx.fillStyle = "#ffe600"; ctx.font = "bold " + Math.max(11, Math.round(sh2 * 0.26)) + "px system-ui, sans-serif";
-    ctx.fillText("COUCH DIMENSION - PHOTO BOOTH", w / 2, h - sh2 / 2 + Math.max(10, Math.round(sh2 * 0.24)));
+    ctx.fillText(overlay === "selfie" ? "COUCH DIMENSION" + (label ? "  " + label : "") : "COUCH DIMENSION - PHOTO BOOTH", w / 2, h - sh / 2 + Math.max(10, Math.round(sh * 0.24)));
     ctx.textAlign = "left";
   }
   ctx.restore();
@@ -12976,17 +12880,7 @@ if(filmSearch) filmSearch.addEventListener("input", renderFilmSearch);
 onId("premiereGoBtn","click",function(){ var s = premiereSet || tSet().set; closePremiere(); showScr("months"); showMonth(s); });
 onId("premiereLaterBtn","click",closePremiere);
 var drawerEl = $("drawer");
-if(drawerEl){
-  var drawerTouchX = null;
-  drawerEl.addEventListener("touchstart", function(e){ if(e.changedTouches && e.changedTouches[0]) drawerTouchX = e.changedTouches[0].clientX; }, { passive: true });
-  drawerEl.addEventListener("touchend", function(e){
-    if(drawerTouchX == null) return;
-    var x = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : drawerTouchX;
-    var dx = x - drawerTouchX;
-    drawerTouchX = null;
-    if(dx < -50) closeDrawer();
-  }, { passive: true });
-}
+if(drawerEl) swipe175(drawerEl, function(dx){ if(dx < -50) closeDrawer(); });
 onId("noteInput","focus",function(){ setTimeout(keepNoteVisible, 350); });
 onId("noteInput","input",function(){ if(checkinDay != null) saveSheetDraft(); });
 setMuted(muted());
@@ -13005,18 +12899,8 @@ else { showScr("tonight"); applyGameHash(); }
 cdIdle(function(){ showMonth(currentMonth); startCouchieCreak(); startVacuumWatch(); scheduleReminder(); });
 var routedEntry = applyEntryHash();
 if(routedEntry){ showScr("diary"); rDiary(); highlightDiaryEntry(routedEntry.set, routedEntry.day); }
-var touchStartX = null;
 var tonightSection = $("tonightSection");
-if(tonightSection){
-  tonightSection.addEventListener("touchstart", function(e){ if(e.changedTouches && e.changedTouches[0]) touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-  tonightSection.addEventListener("touchend", function(e){
-    if(touchStartX == null) return;
-    var x = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0].clientX : touchStartX;
-    var dx = x - touchStartX;
-    touchStartX = null;
-    if(Math.abs(dx) > 50) stepNight(dx < 0 ? 1 : -1);
-  }, { passive: true });
-}
+if(tonightSection) swipe175(tonightSection, function(dx){ if(Math.abs(dx) > 50) stepNight(dx < 0 ? 1 : -1); });
 </script>
 </body>
 </html>
