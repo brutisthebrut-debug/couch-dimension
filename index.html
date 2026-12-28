@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 167, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 168, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1320,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Trim couch. Repeated month lists, key loops, button wiring, and the tap selector now share small helpers, so the couch is lighter with every screen and tap exactly the same.</li>
     <li>Lean couch. The three month lists now share one renderer and dead styles were swept out, so the couch is lighter with every card, badge, and stream line exactly the same.</li>
     <li>Roomy couch. The film list stores its repeated web addresses and the February placeholder once instead of hundreds of times, so the couch has room to grow again. Every poster, link, and stream line is exactly the same.</li>
-    <li>Clear couch. Tonight folds its repeats behind one tap each: who watched and the ticket, the forecast, and streak and couch wisdom. The dock, the film, and check-in stay loud, and nothing was cut.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1908,6 +1908,9 @@ var TMDB_DETAILS = {"dec-1": {"director": "Frank Capra", "runtime": 131}, "dec-1
 function numAttr(el, name){ return Number(el.getAttribute(name)); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
+var SETS168=["dec","jan","feb"];
+function eachKey(o,fn){ Object.keys(o).forEach(fn); }
+function onId(id,ev,fn){ $(id).addEventListener(ev,fn); }
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -2127,7 +2130,7 @@ function seasonSummaryText(pid){
   var p = pById(pid);
   var lines = ["Couch Dimension season wrap" + (p ? " for " + p.name : "")];
   var nights = 0, starSum = 0, starCount = 0;
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var s = wrapUpStats(pid, set);
     nights += s.nights; starSum += s.avg * s.starCount; starCount += s.starCount;
     lines.push(mLabel(set) + ": " + s.nights + " of " + s.total + " nights" +
@@ -2308,7 +2311,7 @@ function lastSpinHtml(){
 }
 function bonusSpinPool(pid){
   var p = [];
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var d = diaryOf(set, pid);
     filmOf(set).forEach(function(f){
       if(d[f.day]) return;
@@ -2421,16 +2424,16 @@ function hasAnySwap(pid){
   var s = loadSwaps()[pid] || {};
   var sj = loadSwapsJan()[pid] || {};
   var found = false;
-  Object.keys(s).forEach(function(k){ if(s[k]) found = true; });
-  Object.keys(sj).forEach(function(k){ if(sj[k]) found = true; });
+  eachKey(s,function(k){ if(s[k]) found = true; });
+  eachKey(sj,function(k){ if(sj[k]) found = true; });
   return found;
 }
 function diaryEntriesFor(pid){
   var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var all = [];
-  Object.keys(d).forEach(function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
-  Object.keys(dj).forEach(function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
-  Object.keys(df).forEach(function(day){ all.push({ set:"feb", day:Number(day), e:df[day] }); });
+  eachKey(d,function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
+  eachKey(dj,function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
+  eachKey(df,function(day){ all.push({ set:"feb", day:Number(day), e:df[day] }); });
   return all;
 }
 function badgesFor(pid){
@@ -2470,7 +2473,7 @@ function badgeEarnedEntry(pid, id){
     if(!hit51) return null;
     for(var j51 = 0; j51 < all.length; j51++){ if(ndISO(all[j51].set, all[j51].day) === hit51) return all[j51]; }
     var b51 = null;
-    Object.keys(bonusCache).forEach(function(bk){
+    eachKey(bonusCache,function(bk){
       var b = bonusCache[bk];
       if(b.playerId === pid && fitsTheme(b.set, b.genres) && ndISO(b.set, b.day) === hit51) b51 = b;
     });
@@ -2554,7 +2557,7 @@ function couchNights(set){
   allP().forEach(function(p){
     if(p.imported) return;
     var d = diaryOf(set, p.id);
-    Object.keys(d).forEach(function(day){ seen[day] = 1; });
+    eachKey(d,function(day){ seen[day] = 1; });
   });
   return Object.keys(seen).length;
 }
@@ -2601,7 +2604,7 @@ function syncNightPicks(docs, valid){
   docs.forEach(function(doc){
     var d = doc.data() || {};
     var picks = {};
-    Object.keys(d).forEach(function(pid){
+    eachKey(d,function(pid){
       if(d[pid] && valid(d[pid])) picks[pid] = d[pid];
     });
     next[doc.id] = picks;
@@ -2673,7 +2676,7 @@ function duelResult(set, day){
 }
 function duelWins(pid){
   var wins = 0;
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var films = filmOf(set);
     films.forEach(function(f){
       if(!isDuelNight(set, f.day)) return;
@@ -2697,7 +2700,7 @@ function duelHtml(set, day){
       var on = preds[me] && preds[me].stars === n;
       return '<button class="btn small' + (on ? ' on' : '') + '" data-duel-pick="' + n + '" data-duel-set="' + set + '" data-duel-day="' + day + '" aria-pressed="' + !!on + '">' + (on ? '&#10003; ' : '') + n + ' star' + (n > 1 ? 's' : '') + '</button>';
     }).join("") + '</div>';
-    Object.keys(preds).forEach(function(pid){
+    eachKey(preds,function(pid){
       if(pid === me) return;
       var p = pById(pid);
       html += '<p class="ms">' + esc(p ? p.name : pid) + ' guessed ' + preds[pid].stars + '.</p>';
@@ -2767,7 +2770,7 @@ function syncApplySnackVotes(docs){
   var changed = JSON.stringify(next) !== JSON.stringify(snackVotesMap);
   snackVotesMap = next;
   if(changed){
-    Object.keys(next).forEach(function(key){
+    eachKey(next,function(key){
       var parts = key.split("__");
       if(ndISO(parts[0], Number(parts[1])) >= couchieTodayKey()) maybeSnackVoteRain(parts[0], Number(parts[1]), false);
     });
@@ -2979,7 +2982,7 @@ function superlativesFor(set){
   var rows = playP().map(function(p){
     var d = diaryOf(set, p.id);
     var r = { name: p.name, nights: 0, swaps: 0, starSum: 0, starCount: 0, snacks: {}, hourSum: 0, hourCount: 0 };
-    Object.keys(d).forEach(function(day){
+    eachKey(d,function(day){
       var e = d[day];
       if(!e) return;
       r.nights++;
@@ -3003,7 +3006,7 @@ function superlativesFor(set){
   }
   var snackBest = null;
   rows.forEach(function(r){
-    Object.keys(r.snacks).forEach(function(s){
+    eachKey(r.snacks,function(s){
       var v = r.snacks[s];
       if(!snackBest || v > snackBest.v) snackBest = { v: v, snack: s, names: [r.name] };
       else if(v === snackBest.v && s === snackBest.snack) snackBest.names.push(r.name);
@@ -3037,7 +3040,7 @@ var FAKE_COMMENTARY = { dec:"Bell budget doubled, angel union approved.|Elevator
 var charades = null, charadesTimer = null;
 function charadesGenres(){
   var out = [];
-  ["dec", "jan", "feb"].forEach(function(set){ filmOf(set).forEach(function(f){ if(f.genre && out.indexOf(f.genre) < 0) out.push(f.genre); }); });
+  SETS168.forEach(function(set){ filmOf(set).forEach(function(f){ if(f.genre && out.indexOf(f.genre) < 0) out.push(f.genre); }); });
   return out;
 }
 function charadesGenreFor(set, day){
@@ -3849,7 +3852,7 @@ function foodTap(set, day, what){
 }
 function foodRunsHandled(pid){
   var all = frAll(), n = 0;
-  Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
+  eachKey(all,function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
   return n;
 }
 /* Phase 98 activation loop. Next date before goodnight, runner
@@ -3873,7 +3876,7 @@ function seasonIndex98(set, day){ return (set === "dec" ? 0 : (set === "jan" ? 3
 function runnerHistoryBefore(set, day){
   var counts = {}, last = null, lastIdx = -1, all = frAll(), upto = seasonIndex98(set, day);
   playP().forEach(function(p){ counts[p.id] = 0; });
-  Object.keys(all).forEach(function(k){
+  eachKey(all,function(k){
     var m = /^(dec|jan|feb)-(\d+)$/.exec(k);
     if(!m) return;
     var idx = seasonIndex98(m[1], Number(m[2])), run = all[k];
@@ -4091,21 +4094,21 @@ function proofBump(k){
 }
 function proofCounts(){
   var seen = {};
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     playP().forEach(function(p){
       var d = diaryOf(set, p.id) || {};
-      Object.keys(d).forEach(function(day){ if(d[day]) seen[set + "-" + day] = 1; });
+      eachKey(d,function(day){ if(d[day]) seen[set + "-" + day] = 1; });
     });
   });
   var lockedAhead = 0, act = actAll(), today = chicagoToday();
-  Object.keys(act).forEach(function(k){
+  eachKey(act,function(k){
     var m = /^(dec|jan|feb)-(\d+)$/.exec(k);
     if(m && act[k] && act[k].locked && monthDate(m[1], Number(m[2])) >= today) lockedAhead++;
   });
   var started = 0, home = 0, runners = {};
   playP().forEach(function(p){ runners[p.id] = 0; });
   var runs = frAll();
-  Object.keys(runs).forEach(function(k){
+  eachKey(runs,function(k){
     var run = runs[k];
     if(!run || !(run.step >= 1)) return;
     started++;
@@ -4611,7 +4614,7 @@ function bonusGenreLabelsUrl(ids){
 function bonusParseGenreLabels(json){
   var out = {};
   var ents = (json && json.entities) || {};
-  Object.keys(ents).forEach(function(qid){
+  eachKey(ents,function(qid){
     var e = ents[qid];
     var label = e && e.labels && e.labels.en && e.labels.en.value;
     if(typeof label === "string" && label) out[qid] = label;
@@ -4778,7 +4781,7 @@ function bonusSearchOnce(query, full, signal){
       if(!missing52.length) return bonusParseEntities(j2, cands, labels52);
       return fetch(bonusGenreLabelsUrl(missing52), signal ? { signal: signal } : undefined).then(bonusJson).then(function(j3){
         var fresh52 = bonusParseGenreLabels(j3);
-        Object.keys(fresh52).forEach(function(id){ labels52[id] = fresh52[id]; });
+        eachKey(fresh52,function(id){ labels52[id] = fresh52[id]; });
         bonusGenreLabelCacheSave(labels52);
         return bonusParseEntities(j2, cands, labels52);
       }).catch(function(e){ if(e && e.name === "AbortError") throw e; return bonusParseEntities(j2, cands, labels52); });
@@ -4787,7 +4790,7 @@ function bonusSearchOnce(query, full, signal){
 }
 function bonusForNight(set, day, pid){
   var out = [];
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(b.set === set && b.day === day && (!pid || b.playerId === pid)) out.push(b);
   });
@@ -4855,13 +4858,13 @@ function bonusThumbHtml(b){
 }
 function bonusCountFor(pid){
   var n = 0;
-  Object.keys(bonusCache).forEach(function(k){ if(bonusCache[k].playerId === pid) n++; });
+  eachKey(bonusCache,function(k){ if(bonusCache[k].playerId === pid) n++; });
   return n;
 }
 function bonusWallFor(pid, set){
   var out = [];
   if(!set) return out;
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(b.playerId !== pid || b.set !== set) return;
     if(!b.photoUrl && !b.photoPending) return;
@@ -4872,7 +4875,7 @@ function bonusWallFor(pid, set){
 }
 function bonusTallyHtml(){
   var total = 0;
-  Object.keys(bonusCache).forEach(function(){ total++; });
+  eachKey(bonusCache,function(){ total++; });
   if(!total) return "";
   var parts = [];
   allP().forEach(function(p){
@@ -5376,7 +5379,7 @@ function bonusOnlyDiaryHtml(it, pid){
 var bonusReturn = "tonight";
 function bonusAllFor(pid){
   var out = [];
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(pid && b.playerId !== pid) return;
     out.push(b);
@@ -5834,7 +5837,7 @@ function awardsFor(set){
   var entries = [];
   players.forEach(function(p){
     var d = diaryOf(set, p.id);
-    Object.keys(d).forEach(function(day){
+    eachKey(d,function(day){
       entries.push({ pid: p.id, name: p.name, set: set, day: Number(day), e: d[day] });
     });
   });
@@ -5851,7 +5854,7 @@ function awardsFor(set){
   var onTime = {};
   entries.forEach(function(it){ if(entryIsOnTime(it.e, set, it.day)) onTime[it.pid] = (onTime[it.pid] || 0) + 1; });
   var mostOnTime = null;
-  Object.keys(onTime).forEach(function(pid){
+  eachKey(onTime,function(pid){
     if(!mostOnTime || onTime[pid] > mostOnTime.count) mostOnTime = { pid: pid, count: onTime[pid] };
   });
   return { bestReaction: bestReaction, boldest: boldest, mostOnTime: mostOnTime, bestLine: bestLine };
@@ -6683,7 +6686,7 @@ function refreshBugReportLink(){
   } catch(e){}
 }
 var currentMonth = tonightSet().set;
-var LIVE_MONTHS = ["dec", "jan", "feb"];
+var LIVE_MONTHS = SETS168;
 function monthById(id){ var found = null; HUB.forEach(function(m){ if(m.id === id) found = m; }); return found; }
 function showMonth(m){
   var hub = mById(m);
@@ -6823,7 +6826,7 @@ function renderMoodRow(){
   var row = $("moodRow");
   if(!row) return;
   var html = '<button type="button" class="btn gs mood-btn' + (monthsMood === "" ? " active" : "") + '" data-mood="" aria-pressed="'+(monthsMood==="")+'">All moods</button>';
-  Object.keys(MOODS).forEach(function(k){
+  eachKey(MOODS,function(k){
     html += '<button type="button" class="btn gs mood-btn' + (monthsMood === k ? " active" : "") + '" data-mood="' + k + '" aria-pressed="'+(monthsMood===k)+'">' + esc(MOODS[k]) + '</button>';
   });
   row.innerHTML = html;
@@ -7003,15 +7006,15 @@ function holidayEggs(){
 function watchedNights(pid){
   var out = [];
   var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
-  Object.keys(d).forEach(function(day){
+  eachKey(d,function(day){
     var f = FILMS[Number(day)-1];
     if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:mHidden("dec", Number(day)) ? "Mystery Movie Night" : f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
   });
-  Object.keys(dj).forEach(function(day){
+  eachKey(dj,function(day){
     var f = JAN_FILMS[Number(day)-1];
     if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:mHidden("jan", Number(day)) ? "Mystery Movie Night" : f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
   });
-  Object.keys(df).forEach(function(day){
+  eachKey(df,function(day){
     var f = FEB_FILMS[Number(day)-1];
     if(f) out.push({ set:"feb", day:Number(day), date:"2027-02-" + String(day).padStart(2, "0"), title:mHidden("feb", Number(day)) ? "Mystery Movie Night" : f.title, stars:(df[day].stars || 0), note:df[day].note || "" });
   });
@@ -7277,7 +7280,7 @@ function missedNights(pid){
     var d = monthDate(set, day);
     return d < t;
   }
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var films = filmOf(set);
     var diary = diaryOf(set, pid);
     films.forEach(function(f){
@@ -7831,7 +7834,7 @@ function postComment(){
 function rollbackPendingComment(cid){
   if(typeof navigator === "undefined" || navigator.onLine !== true) return;
   var removed = false;
-  Object.keys(commentsCache).forEach(function(k){
+  eachKey(commentsCache,function(k){
     var before = commentsCache[k].length;
     commentsCache[k] = commentsCache[k].filter(function(c){ return c.id !== cid; });
     if(commentsCache[k].length !== before) removed = true;
@@ -7876,10 +7879,10 @@ function orphanExpectedPaths(){
     if(!c) return;
     addUrl(c.photoUrl); addUrl(c.videoUrl);
   });
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadAll());
-    Object.keys(all).forEach(function(pid){
-      Object.keys(all[pid] || {}).forEach(function(day){
+    eachKey(all,function(pid){
+      eachKey(all[pid] || {},function(day){
         var e = all[pid][day];
         if(e){ addUrl(e.photoUrl); addUrl(e.videoUrl); }
       });
@@ -7893,10 +7896,10 @@ function orphanCheckinKeys(){
     var c = doc.data ? doc.data() : null;
     if(c && c.playerId && c.set && c.day != null) keys[c.playerId + "__" + c.set + "__" + c.day] = true;
   });
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     var all = set === "jan" ? loadJan() : (set === "feb" ? loadFeb() : loadAll());
-    Object.keys(all).forEach(function(pid){
-      Object.keys(all[pid] || {}).forEach(function(day){ keys[pid + "__" + set + "__" + day] = true; });
+    eachKey(all,function(pid){
+      eachKey(all[pid] || {},function(day){ keys[pid + "__" + set + "__" + day] = true; });
     });
   });
   return keys;
@@ -7974,7 +7977,7 @@ function toggleReaction(ownerPid, set, day, emoji){
   if(!e) return;
   if(!e.reactions) e.reactions = {};
   var prev = {};
-  Object.keys(e.reactions).forEach(function(k){ prev[k] = e.reactions[k]; });
+  eachKey(e.reactions,function(k){ prev[k] = e.reactions[k]; });
   if(e.reactions[reactor] === emoji) delete e.reactions[reactor];
   else e.reactions[reactor] = emoji;
   saveDiarySetFor(set, ownerPid, d);
@@ -7997,7 +8000,7 @@ function toggleReaction(ownerPid, set, day, emoji){
 }
 function reactionsHtml(ownerPid, set, day, entry){
   var counts = {};
-  Object.keys(entry.reactions || {}).forEach(function(reactor){ var k = entry.reactions[reactor]; counts[k] = (counts[k] || 0) + 1; });
+  eachKey(entry.reactions || {},function(reactor){ var k = entry.reactions[reactor]; counts[k] = (counts[k] || 0) + 1; });
   var html = '<div class="reactions">';
   ["heart", "laugh", "wow", "applause"].forEach(function(key){
     var mine = entry.reactions && entry.reactions[meId()] === key;
@@ -8322,7 +8325,7 @@ function idbDelPlayer(pid){
     idb().then(function(db){
       var tx = db.transaction("media", "readwrite");
       var store = tx.objectStore("media");
-      tx.oncomplete = function(){ settled = true; Object.keys(mediaUrlCache134).forEach(function(k){ if(k.indexOf(pid + ":") === 0) mediaUrlForget134(k); }); };
+      tx.oncomplete = function(){ settled = true; eachKey(mediaUrlCache134,function(k){ if(k.indexOf(pid + ":") === 0) mediaUrlForget134(k); }); };
       tx.onabort = fail;
       var mine = function(k){ return String(k).indexOf(pid + ":") === 0; };
       if(store.getAllKeys){
@@ -8357,7 +8360,7 @@ function purgePlayerLocal(pid){
   var sf = loadSwapsFeb(); delete sf[pid]; saveSwapsFeb(sf);
   var imp = loadImported(); if(imp[pid]){ delete imp[pid]; saveImported(imp); }
   syncQueueRemovePlayer(pid);
-  Object.keys(commentsCache).forEach(function(k){
+  eachKey(commentsCache,function(k){
     commentsCache[k] = commentsCache[k].filter(function(c){ return c.playerId !== pid; });
   });
   idbDelPlayer(pid);
@@ -8516,7 +8519,7 @@ function allPlayers(){
   var local = loadPlayers();
   var imp = loadImported();
   var out = local.map(function(p){ return {id:p.id, name:p.name, imported:false}; });
-  Object.keys(imp).forEach(function(id){
+  eachKey(imp,function(id){
     if(!out.some(function(p){ return p.id===id; })){ out.push({id:id, name:imp[id].name, imported:true}); }
   });
   return out;
@@ -8607,7 +8610,7 @@ function idbDel(key){
 }
 function bonusCountedNightKeys(pid){
   var out = {};
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(b.playerId !== pid) return;
     if(!fitsTheme(b.set, b.genres)) return;
@@ -8618,11 +8621,11 @@ function bonusCountedNightKeys(pid){
 function countedNightKeys(pid){
   var out = {};
   var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
-  Object.keys(d).forEach(function(day){ out["dec-" + day] = 1; });
-  Object.keys(dj).forEach(function(day){ out["jan-" + day] = 1; });
-  Object.keys(df).forEach(function(day){ out["feb-" + day] = 1; });
+  eachKey(d,function(day){ out["dec-" + day] = 1; });
+  eachKey(dj,function(day){ out["jan-" + day] = 1; });
+  eachKey(df,function(day){ out["feb-" + day] = 1; });
   var bonus = bonusCountedNightKeys(pid);
-  Object.keys(bonus).forEach(function(k){ out[k] = 1; });
+  eachKey(bonus,function(k){ out[k] = 1; });
   return out;
 }
 function entryPoints(e){ return e ? 10 : 0; }
@@ -8632,9 +8635,9 @@ function playerStats(pid){
   var df = dFebFor(pid);
   var nights = Object.keys(countedNightKeys(pid)).length;
   var starSum = 0, starCount = 0;
-  Object.keys(d).forEach(function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
-  Object.keys(dj).forEach(function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
-  Object.keys(df).forEach(function(day){ var e = df[day]; if(e.stars){ starSum += e.stars; starCount++; } });
+  eachKey(d,function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
+  eachKey(dj,function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
+  eachKey(df,function(day){ var e = df[day]; if(e.stars){ starSum += e.stars; starCount++; } });
   var dates = streakDates(pid, true);
   var diaryDates = streakDates(pid, false);
   var streak = 0;
@@ -8693,7 +8696,7 @@ function profileRecent(pid){
 }
 function profileFavoriteMonthSet(pid){
   var todayKey = monthKeyOfDate(new Date());
-  var sets = ["dec", "jan", "feb"];
+  var sets = SETS168;
   for(var i = 0; i < sets.length; i++){
     var m = mById(sets[i]);
     if(m && m.live && monthKeyFor(sets[i]) === todayKey) return sets[i];
@@ -9202,18 +9205,18 @@ function doOverNight(){
 function streakDates(pid, withRepairs){
   var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var dates = {};
-  Object.keys(d).forEach(function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
-  Object.keys(dj).forEach(function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
-  Object.keys(df).forEach(function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
+  eachKey(d,function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
+  eachKey(dj,function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
+  eachKey(df,function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
   var bonus51 = bonusCountedNightKeys(pid);
-  Object.keys(bonus51).forEach(function(k){
+  eachKey(bonus51,function(k){
     var parts = k.split("-");
     dates[ndISO(parts[0], Number(parts[1]))] = 1;
   });
   if(withRepairs){
     var r = lsGet("cd_streak_repair", {}) || {};
     var rec = r[pid] || {};
-    Object.keys(rec).forEach(function(k){ dates[rec[k]] = 1; });
+    eachKey(rec,function(k){ dates[rec[k]] = 1; });
   }
   return dates;
 }
@@ -9708,7 +9711,7 @@ function duelSeason(){
   var nights = 0, ties = 0;
   var wins = {};
   ps.forEach(function(p){ wins[p.id] = 0; });
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     filmOf(set).forEach(function(f){
       if(!isDuelNight(set, f.day)) return;
       var r = duelResult(set, f.day);
@@ -9932,7 +9935,7 @@ function boothFinishStrip(imgs, urls, seq118){
 var verdictMonth = null;
 var streakMonth = null;
 var verdictVotesMap = {};
-var VERDICT_MONTHS = ["dec", "jan", "feb"];
+var VERDICT_MONTHS = SETS168;
 var MONTH_LABELS = { dec: "December", jan: "January", feb: "February" };
 var MONTH_INDEX = { dec: 11, jan: 0, feb: 1 };
 var rewindShow = null;
@@ -9940,7 +9943,7 @@ function verdictWallEntries(month){
   var out = [];
   allP().forEach(function(p){
     var d = diaryOf(month, p.id);
-    Object.keys(d).forEach(function(day){
+    eachKey(d,function(day){
       var e = d[day];
       if(!e || !e.note) return;
       out.push({ set: month, day: Number(day), pid: p.id, name: p.name, e: e });
@@ -9976,7 +9979,7 @@ function toggleNoteStar(entryId){
 }
 function verdictVotesFor(month){
   var counts = {};
-  Object.keys(verdictVotesMap).forEach(function(id){
+  eachKey(verdictVotesMap,function(id){
     var v = verdictVotesMap[id];
     if(v && v.month === month && v.entry) counts[v.entry] = (counts[v.entry] || 0) + 1;
   });
@@ -10084,7 +10087,7 @@ function swapHistoryHtml(){
   var items = [];
   VERDICT_MONTHS.forEach(function(set){
     var d = diaryOf(set, pid);
-    Object.keys(d).forEach(function(day){
+    eachKey(d,function(day){
       var e = d[day];
       if(e && e.swapped){
         var f = filmOf(set)[Number(day)-1];
@@ -10229,7 +10232,7 @@ function yearbookHtml(){
     var five = [];
     VERDICT_MONTHS.forEach(function(set){
       var d = diaryOf(set, p.id);
-      Object.keys(d).forEach(function(day){
+      eachKey(d,function(day){
         if(d[day].stars === 5){ var f = filmOf(set)[Number(day)-1]; if(f) five.push(mHidden(set, Number(day)) ? "Mystery Movie Night" : (d[day].swapped ? d[day].film : f.title)); }
       });
     });
@@ -10240,7 +10243,7 @@ function yearbookHtml(){
     var items = [];
     ps.forEach(function(p){
       var d = diaryOf(pair[0], p.id);
-      Object.keys(d).forEach(function(day){ items.push({ day: Number(day), p: p, e: d[day] }); });
+      eachKey(d,function(day){ items.push({ day: Number(day), p: p, e: d[day] }); });
     });
     if(!items.length) return;
     items.sort(function(a, b){ return a.day - b.day || (a.p.name < b.p.name ? -1 : 1); });
@@ -10335,15 +10338,15 @@ function searchFilms(q){
   q = (q || "").trim().toLowerCase();
   if(!q) return [];
   var out = [];
-  ["dec", "jan", "feb"].forEach(function(set){
+  SETS168.forEach(function(set){
     filmOf(set).forEach(function(f){
       var label = mHidden(set, f.day) ? "Mystery Movie Night" : f.title;
       if(label.toLowerCase().indexOf(q) >= 0) out.push({ kind: "film", set: set, day: f.day, title: label });
     });
   });
-  var hid61 = ["dec", "jan", "feb"].filter(function(s){ return mHidden(s, 13); }).map(function(s){ return filmOf(s)[12].title.toLowerCase(); });
+  var hid61 = SETS168.filter(function(s){ return mHidden(s, 13); }).map(function(s){ return filmOf(s)[12].title.toLowerCase(); });
   var sn61 = {};
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(!b.title) return;
     var t = b.title.toLowerCase();
@@ -10523,7 +10526,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 167 };
+    player: p ? p.name : "nobody yet", phase: 168 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10603,7 +10606,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 167)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 168)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -10962,7 +10965,7 @@ function keepNoteVisible(){
 }
 function mysteryCountdownHtml(){
   var today = chicagoToday();
-  var sets = ["dec", "jan", "feb"];
+  var sets = SETS168;
   var next = null;
   sets.forEach(function(set){
     var d = nightD(set, 13);
@@ -11194,7 +11197,7 @@ function trailerDurationText(f){
 }
 function filmBonusHistoryHtml(title, year){
   var list = [];
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(b.title && b.title.toLowerCase() === String(title).toLowerCase() && b.year === year) list.push(b);
   });
@@ -11451,9 +11454,10 @@ function nowPlayingTimeKey(s){
   if(m[5] === "AM" && hh === 12) hh = 0;
   return new Date(yr, mon, Number(m[2]), hh, mm).getTime();
 }
-function nowPlayingNext(m){
+function nowPlayingNext(m, theater){
   var best = null;
   (m.screenings || []).forEach(function(s){
+    if(theater && s.theater !== theater) return;
     (s.times || []).forEach(function(t){
       var k = nowPlayingTimeKey(t);
       if(k !== null && (!best || k < best.key)) best = {key:k, text:t, theater:s.theater, url:s.url, note:s.note || null, range:false};
@@ -11489,7 +11493,7 @@ function nowPlayingSectionHtml(){
     var n = nowPlayingNext(m);
     if(!n) return;
     var cur = byTitle[m.title];
-    if(!cur || n.key < cur.next.key) byTitle[m.title] = {match:m, next:n, show:(nowPlayingNextAt(m, house.name) || n)};
+    if(!cur || n.key < cur.next.key) byTitle[m.title] = {match:m, next:n, show:(nowPlayingNext(m, house.name) || n)};
   });
   var rows = Object.keys(byTitle).map(function(t){ return byTitle[t]; });
   rows.sort(function(a, b){ return a.next.key - b.next.key; });
@@ -11553,21 +11557,6 @@ function npHouseSwitcherHtml(house){
   return '<p class="np-houses" role="group" aria-label="Pick an Alamo house">' + ALAMO_HOUSES.map(function(h){
     return '<button type="button" class="btn gs' + (h.slug === house.slug ? " on" : "") + '" data-np-house="' + h.slug + '"' + (h.slug === house.slug ? ' aria-current="true"' : "") + '>' + esc(h.short) + '</button>';
   }).join(" ") + '</p>';
-}
-function nowPlayingNextAt(m, theater){
-  var best = null;
-  (m.screenings || []).forEach(function(s){
-    if(s.theater !== theater) return;
-    (s.times || []).forEach(function(t){
-      var k = nowPlayingTimeKey(t);
-      if(k !== null && (!best || k < best.key)) best = {key:k, text:t, theater:s.theater, url:s.url, note:s.note || null, range:false};
-    });
-    if((s.times || []).length === 0 && s.dates){
-      var k2 = nowPlayingTimeKey(s.dates);
-      if(k2 !== null && (!best || k2 < best.key)) best = {key:k2, text:s.dates, theater:s.theater, url:s.url, note:s.note || null, range:true};
-    }
-  });
-  return best;
 }
 function npWeekendDays(){
   var n = new Date();
@@ -11853,7 +11842,7 @@ function topRatedCardHtml(pid, set){
   if(!set) return "";
   var d = diaryOf(set, pid);
   var best = null;
-  Object.keys(d).forEach(function(day){
+  eachKey(d,function(day){
     var e = d[day];
     if(!e) return;
     var stars = e.stars || 0;
@@ -11878,19 +11867,19 @@ function renderDiary(){
   var dj = dJanFor(pid);
   var df = dFebFor(pid);
   var items = [];
-  Object.keys(d).forEach(function(day){ items.push({ set:"dec", day:Number(day), e:d[day], date:"2026-12-" + String(day).padStart(2, "0") }); });
-  Object.keys(dj).forEach(function(day){ items.push({ set:"jan", day:Number(day), e:dj[day], date:"2027-01-" + String(day).padStart(2, "0") }); });
-  Object.keys(df).forEach(function(day){ items.push({ set:"feb", day:Number(day), e:df[day], date:"2027-02-" + String(day).padStart(2, "0") }); });
+  eachKey(d,function(day){ items.push({ set:"dec", day:Number(day), e:d[day], date:"2026-12-" + String(day).padStart(2, "0") }); });
+  eachKey(dj,function(day){ items.push({ set:"jan", day:Number(day), e:dj[day], date:"2027-01-" + String(day).padStart(2, "0") }); });
+  eachKey(df,function(day){ items.push({ set:"feb", day:Number(day), e:df[day], date:"2027-02-" + String(day).padStart(2, "0") }); });
   var seenNights = {};
   items.forEach(function(it){ seenNights[it.set + "-" + it.day] = true; });
   var bonusNights = {};
-  Object.keys(bonusCache).forEach(function(k){
+  eachKey(bonusCache,function(k){
     var b = bonusCache[k];
     if(b.playerId !== pid) return;
     var nk = b.set + "-" + b.day;
     if(!bonusNights[nk]) bonusNights[nk] = b;
   });
-  Object.keys(bonusNights).forEach(function(nk){
+  eachKey(bonusNights,function(nk){
     var b = bonusNights[nk];
     if(seenNights[nk]) return;
     var best51 = 0;
@@ -12135,7 +12124,7 @@ function monthlyAverageHtml(set, pid){
   if(!o) return "";
   var sum = 0, n = 0;
   var d = diaryOf(set, o.id);
-  Object.keys(d).forEach(function(day){
+  eachKey(d,function(day){
     if(!d[day].stars) return;
     if(mHidden(set, Number(day))) return;
     sum += d[day].stars; n++;
@@ -12529,7 +12518,7 @@ function saveCheckin(){
   Promise.all(jobs).then(function(){
     var fresh = diaryOf(savedSet, pid);
     var freshEntry = fresh[savedDay] || {};
-    Object.keys(freshEntry).forEach(function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
+    eachKey(freshEntry,function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
     fresh[savedDay] = entry;
     clearCrumbs();
     napStretch();
@@ -12559,7 +12548,7 @@ function saveCheckin(){
     toast("Saved the check-in, but the photo or video did not store in this browser.");
     var fresh = diaryOf(savedSet, pid);
     var freshEntry = fresh[savedDay] || {};
-    Object.keys(freshEntry).forEach(function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
+    eachKey(freshEntry,function(k){ if(!(k in entry)) entry[k] = freshEntry[k]; });
     fresh[savedDay] = entry;
     clearCrumbs();
     napStretch();
@@ -12638,7 +12627,7 @@ function diaryEntryClean(e, day, hidden, strict){
 }
 function exportDiarySet(set, diary){
   var out = {};
-  Object.keys(diary || {}).forEach(function(day){
+  eachKey(diary || {},function(day){
     var e = diary[day], n = Number(day);
     if(!e || typeof e !== "object" || !Number.isInteger(n)) return;
     out[day] = diaryEntryClean(e, n, mHidden(set, n) || mHidden(set, Number(e.day)), false);
@@ -12670,7 +12659,7 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var all = loadAll();
   if(!all[id]) all[id] = {};
   var added = 0, updated = 0;
-  Object.keys(diary || {}).forEach(function(day){
+  eachKey(diary || {},function(day){
     var e = diary[day];
     if(!e || !e.day) return;
     var old = all[id][day];
@@ -12681,7 +12670,7 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var allJ = loadJan();
   if(!allJ[id]) allJ[id] = {};
   var addedJ = 0, updatedJ = 0;
-  Object.keys(janDiary || {}).forEach(function(day){
+  eachKey(janDiary || {},function(day){
     var e = janDiary[day];
     if(!e || !e.day) return;
     var old = allJ[id][day];
@@ -12692,7 +12681,7 @@ function mergeImportedPlayer(id, name, diary, janDiary, febDiary){
   var allF = loadFeb();
   if(!allF[id]) allF[id] = {};
   var addedF = 0, updatedF = 0;
-  Object.keys(febDiary || {}).forEach(function(day){
+  eachKey(febDiary || {},function(day){
     var e = febDiary[day];
     if(!e || !e.day) return;
     var old = allF[id][day];
@@ -12723,7 +12712,7 @@ function importDiaryPlan(data){
     [["dec", pl.diary, "diary"], ["jan", pl.janDiary, "janDiary"], ["feb", pl.febDiary, "febDiary"]].forEach(function(pair){
       var diary = pair[1] == null ? {} : pair[1];
       if(!diary || typeof diary !== "object" || Array.isArray(diary)) throw new Error("a diary in that file is not readable");
-      Object.keys(diary).forEach(function(dayKey){
+      eachKey(diary,function(dayKey){
         var day = Number(dayKey), e = diary[dayKey];
         if(!Number.isInteger(day) || String(day) !== dayKey || day < 1 || day > filmOf(pair[0]).length || !e || typeof e !== "object" || Array.isArray(e) || e.day !== day) throw new Error("a night in that file does not match this couch");
         clean[pair[2]][dayKey] = diaryEntryClean(e, day, false, true);
@@ -12739,7 +12728,7 @@ function importDiaryPlan(data){
     existing.push(localIds[pl.id]);
     [["dec", pl.diary], ["jan", pl.janDiary], ["feb", pl.febDiary]].forEach(function(pair){
       var old = diaryOf(pair[0], pl.id);
-      Object.keys(pair[1]).forEach(function(day){
+      eachKey(pair[1],function(day){
         if(old[day] && new Date(pair[1][day].ts || 0) > new Date(old[day].ts || 0)) updates++;
       });
     });
@@ -12872,7 +12861,7 @@ function welcomeClose(){
 }
 function trophyShelfHtml(pid){
   var all = frAll(), n = 0;
-  Object.keys(all).forEach(function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
+  eachKey(all,function(k){ if(all[k] && all[k].runner === pid && all[k].step >= 3) n++; });
   if(!n) return '<p class="ms"><b>Runner trophy shelf:</b> empty. First hero stamps it and gets covered.</p>';
   var stamps = "";
   for(var i = 0; i < Math.min(n, 12); i++) stamps += "\uD83C\uDFC6";
@@ -12920,7 +12909,7 @@ function renderAll(){
 }
 function bindGlobalClicks(e){
   couchieNoteActivity();
-  var t = e.target.closest("[data-checkin],[data-swap],[data-step],[data-flip],[data-flip-card],[data-back-tonight],[data-screen],[data-month],[data-hub-month],[data-comment-post],[data-react],[data-share-media],[data-save-local],[data-remove-player],[data-media-photo],[data-media-video],[data-wall-photo],[data-wall-slot],[data-dismiss-hint],[data-hint],[data-kernel],[data-cushion],[data-seat],[data-sound],[data-do-over],[data-repair-streak],[data-film-mystery-tonight],[data-snack-rain],[data-mystery],[data-share-night],[data-wheel],[data-wrap-share],[data-jump-night],[data-goto-about],[data-filter],[data-overlay],[data-mystery-reveal],[data-share-card],[data-duel-pick],[data-snack-vote],[data-snack-duel],[data-globe],[data-film],[data-film-back],[data-film-burst],[data-film-swap],[data-film-toy],[data-film-toy2],[data-film-watch-alt],[data-film-selfie],[data-stump],[data-bingo],[data-cry-toggle],[data-note-save],[data-month-toy],[data-channel-surf],[data-mood],[data-rewind-go],[data-trailer-play],[data-tonight-trailer-play],[data-trailer-btn],[data-reel-start],[data-reel-tonight-only],[data-reel-skip],[data-reel-end],[data-guess-start],[data-guess-pick],[data-guess-again],[data-guess-still-reveal],[data-year-toggle],[data-year-cell],[data-year-zoom],[data-year-zoom-out],[data-year-rest],[data-ambience],[data-landing-nights],[data-landing-back],[data-wheel-two],[data-wheel-bonus],[data-booth],[data-sneak],[data-remote-charge],[data-charades],[data-charades-guess],[data-commentary],[data-daily-game],[data-entry-link],[data-diary-edit],[data-diary-month],[data-watch-again],[data-verdict-vote],[data-verdict-month],[data-verdict-share],[data-streak-month],[data-rewind-play],[data-rewind-next],[data-rewind-prev],[data-rewind-stop],[data-yearbook-open],[data-yearbook-close],[data-yearbook-print],[data-year-filter],[data-cal-toggle],[data-copy-summary],[data-conflict],[data-reminder-tonight],[data-reminder-dismiss],[data-marquee-edit],[data-marquee-save],[data-marquee-clear],[data-marquee-cancel],[data-swap-confirm],[data-swap-cancel],[data-swap-trailer],[data-badge],[data-badge-close],[data-second-checkin],[data-trivia-pick],[data-snack-surprise],[data-applause],[data-applause-close],[data-olympics-guess],[data-olympics-wheel],[data-start-film],[data-screening-pause],[data-lights-down],[data-remote],[data-reel-change-skip],[data-couch-pet],[data-refill],[data-ticket-save],[data-usher-dismiss],[data-confetti-cannon],[data-bonus-open],[data-bonus-search],[data-bonus-pick],[data-bonus-cancel],[data-bonus-undo],[data-bonus-remove],[data-note-reply],[data-note-star],[data-bonus-star],[data-bonus-photo],[data-bonus-log],[data-bonus-form-cancel],[data-profile],[data-profile-badge],[data-profile-back],[data-diary-profile],[data-profile-to-diary],[data-bonus-view],[data-bonus-back],[data-bonus-retry],[data-sw-refresh],[data-np-house],[data-welcome-close],[data-welcome-how],[data-room],[data-sync-retry],[data-food],[data-food-eta],[data-food-link],[data-omw],[data-invite-copy],[data-invite-share],[data-split-save],[data-split-copy],[data-split-share],[data-season-copy],[data-season-download],[data-act-lock],[data-act-runner],[data-act-food],[data-act-dismiss],[data-recipe-tap],[data-hundred],[data-holiday-toy],[data-holiday-fire],[data-holiday-dismiss]");
+  var t = e.target.closest("checkin swap step flip flip-card back-tonight screen month hub-month comment-post react share-media save-local remove-player media-photo media-video wall-photo wall-slot dismiss-hint hint kernel cushion seat sound do-over repair-streak film-mystery-tonight snack-rain mystery share-night wheel wrap-share jump-night goto-about filter overlay mystery-reveal share-card duel-pick snack-vote snack-duel globe film film-back film-burst film-swap film-toy film-toy2 film-watch-alt film-selfie stump bingo cry-toggle note-save month-toy channel-surf mood rewind-go trailer-play tonight-trailer-play trailer-btn reel-start reel-tonight-only reel-skip reel-end guess-start guess-pick guess-again guess-still-reveal year-toggle year-cell year-zoom year-zoom-out year-rest ambience landing-nights landing-back wheel-two wheel-bonus booth sneak remote-charge charades charades-guess commentary daily-game entry-link diary-edit diary-month watch-again verdict-vote verdict-month verdict-share streak-month rewind-play rewind-next rewind-prev rewind-stop yearbook-open yearbook-close yearbook-print year-filter cal-toggle copy-summary conflict reminder-tonight reminder-dismiss marquee-edit marquee-save marquee-clear marquee-cancel swap-confirm swap-cancel swap-trailer badge badge-close second-checkin trivia-pick snack-surprise applause applause-close olympics-guess olympics-wheel start-film screening-pause lights-down remote reel-change-skip couch-pet refill ticket-save usher-dismiss confetti-cannon bonus-open bonus-search bonus-pick bonus-cancel bonus-undo bonus-remove note-reply note-star bonus-star bonus-photo bonus-log bonus-form-cancel profile profile-badge profile-back diary-profile profile-to-diary bonus-view bonus-back bonus-retry sw-refresh np-house welcome-close welcome-how room sync-retry food food-eta food-link omw invite-copy invite-share split-save split-copy split-share season-copy season-download act-lock act-runner act-food act-dismiss recipe-tap hundred holiday-toy holiday-fire holiday-dismiss".split(" ").map(function(k){return "[data-"+k+"]"}).join(","));
   if(!t || t === document.body) return;
   var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return t.getAttribute(n); };
   toyTallyTap(t);
@@ -13169,7 +13158,7 @@ document.addEventListener("click", function(e){
   var b = e.target.closest(".icon-btn[data-delight]");
   if(b) delight(b, true);
 });
-$("addPlayerBtn").addEventListener("click", function(){
+onId("addPlayerBtn","click",function(){
   var name = prompt("Player name?");
   if(!name) return;
   name = name.trim();
@@ -13184,25 +13173,25 @@ $("addPlayerBtn").addEventListener("click", function(){
   rAll();
   toast("Welcome in, " + name + ".");
 });
-$("confirmRemoveBtn").addEventListener("click", function(){
+onId("confirmRemoveBtn","click",function(){
   if(pendingRemoveId) removePlayer(pendingRemoveId, true);
 });
-$("orphanBtn").addEventListener("click", runOrphanReport);
-$("cancelRemoveBtn").addEventListener("click", function(){
+onId("orphanBtn","click",runOrphanReport);
+onId("cancelRemoveBtn","click",function(){
   pendingRemoveId = null;
   $("removeModal").classList.remove("open");
 });
-$("removeModal").addEventListener("click", function(e){ if(e.target === $("removeModal")){ pendingRemoveId = null; $("removeModal").classList.remove("open"); } });
-$("saveCheckinBtn").addEventListener("click", saveCheckin);
-$("latePhotoBtn").addEventListener("click", function(){ var pi = $("photoInput"); if(pi && pi.click) pi.click(); });
-$("cancelCheckinBtn").addEventListener("click", closeCheckin);
-$("checkinModal").addEventListener("click", function(e){ if(e.target === $("checkinModal")) closeCheckin(); });
-$("deleteCheckinBtn").addEventListener("click", requestDeleteCheckin);
-$("confirmDeleteCheckinBtn").addEventListener("click", confirmDeleteCheckin);
-$("cancelDeleteCheckinBtn").addEventListener("click", cancelDeleteCheckin);
-$("deleteCheckinModal").addEventListener("click", function(e){ if(e.target === $("deleteCheckinModal")) cancelDeleteCheckin(); });
-$("clearDraftBtn").addEventListener("click", clearDraftAndFields);
-$("photoInput").addEventListener("change", function(){
+onId("removeModal","click",function(e){ if(e.target === $("removeModal")){ pendingRemoveId = null; $("removeModal").classList.remove("open"); } });
+onId("saveCheckinBtn","click",saveCheckin);
+onId("latePhotoBtn","click",function(){ var pi = $("photoInput"); if(pi && pi.click) pi.click(); });
+onId("cancelCheckinBtn","click",closeCheckin);
+onId("checkinModal","click",function(e){ if(e.target === $("checkinModal")) closeCheckin(); });
+onId("deleteCheckinBtn","click",requestDeleteCheckin);
+onId("confirmDeleteCheckinBtn","click",confirmDeleteCheckin);
+onId("cancelDeleteCheckinBtn","click",cancelDeleteCheckin);
+onId("deleteCheckinModal","click",function(e){ if(e.target === $("deleteCheckinModal")) cancelDeleteCheckin(); });
+onId("clearDraftBtn","click",clearDraftAndFields);
+onId("photoInput","change",function(){
   var file = $("photoInput").files && $("photoInput").files[0];
   if(!file) return;
   pendingPhotoSrc = file;
@@ -13223,7 +13212,7 @@ $("photoInput").addEventListener("change", function(){
     if(lpsPhoto) lpsPhoto.textContent = "Photo picked. Save the check-in to attach it to this night.";
   }).catch(function(err){ if(seq117 === photoEncodeSeq) showPlainError("photo"); });
 });
-$("recStartBtn").addEventListener("click", function(){
+onId("recStartBtn","click",function(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ $("recStatus").textContent = "Video recording is not available in this browser. A photo reaction still counts."; return; }
   if(recStarting || mediaStream) return;
   recStarting = true;
@@ -13293,35 +13282,35 @@ $("recStartBtn").addEventListener("click", function(){
     $("recStatus").textContent = hadStream127 ? "Video recording could not start in this browser. A photo reaction still counts." : "Camera or microphone permission was not given. A photo reaction still counts.";
   });
 });
-$("confessionalBtn").addEventListener("click", function(){
+onId("confessionalBtn","click",function(){
   startConfessional();
 });
-$("singalongBtn").addEventListener("click", function(){
+onId("singalongBtn","click",function(){
   startSingalong();
 });
-$("directorPick").addEventListener("change", function(){
+onId("directorPick","change",function(){
   directorCredit = $("directorPick").value || "";
 });
-$("creditsOverlay").addEventListener("click", function(e){ if(e && e.target && e.target.closest && e.target.closest("[data-applause]")) return; hideCredits(); });
-$("recStopBtn").addEventListener("click", function(){
+onId("creditsOverlay","click",function(e){ if(e && e.target && e.target.closest && e.target.closest("[data-applause]")) return; hideCredits(); });
+onId("recStopBtn","click",function(){
   stopRecording();
   $("recStartBtn").classList.remove("hidden");
   $("recStopBtn").classList.add("hidden");
 });
-$("exportBtn").addEventListener("click", exportDiary);
-$("downloadDiaryBtn").addEventListener("click", exportDiary);
-$("importFile").addEventListener("change", function(){
+onId("exportBtn","click",exportDiary);
+onId("downloadDiaryBtn","click",exportDiary);
+onId("importFile","change",function(){
   var file = $("importFile").files && $("importFile").files[0];
   if(file) importDiaryFile(file);
   $("importFile").value = "";
 });
-$("diaryViewer").addEventListener("change", renderDiary);
-$("diarySearch").addEventListener("input", function(){ diaryFilterText = $("diarySearch").value.trim().toLowerCase(); rDiary(); });
-$("diaryStars").addEventListener("change", function(){ diaryFilterStars = Number($("diaryStars").value || 0); rDiary(); });
-$("diaryMood").addEventListener("change", function(){ diaryFilterMood = $("diaryMood").value || ""; rDiary(); });
-$("diaryBonusOnly").addEventListener("change", function(){ diaryFilterBonusOnly = !!$("diaryBonusOnly").checked; rDiary(); });
-$("h2hA").addEventListener("change", renderHeadToHead);
-$("h2hB").addEventListener("change", renderHeadToHead);
+onId("diaryViewer","change",renderDiary);
+onId("diarySearch","input",function(){ diaryFilterText = $("diarySearch").value.trim().toLowerCase(); rDiary(); });
+onId("diaryStars","change",function(){ diaryFilterStars = Number($("diaryStars").value || 0); rDiary(); });
+onId("diaryMood","change",function(){ diaryFilterMood = $("diaryMood").value || ""; rDiary(); });
+onId("diaryBonusOnly","change",function(){ diaryFilterBonusOnly = !!$("diaryBonusOnly").checked; rDiary(); });
+onId("h2hA","change",renderHeadToHead);
+onId("h2hB","change",renderHeadToHead);
 document.addEventListener("keydown", function(e){
   if(e.key === "Tab" && (checkinDay != null || overlayList().length)){ if(checkinDay != null) sheetTrapTab(e); else overlayTrap(e); return; }
   if(e.key === "Escape"){ var top=overlayList().pop();if(!top){if(checkinDay!=null)closeCheckin();else if(drawerOpenState)closeDrawer();else if(bonusCtx&&bonusCtx.set)bonusClose();else{closeLightbox();hideCredits();}return;} var f={drawer:closeDrawer,checkinModal:closeCheckin,welcomeModal:welcomeClose,lightbox:closeLightbox,premiereModal:closePremiere,reelModal:reelEnd,creditsOverlay:hideCredits,yearbookOverlay:closeYearbook,deleteCheckinModal:cancelDeleteCheckin,finchModal:closeFinch}[top.id];if(f)f();else{pendingRemoveId=null;top.classList.remove("open");} overlaySync(); return; }
@@ -13368,34 +13357,34 @@ window.addEventListener("hashchange", function(){
   if(invalidHash(location.hash)){ showScr("tonight"); rTon(); invalidHashToast(); return; }
   if(currentScreen === "film") backFromFilm();
 });
-$("muteBtn").addEventListener("click", function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
+onId("muteBtn","click",function(){ setMuted(!muted()); toast(muted() ? "Sound off." : "Sound on."); });
 var restrictBtn = $("restrictSaveBtn");
 if(restrictBtn) restrictBtn.addEventListener("click", restrictSave);
-$("grainBtn").addEventListener("click", function(){ setGrain(!grainOn()); toast(grainOn() ? "Film grain on. Rental tape mode." : "Film grain off."); });
-$("liteBtn").addEventListener("click", function(){ setLite(!liteOn()); toast(liteOn() ? "Lite mode on. Storms, sounds, animation, and shadows are off." : "Lite mode off."); });
-$("fortBtn").addEventListener("click", toggleFort);
-$("blanketBtn").addEventListener("click", function(){ setBlanket(!blanketOn()); toast(blanketOn() ? "The blanket on. Softer colors, quieter sounds." : "The blanket off."); });
-$("pushBtn").addEventListener("click", pushToggle);
-$("burgerBtn").addEventListener("click", toggleDrawer);
-$("finchDockBtn").addEventListener("click", openFinch);
-$("finchCloseBtn").addEventListener("click", closeFinch);
-$("finchSaveBtn").addEventListener("click", finchSave);
-$("finchEmailBtn").addEventListener("click", finchEmail);
-$("finchCopyBtn").addEventListener("click", finchCopy);
-$("finchShareBtn").addEventListener("click", finchShare);
-$("finchText").addEventListener("input", finchPreview);
-$("finchModal").addEventListener("click", function(e){ if(e.target === $("finchModal")) closeFinch(); });
+onId("grainBtn","click",function(){ setGrain(!grainOn()); toast(grainOn() ? "Film grain on. Rental tape mode." : "Film grain off."); });
+onId("liteBtn","click",function(){ setLite(!liteOn()); toast(liteOn() ? "Lite mode on. Storms, sounds, animation, and shadows are off." : "Lite mode off."); });
+onId("fortBtn","click",toggleFort);
+onId("blanketBtn","click",function(){ setBlanket(!blanketOn()); toast(blanketOn() ? "The blanket on. Softer colors, quieter sounds." : "The blanket off."); });
+onId("pushBtn","click",pushToggle);
+onId("burgerBtn","click",toggleDrawer);
+onId("finchDockBtn","click",openFinch);
+onId("finchCloseBtn","click",closeFinch);
+onId("finchSaveBtn","click",finchSave);
+onId("finchEmailBtn","click",finchEmail);
+onId("finchCopyBtn","click",finchCopy);
+onId("finchShareBtn","click",finchShare);
+onId("finchText","input",finchPreview);
+onId("finchModal","click",function(e){ if(e.target === $("finchModal")) closeFinch(); });
 finchRenderQueue();
-$("playerToggleBtn").addEventListener("click", function(){ cyclePlayer(false); });
-$("switchPlayerCheckinBtn").addEventListener("click", switchPlayerInCheckin);
-$("drawerBackdrop").addEventListener("click", closeDrawer);
-$("lightboxClose").addEventListener("click", closeLightbox);
-$("lightbox").addEventListener("click", function(e){ if(e.target === $("lightbox")) closeLightbox(); });
-$("drawerCloseBtn").addEventListener("click", closeDrawer);
+onId("playerToggleBtn","click",function(){ cyclePlayer(false); });
+onId("switchPlayerCheckinBtn","click",switchPlayerInCheckin);
+onId("drawerBackdrop","click",closeDrawer);
+onId("lightboxClose","click",closeLightbox);
+onId("lightbox","click",function(e){ if(e.target === $("lightbox")) closeLightbox(); });
+onId("drawerCloseBtn","click",closeDrawer);
 var filmSearch = $("filmSearchInput");
 if(filmSearch) filmSearch.addEventListener("input", renderFilmSearch);
-$("premiereGoBtn").addEventListener("click", function(){ var s = premiereSet || tSet().set; closePremiere(); showScr("months"); showMonth(s); });
-$("premiereLaterBtn").addEventListener("click", closePremiere);
+onId("premiereGoBtn","click",function(){ var s = premiereSet || tSet().set; closePremiere(); showScr("months"); showMonth(s); });
+onId("premiereLaterBtn","click",closePremiere);
 var drawerEl = $("drawer");
 if(drawerEl){
   var drawerTouchX = null;
@@ -13408,8 +13397,8 @@ if(drawerEl){
     if(dx < -50) closeDrawer();
   }, { passive: true });
 }
-$("noteInput").addEventListener("focus", function(){ setTimeout(keepNoteVisible, 350); });
-$("noteInput").addEventListener("input", function(){ if(checkinDay != null) saveSheetDraft(); });
+onId("noteInput","focus",function(){ setTimeout(keepNoteVisible, 350); });
+onId("noteInput","input",function(){ if(checkinDay != null) saveSheetDraft(); });
 setMuted(muted());
 setGrain(grainOn());
 setLite(liteOn());

@@ -2417,3 +2417,13 @@ Size by section: head 143,277, data 79,406, middle 1, app 647,555, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+
+## Phase 168: Trim couch
+
+Dec 27, 2026, America/Chicago: Phase 167 is live at commit 1ab67bc8, 870,290 raw bytes, headroom 29,710. Two audit lanes substantiated the slice: the tracker queue clean remainder is process work, and the JS reclaim queue is about 10.8k exact-preserve candidates. This phase ships the low-risk subset only. One shared SETS168 month list replaces 15 literal dec jan feb arrays, with LIVE_MONTHS and VERDICT_MONTHS as aliases and no in-place mutation anywhere. eachKey replaces 76 Object.keys forEach loops passing the callback straight through, same key order and arguments. onId replaces 56 button wiring sites, same lookup, same throw if missing, same registration order. The 179 entry global tap selector is generated from the same attribute names in the same order and the generated string is byte-identical, branch priority and fallthrough untouched. nowPlayingNext gains an optional theater filter and the duplicate nowPlayingNextAt is deleted, same best showtime logic. Eff 9 timestamped auto-backups ship in run-phase.py at zero site bytes: a timestamped copy of the site before every build. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 168 built Dec 27, 2026, whatsNew Trim, Lean, Roomy, fallback and Now Playing Dec 27 honest drift +0, service worker cache p168, checklist 168. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 866,557 raw bytes and 235,831 gzip bytes: wire about 629 ms, parse about 130 ms, combined 759 ms against 2,000, raw headroom 33,443, warning crossed by 47,357, ceilings unmoved. Size pins roll to at most 866,557 same strength, whatsNew shifts with Clear dropping, stamp, cache, checklist, and phase literals roll to 168. Verified by validate-v2.js section 185.
+
+Size by section: head 143,255, data 79,406, middle 1, app 643,844, tail 17, script tags 34 bytes. Total 866,557 bytes raw, 235,831 bytes gzip. Phase 168 net -3733 bytes over the previous file (870,290 bytes, Phase 167 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
