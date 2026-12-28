@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 179, built Dec 28, 2026 -->
+<!-- Couch Dimension build: Phase 180, built Dec 28, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@ header{padding:22px 0 4px;text-align:center;position:relative}
 @font-face{font-family:"Couch Display";src:local("Arial Black"),local("Impact");font-display:optional;ascent-override:90%;descent-override:22%}
 h1,.hero-title{font-family:"Couch Display","Arial Black",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size-adjust:.52}
 h1{font-size:var(--h1);margin:0;letter-spacing:.5px;line-height:1.05;text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
-h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)}
+h1 .w1{color:var(--red)}
 .deco-star{position:absolute;font-size:1.6rem;line-height:1;animation:twinkle 2.4s ease-in-out infinite}
 .deco-star.s1{color:var(--pink);left:2%;top:6%}
 .deco-star.s2{color:var(--blue);right:4%;top:2%;animation-delay:.7s}
@@ -43,11 +43,10 @@ h1 .w1{color:var(--red)} h1 .w2{color:var(--blue)}
   background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--y) 14px 28px,var(--blue) 28px 42px,var(--pink) 42px 56px);
   clip-path:polygon(0 50%,4% 0,8% 50%,12% 0,16% 50%,20% 0,24% 50%,28% 0,32% 50%,36% 0,40% 50%,44% 0,48% 50%,52% 0,56% 50%,60% 0,64% 50%,68% 0,72% 50%,76% 0,80% 50%,84% 0,88% 50%,92% 0,96% 50%,100% 0,100% 100%,0 100%)}
 .versus{display:flex;gap:12px;justify-content:center;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
-.vs{font-weight:800;color:#c40026}
+.vs,.cal-watched{font-weight:800;color:#c40026}
 .player-chip{border:var(--b3);background:#fff;color:var(--ink);border-radius:999px;padding:6px 16px;font-size:1rem;cursor:pointer;box-shadow:var(--s3);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px}
 .player-wrap{display:inline-flex;align-items:center;gap:10px}
 .player-remove{min-width:44px;min-height:44px;border:var(--b3);background:#fff;border-radius:50%;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:var(--s2);line-height:1;padding:0}
-.player-chip.imported{opacity:.75}
 .player-chip .tag{font-size:.75rem;color:var(--m);display:block}
 button{font-family:inherit}
 .btn{background:var(--y);color:var(--ink);border:var(--b3);border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:.95rem;box-shadow:var(--s3),0 0 14px rgba(255,230,0,.55);min-height:44px}
@@ -61,14 +60,13 @@ button{font-family:inherit}
 .nights-left-card .nights-left-big{font-size:1.8rem;font-weight:900;margin:0;line-height:1.1}
 .tonight-trailer{max-width:560px;margin-left:auto;margin-right:auto}
 .screen,#checkinModal.second-mode #mediaSection,#checkinModal.second-mode #deleteCheckinBtn,#checkinModal.second-mode #latePhotoRow,#checkinModal.second-mode #clearDraftBtn,#checkinModal.second-mode #draftNote,#checkinModal.second-mode .rewatch-line,#checkinModal.second-mode .director-line,body:not([data-current-screen="tonight"]) header .sub,body.returning header .sub,.fold>summary::-webkit-details-marker,#checkinModal.second-mode #checkinMore,.tonight-summary>summary::-webkit-details-marker,body:has(.modal.open,.drawer.open)::after{display:none}
-.screen.active,#screen-months.theme-oct .oct-fog,#screen-months.theme-oct .oct-bats,body.film-grain #filmGrain,#usherFlashlight.on{display:block}
 section{background:var(--panel);border:var(--b3);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--s6d);scroll-margin-top:76px}
 h2{margin:0 0 4px;font-size:var(--h2)}
 h3{margin:14px 0 6px;font-size:var(--h3)}
 .muted,.ms{color:var(--m);font-size:.92rem}
 .small,.ms{font-size:.88rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px;margin-top:12px}
-.card,.hub-card{background:var(--panel2);border:var(--b3);border-radius:16px;padding:14px;box-shadow:var(--s4d)}.card{position:relative}
+.card,.hub-card{background:var(--panel2);border:var(--b3);border-radius:16px;padding:14px;box-shadow:var(--s4d)}.card,.marquee-board,.tabs button,.year-cells .ycell,.projector-on .flip{position:relative}
 .card.tonight{border-color:var(--red);box-shadow:0 0 0 3px var(--red),4px 4px 0 rgba(36,19,53,.85)}
 .card.done{border-color:var(--green)}
 .day,.hub-month{font-size:.8rem;color:var(--m);letter-spacing:.08em;text-transform:uppercase}
@@ -80,7 +78,7 @@ h3{margin:14px 0 6px;font-size:var(--h3)}
 .alt b{color:#b8005c}
 .badge{display:inline-block;background:var(--green);color:#0d2b18;border:var(--b2);border-radius:999px;padding:2px 8px;font-size:.75rem;font-weight:800;margin-top:6px}
 .badge.swap,.tabs button.active,.filter-btn.on,.mood-btn.active,.food-steps .btn.on{background:var(--pink);color:var(--ink)}
-.card .actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.card .actions,.media-section .media-row{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
 th,td{padding:8px 6px;border-bottom:2px solid #ead9ff;text-align:left;vertical-align:top}
 th{color:var(--m);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
@@ -110,10 +108,9 @@ label{display:block;font-weight:700;margin:12px 0 4px}
 .diary-entry img,.diary-entry video,.comment img,.comment video{max-width:100%;height:auto;display:block}
 footer{margin-top:24px;color:var(--m);font-size:.88rem}
 .flex,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hidden,.sw-update-bar.hidden{display:none}
+.hidden,.sw-update-bar.hidden,.vacuum,.credits-overlay.hidden{display:none}
 .toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center;transform:translateX(-50%);background:var(--y);color:var(--ink);border:var(--b3);font-weight:800;border-radius:999px;padding:10px 18px;z-index:100;display:none;box-shadow:var(--s4)}
 .sw-update-bar{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--y);color:var(--ink);border:var(--b3);font-weight:800;border-radius:12px;padding:10px 14px;z-index:100;box-shadow:var(--s4);display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
-.toast.show{display:block}
 .poster{width:100%;aspect-ratio:2/3;border-radius:12px;display:block;border:var(--b3)}
 .poster-fallback{width:100%;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(135deg,#e10600,#0057ff);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:1.05rem;color:#fff;border:var(--b3)}
 .hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px;margin-top:12px}
@@ -136,22 +133,19 @@ footer{margin-top:24px;color:var(--m);font-size:.88rem}
 .flip.flipped .flip-inner{transform:rotateY(180deg)}
 .flip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip-back{position:absolute;inset:0;transform:rotateY(180deg)}
-.flip-cap{text-align:center;font-weight:800;margin:8px 0 0}
+.flip-cap,.weather-line,.revenge-line{text-align:center;font-weight:800;margin:8px 0 0}
 .react-btn{border:var(--b2);background:#fff;border-radius:999px;padding:6px 12px;font-size:.95rem;cursor:pointer;font-weight:700;min-height:44px}
-.react-btn.on{background:var(--y)}
 .comment{border:var(--b3);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--panel2)}
 .comment p{margin:4px 0 0}
 .landing-stars{text-align:center;font-size:1.6rem;letter-spacing:.35em}
-.landing-stars .s1{color:var(--pink)} .landing-stars .s2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4,.rate b,a{color:var(--purple)} .landing-stars .s5{color:var(--green)}
+.landing-stars .s1{color:var(--pink)} .landing-stars .s2,h1 .w2{color:var(--blue)} .landing-stars .s3{color:var(--orange)} .landing-stars .s4,.rate b,a{color:var(--purple)} .landing-stars .s5{color:var(--green)}
 .media-big{font-size:1.05rem;min-height:56px;padding:12px 14px}
 .media-section{margin-top:14px;background:linear-gradient(135deg,#fff0f8,#eaf7ff,#fffbe0);border:3px dashed var(--pink);border-radius:16px;padding:16px;box-shadow:0 0 18px rgba(255,10,138,.25)}
 .media-section.flash{animation:media-flash .45s ease-in-out 3}
 @keyframes media-flash{0%,100%{box-shadow:0 0 18px rgba(255,10,138,.25)}50%{box-shadow:0 0 34px rgba(255,10,138,.8)}}
-.media-section .media-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .media-section .media-big{flex:1}
 .file-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .night-view .tonight-cta{position:sticky;bottom:calc(var(--tab-h) + 16px + env(safe-area-inset-bottom));z-index:20;background:var(--panel);border:var(--b3);border-radius:16px;padding:4px;margin-top:12px;box-shadow:var(--s4d)}
-.night-nav .btn{min-width:44px;min-height:44px}
 .marquee-label{text-align:center;font-weight:900;letter-spacing:.18em;color:#c40026;text-shadow:0 0 12px rgba(225,6,0,.65);font-size:.92rem;margin:4px 0 2px}
 .bulb-strip{height:16px;margin:8px auto;background-image:radial-gradient(circle,#ffe600 5px,transparent 6px),radial-gradient(circle,#e10600 5px,transparent 6px),radial-gradient(circle,#0057ff 5px,transparent 6px),radial-gradient(circle,#ff0a8a 5px,transparent 6px);animation:bulb-chase .9s linear infinite;filter:drop-shadow(0 0 5px rgba(255,230,0,.9))}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
@@ -180,7 +174,6 @@ footer{margin-top:24px;color:var(--m);font-size:.88rem}
 .couch-pet.trick-roll{animation:trick-roll 1.2s ease}
 .couch-pet.trick-dead{animation:trick-dead 1.2s ease}
 .couch-pet.trick-shake{animation:trick-shake .8s ease}
-.vacuum,.credits-overlay.hidden{display:none}
 body.vacuum-chase .vacuum{display:inline-block;animation:vacuum-run 8s linear}
 body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
 @keyframes vacuum-run{from{transform:translateX(-40px)}to{transform:translateX(120px)}}
@@ -191,13 +184,13 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
 @keyframes trick-roll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
 @keyframes trick-dead{0%{transform:rotate(0);opacity:1}50%{transform:rotate(90deg) translateY(6px);opacity:.7}100%{transform:rotate(0);opacity:1}}
 @keyframes trick-shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
-.couchie-trick,#screen-tonight .stream,#screen-tonight .alt,#screen-tonight .note,#screen-tonight .df-line,#screen-tonight .hero-title{text-align:center}
+.couchie-trick,#screen-tonight .stream,#screen-tonight .alt,#screen-tonight .note,#screen-tonight .df-line,#screen-tonight .hero-title,.year-toggle-row,.remote-batt{text-align:center}
 .fx-bit.pillow-bit{width:auto;height:auto;background:transparent;font-size:2rem;line-height:1;top:38%;left:50%}
 .fx-bit.pillow-fly-right{animation:pillow-right .9s ease forwards}
 .fx-bit.pillow-fly-left{animation:pillow-left .9s ease forwards}
 @keyframes pillow-right{from{left:2%;transform:rotate(-30deg)}to{left:88%;transform:rotate(30deg)}}
 @keyframes pillow-left{from{left:88%;transform:rotate(30deg)}to{left:2%;transform:rotate(-30deg)}}
-.goodbye-wave,.pause-row{text-align:center;margin:12px 0}
+.goodbye-wave,.pause-row,.film-still{text-align:center;margin:12px 0}
 .couchie-wave{display:inline-block;font-size:2.4rem;animation:couchie-wave 1.4s ease-in-out infinite}
 @keyframes couchie-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
 .goodbye-line{font-weight:800;margin:4px 0 0}
@@ -213,8 +206,8 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
 .ticket-label{font-weight:900;letter-spacing:2px;margin:0 0 6px}
 .ticket-film{font-size:1.2rem;margin:0 0 4px}
 .ticket-date,.ticket-names{margin:0 0 4px}
-.refill-row,.confetti-row{text-align:center;margin:10px 0}
-.director-line{margin:10px 0}
+.refill-row,.confetti-row,.film-hero{text-align:center;margin:10px 0}
+.director-line,.bonus-full,.badge-progress,.picker-fold{margin:10px 0}
 .director-line select{font:inherit;padding:6px 8px;border:var(--b2);border-radius:8px;background:#fff;max-width:100%}
 .stinger-line{font-weight:800;text-align:center}
 .bonus-box{margin:14px 0;padding:12px;border:var(--b3);border-radius:14px;background:#fff}
@@ -225,7 +218,6 @@ body.vacuum-chase .couch-pet{transform:translateX(24px) scale(.7);opacity:.4}
   .bonus-thumb,.bonus-poster{width:96px;object-fit:cover;border-radius:10px;border:var(--b1);vertical-align:middle;}
   .bonus-thumb{height:96px;}
   .bonus-poster{height:144px;}
-  .bonus-full{margin:10px 0;}
   .bonus-form{border:var(--b1);border-radius:14px;padding:12px;margin:8px 0;}
   .bonus-stars{display:flex;gap:8px;font-size:30px;line-height:1;margin:8px 0;}
   .bonus-stars button{background:none;border:0;padding:4px;cursor:pointer;font-size:30px;color:var(--m);}
@@ -247,7 +239,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .flame-7{font-size:1.25rem}
 .flame-14{font-size:1.5rem}
 .flame-21{font-size:1.8rem}
-.weather-line,.revenge-line{font-weight:800;text-align:center;margin:8px 0 0}
 .couch-says{text-align:center;margin:6px 0 0}
 .couch-says p{margin:2px 0}
 .birthday-banner{text-align:center;font-weight:900;background:var(--grad);color:#141414;border:var(--b3);border-radius:16px;padding:10px;margin:0 0 10px;box-shadow:var(--s4d)}
@@ -259,9 +250,8 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .env-body{font-weight:800;margin:6px 0 0}
 .soundboard{display:flex;justify-content:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
 .sound-btn{font-size:1.8rem;line-height:1;background:#fff;border:var(--b3);border-radius:14px;padding:10px 14px;cursor:pointer;box-shadow:var(--s3)}
-.quote-card{border:var(--b3);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:var(--s3);text-align:center}
+.quote-card,.screening-countdown{border:var(--b3);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:var(--s3);text-align:center}
 .quote-text{font-size:1.15rem;font-weight:800;font-style:italic}
-.revenge-line .grumpy{font-size:1.3rem}
 .do-over-badge,.night-picker button.done,.bingo-cell.marked{background:var(--green);color:#141414}
 .repair-line{text-align:center;margin:8px 0 0}
 .credits-overlay{position:fixed;inset:0;background:rgba(20,20,20,.96);color:#ffe600;z-index:300;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
@@ -316,9 +306,9 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .burger span{display:block;width:24px;height:4px;background:var(--ink);border-radius:2px}
 .burger:active{transform:rotate(-2deg) translate(2px,2px);box-shadow:var(--s1)}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.55);z-index:70;display:none}
-.drawer-backdrop.open,body.couch-fort #fairyLights,body.lights-down #lightsDownOverlay{display:block}
+.drawer-backdrop.open,body.couch-fort #fairyLights,body.lights-down #lightsDownOverlay,.toast.show,.screen.active,#screen-months.theme-oct .oct-fog,#screen-months.theme-oct .oct-bats,body.film-grain #filmGrain,#usherFlashlight.on{display:block}
 .drawer{position:fixed;left:0;width:min(320px,86vw);background:#fff;border-right:4px solid var(--line);z-index:71;transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;scroll-padding-bottom:96px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom))}
-.drawer.open{transform:translateX(0)}
+.drawer.open,.curtain-overlay.closing .curtain-left,.curtain-overlay.closing .curtain-right{transform:translateX(0)}
 .drawer-zig{height:10px;margin:10px 0;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--y) 10px 20px,var(--blue) 20px 30px);clip-path:polygon(0 50%,5% 0,10% 50%,15% 0,20% 50%,25% 0,30% 50%,35% 0,40% 50%,45% 0,50% 50%,55% 0,60% 50%,65% 0,70% 50%,75% 0,80% 50%,85% 0,90% 50%,95% 0,100% 50%,100% 100%,0 100%)}
 .drawer-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:var(--b3);background:#fff;border-radius:14px;padding:12px 14px;font-size:1.05rem;font-weight:800;cursor:pointer;min-height:52px;margin:8px 0;box-shadow:var(--s3);font-family:inherit;color:var(--ink)}
 .drawer-row .d-ico{font-size:1.3rem;line-height:1}
@@ -329,7 +319,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .drawer-sec{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin:18px 0 4px}
 .drawer .versus{flex-direction:column;align-items:stretch;margin:4px 0}
 .drawer .player-wrap{width:100%}
-.drawer .flex{margin-top:10px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:6px;background:var(--y);border-top:4px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(20,20,20,.18)}
 .tabs button{flex:1;min-width:0;min-height:52px;border:var(--b3);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:800;font-size:.72rem;padding:4px 2px;cursor:pointer;box-shadow:var(--s2)}
 .tab-ico{display:block;font-size:1rem;line-height:1.1}
@@ -348,9 +337,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .fx-bit.fx-fall{width:auto;height:auto;background:transparent;font-size:1.6rem;line-height:1;left:var(--x,50%);top:-8%;animation:fx-fall 2.8s ease-in forwards}
 @keyframes fx-fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(112vh) rotate(var(--rot,200deg));opacity:.85}}
 .month-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.month-strip::-webkit-scrollbar,.drawer .vs{display:none}
 .month-strip button{flex:none;border:var(--b3);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:var(--s3);min-height:44px;font-family:inherit}
-.month-strip button.active{background:var(--blue);color:#fff}
 .night-picker{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}
 .night-picker button{border:var(--b2);background:#fff;border-radius:10px;min-width:44px;min-height:44px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
 .night-picker button.today,.player-chip.active{border-color:var(--red);background:var(--y)}
@@ -377,11 +364,9 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
   .deco-star.s3,.deco-star.s4,.deco-star.s6,.deco-tri,#leaderboardTable thead,#leaderboardTable td:first-child::before{display:none}
   .deco-star.s5{left:48%;top:0}
 }
-.year-toggle-row{text-align:center}
 .month-landing{border:var(--b4);border-radius:20px;padding:16px;margin:14px 0;background:var(--m-bg);box-shadow:var(--s6d)}
 .month-landing .landing-theme{font-size:2rem;font-weight:900;line-height:1.1;margin:4px 0;text-shadow:0 2px 0 rgba(255,255,255,.75)}
 .month-landing .landing-vibe{font-weight:800;font-size:1.05rem;margin:6px 0;text-shadow:0 1px 0 rgba(255,255,255,.75)}
-.month-landing .landing-note{background:#fff;border:var(--b3);border-radius:12px;padding:10px 12px;margin:10px 0}
 .month-landing .landing-poster{max-width:180px;margin:10px auto 0}
 .month-landing .landing-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .month-landing.theme-jun .landing-theme{background:linear-gradient(90deg,#e10600,#ff7a1a,#b89b00,#1f9d4d,#0057ff,#a020f0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
@@ -398,7 +383,7 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .zoom-night{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
 .zoom-night span{font-size:.85rem}
 .zoom-night.watched{box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
-.zoom-night.dim,.month-strip button.soon{opacity:.75}
+.zoom-night.dim,.month-strip button.soon,.player-chip.imported{opacity:.75}
 .zoom-night.today,.ycell.today{outline:3px solid var(--ink);outline-offset:2px}
 .zoom-sub{font-size:.75rem;font-weight:700}
 .catchup{margin-top:20px;border:3px dashed var(--ink);border-radius:14px;padding:12px;background:#fff}
@@ -406,7 +391,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .year-view-anim{animation:yearZoom .25s ease-out}
 @keyframes yearZoom{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.year-view-anim{animation:none}}
-.year-toggle-row,#yearView{margin-top:12px}
 .year-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .year-legend{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
 .legend-item{display:flex;gap:6px;align-items:center;font-size:.85rem}
@@ -416,9 +400,8 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .year-cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(28px,1fr));gap:8px;margin-top:8px}
 .ycell{aspect-ratio:1/1;min-height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--m-acc);font-weight:700;font-size:.8rem;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 .ycell-dot{display:block;width:8px;height:8px;border-radius:50%;background:#fff}
-.ycell.dim{opacity:.28}
+.ycell.dim,.ycell.soon{opacity:.28}
 .ycell.watched{opacity:1;box-shadow:0 0 0 2px #fff,0 0 12px 2px var(--m-acc)}
-.ycell.soon{opacity:.28}
 .ycell.swapped{box-shadow:0 0 0 2px #fff,0 0 14px 3px #ff9f1c}
 .both-here-badge{background:#e6ffe6;border:var(--b3);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
 .trailer-together{background:#fff7d6;border:var(--b3);border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
@@ -437,7 +420,6 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 .applause-card{text-align:center;padding:20px}
 .applause-btn{font-size:1.4rem;padding:16px 28px;min-height:64px}
 .credits-roll.done{animation:none;transform:none}
-.screening-countdown{text-align:center;border:var(--b3);border-radius:14px;padding:12px;margin:12px 0;background:#fff7d6;box-shadow:var(--s3)}
 .countdown-num{font-size:3.2rem;font-weight:800;margin:0;line-height:1}
 .countdown-num.pop{animation:count-pop .5s ease}
 @keyframes count-pop{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
@@ -450,9 +432,9 @@ body.blanket-mode{--bg:#f2ecd8;--panel:#f8f3e2;--panel2:#f4eedd;--ink:#4a463c;--
 body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row,body.lights-down .remote-control,body.lights-down .lights-down-row,body.lights-down .screening-countdown{position:relative;z-index:41}
 #reelChangeOverlay{display:none;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(0,0,0,.82);color:#fff}
 #reelChangeOverlay .reel{font-size:3rem;animation:trick-roll .6s linear infinite}
-.yhide,.lightbox.hidden,.night-view .tonight-cta .cta-more>summary::-webkit-details-marker{display:none}
-.btn.on{background:var(--y)}
-.year-filters,.reel-sheet .trailer-frame{margin-top:10px}
+.yhide,.lightbox.hidden,.night-view .tonight-cta .cta-more>summary::-webkit-details-marker,.month-strip::-webkit-scrollbar,.drawer .vs{display:none}
+.btn.on,.bingo-cell.free,.duel-panel .btn.on,.night-view .tonight-cta .cta-more[open]>summary,.react-btn.on{background:var(--y)}
+.year-filters,.reel-sheet .trailer-frame,.drawer .flex{margin-top:10px}
 .film-search-input{width:100%;box-sizing:border-box;border:var(--b3);border-radius:12px;padding:10px 12px;font-size:1rem;font-family:inherit;margin:4px 0 8px}
 .film-search-result{display:block;width:100%;text-align:left;border:var(--b2);background:#fff;border-radius:10px;padding:8px 10px;font-size:.95rem;font-weight:700;cursor:pointer;margin:4px 0;font-family:inherit;color:var(--ink)}
 .cal-grid,.streak-cal{border-collapse:collapse;width:100%;table-layout:fixed}
@@ -464,13 +446,11 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 .cal-cell span{display:block;font-size:.75rem;line-height:1.2}
 .cal-thumb img{width:100%;height:auto;display:block;border-radius:6px}
 .cal-thumb .poster-fallback{font-size:.7rem;padding:6px}
-.cal-watched{font-weight:800;color:#c40026}
 .cal-mystery{font-size:1.4rem;font-weight:900}
 .alt-spotlight{border:3px solid var(--ink);border-radius:14px;padding:12px;margin:12px 0;background:var(--m-bg)}
 .alt-spotlight h3,.quote-card p{margin:4px 0}
 .reel-sheet{max-width:680px}
 #guessBox .film-still img{max-width:100%}
-.film-still{margin:12px 0;text-align:center}
 .film-still img{max-width:100%;height:auto;border-radius:10px;border:3px solid var(--pink);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .trailer-box{margin:14px 0}
 .trailer-facade{position:relative;display:block;width:100%;padding:0;border:3px solid var(--teal);border-radius:12px;overflow:hidden;background:#111;cursor:pointer;min-height:44px}
@@ -484,7 +464,7 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 @keyframes staticFlicker{0%{opacity:.85;transform:translateY(0)}50%{opacity:.6;transform:translateY(-3px)}100%{opacity:.9;transform:translateY(2px)}}
 @media (prefers-reduced-motion: reduce){ #staticFlicker.on{animation:none} }
 .mood-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
-.mood-btn,.bonus-sheet .bonus-pick .btn{min-height:44px}
+.mood-btn,.bonus-sheet .bonus-pick .btn,.badge-pill{min-height:44px}
 .mood-dim{opacity:.22;filter:grayscale(1)}
 .rewind-strip{margin:14px 0;text-align:center}
 .rewind-strip input[type="range"]{width:100%;min-height:44px}
@@ -516,12 +496,11 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 .profile-list{list-style:none;margin:8px 0;padding:0}
 .profile-list li{padding:8px 0;border-bottom:2px dashed var(--line)}
 .rank-tag{display:inline-block;border:var(--b2);background:var(--y);border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:900;overflow-wrap:anywhere}
-.badge-progress{margin:10px 0}
 .badge-progress .bp-label,.title-progress .tp-label{font-weight:800;font-size:.92rem;margin:0}
 .bp-bar,.tp-bar{height:14px;border:var(--b2);border-radius:999px;background:#fff;overflow:hidden;margin:4px 0}
 .bp-fill,.tp-fill{display:block;height:100%;background:var(--pink);border-radius:999px}
 .badge-progress .bp-note,.title-progress .tp-note{font-size:.85rem;margin:0}
-.other-thought{border:var(--b3);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
+.other-thought,.month-landing .landing-note{border:var(--b3);border-radius:12px;padding:10px 12px;background:#fff;margin:10px 0}
 .tonight-summary{border:3px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;text-align:center}
 #screen-tonight .ratings{justify-content:center}
 .stream-checked{font-size:.85rem;margin:2px 0 0}
@@ -562,21 +541,19 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 .top-rated-card{background:#fff8d6;box-shadow:4px 4px 0 #ffd23e}
 #diarySearch{flex:1;min-width:0}
 .fx-bit.fx-emoji{font-size:2rem}
-.film-hero{text-align:center;margin:10px 0}
 .film-poster-btn{background:none;border:0;padding:0;cursor:pointer;display:inline-block;max-width:340px;width:100%}
 .film-poster-btn .poster{box-shadow:6px 6px 0 var(--line),0 0 24px rgba(225,6,0,.45)}
 .film-emoji{font-size:1.8rem;letter-spacing:.15em;text-align:center;margin:8px 0}
-.film-emoji.small{font-size:1.3rem}
+.film-emoji.small,.revenge-line .grumpy{font-size:1.3rem}
 .film-alt-poster{max-width:140px;margin-top:8px}
 #filmView.lights-out{background:#0d0d1a;color:#f5e6ff;border-radius:16px;padding:12px}
 #filmView.lights-out .hero-title,#screen-months.theme-oct h2{color:#ffe600}
 #filmView.lights-out .stream b,#filmView.lights-out .alt b{color:#ff9ff3}
 .bingo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
 .bingo-cell{background:#fff;border:var(--b3);border-radius:10px;padding:10px 6px;min-height:64px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;box-shadow:var(--s3)}
-.bingo-cell.free,.duel-panel .btn.on,.night-view .tonight-cta .cta-more[open]>summary{background:var(--y)}
 #filmView.jumpscare{animation:jumpscare-flash .6s ease}
 @keyframes jumpscare-flash{0%{background:#000}30%{background:#e10600}60%{background:#000}100%{background:transparent}}
-.cry-btn.on{background:var(--blue);color:#fff}
+.cry-btn.on,.month-strip button.active{background:var(--blue);color:#fff}
 .night-notes{border:var(--b3);border-radius:14px;padding:12px;margin:12px 0;background:#e8f6ff;box-shadow:var(--s3)}
 .verdicts-side h3,.awards-card h3,.couch-claim p{margin:0 0 8px}
 .verdicts-row{display:flex;gap:12px}
@@ -659,22 +636,18 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 .sneak-tile.sharp .sneak-img{filter:none;transform:none}
 .sneak-mystery{display:flex;align-items:center;justify-content:center;height:84px;font-size:2rem;font-weight:900;background:#241335;color:var(--y);border-radius:8px}
 .sneak-cap{display:block;font-size:.72rem;font-weight:700;margin-top:4px;line-height:1.25}
-.remote-batt{text-align:center}
-.super-card{margin-top:12px}
 .kernel-diary{float:right;font-size:1.15rem;line-height:1;margin:2px 0 4px 8px}
 @media (prefers-reduced-motion: reduce){.meter-fill,.sneak-img{transition:none}}
 .curtain-overlay{position:fixed;inset:0;z-index:150;pointer-events:none;overflow:hidden}
 .curtain-panel{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#8f0f1d 0 26px,#c1121f 26px 44px,#7a0c18 44px 62px);transition:transform .75s ease-in-out;box-shadow:inset 0 -30px 40px rgba(0,0,0,.45)}
 .curtain-left{left:0;transform:translateX(-103%)}
 .curtain-right{right:0;transform:translateX(103%)}
-.curtain-overlay.closing .curtain-left,.curtain-overlay.closing .curtain-right{transform:translateX(0)}
 .curtain-valance{position:absolute;top:0;left:0;right:0;height:64px;background:radial-gradient(circle at 24px -6px,transparent 30px,#8f0f1d 31px);background-size:48px 64px;background-repeat:repeat-x;border-top:10px solid #5c0a13;transform:translateY(-110%);transition:transform .75s ease-in-out}
 .curtain-overlay.closing .curtain-valance{transform:translateY(0)}
 .premiere-strip{margin:10px auto;max-width:520px;border:3px solid #ffd60a;border-radius:14px;padding:10px 12px;color:#fff;box-shadow:var(--s4);animation:premiere-flash 1.6s ease-in-out infinite}
 .premiere-title{margin:0;font-weight:900;letter-spacing:.14em;color:#ffe600;text-shadow:0 0 12px rgba(255,230,0,.8)}
 .premiere-sub{margin:4px 0 0;font-size:.92rem}
 @keyframes premiere-flash{0%,100%{box-shadow:var(--s4),0 0 6px rgba(255,255,255,.25)}50%{box-shadow:var(--s4),0 0 26px rgba(255,255,255,.85)}}
-.marquee-board,.tabs button,.year-cells .ycell,.projector-on .flip{position:relative}
 .marquee-board.chase::before{content:"";position:absolute;inset:3px;border-radius:9px;pointer-events:none;background-image:radial-gradient(circle,#ffe600 3px,transparent 4px),radial-gradient(circle,#ff0a8a 3px,transparent 4px);background-size:28px 10px,28px 10px;background-position:0 0,14px 100%;background-repeat:repeat-x;animation:marquee-chase .8s linear infinite}
 @keyframes marquee-chase{to{background-position:28px 0,42px 100%}}
 .poster-stage{position:relative;max-width:400px;margin:0 auto}
@@ -705,8 +678,7 @@ body.lights-down .flip,body.lights-down .tonight-cta,body.lights-down .pause-row
 #photoPreview img{width:100%;height:auto;display:block;border:var(--b3);border-radius:12px}
 #recPreview,#recPlayback{width:100%;max-width:100%;height:auto;border:var(--b3);border-radius:12px}
 html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 96px)}
-.badge-pill{min-height:44px}
-.bonus-stars button,.couch-pet-btn,.kernel,.cushion{min-width:44px;min-height:44px}
+.bonus-stars button,.couch-pet-btn,.kernel,.cushion,.night-nav .btn{min-width:44px;min-height:44px}
 @media (max-width:43.75rem){header{padding-bottom:0}.sub{font-size:.85rem;margin-top:2px}.memphis-strip{margin-top:4px}}
 :focus-visible{outline:3px solid var(--line);outline-offset:2px;box-shadow:0 0 0 5px var(--y);scroll-margin:96px 12px calc(var(--tab-h) + 24px)}
 button:not(.burger,.player-toggle,.trailer-play):active{transform:translate(2px,2px)}.trailer-play:active{transform:translate(-50%,-50%) translate(2px,2px)}
@@ -737,7 +709,7 @@ textarea{max-height:40dvh}
 .film-still img{aspect-ratio:16/9;object-fit:cover}
 .reaction-frame img,.reaction-frame video,.comment img,.comment video{aspect-ratio:4/3;object-fit:contain}
 .offview,.offview *{animation-play-state:paused!important}
-.m0,.drawer h2,.fold>summary h2,.fold>summary h3{margin:0}.mt8,.marquee-editor .actions{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14,.diary-older,.toy-tally,.checkin-more,.diary-memories,.month-fold{margin-top:14px}
+.m0,.drawer h2,.fold>summary h2,.fold>summary h3{margin:0}.mt8,.marquee-editor .actions{margin-top:8px}.mt10{margin-top:10px}.mt12,.super-card,.year-toggle-row,#yearView{margin-top:12px}.mt14,.diary-older,.toy-tally,.checkin-more,.diary-memories,.month-fold{margin-top:14px}
 .diary-entry,.hub-card{box-shadow:var(--s2)}
 body.lite .btn,body.lite .card,body.lite .hub-card,body.lite *:not(:focus-visible){box-shadow:none!important}
 .skip{position:fixed;left:-999px;top:12px;z-index:200;background:var(--y);color:var(--ink);border:var(--b3);border-radius:12px;padding:10px 16px;font-weight:800}
@@ -748,7 +720,7 @@ input,textarea{caret-color:var(--pink)}
 ::selection{background:var(--y);color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.flip,.hub-card,.card[data-day],.lightbox img{cursor:pointer}.drawer,.month-strip,.sneak-strip{scrollbar-width:thin;scrollbar-color:var(--pink) transparent}.drawer::-webkit-scrollbar,.month-strip::-webkit-scrollbar,.sneak-strip::-webkit-scrollbar{width:8px;height:8px}.drawer::-webkit-scrollbar-thumb,.month-strip::-webkit-scrollbar-thumb,.sneak-strip::-webkit-scrollbar-thumb{background:var(--pink);border-radius:8px}}
 @media (min-width:64rem){:root{--tab-h:0px}body{padding-left:96px}.tabs{left:0;right:auto;top:0;bottom:0;width:96px;flex-direction:column;transform:none;border:0;border-right:4px solid var(--line);border-radius:0;padding:14px 8px;justify-content:center}.tabs button{flex:0 0 auto;min-height:64px;font-size:.78rem}.drawer{width:min(480px,92vw)}.drawer .flex{display:grid;grid-template-columns:1fr 1fr;gap:8px}.night-view{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:26px;align-items:start}.night-view>*,#checkinSheet>*{grid-column:2;min-width:0}.night-view>.night-nav,.night-view>.marquee-label,.night-view>.bulb-strip,#screen-board.active>section:first-child,#checkinSheet>h2{grid-column:1/-1}.night-view>.poster-stage{grid-column:1;grid-row:span 60;position:sticky;margin:0}#screen-months .hub-grid{grid-template-columns:repeat(3,1fr)}#diaryList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}#screen-board.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.player-remove{color:#c40063}body.blanket-mode{--m:#6f6557}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.player-remove,.hundred-num{color:#c40063}body.blanket-mode{--m:#6f6557}
 .theme-jan{--m-acc-ink:#fff}.theme-feb,.theme-dec,.theme-jun,.theme-aug,.theme-oct{--m-acc-ink:#141414}.theme-may{--m-acc:#6a45e8;--m-acc-ink:#fff}.ycell{color:var(--m-acc-ink,#fff)}.ycell.watched .ycell-dot{width:auto;height:auto;background:none;font-size:11px;font-weight:900;line-height:1}
 #screen-months.theme-feb .muted,.month-landing.theme-feb .muted,#screen-months.theme-feb .ms,.month-landing.theme-feb .ms{color:#7a0040}
 .drawer-dot{width:auto;height:auto;border-radius:999px;padding:1px 8px;font-size:.7rem;color:var(--ink)}
@@ -788,9 +760,8 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
 .food-preview{white-space:pre-wrap;word-break:break-word;background:#fff9ec;border:3px dashed #1a1a1a;border-radius:12px;padding:10px;font:inherit;text-align:left}
 .food-card input,.food-card select{min-height:44px;max-width:100%}
 .food-card label{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.activation-card{background:var(--y)}.proof-tally{background:var(--cyan);box-shadow:6px 6px 0 var(--pink)}.hundred-fold{background:var(--y);box-shadow:6px 6px 0 var(--pink)}.hundred-num{font-size:4rem;font-weight:900;line-height:1;text-shadow:3px 3px 0 var(--cyan);margin:4px 0}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.act-list{margin:6px 0;padding-left:22px;text-align:left}
-.picker-fold{margin:10px 0}.picker-fold summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.wall-pending{display:flex;align-items:center;justify-content:center;cursor:default}
-.race-card,.play-fold{margin-top:18px}
+.activation-card{background:var(--y)}.proof-tally{background:var(--cyan);box-shadow:6px 6px 0 var(--pink)}.hundred-fold{background:var(--y);box-shadow:6px 6px 0 var(--pink)}.hundred-num{font-size:4rem;font-weight:900;line-height:1;text-shadow:3px 3px 0 var(--cyan);margin:4px 0}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}.act-list{margin:6px 0;padding-left:22px;text-align:left}.picker-fold summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}.wall-pending{display:flex;align-items:center;justify-content:center;cursor:default}
+.race-card,.play-fold,.now-playing-fold{margin-top:18px}
 .play-fold h3{margin:14px 0 6px}
 .board-fold{margin-top:10px;padding:12px}
 /* Phase 89: months fold. Month folds, diary filter chips,
@@ -805,7 +776,6 @@ body:has(.modal.open,.drawer.open) .burger,body:has(.modal.open,.drawer.open) .p
    for first visits, badges ride the tabs, toys in Playhouse. */
 @media (pointer:coarse),(max-width:43.75rem){.kbd-hint{display:none}}
 .tabs .drawer-dot,.tabs .drawer-badge{position:absolute;top:2px;right:2px;margin:0;z-index:1}
-.now-playing-fold{margin-top:18px}
 /* Phase 86: film first. Tagline only on Tonight, folds for
    the year and the Game room, compact sticky check-in bar. */
 .fold{background:var(--panel);border:var(--b3);border-radius:20px;padding:18px;margin-top:18px;box-shadow:var(--s6d);scroll-margin-top:76px}
@@ -843,7 +813,6 @@ header{padding-top:70px}
 .hint,.menu-card b{color:var(--ink)}
 .menu-card .ms,.food-card .ms,.proof-tally .ms{color:inherit}
 .seat:nth-child(3){background:linear-gradient(180deg,#4361ee,#3f37c9)}
-.hundred-num{color:#c40063}
 .bonus-stars button.on{color:#9a6700}
 .premiere-strip{background:linear-gradient(180deg,#b3001b,#8f0f1d)}
 .pet-row{align-items:flex-end}
@@ -1210,9 +1179,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Merged couch. Timers, player lists, and stored settings now share small helpers and more identical style blocks are grouped, so the couch is lighter with every tap and pixel exactly the same.</li>
     <li>Stamped couch. Dates, player lists, and the year route now share small helpers and identical style blocks are grouped, so the couch is lighter with every date, tap, and pixel exactly the same.</li>
     <li>Paired couch. More identical style blocks now share one rule each and shadowed styles are gone, so the couch is lighter with every pixel exactly the same.</li>
-    <li>Grouped couch. Identical style blocks now share one rule each, and tonight is freshened for Trading Places, so the couch is lighter with every pixel exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1797,6 +1766,9 @@ var TMDB_DETAILS = {"dec-1": {"director": "Frank Capra", "runtime": 131}, "dec-1
 "use strict";
 function numAttr(el, name){ return Number(el.getAttribute(name)); }
 function pad179(x){return String(x).padStart(2,"0")}function isoDate179(d){return d.getFullYear()+"-"+pad179(d.getMonth()+1)+"-"+pad179(d.getDate())}
+function stopInt180(t){if(t&&typeof clearInterval==="function"){try{clearInterval(t)}catch(e){}}return null}
+function lsObj180(k){return lsGet(k,{})||{}}function lsTrue180(k){return lsGet(k,false)===true}
+function tsCmp180(a,b){return a.ts<b.ts?-1:(a.ts>b.ts?1:0)}
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function $(id){ return document.getElementById(id); }
 var SETS168=["dec","jan","feb"];
@@ -2243,11 +2215,11 @@ function entryIsOnTime(e, set, day){
 function entryIsOffSchedule(e, set, day){ return !!e && !!e.ts && !entryIsOnTime(e, set, day); }
 function mysteryKey(set, day){ return set + "-" + day; }
 function mysteryRevealed(set, day){
-  var m = lsGet("cd_mystery", {}) || {};
+  var m = lsObj180("cd_mystery");
   return !!m[mysteryKey(set, day)];
 }
 function revealMystery(set, day){
-  var m = lsGet("cd_mystery", {}) || {};
+  var m = lsObj180("cd_mystery");
   if(m[mysteryKey(set, day)]) return;
   m[mysteryKey(set, day)] = true;
   lsSet("cd_mystery", m);
@@ -2416,8 +2388,7 @@ var COUCH_ITEMS = [
 ];
 function couchNights(set){
   var seen = {};
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var d = diaryOf(set, p.id);
     eachKey(d,function(day){ seen[day] = 1; });
   });
@@ -2597,7 +2568,7 @@ function distinctSnackVotes(set, day){
   return seen;
 }
 function snackVoteRained(set, day){
-  var m = lsGet("cd_snack_rained", {}) || {};
+  var m = lsObj180("cd_snack_rained");
   return !!m[dKey(set, day)];
 }
 function leaveCrumbs(icons, reviewId){
@@ -2613,7 +2584,7 @@ function maybeSnackVoteRain(set, day, force){
   var voted = playP().filter(function(p){ return votes[p.id] && votes[p.id].snack; });
   if(!voted.length) return false;
   if(!force && voted.length < playP().length) return false;
-  var m = lsGet("cd_snack_rained", {}) || {};
+  var m = lsObj180("cd_snack_rained");
   m[dKey(set, day)] = 1;
   try { lsSet("cd_snack_rained", m); } catch(e){}
   var distinct = distinctSnackVotes(set, day);
@@ -2919,7 +2890,7 @@ function charadesChoices(answer){
   picks.splice(Math.floor(Math.random() * (picks.length + 1)), 0, answer);
   return picks;
 }
-function charadesStop(){ if(charadesTimer && typeof clearInterval === "function"){ try { clearInterval(charadesTimer); } catch(e){} } charadesTimer = null; }
+function charadesStop(){ charadesTimer = stopInt180(charadesTimer); }
 function charadesStart(set, day){
   charadesStop();
   var t = (set && day) ? { set:set, day:day } : tSet();
@@ -2974,12 +2945,12 @@ function charadesHtml(){ var t = tSet(); return charadesHtmlFor(t.set, t.day); }
 function renderCharades(){ var box = $("charadesBox"); if(box) box.innerHTML = charadesHtml(); }
 function altFanCount(set, day){
   var records = playP().filter(function(p){ return swapFor(set, p.id, day); }).length;
-  var events = (lsGet("cd_alt_fans", {}) || {})[set + "-" + day] || 0;
+  var events = (lsObj180("cd_alt_fans"))[set + "-" + day] || 0;
   return Math.max(records, events);
 }
 function noteAltFan(set, day, was, val){
   if(!val || was) return;
-  var m = lsGet("cd_alt_fans", {}) || {};
+  var m = lsObj180("cd_alt_fans");
   var k = set + "-" + day;
   m[k] = (m[k] || 0) + 1;
   lsSet("cd_alt_fans", m);
@@ -3630,7 +3601,7 @@ function foodCardHtml(set, day, swapped, hidden){
   var picks = distinctSnackVotes(set, day).map(function(id){ var t = sType(id); return t ? t.label : id; });
   var menuShows = !hidden && picks.length && !!menuForNight(set, day, swapped);
   var pair = menuShows ? "" : (picks.length ? "Tonight's pairing: " + picks.join(" and ") + ". " : "Tonight's pairing is the runner's call. ");
-  var notes = lsGet("cd_restrictions", {}) || {};
+  var notes = lsObj180("cd_restrictions");
   var html = '<div class="food-run menu-card food-card" id="foodRunCard">' + hintHtml("food", "First to tap Ordered runs and gets covered") +
     '<h3>&#127869; Tonight food</h3>' + menuCardHtml(set, day, swapped, hidden) +
     '<p class="ms"><b>Tonight\'s food run</b></p><p class="ms">' + esc(pair) + 'Runner: <b>' + esc(runner ? runner.name : "You") + '</b>, thanks in advance, hero.</p>';
@@ -3644,7 +3615,7 @@ function foodCardHtml(set, day, swapped, hidden){
   html += trophyShelfHtml(runner ? runner.id : meId());
   var me = meId();
   if(diaryOf(set, me)[day]){
-    var rep = ((lsGet("cd_repeat", {}) || {})[set + "-" + day] || {})[me];
+    var rep = ((lsObj180("cd_repeat"))[set + "-" + day] || {})[me];
     html += '<p class="ms">Memory bank: <button type="button" class="btn gs' + (rep ? ' on' : '') + '" data-food="r" data-set="' + set + '" data-day="' + day + '" aria-pressed="' + !!rep + '">&#128260; Would repeat</button></p>';
   }
   html += '<p class="ms">ETA: ' + [15, 30, 45].map(function(n){
@@ -3682,7 +3653,7 @@ function foodLinkSave(set, day){
 function foodTap(set, day, what){
   var key = set + "-" + day, me = meId();
   if(what === "r"){
-    var reps = lsGet("cd_repeat", {}) || {};
+    var reps = lsObj180("cd_repeat");
     if(!reps[key]) reps[key] = {};
     reps[key][me] = !reps[key][me];
     lsSet("cd_repeat", reps);
@@ -3989,7 +3960,7 @@ function proofTallyHtml(){
 function restrictSave(){
   var input = $("restrictInput");
   if(!input) return false;
-  var all = lsGet("cd_restrictions", {}) || {};
+  var all = lsObj180("cd_restrictions");
   all[meId()] = String(input.value || "").trim().slice(0, 120);
   lsSet("cd_restrictions", all);
   toast("Food note saved for whoever runs.");
@@ -4015,7 +3986,7 @@ function toggleFort(){
 /* Phase 64: Tonight, the theater */
 var curtainTimers = [];
 function curtainFired(set, day){
-  var m = lsGet("cd_curtain", {}) || {};
+  var m = lsObj180("cd_curtain");
   return !!m[set + "-" + day];
 }
 function bothCheckedIn(set, day){
@@ -4031,7 +4002,7 @@ function hideCurtain(){
 function curtainCall(set, day){
   var ov = $("curtainOverlay");
   if(!ov || !mOK() || curtainFired(set, day) || !bothCheckedIn(set, day)) return false;
-  var m = lsGet("cd_curtain", {}) || {};
+  var m = lsObj180("cd_curtain");
   m[set + "-" + day] = true;
   lsSet("cd_curtain", m);
   hideCurtain();
@@ -4054,7 +4025,7 @@ function premiereHtml(set, day){
   return '<div class="premiere-strip" role="note" aria-label="Midnight premiere, last night of the month"><p class="premiere-title" aria-hidden="true">&#9733; MIDNIGHT PREMIERE &#9733;</p><p class="premiere-sub">Last night of the month. The couch is the red carpet, dress accordingly.</p></div>';
 }
 function isFridayNight(set, day){ return nightD(set, day).getDay() === 5; }
-function globeOn(){ return lsGet("cd_globe", false) === true; }
+function globeOn(){ return lsTrue180("cd_globe"); }
 function snowLayerHtml(set){
   if(set !== "dec" || !globeOn()) return "";
   return '<div class="snow-layer" aria-hidden="true"></div>';
@@ -4108,8 +4079,7 @@ function secondShowingHtml(set, day, pid){
   var stream = second.stream ? '<p class="ms">Stream: ' + esc(second.stream) + '</p>' : '';
   var html = '<div class="second-showing-card" id="secondShowingCard"><h3>&#127916; Second showing</h3><p><b>' + esc(second.title) + ' (' + second.year + ')</b></p>' + stream;
   html += '<p class="ms">The night counts once for points and the streak. The second showing is its own check-in, on the same night.</p>';
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var e = diaryOf(set, p.id)[day];
     var s = e && e.second;
     if(s) html += '<p>' + esc(p.name) + ' checked in to the second showing: ' + starTxt(s.stars || 0) + (s.note ? ' &ldquo;' + esc(s.note) + '&rdquo;' : '') + '</p>';
@@ -4251,8 +4221,7 @@ function screeningCountdownStep(){
   toast("Enjoy the film.");
 }
 function stopScreeningCountdown(){
-  if(screeningCountTimer && typeof clearInterval === "function"){ try { clearInterval(screeningCountTimer); } catch(e){} }
-  screeningCountTimer = null;
+  screeningCountTimer = stopInt180(screeningCountTimer);
   screeningCount = 0;
 }
 function remoteHtml(set, day){
@@ -4306,8 +4275,7 @@ function vhsRewindStep(){
   line.textContent = "Rewinding: " + rewindTxt(nights[vhsRewindIdx]);
 }
 function stopVhsRewind(){
-  if(vhsRewindTimer && typeof clearInterval === "function"){ try { clearInterval(vhsRewindTimer); } catch(e){} }
-  vhsRewindTimer = null;
+  vhsRewindTimer = stopInt180(vhsRewindTimer);
 }
 var reelChangeTimer = null;
 function playReelChange(){
@@ -4644,7 +4612,7 @@ function bonusForNight(set, day, pid){
     var b = bonusCache[k];
     if(b.set === set && b.day === day && (!pid || b.playerId === pid)) out.push(b);
   });
-  out.sort(function(a, b){ return (a.ts < b.ts ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  out.sort(tsCmp180);
   return out;
 }
 function bonusTitlesFor(set, day, pid){
@@ -4720,7 +4688,7 @@ function bonusWallFor(pid, set){
     if(!b.photoUrl && !b.photoPending) return;
     out.push(b);
   });
-  out.sort(function(a, b){ return (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  out.sort(function(a, b){ return (a.day - b.day) || tsCmp180(a,b); });
   return out;
 }
 function bonusTallyHtml(){
@@ -4728,8 +4696,7 @@ function bonusTallyHtml(){
   eachKey(bonusCache,function(){ total++; });
   if(!total) return "";
   var parts = [];
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     parts.push(esc(p.name) + " " + bonusCountFor(p.id));
   });
   return '<p><b>Bonus watches:</b> ' + parts.join(", ") + '.</p>';
@@ -4742,7 +4709,7 @@ function tonightBonusCountHtml(set, day){
 function monthBonusShelfHtml(set){
   var list = bonusAllFor(null).filter(function(b){ return b.set === set; });
   if(!list.length) return "";
-  list.sort(function(a, b){ return (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  list.sort(function(a, b){ return (a.day - b.day) || tsCmp180(a,b); });
   var html = '<h3>Bonus shelf</h3><p class="ms">Off-list films watched this month.</p><div class="bonus-shelf-row">';
   list.forEach(function(b){
     var p = pById(b.playerId);
@@ -4756,7 +4723,7 @@ function yearbookBonusShelfHtml(){
   var list = bonusAllFor(null);
   if(!list.length) return "";
   var order = { dec: 0, jan: 1, feb: 2 };
-  list.sort(function(a, b){ return ((order[a.set] || 0) - (order[b.set] || 0)) || (a.day - b.day) || ((a.ts < b.ts) ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  list.sort(function(a, b){ return ((order[a.set] || 0) - (order[b.set] || 0)) || (a.day - b.day) || tsCmp180(a,b); });
   var html = '<h2>Bonus shelf</h2><p class="muted">The year&rsquo;s off-list films, one shelf for all of them.</p><ul>';
   list.forEach(function(b){
     var p = pById(b.playerId);
@@ -5192,7 +5159,7 @@ function bonusAllFor(pid){
     if(pid && b.playerId !== pid) return;
     out.push(b);
   });
-  out.sort(function(a, b){ return (a.ts < b.ts ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  out.sort(tsCmp180);
   return out;
 }
 function bonusNightLabel(b){
@@ -5289,11 +5256,11 @@ function genreGlowColor(g){return gPick169(g,[["horror","#e10600"],["roman","#ff
 function usherGreetingFor(g){return "Good evening. "+gPick169(g,[["horror","Mind the dark corners. The usher will not be following you in."],["roman","Two seats together, front of the balcony, just for you."],["action|superhero","Buckle in. This one goes loud."],["musical","Humming along is encouraged. Singing is tolerated."],["animated","The best seats are the ones with the good view of the screen."],["comedy","Laugh as loud as you like. The usher pretends not to hear."],["fantasy|gothic","The balcony has the best view of the strange and wonderful."],["drama","Tissues are two rows back if you need them."]],"Your seats are ready. Enjoy the film.");}
 function usherKey(set, day){ return set + "-" + day; }
 function usherSeen(set, day){
-  var seen = lsGet("cd_usher", {}) || {};
+  var seen = lsObj180("cd_usher");
   return !!seen[usherKey(set, day)];
 }
 function usherMarkSeen(set, day){
-  var seen = lsGet("cd_usher", {}) || {};
+  var seen = lsObj180("cd_usher");
   seen[usherKey(set, day)] = true;
   lsSet("cd_usher", seen);
 }
@@ -5303,9 +5270,9 @@ function usherHtml(set, day, shown, mysteryHidden){
   var line = mysteryHidden ? usherGreetingFor("") : usherGreetingFor(shown ? shown.genre : "");
   return '<div class="usher-card" role="note"><p class="usher-line"><span aria-hidden="true">&#127916;</span> ' + esc(line) + '</p><div class="actions"><button type="button" class="btn gs" data-usher-dismiss>Step aside</button></div></div>';
 }
-function fortOn(){ return lsGet("cd_fort", false) === true; }
+function fortOn(){ return lsTrue180("cd_fort"); }
 function setFort(on){ tog170("cd_fort", "couch-fort", "fortBtn", "Couch fort", on); }
-function blanketOn(){ return lsGet("cd_blanket", false) === true; }
+function blanketOn(){ return lsTrue180("cd_blanket"); }
 function setBlanket(on){ tog170("cd_blanket", "blanket-mode", "blanketBtn", "The blanket", on); }
 function startProjectorFlicker(){
   try { if(document.body && document.body.classList) document.body.classList.add("projector-on"); } catch(e){}
@@ -5342,7 +5309,7 @@ function ticketDateStr(set, day){
 }
 function ticketNames(){
   var names = [];
-  allP().forEach(function(p){ if(!p.imported) names.push(p.name); });
+  playP().forEach(function(p){ names.push(p.name); });
   return names;
 }
 function ticketInfoFor(set, day, pid){
@@ -5520,7 +5487,7 @@ var SNACKDEX_TYPES = [
   { id:"mystery", icon:"\ud83c\udfad", label:"Mystery mask", rare:true }
 ];
 var SNACK_BIT_TYPES = ["popcorn", "candy", "drink", "reel", "star"];
-function snackdexGet(){ return lsGet("cd_snackdex", {}) || {}; }
+function snackdexGet(){ return lsObj180("cd_snackdex"); }
 function logSnackdex(type){
   try {
     var m = snackdexGet();
@@ -5638,8 +5605,7 @@ function renderAwards(){
 function monthRaceFor(set){
   var counts = {};
   var total = 0;
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var n = Object.keys(diaryOf(set, p.id)).length;
     counts[p.id] = n;
     total += n;
@@ -5692,8 +5658,7 @@ function firstCheckinLeaderHtml(set){
 function boardExtrasHtml(){
   var t43 = tSet();
   var html = goodbyeWaveHtml() + (isOlympicsNight(t43.set, t43.day) ? olympicsTallyHtmlFor(t43.set, t43.day) : "") + (badgeDetail ? badgeDetailHtml(badgeDetail.pid, badgeDetail.id) : "");
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var s = pStats(p.id);
     var b = badgesFor(p.id);
     html += '<div class="board-player"><h3>' + esc(p.name) + ' <span class="rank-tag">' + esc(titleFor(p.id)) + '</span></h3>' +
@@ -5709,8 +5674,7 @@ function boardExtrasHtml(){
   });
   html += couchHtml();
   var wins = [];
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var w = duelWins(p.id);
     if(w) wins.push(esc(p.name) + ' ' + w);
   });
@@ -5736,8 +5700,8 @@ function renderBoardExtras(){
   if(race90) race90.innerHTML = raceHtml();
 }
 function bothWatchedTonight(set, day, pid){
-  return allP().some(function(p){
-    if(p.id === pid || p.imported) return false;
+  return playP().some(function(p){
+    if(p.id === pid) return false;
     var d = diaryOf(set, p.id);
     return !!d[day];
   });
@@ -5779,7 +5743,7 @@ function pushSupported(){
       typeof Notification !== "undefined";
   } catch(e){ return false; }
 }
-function pushOptedIn(){ return lsGet("cd_push_optin", false) === true; }
+function pushOptedIn(){ return lsTrue180("cd_push_optin"); }
 function pushStatusText(){
   if(!FCM_VAPID_KEY) return "Alerts are not set up yet. The VAPID key step in the Firebase console is still open.";
   if(!pushSupported()) return "Alerts are not available in this browser.";
@@ -6146,7 +6110,7 @@ function shareMedia(url, kind, name, pid, set, day){
 }
 function hydrateMediaSlots(container){ hydrate170(container, "media-slot", true); }
 var audioCtx = null;
-function muted(){ return lsGet("cd_muted", false) === true; }
+function muted(){ return lsTrue180("cd_muted"); }
 function setMuted(m){
   lsSet("cd_muted", !!m);
   if(m){ stopAmbience(); stopHolidayFire(); }
@@ -6713,7 +6677,7 @@ var AMBIENCE = {
 function ambienceFor(month){ return AMBIENCE[month] || AMBIENCE.dec; }
 var ambienceNodes = null;
 var ambienceMonth = null;
-function ambienceOn(){ return lsGet("cd_ambience", false) === true; }
+function ambienceOn(){ return lsTrue180("cd_ambience"); }
 function ambTone(freq, dur, type, vol, when){ if(!audioCtx) return; oscTone171(freq, when == null ? audioCtx.currentTime : when, dur, type, vol || 0.06); }
 function startAmbience(month){
   if(muted()){ stopAmbience(); toast("Turn sound on first, then the couch can hum."); return false; }
@@ -6871,8 +6835,7 @@ function catchUpHtml(){
 }
 function yearWatched(set, day){
   var hit = false;
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var d = diaryOf(set, p.id);
     if(d[day]) hit = true;
   });
@@ -6880,7 +6843,7 @@ function yearWatched(set, day){
 }
 function anySwapped(set, day){
   var hit = false;
-  allP().forEach(function(p){ if(!p.imported && swapFor(set, p.id, day)) hit = true; });
+  playP().forEach(function(p){ if(swapFor(set, p.id, day)) hit = true; });
   return hit;
 }
 function yearToday(){ return tonightForDate(chicagoToday(), null); }
@@ -7139,7 +7102,7 @@ function openDrawer(){
   if(bg) bg.setAttribute("aria-expanded", "true");
   drawerOpenState = true;
   var ri = $("restrictInput");
-  if(ri) ri.value = (lsGet("cd_restrictions", {}) || {})[meId()] || "";
+  if(ri) ri.value = (lsObj180("cd_restrictions"))[meId()] || "";
   updateDrawerDots();
   overlaySync();
 }
@@ -7165,7 +7128,7 @@ function updateDrawerDots(){
   var dotT = $("dotTonight");
   if(dotT) dotT.classList.toggle("show", !d[t.day]);
   var dotD = $("dotDiary");
-  if(dotD) dotD.classList.toggle("show", lsGet("cd_dot_diary", false) === true);
+  if(dotD) dotD.classList.toggle("show", lsTrue180("cd_dot_diary"));
   var badge = $("dotBoard");
   if(badge){
     var m = lsGet("cd_dot_board", 0) || 0;
@@ -7647,8 +7610,8 @@ function syncCloudDoc(pid, set, day, e){
 }
 function syncLoadPending(){ var q = lsGet("cd_pending_sync", []); return Array.isArray(q) ? q : []; }
 function syncedKey(pid, set, day){ return pid + ":" + set + "-" + day; }
-function syncedHas(pid, set, day){ var m = lsGet("cd_synced", {}) || {}; return !!m[syncedKey(pid, set, day)]; }
-function syncedMark(pid, set, day){ var m = lsGet("cd_synced", {}) || {}; m[syncedKey(pid, set, day)] = true; lsSet("cd_synced", m); }
+function syncedHas(pid, set, day){ var m = lsObj180("cd_synced"); return !!m[syncedKey(pid, set, day)]; }
+function syncedMark(pid, set, day){ var m = lsObj180("cd_synced"); m[syncedKey(pid, set, day)] = true; lsSet("cd_synced", m); }
 function syncWasQueued(pid, set, day, op){ return loadPend().some(function(it){ return it.pid === pid && it.set === set && it.day === day && it.op === op; }); }
 function syncSavePending(q){ lsSet("cd_pending_sync", q); updatePendingSyncLine(); }
 function syncQueueAdd(pid, set, day, op, kinds, extra){
@@ -7926,7 +7889,7 @@ function syncDeletePlayer(pid){
 function removePlayer(id, confirmed){
   var p = pById(id);
   if(!p) return false;
-  var real = allP().filter(function(x){ return !x.imported; });
+  var real = playP();
   if(!p.imported && real.length <= 1){ toast("You need at least one player."); return false; }
   if(!confirmed){
     pendingRemoveId = id;
@@ -8510,8 +8473,7 @@ function couchieDreaming(d){
 }
 function watchedDreamStills(){
   var out = [], seen = {};
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     entriesFor(p.id).forEach(function(it){
       var k = it.set + "-" + it.day;
       if(seen[k] || mHidden(it.set, it.day)) return;
@@ -8677,17 +8639,17 @@ function revengeLineHtml(set, day){
   return '<p class="revenge-line"><span class="grumpy" aria-hidden="true">&#128544;</span> The alternate says: &ldquo;' + esc(revengeLineFor(set, day)) + '&rdquo;</p>';
 }
 function doOverUsed(pid, set){
-  var m = lsGet("cd_doover", {}) || {};
+  var m = lsObj180("cd_doover");
   var rec = m[pid] || {};
   return !!rec[monthKeyFor(set)];
 }
 function doOverNightFor(pid, set, day){
-  var m = lsGet("cd_doover", {}) || {};
+  var m = lsObj180("cd_doover");
   var rec = m[pid] || {};
   return rec[monthKeyFor(set)] === (set + "-" + day);
 }
 function recordDoOver(pid, set, day){
-  var m = lsGet("cd_doover", {}) || {};
+  var m = lsObj180("cd_doover");
   if(!m[pid]) m[pid] = {};
   m[pid][monthKeyFor(set)] = set + "-" + day;
   lsSet("cd_doover", m);
@@ -8741,7 +8703,7 @@ function streakDates(pid, withRepairs){
     dates[ndISO(parts[0], Number(parts[1]))] = 1;
   });
   if(withRepairs){
-    var r = lsGet("cd_streak_repair", {}) || {};
+    var r = lsObj180("cd_streak_repair");
     var rec = r[pid] || {};
     eachKey(rec,function(k){ dates[rec[k]] = 1; });
   }
@@ -8765,7 +8727,7 @@ function streakGap(pid){
   return gap;
 }
 function repairUsedForMonth(pid, monthKey){
-  var r = lsGet("cd_streak_repair", {}) || {};
+  var r = lsObj180("cd_streak_repair");
   var rec = r[pid] || {};
   return !!rec[monthKey];
 }
@@ -8775,7 +8737,7 @@ function repairStreak(pid){
   if(!gap) return null;
   var mk = monthKeyOfDate(new Date(gap + "T12:00:00"));
   if(repairUsedForMonth(pid, mk)) return null;
-  var r = lsGet("cd_streak_repair", {}) || {};
+  var r = lsObj180("cd_streak_repair");
   if(!r[pid]) r[pid] = {};
   r[pid][mk] = gap;
   lsSet("cd_streak_repair", r);
@@ -8783,7 +8745,7 @@ function repairStreak(pid){
 }
 function streakIncludesRepair(pid, streak, latestISO){
   if(!streak || !latestISO) return false;
-  var r = lsGet("cd_streak_repair", {}) || {};
+  var r = lsObj180("cd_streak_repair");
   var rec = r[pid] || {};
   var startISO = isoFromOrdinal(dayOrdinal(latestISO) - (streak - 1));
   return Object.keys(rec).some(function(k){
@@ -8803,7 +8765,7 @@ function repairHtml(pid){
 }
 function creditsHtml(set, day, pid){
   var me = pById(pid);
-  var others = allP().filter(function(p){ return !p.imported && p.id !== pid; });
+  var others = playP().filter(function(p){ return p.id !== pid; });
   var other = others.length ? others[0] : null;
   var f = filmOf(set)[day-1];
   var entry = diaryOf(set, pid)[day];
@@ -8926,7 +8888,7 @@ function bingoTropes(set, day){
 }
 function bingoKey(set, day){ return set + "-" + day; }
 function bingoMarks(pid, set, day){
-  var m = lsGet("cd_bingo", {}) || {};
+  var m = lsObj180("cd_bingo");
   var rec = (m[pid] || {})[bingoKey(set, day)];
   return Array.isArray(rec) ? rec : [];
 }
@@ -8936,7 +8898,7 @@ function bingoMarked(pid, set, day, idx){
 }
 function toggleBingo(pid, set, day, idx){
   if(idx === 4) return;
-  var m = lsGet("cd_bingo", {}) || {};
+  var m = lsObj180("cd_bingo");
   if(!m[pid]) m[pid] = {};
   var k = bingoKey(set, day);
   var marks = bingoMarks(pid, set, day);
@@ -8966,11 +8928,11 @@ function isSadFilm(set, day){
   return g.indexOf("drama") >= 0 || g.indexOf("roman") >= 0;
 }
 function cryFor(pid, set, day){
-  var m = lsGet("cd_cry", {}) || {};
+  var m = lsObj180("cd_cry");
   return !!((m[pid] || {})[bingoKey(set, day)]);
 }
 function toggleCry(pid, set, day){
-  var m = lsGet("cd_cry", {}) || {};
+  var m = lsObj180("cd_cry");
   if(!m[pid]) m[pid] = {};
   var k = bingoKey(set, day);
   m[pid][k] = !cryFor(pid, set, day);
@@ -9454,7 +9416,7 @@ function entryFilmTitle(en){
 }
 function verdictEntryId(en){ return en.pid + "__" + en.set + "__" + en.day; }
 var NOTE_STARS_KEY = "cd_note_stars";
-function noteStarsMap(){ return lsGet(NOTE_STARS_KEY, {}) || {}; }
+function noteStarsMap(){ return lsObj180(NOTE_STARS_KEY); }
 function noteStarFor(set, day){ var m = noteStarsMap(); var p = m[meId()]; return (p && p[set + "__" + day]) || ""; }
 function toggleNoteStar(entryId){
   if(!entryId) return;
@@ -9802,8 +9764,7 @@ function startNyeTicker(){
   nyeTimer = setInterval(nyeTick, 1000);
 }
 function stopNyeTicker(){
-  if(nyeTimer && typeof clearInterval === "function"){ try { clearInterval(nyeTimer); } catch(e){} }
-  nyeTimer = null;
+  nyeTimer = stopInt180(nyeTimer);
 }
 function setYearFilter(f){
   yearFilter = (f === "watched" || f === "unwatched" || f === "tonight") ? f : "all";
@@ -9880,7 +9841,7 @@ function calGridHtml(set){
   films.forEach(function(f){
     var hidden = mHidden(set, f.day);
     var watched = false;
-    allP().forEach(function(p){ if(!p.imported && diaryOf(set, p.id)[f.day]) watched = true; });
+    playP().forEach(function(p){ if(diaryOf(set, p.id)[f.day]) watched = true; });
     var isTonight = (t.set === set && t.day === f.day);
     html += '<td class="cal-day' + (watched ? ' watched' : '') + (isTonight ? ' today' : '') + '">';
     if(hidden){
@@ -9984,8 +9945,7 @@ function tonightSummaryText(set, day, pid){
     var shown = swapped ? f.alt : f;
     parts.push(label + ": " + shown.title + " (" + shown.year + ")." + (shown.stream ? " Stream: " + shown.stream + "." : ""));
   }
-  allP().forEach(function(p){
-    if(p.imported) return;
+  playP().forEach(function(p){
     var e = diaryOf(set, p.id)[day];
     parts.push(p.name + ": " + (e ? starTxt(e.stars || 0) : "not yet") + ".");
   });
@@ -10012,7 +9972,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 179 };
+    player: p ? p.name : "nobody yet", phase: 180 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10092,7 +10052,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 179)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 180)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){ finchTap174(false); }
 function finchShare(){ finchTap174(true); }
@@ -10191,15 +10151,15 @@ function scheduleReminder(){
 var MARQUEE_MAX = 140;
 var marqueeEditing = null;
 var intermissionTimer = null;
-function grainOn(){ return lsGet("cd_grain", false) === true; }
+function grainOn(){ return lsTrue180("cd_grain"); }
 function setGrain(on){ tog170("cd_grain", "film-grain", "grainBtn", "Film grain", on); }
 function marqueeKey(set, day){ return set + "-" + day; }
 function marqueeGet(set, day){
-  var m = lsGet("cd_marquee", {}) || {};
+  var m = lsObj180("cd_marquee");
   return m[marqueeKey(set, day)] || "";
 }
 function marqueeSet(set, day, msg){
-  var m = lsGet("cd_marquee", {}) || {};
+  var m = lsObj180("cd_marquee");
   var clean = String(msg || "").trim().slice(0, MARQUEE_MAX);
   if(clean) m[marqueeKey(set, day)] = clean; else delete m[marqueeKey(set, day)];
   lsSet("cd_marquee", m);
@@ -10283,8 +10243,7 @@ function startIntermissionTicker(){
   if(intermissionTimer && intermissionTimer.unref) intermissionTimer.unref();
 }
 function stopIntermissionTicker(){
-  if(intermissionTimer && typeof clearInterval === "function"){ try { clearInterval(intermissionTimer); } catch(e){} }
-  intermissionTimer = null;
+  intermissionTimer = stopInt180(intermissionTimer);
 }
 function prevNight(set, day){
   if(day > 1) return { set: set, day: day - 1 };
@@ -10360,7 +10319,7 @@ function stillImgAttrs(still, slot){
   }
   return "";
 }
-function liteOn(){ return lsGet("cd_lite", false) === true; }
+function liteOn(){ return lsTrue180("cd_lite"); }
 function setLite(on){ tog170("cd_lite", "lite", "liteBtn", "Lite mode", on, true); }
 function updateOfflineBanner(){
   var b = $("offlineBanner");
@@ -10657,7 +10616,7 @@ function filmBonusHistoryHtml(title, year){
     if(b.title && b.title.toLowerCase() === String(title).toLowerCase() && b.year === year) list.push(b);
   });
   if(!list.length) return "";
-  list.sort(function(a, b){ return (a.ts < b.ts ? -1 : (a.ts > b.ts ? 1 : 0)); });
+  list.sort(tsCmp180);
   var html = '<div class="bonus-history"><h3>Bonus history</h3><p class="ms">Every night this film was logged as a bonus watch.</p><ul>';
   list.forEach(function(b){
     var p = pById(b.playerId);
@@ -11476,7 +11435,7 @@ function autoLiteLoadMs(){
 }
 function autoLiteCheck(loadMs){
   if(liteOn()) return false;
-  if(lsGet("cd_lite_auto", false) === true) return false;
+  if(lsTrue180("cd_lite_auto")) return false;
   if(loadMs == null || !(loadMs > 3000)) return false;
   lsSet("cd_lite_auto", true);
   setLite(true);
@@ -12112,7 +12071,7 @@ function importDiaryPlan(data){
     plan.push(clean);
   });
   var localIds = {}, existing = [], updates = 0;
-  allP().forEach(function(p){ if(!p.imported) localIds[p.id] = p.name; });
+  playP().forEach(function(p){ localIds[p.id] = p.name; });
   plan.forEach(function(pl){
     if(!localIds[pl.id]) return;
     existing.push(localIds[pl.id]);
