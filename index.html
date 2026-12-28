@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 169, built Dec 27, 2026 -->
+<!-- Couch Dimension build: Phase 170, built Dec 27, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1320,9 +1320,9 @@ header{padding-top:70px}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Tidy couch. Diary loops, the Wheel landing, sync subscriptions, photo slots, and the room toggles now share small helpers, so the couch is lighter with every night, spin, and toggle exactly the same.</li>
     <li>Neat couch. Genre greetings, share buttons, and check-in saving now share small helpers, so the couch is lighter with every greeting, share, and save exactly the same.</li>
     <li>Trim couch. Repeated month lists, key loops, button wiring, and the tap selector now share small helpers, so the couch is lighter with every screen and tap exactly the same.</li>
-    <li>Lean couch. The three month lists now share one renderer and dead styles were swept out, so the couch is lighter with every card, badge, and stream line exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1916,6 +1916,10 @@ function tryShare169(data,msg,fb){try{navigator.share(data).then(function(){toas
 function sharePng169(blob,name,title,shared,saved,made,unsaved){if(!blob){toast(made);return;}var file=null;try{if(typeof File!=="undefined")file=new File([blob],name,{type:"image/png"});}catch(e){}function save(){try{var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},5000);toast(saved);}catch(e130){toast(unsaved);}}if(canShareFile130(file)&&tryShare169({files:[file],title:title},shared,save))return;save();}
 function blob169(canvas,done,made){if(canvas.toBlob){try{canvas.toBlob(done,"image/png");}catch(e129){toast(made);}}else{toast(made);}}
 function persist169(){try{if(typeof navigator!=="undefined"&&navigator.storage&&navigator.storage.persist){var pp92=navigator.storage.persist();if(pp92&&pp92.catch)pp92.catch(function(){});}}catch(e92){}}
+function eachDiary170(pid,fn){var ds=[dFor(pid),dJanFor(pid),dFebFor(pid)];SETS168.forEach(function(set,i){fn(set,ds[i],set==="dec"?"2026-12-":set==="jan"?"2027-01-":"2027-02-");});}
+function wheelLand170(pick,forBoth){recordLastSpin(pick,forBoth);if(olympicsNightCtx)olympicsMark(olympicsNightCtx.set,olympicsNightCtx.day,"wheel",meId(),true);var f=filmOf(pick.set)[pick.day-1];var label=(mShort(pick.set))+pick.day;var costume=wheelCostumeFor(pick.set);goNight(pick.set,pick.day);toast("The Wheel, in its "+costume.label+" costume, "+(forBoth?"picked one for both of you: ":"says: ")+label+", "+f.title+".");sfx("sparkle");storm(costume.emoji,16);conf();}
+function hydrate170(container,attr,media){if(!container||!container.querySelectorAll)return;var slots=container.querySelectorAll("[data-"+attr+"]");for(var i=0;i<slots.length;i++){(function(slot){if(hydratedSlots121&&hydratedSlots121.has(slot))return;var parts=(slot.getAttribute("data-"+attr)||"").split(":");if(parts.length<3)return;if(hydratedSlots121)hydratedSlots121.add(slot);var pid=parts[0],sd=parts[1].split("-"),kind=parts[2];var set=sd[0],day=Number(sd[1]);iGet(pid,set,day,kind).then(function(blob){if(!blob||slot.isConnected===false){if(hydratedSlots121)hydratedSlots121.delete(slot);return;}var url=mediaObjectUrl134(pid,set,day,kind,blob);var el;if(!media){el=document.createElement("img");el.src=url;el.alt="Photo reaction";}else{if(kind==="photo"){el=document.createElement("img");el.alt="Photo reaction";}else{el=document.createElement("video");el.controls=true;el.playsInline=true;}el.src=url;}slot.innerHTML="";slot.appendChild(el);if(media){var wrap=document.createElement("div");wrap.innerHTML=mediaActionsHtml("",pid,set,day,kind);var a=wrap.querySelector("a");if(a){a.href=url;a.removeAttribute("data-save-local");}slot.appendChild(wrap);}}).catch(function(){if(hydratedSlots121)hydratedSlots121.delete(slot);});})(slots[i]);}}
+function tog170(key,cls,btn,label,on,stop){lsSet(key,!!on);try{if(document.body&&document.body.classList)document.body.classList.toggle(cls,!!on);}catch(e){}if(stop&&on)stopAmbience();var b=$(btn);if(b)b.textContent=label+(on?" on":" off");pressState(btn,!!on);}
 var toastTimer;
 function pressState(id,on){var b=$(id);if(b)b.setAttribute("aria-pressed",on?"true":"false");}
 var announceQueue = [], announceBusy = false, announceTimer;
@@ -2064,29 +2068,7 @@ function mediaUrlForget134(key){
   delete mediaUrlCache134[key];
   setTimeout(function(){ try { URL.revokeObjectURL(u); } catch(e134){} }, 5000);
 }
-function hydrateWallSlots(container){
-  if(!container || !container.querySelectorAll) return;
-  var slots = container.querySelectorAll("[data-wall-slot]");
-  for(var i = 0; i < slots.length; i++){
-    (function(slot){
-      if(hydratedSlots121 && hydratedSlots121.has(slot)) return;
-      var parts = (slot.getAttribute("data-wall-slot") || "").split(":");
-      if(parts.length < 3) return;
-      if(hydratedSlots121) hydratedSlots121.add(slot);
-      var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
-      var set = sd[0], day = Number(sd[1]);
-      iGet(pid, set, day, kind).then(function(blob){
-        if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
-        var url = mediaObjectUrl134(pid, set, day, kind, blob);
-        var img = document.createElement("img");
-        img.src = url;
-        img.alt = "Photo reaction";
-        slot.innerHTML = "";
-        slot.appendChild(img);
-      }).catch(function(){ if(hydratedSlots121) hydratedSlots121.delete(slot); });
-    })(slots[i]);
-  }
-}
+function hydrateWallSlots(container){ hydrate170(container, "wall-slot", false); }
 function openLightbox(src, cap){
   var lb = $("lightbox");
   if(!lb || !src) return;
@@ -2329,23 +2311,12 @@ function spinWheelBonus(){
 }
 function spinWheel(){
   var pid = meId();
-  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
+  var ds = [dFor(pid), dJanFor(pid), dFebFor(pid)];
   var open = [];
-  FILMS.forEach(function(f){ if(!d[f.day] && !mHidden("dec", f.day)) open.push({ set: "dec", day: f.day }); });
-  JAN_FILMS.forEach(function(f){ if(!dj[f.day] && !mHidden("jan", f.day)) open.push({ set: "jan", day: f.day }); });
-  FEB_FILMS.forEach(function(f){ if(!df[f.day] && !mHidden("feb", f.day)) open.push({ set: "feb", day: f.day }); });
+  SETS168.forEach(function(set, i){ filmOf(set).forEach(function(f){ if(!ds[i][f.day] && !mHidden(set, f.day)) open.push({ set: set, day: f.day }); }); });
   if(!open.length){ toast("You watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
-  recordLastSpin(pick, false);
-  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "wheel", meId(), true);
-  var f = filmOf(pick.set)[pick.day-1];
-  var label = (mShort(pick.set)) + pick.day;
-  var costume = wheelCostumeFor(pick.set);
-  goNight(pick.set, pick.day);
-  toast("The Wheel, in its " + costume.label + " costume, says: " + label + ", " + f.title + ".");
-  sfx("sparkle");
-  storm(costume.emoji, 16);
-  conf();
+  wheelLand170(pick, false);
 }
 function nightDate(set, day){ return monthDate(set, day); }
 function nightDateISO(set, day){
@@ -2415,11 +2386,8 @@ function hasAnySwap(pid){
   return found;
 }
 function diaryEntriesFor(pid){
-  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var all = [];
-  eachKey(d,function(day){ all.push({ set:"dec", day:Number(day), e:d[day] }); });
-  eachKey(dj,function(day){ all.push({ set:"jan", day:Number(day), e:dj[day] }); });
-  eachKey(df,function(day){ all.push({ set:"feb", day:Number(day), e:df[day] }); });
+  eachDiary170(pid,function(set,d){ eachKey(d,function(day){ all.push({ set:set, day:Number(day), e:d[day] }); }); });
   return all;
 }
 function badgesFor(pid){
@@ -5316,10 +5284,7 @@ function syncApplyBonusWatches(docs){
   });
   if(changed){ rBonusWatch(); rDiary(); renderBonusView(); syncMarkSynced(); }
 }
-function syncSubscribeBonusWatches(){
-  if(!syncDb) return;
-  try { syncDb.collection("bonusWatches").onSnapshot(function(snap){ syncApplyBonusWatches(snap.docs); }, function(){}); } catch(e){}
-}
+function syncSubscribeBonusWatches(){ syncSubscribeNightPicks("bonusWatches", syncApplyBonusWatches); }
 function bonusForNightHtml(set, day, pid){
   var list = bNight(set, day, pid);
   if(!list.length) return "";
@@ -5481,19 +5446,9 @@ function usherHtml(set, day, shown, mysteryHidden){
   return '<div class="usher-card" role="note"><p class="usher-line"><span aria-hidden="true">&#127916;</span> ' + esc(line) + '</p><div class="actions"><button type="button" class="btn gs" data-usher-dismiss>Step aside</button></div></div>';
 }
 function fortOn(){ return lsGet("cd_fort", false) === true; }
-function setFort(on){
-  lsSet("cd_fort", !!on);
-  try { if(document.body && document.body.classList) document.body.classList.toggle("couch-fort", !!on); } catch(e){}
-  var b = $("fortBtn");
-  if(b) b.textContent = on ? "Couch fort on" : "Couch fort off"; pressState("fortBtn", !!on);
-}
+function setFort(on){ tog170("cd_fort", "couch-fort", "fortBtn", "Couch fort", on); }
 function blanketOn(){ return lsGet("cd_blanket", false) === true; }
-function setBlanket(on){
-  lsSet("cd_blanket", !!on);
-  try { if(document.body && document.body.classList) document.body.classList.toggle("blanket-mode", !!on); } catch(e){}
-  var b = $("blanketBtn");
-  if(b) b.textContent = on ? "The blanket on" : "The blanket off"; pressState("blanketBtn", !!on);
-}
+function setBlanket(on){ tog170("cd_blanket", "blanket-mode", "blanketBtn", "The blanket", on); }
 function startProjectorFlicker(){
   try { if(document.body && document.body.classList) document.body.classList.add("projector-on"); } catch(e){}
 }
@@ -6362,35 +6317,7 @@ function shareMedia(url, kind, name, pid, set, day){
     shareUrlOnly();
   }
 }
-function hydrateMediaSlots(container){
-  if(!container || !container.querySelectorAll) return;
-  var slots = container.querySelectorAll("[data-media-slot]");
-  for(var i = 0; i < slots.length; i++){
-    (function(slot){
-      if(hydratedSlots121 && hydratedSlots121.has(slot)) return;
-      var parts = (slot.getAttribute("data-media-slot") || "").split(":");
-      if(parts.length < 3) return;
-      if(hydratedSlots121) hydratedSlots121.add(slot);
-      var pid = parts[0], sd = parts[1].split("-"), kind = parts[2];
-      var set = sd[0], day = Number(sd[1]);
-      iGet(pid, set, day, kind).then(function(blob){
-        if(!blob || slot.isConnected === false){ if(hydratedSlots121) hydratedSlots121.delete(slot); return; }
-        var url = mediaObjectUrl134(pid, set, day, kind, blob);
-        var el;
-        if(kind === "photo"){ el = document.createElement("img"); el.alt = "Photo reaction"; }
-        else { el = document.createElement("video"); el.controls = true; el.playsInline = true; }
-        el.src = url;
-        slot.innerHTML = "";
-        slot.appendChild(el);
-        var wrap = document.createElement("div");
-        wrap.innerHTML = mediaActionsHtml("", pid, set, day, kind);
-        var a = wrap.querySelector("a");
-        if(a){ a.href = url; a.removeAttribute("data-save-local"); }
-        slot.appendChild(wrap);
-      }).catch(function(){ if(hydratedSlots121) hydratedSlots121.delete(slot); });
-    })(slots[i]);
-  }
-}
+function hydrateMediaSlots(container){ hydrate170(container, "media-slot", true); }
 var audioCtx = null;
 function muted(){ return lsGet("cd_muted", false) === true; }
 function setMuted(m){
@@ -6943,18 +6870,11 @@ function holidayEggs(){
 }
 function watchedNights(pid){
   var out = [];
-  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
-  eachKey(d,function(day){
-    var f = FILMS[Number(day)-1];
-    if(f) out.push({ set:"dec", day:Number(day), date:"2026-12-" + String(day).padStart(2, "0"), title:mHidden("dec", Number(day)) ? "Mystery Movie Night" : f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
-  });
-  eachKey(dj,function(day){
-    var f = JAN_FILMS[Number(day)-1];
-    if(f) out.push({ set:"jan", day:Number(day), date:"2027-01-" + String(day).padStart(2, "0"), title:mHidden("jan", Number(day)) ? "Mystery Movie Night" : f.title, stars:(dj[day].stars || 0), note:dj[day].note || "" });
-  });
-  eachKey(df,function(day){
-    var f = FEB_FILMS[Number(day)-1];
-    if(f) out.push({ set:"feb", day:Number(day), date:"2027-02-" + String(day).padStart(2, "0"), title:mHidden("feb", Number(day)) ? "Mystery Movie Night" : f.title, stars:(df[day].stars || 0), note:df[day].note || "" });
+  eachDiary170(pid,function(set,d,pre){
+    eachKey(d,function(day){
+      var f = filmOf(set)[Number(day)-1];
+      if(f) out.push({ set:set, day:Number(day), date:pre + String(day).padStart(2, "0"), title:mHidden(set, Number(day)) ? "Mystery Movie Night" : f.title, stars:(d[day].stars || 0), note:d[day].note || "" });
+    });
   });
   out.sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
   return out;
@@ -7742,12 +7662,7 @@ function syncApplyComments(docs){
   });
   if(changed) renderComments();
 }
-function syncSubscribeComments(){
-  if(!syncDb) return;
-  try {
-    syncDb.collection("comments").onSnapshot(function(snap){ syncApplyComments(snap.docs); }, function(){});
-  } catch(e){}
-}
+function syncSubscribeComments(){ syncSubscribeNightPicks("comments", syncApplyComments); }
 function postComment(){
   var v = vNight();
   var input = $("commentInput");
@@ -8558,10 +8473,7 @@ function bonusCountedNightKeys(pid){
 }
 function countedNightKeys(pid){
   var out = {};
-  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
-  eachKey(d,function(day){ out["dec-" + day] = 1; });
-  eachKey(dj,function(day){ out["jan-" + day] = 1; });
-  eachKey(df,function(day){ out["feb-" + day] = 1; });
+  eachDiary170(pid,function(set,d){ eachKey(d,function(day){ out[set + "-" + day] = 1; }); });
   var bonus = bonusCountedNightKeys(pid);
   eachKey(bonus,function(k){ out[k] = 1; });
   return out;
@@ -8573,9 +8485,7 @@ function playerStats(pid){
   var df = dFebFor(pid);
   var nights = Object.keys(countedNightKeys(pid)).length;
   var starSum = 0, starCount = 0;
-  eachKey(d,function(day){ var e = d[day]; if(e.stars){ starSum += e.stars; starCount++; } });
-  eachKey(dj,function(day){ var e = dj[day]; if(e.stars){ starSum += e.stars; starCount++; } });
-  eachKey(df,function(day){ var e = df[day]; if(e.stars){ starSum += e.stars; starCount++; } });
+  [d,dj,df].forEach(function(dd){ eachKey(dd,function(day){ var e = dd[day]; if(e.stars){ starSum += e.stars; starCount++; } }); });
   var dates = streakDates(pid, true);
   var diaryDates = streakDates(pid, false);
   var streak = 0;
@@ -9141,11 +9051,8 @@ function doOverNight(){
   spinStep(1);
 }
 function streakDates(pid, withRepairs){
-  var d = dFor(pid), dj = dJanFor(pid), df = dFebFor(pid);
   var dates = {};
-  eachKey(d,function(day){ dates["2026-12-" + String(day).padStart(2, "0")] = 1; });
-  eachKey(dj,function(day){ dates["2027-01-" + String(day).padStart(2, "0")] = 1; });
-  eachKey(df,function(day){ dates["2027-02-" + String(day).padStart(2, "0")] = 1; });
+  eachDiary170(pid,function(set,d,pre){ eachKey(d,function(day){ dates[pre + String(day).padStart(2, "0")] = 1; }); });
   var bonus51 = bonusCountedNightKeys(pid);
   eachKey(bonus51,function(k){
     var parts = k.split("-");
@@ -9472,10 +9379,7 @@ function syncApplyNightNotes(docs){
   });
   if(changed) renderNightNotes();
 }
-function syncSubscribeNightNotes(){
-  if(!syncDb) return;
-  try { syncDb.collection("nightNotes").onSnapshot(function(snap){ syncApplyNightNotes(snap.docs); }, function(){}); } catch(e){}
-}
+function syncSubscribeNightNotes(){ syncSubscribeNightPicks("nightNotes", syncApplyNightNotes); }
 function postNightNote(){
   var input = $("nightNoteInput");
   var text = input ? input.value.trim() : "";
@@ -9615,16 +9519,7 @@ function spinWheelForTwo(){
   var open = wheelPoolForTwo();
   if(!open.length){ toast("You two watched them all. The Wheel bows to you."); return; }
   var pick = open[Math.floor(Math.random() * open.length)];
-  recordLastSpin(pick, true);
-  if(olympicsNightCtx) olympicsMark(olympicsNightCtx.set, olympicsNightCtx.day, "wheel", meId(), true);
-  var f = filmOf(pick.set)[pick.day-1];
-  var label = (mShort(pick.set)) + pick.day;
-  var costume = wheelCostumeFor(pick.set);
-  goNight(pick.set, pick.day);
-  toast("The Wheel, in its " + costume.label + " costume, picked one for both of you: " + label + ", " + f.title + ".");
-  sfx("sparkle");
-  storm(costume.emoji, 16);
-  conf();
+  wheelLand170(pick, true);
 }
 function duelSeason(){
   var ps = playP();
@@ -9998,10 +9893,7 @@ function syncApplyVerdictVotes(docs){
   verdictVotesMap = next;
   if(changed) rDiary();
 }
-function syncSubscribeVerdictVotes(){
-  if(!syncDb) return;
-  try { syncDb.collection("verdictVotes").onSnapshot(function(snap){ syncApplyVerdictVotes(snap.docs); }, function(){}); } catch(e){}
-}
+function syncSubscribeVerdictVotes(){ syncSubscribeNightPicks("verdictVotes", syncApplyVerdictVotes); }
 function swapHistoryHtml(){
   var pid = $("diaryViewer") ? $("diaryViewer").value : meId();
   var items = [];
@@ -10446,7 +10338,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 169 };
+    player: p ? p.name : "nobody yet", phase: 170 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10526,7 +10418,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 169)) + "&body=" + encodeURIComponent(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + encodeURIComponent("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 170)) + "&body=" + encodeURIComponent(exact);
 }
 function finchCopy(){
   var exact = finchSave(); if(!exact) return;
@@ -10632,12 +10524,7 @@ var MARQUEE_MAX = 140;
 var marqueeEditing = null;
 var intermissionTimer = null;
 function grainOn(){ return lsGet("cd_grain", false) === true; }
-function setGrain(on){
-  lsSet("cd_grain", !!on);
-  try { if(document.body && document.body.classList) document.body.classList.toggle("film-grain", !!on); } catch(e){}
-  var b = $("grainBtn");
-  if(b) b.textContent = on ? "Film grain on" : "Film grain off"; pressState("grainBtn", !!on);
-}
+function setGrain(on){ tog170("cd_grain", "film-grain", "grainBtn", "Film grain", on); }
 function marqueeKey(set, day){ return set + "-" + day; }
 function marqueeGet(set, day){
   var m = lsGet("cd_marquee", {}) || {};
@@ -10806,13 +10693,7 @@ function stillImgAttrs(still, slot){
   return "";
 }
 function liteOn(){ return lsGet("cd_lite", false) === true; }
-function setLite(on){
-  lsSet("cd_lite", !!on);
-  try { if(document.body && document.body.classList) document.body.classList.toggle("lite", !!on); } catch(e){}
-  if(on) stopAmbience();
-  var b = $("liteBtn");
-  if(b) b.textContent = on ? "Lite mode on" : "Lite mode off"; pressState("liteBtn", !!on);
-}
+function setLite(on){ tog170("cd_lite", "lite", "liteBtn", "Lite mode", on, true); }
 function updateOfflineBanner(){
   var b = $("offlineBanner");
   if(!b) return;
@@ -11769,13 +11650,8 @@ function renderDiary(){
   var pid = viewer.value;
   var p = pById(pid);
   $("diaryTitle").textContent = p ? (p.name + "'s diary") : "Diary";
-  var d = dFor(pid);
-  var dj = dJanFor(pid);
-  var df = dFebFor(pid);
   var items = [];
-  eachKey(d,function(day){ items.push({ set:"dec", day:Number(day), e:d[day], date:"2026-12-" + String(day).padStart(2, "0") }); });
-  eachKey(dj,function(day){ items.push({ set:"jan", day:Number(day), e:dj[day], date:"2027-01-" + String(day).padStart(2, "0") }); });
-  eachKey(df,function(day){ items.push({ set:"feb", day:Number(day), e:df[day], date:"2027-02-" + String(day).padStart(2, "0") }); });
+  eachDiary170(pid,function(set,d,pre){ eachKey(d,function(day){ items.push({ set:set, day:Number(day), e:d[day], date:pre + String(day).padStart(2, "0") }); }); });
   var seenNights = {};
   items.forEach(function(it){ seenNights[it.set + "-" + it.day] = true; });
   var bonusNights = {};

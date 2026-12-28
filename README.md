@@ -2438,3 +2438,14 @@ Size by section: head 143,204, data 79,406, middle 1, app 639,877, tail 17, scri
 
 Built by Finch for Daniel Marlin and Keller Davis, December 2026.
 
+
+## Phase 170: Tidy couch
+
+What changed: diary loops, wheel tail, sync wrappers, media hydrator, and toggle family share helpers exact-preserve.
+
+Dec 27, 2026, America/Chicago: Phase 169 is live at commit a8ae415f, 862,539 raw bytes, headroom 37,461. Two audit lanes substantiated the Lane B exact-preserve package. Triple-diary consumer loops share eachDiary170 with upfront loads, dec jan feb order, Object.keys order, and date prefixes string-concatenated exactly, never normalized: diaryEntriesFor, watchedNights, countedNightKeys, streakDates, and renderDiary items, while playerStats keeps its loads before countedNightKeys and loops its three diaries in place. The spinWheel pool loops SETS168 with filmOf, pool order and random mapping unchanged. Both wheel landing tails share wheelLand170, record, olympics mark with meId re-read, costume, goNight, toast, sparkle, storm, and confetti in the same order, empty-pool bow toasts staying in the callers and spinWheelBonus untouched. Four sync subscribe wrappers delegate to the existing syncSubscribeNightPicks generic, names and call sites kept, presence and players and checkins subscriptions untouched. hydrateWallSlots and hydrateMediaSlots share hydrate170, shared WeakSet, mark before read, malformed slots retryable, wall src then alt and media alt then src element order preserved, actions wrap media only. setFort, setBlanket, setGrain, and setLite share tog170, storage, class, lite ambience stop, label, and aria order preserved, setMuted untouched. The audio package stays queued with its pin rolls. Reduced-motion, dock merge, food single home, and intermission remain Daniel director calls, untouched. January streaming re-check held Dec 31 to Jan 1. Stamp Phase 170 built Dec 27, 2026, whatsNew Tidy, Neat, Trim, fallback and Now Playing Dec 27 honest drift +0, service worker cache p170, checklist 170. No film, stream, host, login, Firebase, tab, storage, id, or data attribute change. Relay secrets pending, no integration string in the app. Built locally only, nothing pushed. This file is 858,562 raw bytes and 235,221 gzip bytes: wire about 627 ms, parse about 129 ms, combined 756 ms against 2,000, raw headroom 41,438, warning crossed by 39,362, ceilings unmoved. Size pins roll to at most 858,562 same strength, whatsNew shifts with Lean dropping, stamp, cache, checklist, and phase literals roll to 170, wheel and collection and eachKey source pins roll to the shared helpers same strength. Verified by validate-v2.js section 187.
+
+Size by section: head 143,233, data 79,406, middle 1, app 635,871, tail 17, script tags 34 bytes. Total 858,562 bytes raw, 235,221 bytes gzip. Phase 170 net -3977 bytes over the previous file (862,539 bytes, Phase 169 live).
+
+Built by Finch for Daniel Marlin and Keller Davis, December 2026.
+
