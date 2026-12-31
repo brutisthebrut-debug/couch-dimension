@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 214, built Dec 30, 2026 -->
+<!-- Couch Dimension build: Phase 215, built Dec 30, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1304,9 +1304,9 @@ body,.hint,.menu-card b{color:var(--ink)}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Poster couch. Poster links pair up in one table, so the couch is lighter with every tap and pixel exactly the same.</li>
     <li>Undated couch. Film rows drop their day number, so the couch is lighter with every tap and pixel exactly the same.</li>
     <li>Dayless couch. Ratings rows drop their day number, so the couch is lighter with every tap and pixel exactly the same.</li>
-    <li>Nested couch. Director and runtime rows nest by month, so the couch is lighter with every tap and pixel exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -1659,142 +1659,7 @@ function setSwappedFor(set, pid, day, val){ if(set === "jan") setJanSwapped(pid,
 /* Posters, from Wikipedia (film infobox art). Every URL was HEAD-checked.
    Thumbnails are served by Wikimedia: upload.wikimedia.org, with some scaled
    thumbs from thumb.wikimedia.org. Key is "Title|Year". */
-var POSTERS = {
-  "3 Women|1977": "9/96/3_Women_%281977%29.png",
-  "A Christmas Carol|1951": "c/cc/Scrooge_%E2%80%93_1951_UK_film_poster.jpg",
-  "A Christmas Carol|1984": "9/9f/Achristmascarol.jpg",
-  "A Christmas Carol|2009": "8/8d/ChistmasCarol2009-Poster.jpg",
-  "A Christmas Story Christmas|2022": "a/a7/A_Christmas_Story_Christmas_poster.png",
-  "A Christmas Story|1983": "6/65/A_Christmas_Story_film_poster.jpg",
-  "A Ghost Story|2017": "d/dd/A_Ghost_Story_poster.jpeg",
-  "A Girl Walks Home Alone at Night|2014": "5/56/A_Girl_Walks_Home_Alone_at_Night_%28poster%29.jpg",
-  "A Muppet Family Christmas|1987": "2/27/A_Muppet_Family_Christmas.jpg",
-  "A Simple Plan|1998": "7/7b/Simple_plan_poster.jpg",
-  "Annihilation|2018": "~a/ae/Electron_Positron_Annihilation.png/500px-Electron_Positron_Annihilation.png",
-  "Another Round|2020": "e/ea/Another_Round_%28film%29.jpg",
-  "Arrival|2016": "d/df/Arrival%2C_Movie_Poster.jpg",
-  "Arthur Christmas|2011": "e/ed/Arthur_Christmas_Poster.jpg",
-  "Batman Returns|1992": "8/83/Batman_returns_poster2.jpg",
-  "Being John Malkovich|1999": "5/55/Being_John_Malkovich_poster.jpg",
-  "Black Christmas|1974": "e/ee/Black_Christmas_%281974%29_poster.jpg",
-  "Bone Tomahawk|2015": "9/9c/Bone_Tomahawk_Poster.jpg",
-  "Border|2018": "c/cf/Border_%282018_film%29.jpg",
-  "Carol|2015": "1/10/Carol_film_poster.jpg",
-  "Coherence|2013": "9/9d/Coherence_2013_theatrical_poster.jpg",
-  "Coming to America|1988": "3/38/ComingtoAmerica1988MoviePoster.jpg",
-  "Dashing in December|2020": "3/34/Dashing_in_December_Poster.jpg",
-  "Dead Poets Society|1989": "8/86/Dead_poets_society.png",
-  "Die Hard|1988": "c/ca/Die_Hard_%281988_film%29_poster.jpg",
-  "Dogtooth|2009": "a/a8/Dogtooth%282009%29_poster.jpg",
-  "Edward Scissorhands|1990": "3/3b/Edwardscissorhandsposter.JPG",
-  "Elf|2003": "d/df/Elf_movie.jpg",
-  "Enemy|2013": "0/0d/Enemy_poster.jpg",
-  "Eraserhead|1977": "~4/4f/Eraserhead_-_Filmex_%2777_poster.jpg/500px-Eraserhead_-_Filmex_%2777_poster.jpg",
-  "Eyes Wide Shut|1999": "7/73/Eyes_Wide_Shut_%281999%29.png",
-  "Fargo|1996": "3/33/Fargo_%281996_movie_poster%29.jpg",
-  "Fatman|2020": "4/4d/Fatman_poster.jpg",
-  "Four Christmases|2008": "c/ca/Four_Christmases-Movie_Poster.PNG",
-  "Fred Claus|2007": "2/20/Fred_clausposter.jpg",
-  "Frozen River|2008": "2/2e/Frozen-river-movie-poster.jpg",
-  "Green Room|2015": "~3/3b/Green_Room_at_the_Traverse_Theatre%2C_Edinburgh_Doors_Open_Day_2007_%281464973302%29.jpg/500px-Green_Room_at_the_Traverse_Theatre%2C_Edinburgh_Doors_Open_Day_2007_%281464973302%29.jpg",
-  "Gremlins|1984": "3/3d/Gremlins1.jpg",
-  "Groundhog Day|1993": "~1/13/Punxsutawney_Phil_Groundhog_Day_2022_Pennsylvania_%2851858203861%29.jpg/500px-Punxsutawney_Phil_Groundhog_Day_2022_Pennsylvania_%2851858203861%29.jpg",
-  "Hagazussa|2017": "7/74/Hagazussa_%282017%29_poster.jpg",
-  "Halloween|1978": "~a/a2/Jack-o%27-Lantern_2003-10-31.jpg/500px-Jack-o%27-Lantern_2003-10-31.jpg",
-  "Happiest Season|2020": "9/9a/Happiest_Season_poster.png",
-  "Hell or High Water|2016": "8/8f/Hell_or_High_Water_film_poster.png",
-  "High Life|2018": "4/44/High_Life_film_poster.jpg",
-  "Holiday Inn|1942": "https://upload.wikimedia.org/wikipedia/commons/f/f5/HolidayInnTam.jpg",
-  "Home Alone 2: Lost in New York|1992": "5/50/Home_Alone_2.jpg",
-  "Home Alone|1990": "7/76/Home_alone_poster.jpg",
-  "I'm Thinking of Ending Things|2020": "2/2f/I%27m_Thinking_Of_Ending_Things_poster.jpeg",
-  "In Bruges|2008": "e/ee/In_Bruges_poster.png",
-  "It Comes at Night|2017": "e/e9/It_Comes_at_Night.png",
-  "It's a Wonderful Life|1946": "~2/25/It%27s_a_Wonderful_Life_%281946_poster%29.jpeg/500px-It%27s_a_Wonderful_Life_%281946_poster%29.jpeg",
-  "Jaws|1975": "~4/40/Jaws_movie_poster.jpg/500px-Jaws_movie_poster.jpg",
-  "Klaus|2019": "2/26/Klaus_poster.jpeg",
-  "Krampus|2015": "~9/9c/Hl._Nikolaus_in_Begleitung_des_Krampus_und_Engeln.jpg/500px-Hl._Nikolaus_in_Begleitung_des_Krampus_und_Engeln.jpg",
-  "Last Christmas|2019": "d/da/Ariana_Grande_-_Last_Christmas_%28Official_Single_Cover%29.png",
-  "Let the Right One In|2008": "c/c9/Let_the_Right_One_In_%28Swedish%29.jpg",
-  "Lethal Weapon|1987": "d/d9/Lethal_weapon1.jpg",
-  "Love Actually|2003": "e/eb/Love_Actually_movie.jpg",
-  "Love Hard|2021": "f/f6/Love_Hard_poster.jpg",
-  "Melancholia|2011": "~2/24/Accademia_-_La_Meditazione_by_Domenico_Fetti_1618.jpg/500px-Accademia_-_La_Meditazione_by_Domenico_Fetti_1618.jpg",
-  "Moonlight|2016": "8/84/Moonlight_%282016_film%29.png",
-  "Miracle on 34th Street|1947": "~0/0f/Miracle_on_34th_Street_%281947_film_poster%29.jpg/500px-Miracle_on_34th_Street_%281947_film_poster%29.jpg",
-  "Miracle on 34th Street|1994": "5/56/Miracle_on_34th_Street_poster.jpg",
-  "Mixed Nuts|1994": "a/aa/Mixednutsposter.jpg",
-  "Moonstruck|1987": "7/7d/Chermoonstruck.jpg",
-  "Mulholland Drive|2001": "~9/91/Mulholland_Drive.png/500px-Mulholland_Drive.png",
-  "National Lampoon's Christmas Vacation|1989": "5/53/NationalLampoonsChristmasVacationPoster.JPG",
-  "Ocean's Eleven|2001": "6/68/Ocean%27s_Eleven_2001_Poster.jpg",
-  "Persona|1966": "0/08/Persona_Poster.jpg",
-  "Planes, Trains and Automobiles|1987": "d/d6/Planes_trains_and_automobiles.jpg",
-  "Possession|1981": "2/24/Possession_film_cover.jpg",
-  "Prisoners|2013": "6/63/Prisoners2013Poster.jpg",
-  "Rare Exports: A Christmas Tale|2010": "2/27/Rare_Exports_official_film_poster.jpg",
-  "Ravenous|1999": "c/c6/Ravenous_ver1.jpg",
-  "Raw|2016": "d/d2/Raw_%28film%29.png",
-  "Repulsion|1965": "8/89/Repulsion_%281965_film_poster%29.jpg",
-  "Rosemary's Baby|1968": "e/ef/Rosemarys_baby_poster.jpg",
-  "Scrooged|1988": "a/a1/Scrooged_film_poster.JPG",
-  "Silent Night, Deadly Night|1984": "1/13/Silentnightdeadlynight.jpg",
-  "Single All the Way|2021": "3/38/Single_All_the_Way_poster.jpg",
-  "Sleepless in Seattle|1993": "e/e1/Sleepless_in_seattle.jpg",
-  "Solaris|1972": "5/54/Solyaris_ussr_poster.jpg",
-  "Sorry to Bother You|2018": "c/c7/Sorry_to_Bother_You.png",
-  "Stalker|1979": "d/d4/Stalker_poster.jpg",
-  "Stand by Me|1986": "7/74/Stand_By_Me_1986_American_Theatrical_Release_Poster.jpg",
-  "Star Wars|1977": "~c/ce/Star_wars2.svg/500px-Star_wars2.svg.png",
-  "Synecdoche, New York|2008": "6/6a/Synecdoche%2C_New_York_poster.jpg",
-  "Tangerine|2015": "~2/2a/TangerineFruit.jpg/500px-TangerineFruit.jpg",
-  "Tetsuo: The Iron Man|1989": "5/59/Tetsuo_the_iron_man_japanese_movie_poster.jpg",
-  "The Addams Family|1991": "f/fd/THE-ADDAMS-FAMILY-by-Charles-Addams-1938-%C2%A9The-New-Yorker.jpg",
-  "The Banshees of Inisherin|2022": "6/6e/The_Banshees_of_Inisherin.jpg",
-  "The Bishop's Wife|1947": "~0/04/The_Bishop%27s_Wife_%281948_poster%29.jpg/500px-The_Bishop%27s_Wife_%281948_poster%29.jpg",
-  "The Christmas Chronicles|2018": "5/5e/The_Christmas_Chronicles.png",
-  "The Christmas House|2020": "b/b2/The-Christmas-House-Film-Poster.jpg",
-  "The Corpse Bride|2005": "a/a6/Corpse_Bride_film_poster.jpg",
-  "The Double|2013": "4/43/TheDouble2013Poster.jpg",
-  "The Family Stone|2005": "9/97/The_Family_Stone_Poster.jpg",
-  "The Florida Project|2017": "b/b2/The_Florida_Project.jpg",
-  "The Green Knight|2021": "0/09/The_Green_Knight_poster.jpeg",
-  "The Grey|2011": "2/27/The_Grey_Poster.jpg",
-  "The Holiday|2006": "6/60/Theholidayposter.jpg",
-  "The Ice Storm|1997": "b/bb/The_Ice_Storm_%28film%29.png",
-  "The Killing of a Sacred Deer|2017": "8/8f/The_Killing_of_a_Sacred_Deer.png",
-  "The Lighthouse|2019": "2/2c/The_Lighthouse.jpeg",
-  "The Lobster|2015": "9/9d/The_Lobster_%282015%29_poster.jpg",
-  "The Long Kiss Goodnight|1996": "f/f7/Long_kiss_goodnight_ver1.jpg",
-  "The Muppet Christmas Carol|1992": "9/95/Muppet_christmas_carol.jpg",
-  "The Night Before|2015": "e/e0/TheNightBefore2015poster.jpg",
-  "The Nightmare Before Christmas|1993": "9/9a/The_nightmare_before_christmas_poster.jpg",
-  "The Others|2001": "4/4c/TheOthers.jpg",
-  "The Ref|1994": "3/3a/Ref_ver1.jpg",
-  "The Revenant|2015": "b/b6/The_Revenant_2015_film_poster.jpg",
-  "The Santa Clause|1994": "8/86/The_Santa_Clause.jpg",
-  "The Shining|1980": "1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg",
-  "The Shop Around the Corner|1940": "~7/70/The_Shop_Around_the_Corner_%281940_poster_-_Style_C%29.jpg/500px-The_Shop_Around_the_Corner_%281940_poster_-_Style_C%29.jpg",
-  "The Sweet Hereafter|1997": "9/95/The_Sweet_Hereafter_poster.jpg",
-  "The Thing|1982": "e/e3/The_Thing_%281982_film%29.png",
-  "The Wailing|2016": "e/eb/The_Wailing_%28film%29.png",
-  "The Witch|2015": "b/bf/The_Witch_poster.png",
-  "Thelma & Louise|1991": "8/8f/Thelma_%26_Louise_poster.png",
-  "Thelma|2017": "~1/1e/Thelma_1922.jpg/500px-Thelma_1922.jpg",
-  "Titane|2021": "0/01/Titane_poster.jpeg",
-  "Tokyo Godfathers|2003": "e/ef/Tokyo_Godfathers_%28Movie_Poster%29.jpg",
-  "Trading Places|1983": "4/4d/Trading_Places.jpg",
-  "Triangle|2009": "b/b4/Triangle_%28Christopher_Smith%29.jpg",
-  "Under the Skin|2013": "6/64/Under_the_Skin_poster.png",
-  "Violent Night|2022": "d/d2/Violent_Night_poster.jpg",
-  "When Harry Met Sally...|1989": "1/1c/WhenHarryMetSallyPoster.jpg",
-  "White Christmas|1954": "~8/8e/White_Christmas_%281954_film_poster%29.png/500px-White_Christmas_%281954_film_poster%29.png",
-  "Wind River|2017": "2/2e/Wind_River_%282017_film%29.png",
-  "Winter's Bone|2010": "6/6f/Winters_bone_poster.jpg",
-  "You've Got Mail|1998": "e/ee/You%27ve_Got_Mail.jpg",
-  "Zodiac|2007": "~4/4c/Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg/500px-Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg",
-  "mother!|2017": "9/94/Mother%212017.jpg"
-};
+var POSTERS = [["3 Women|1977","9/96/3_Women_%281977%29.png"],["A Christmas Carol|1951","c/cc/Scrooge_%E2%80%93_1951_UK_film_poster.jpg"],["A Christmas Carol|1984","9/9f/Achristmascarol.jpg"],["A Christmas Carol|2009","8/8d/ChistmasCarol2009-Poster.jpg"],["A Christmas Story Christmas|2022","a/a7/A_Christmas_Story_Christmas_poster.png"],["A Christmas Story|1983","6/65/A_Christmas_Story_film_poster.jpg"],["A Ghost Story|2017","d/dd/A_Ghost_Story_poster.jpeg"],["A Girl Walks Home Alone at Night|2014","5/56/A_Girl_Walks_Home_Alone_at_Night_%28poster%29.jpg"],["A Muppet Family Christmas|1987","2/27/A_Muppet_Family_Christmas.jpg"],["A Simple Plan|1998","7/7b/Simple_plan_poster.jpg"],["Annihilation|2018","~a/ae/Electron_Positron_Annihilation.png/500px-Electron_Positron_Annihilation.png"],["Another Round|2020","e/ea/Another_Round_%28film%29.jpg"],["Arrival|2016","d/df/Arrival%2C_Movie_Poster.jpg"],["Arthur Christmas|2011","e/ed/Arthur_Christmas_Poster.jpg"],["Batman Returns|1992","8/83/Batman_returns_poster2.jpg"],["Being John Malkovich|1999","5/55/Being_John_Malkovich_poster.jpg"],["Black Christmas|1974","e/ee/Black_Christmas_%281974%29_poster.jpg"],["Bone Tomahawk|2015","9/9c/Bone_Tomahawk_Poster.jpg"],["Border|2018","c/cf/Border_%282018_film%29.jpg"],["Carol|2015","1/10/Carol_film_poster.jpg"],["Coherence|2013","9/9d/Coherence_2013_theatrical_poster.jpg"],["Coming to America|1988","3/38/ComingtoAmerica1988MoviePoster.jpg"],["Dashing in December|2020","3/34/Dashing_in_December_Poster.jpg"],["Dead Poets Society|1989","8/86/Dead_poets_society.png"],["Die Hard|1988","c/ca/Die_Hard_%281988_film%29_poster.jpg"],["Dogtooth|2009","a/a8/Dogtooth%282009%29_poster.jpg"],["Edward Scissorhands|1990","3/3b/Edwardscissorhandsposter.JPG"],["Elf|2003","d/df/Elf_movie.jpg"],["Enemy|2013","0/0d/Enemy_poster.jpg"],["Eraserhead|1977","~4/4f/Eraserhead_-_Filmex_%2777_poster.jpg/500px-Eraserhead_-_Filmex_%2777_poster.jpg"],["Eyes Wide Shut|1999","7/73/Eyes_Wide_Shut_%281999%29.png"],["Fargo|1996","3/33/Fargo_%281996_movie_poster%29.jpg"],["Fatman|2020","4/4d/Fatman_poster.jpg"],["Four Christmases|2008","c/ca/Four_Christmases-Movie_Poster.PNG"],["Fred Claus|2007","2/20/Fred_clausposter.jpg"],["Frozen River|2008","2/2e/Frozen-river-movie-poster.jpg"],["Green Room|2015","~3/3b/Green_Room_at_the_Traverse_Theatre%2C_Edinburgh_Doors_Open_Day_2007_%281464973302%29.jpg/500px-Green_Room_at_the_Traverse_Theatre%2C_Edinburgh_Doors_Open_Day_2007_%281464973302%29.jpg"],["Gremlins|1984","3/3d/Gremlins1.jpg"],["Groundhog Day|1993","~1/13/Punxsutawney_Phil_Groundhog_Day_2022_Pennsylvania_%2851858203861%29.jpg/500px-Punxsutawney_Phil_Groundhog_Day_2022_Pennsylvania_%2851858203861%29.jpg"],["Hagazussa|2017","7/74/Hagazussa_%282017%29_poster.jpg"],["Halloween|1978","~a/a2/Jack-o%27-Lantern_2003-10-31.jpg/500px-Jack-o%27-Lantern_2003-10-31.jpg"],["Happiest Season|2020","9/9a/Happiest_Season_poster.png"],["Hell or High Water|2016","8/8f/Hell_or_High_Water_film_poster.png"],["High Life|2018","4/44/High_Life_film_poster.jpg"],["Holiday Inn|1942","https://upload.wikimedia.org/wikipedia/commons/f/f5/HolidayInnTam.jpg"],["Home Alone 2: Lost in New York|1992","5/50/Home_Alone_2.jpg"],["Home Alone|1990","7/76/Home_alone_poster.jpg"],["I'm Thinking of Ending Things|2020","2/2f/I%27m_Thinking_Of_Ending_Things_poster.jpeg"],["In Bruges|2008","e/ee/In_Bruges_poster.png"],["It Comes at Night|2017","e/e9/It_Comes_at_Night.png"],["It's a Wonderful Life|1946","~2/25/It%27s_a_Wonderful_Life_%281946_poster%29.jpeg/500px-It%27s_a_Wonderful_Life_%281946_poster%29.jpeg"],["Jaws|1975","~4/40/Jaws_movie_poster.jpg/500px-Jaws_movie_poster.jpg"],["Klaus|2019","2/26/Klaus_poster.jpeg"],["Krampus|2015","~9/9c/Hl._Nikolaus_in_Begleitung_des_Krampus_und_Engeln.jpg/500px-Hl._Nikolaus_in_Begleitung_des_Krampus_und_Engeln.jpg"],["Last Christmas|2019","d/da/Ariana_Grande_-_Last_Christmas_%28Official_Single_Cover%29.png"],["Let the Right One In|2008","c/c9/Let_the_Right_One_In_%28Swedish%29.jpg"],["Lethal Weapon|1987","d/d9/Lethal_weapon1.jpg"],["Love Actually|2003","e/eb/Love_Actually_movie.jpg"],["Love Hard|2021","f/f6/Love_Hard_poster.jpg"],["Melancholia|2011","~2/24/Accademia_-_La_Meditazione_by_Domenico_Fetti_1618.jpg/500px-Accademia_-_La_Meditazione_by_Domenico_Fetti_1618.jpg"],["Moonlight|2016","8/84/Moonlight_%282016_film%29.png"],["Miracle on 34th Street|1947","~0/0f/Miracle_on_34th_Street_%281947_film_poster%29.jpg/500px-Miracle_on_34th_Street_%281947_film_poster%29.jpg"],["Miracle on 34th Street|1994","5/56/Miracle_on_34th_Street_poster.jpg"],["Mixed Nuts|1994","a/aa/Mixednutsposter.jpg"],["Moonstruck|1987","7/7d/Chermoonstruck.jpg"],["Mulholland Drive|2001","~9/91/Mulholland_Drive.png/500px-Mulholland_Drive.png"],["National Lampoon's Christmas Vacation|1989","5/53/NationalLampoonsChristmasVacationPoster.JPG"],["Ocean's Eleven|2001","6/68/Ocean%27s_Eleven_2001_Poster.jpg"],["Persona|1966","0/08/Persona_Poster.jpg"],["Planes, Trains and Automobiles|1987","d/d6/Planes_trains_and_automobiles.jpg"],["Possession|1981","2/24/Possession_film_cover.jpg"],["Prisoners|2013","6/63/Prisoners2013Poster.jpg"],["Rare Exports: A Christmas Tale|2010","2/27/Rare_Exports_official_film_poster.jpg"],["Ravenous|1999","c/c6/Ravenous_ver1.jpg"],["Raw|2016","d/d2/Raw_%28film%29.png"],["Repulsion|1965","8/89/Repulsion_%281965_film_poster%29.jpg"],["Rosemary's Baby|1968","e/ef/Rosemarys_baby_poster.jpg"],["Scrooged|1988","a/a1/Scrooged_film_poster.JPG"],["Silent Night, Deadly Night|1984","1/13/Silentnightdeadlynight.jpg"],["Single All the Way|2021","3/38/Single_All_the_Way_poster.jpg"],["Sleepless in Seattle|1993","e/e1/Sleepless_in_seattle.jpg"],["Solaris|1972","5/54/Solyaris_ussr_poster.jpg"],["Sorry to Bother You|2018","c/c7/Sorry_to_Bother_You.png"],["Stalker|1979","d/d4/Stalker_poster.jpg"],["Stand by Me|1986","7/74/Stand_By_Me_1986_American_Theatrical_Release_Poster.jpg"],["Star Wars|1977","~c/ce/Star_wars2.svg/500px-Star_wars2.svg.png"],["Synecdoche, New York|2008","6/6a/Synecdoche%2C_New_York_poster.jpg"],["Tangerine|2015","~2/2a/TangerineFruit.jpg/500px-TangerineFruit.jpg"],["Tetsuo: The Iron Man|1989","5/59/Tetsuo_the_iron_man_japanese_movie_poster.jpg"],["The Addams Family|1991","f/fd/THE-ADDAMS-FAMILY-by-Charles-Addams-1938-%C2%A9The-New-Yorker.jpg"],["The Banshees of Inisherin|2022","6/6e/The_Banshees_of_Inisherin.jpg"],["The Bishop's Wife|1947","~0/04/The_Bishop%27s_Wife_%281948_poster%29.jpg/500px-The_Bishop%27s_Wife_%281948_poster%29.jpg"],["The Christmas Chronicles|2018","5/5e/The_Christmas_Chronicles.png"],["The Christmas House|2020","b/b2/The-Christmas-House-Film-Poster.jpg"],["The Corpse Bride|2005","a/a6/Corpse_Bride_film_poster.jpg"],["The Double|2013","4/43/TheDouble2013Poster.jpg"],["The Family Stone|2005","9/97/The_Family_Stone_Poster.jpg"],["The Florida Project|2017","b/b2/The_Florida_Project.jpg"],["The Green Knight|2021","0/09/The_Green_Knight_poster.jpeg"],["The Grey|2011","2/27/The_Grey_Poster.jpg"],["The Holiday|2006","6/60/Theholidayposter.jpg"],["The Ice Storm|1997","b/bb/The_Ice_Storm_%28film%29.png"],["The Killing of a Sacred Deer|2017","8/8f/The_Killing_of_a_Sacred_Deer.png"],["The Lighthouse|2019","2/2c/The_Lighthouse.jpeg"],["The Lobster|2015","9/9d/The_Lobster_%282015%29_poster.jpg"],["The Long Kiss Goodnight|1996","f/f7/Long_kiss_goodnight_ver1.jpg"],["The Muppet Christmas Carol|1992","9/95/Muppet_christmas_carol.jpg"],["The Night Before|2015","e/e0/TheNightBefore2015poster.jpg"],["The Nightmare Before Christmas|1993","9/9a/The_nightmare_before_christmas_poster.jpg"],["The Others|2001","4/4c/TheOthers.jpg"],["The Ref|1994","3/3a/Ref_ver1.jpg"],["The Revenant|2015","b/b6/The_Revenant_2015_film_poster.jpg"],["The Santa Clause|1994","8/86/The_Santa_Clause.jpg"],["The Shining|1980","1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg"],["The Shop Around the Corner|1940","~7/70/The_Shop_Around_the_Corner_%281940_poster_-_Style_C%29.jpg/500px-The_Shop_Around_the_Corner_%281940_poster_-_Style_C%29.jpg"],["The Sweet Hereafter|1997","9/95/The_Sweet_Hereafter_poster.jpg"],["The Thing|1982","e/e3/The_Thing_%281982_film%29.png"],["The Wailing|2016","e/eb/The_Wailing_%28film%29.png"],["The Witch|2015","b/bf/The_Witch_poster.png"],["Thelma & Louise|1991","8/8f/Thelma_%26_Louise_poster.png"],["Thelma|2017","~1/1e/Thelma_1922.jpg/500px-Thelma_1922.jpg"],["Titane|2021","0/01/Titane_poster.jpeg"],["Tokyo Godfathers|2003","e/ef/Tokyo_Godfathers_%28Movie_Poster%29.jpg"],["Trading Places|1983","4/4d/Trading_Places.jpg"],["Triangle|2009","b/b4/Triangle_%28Christopher_Smith%29.jpg"],["Under the Skin|2013","6/64/Under_the_Skin_poster.png"],["Violent Night|2022","d/d2/Violent_Night_poster.jpg"],["When Harry Met Sally...|1989","1/1c/WhenHarryMetSallyPoster.jpg"],["White Christmas|1954","~8/8e/White_Christmas_%281954_film_poster%29.png/500px-White_Christmas_%281954_film_poster%29.png"],["Wind River|2017","2/2e/Wind_River_%282017_film%29.png"],["Winter's Bone|2010","6/6f/Winters_bone_poster.jpg"],["You've Got Mail|1998","e/ee/You%27ve_Got_Mail.jpg"],["Zodiac|2007","~4/4c/Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg/500px-Angers_Cathedral_South_Rose_Window_of_Christ_with_Zodiac.jpg"],["mother!|2017","9/94/Mother%212017.jpg"]];
 /* The year ahead: one daily run per month. December, January, and February are live on
    this page. Each month after that lands the month before, with streaming
    verified the month before. The anchor is the poster that stands for the month. */
@@ -1868,7 +1733,8 @@ var TMDB_DETAILS = {"dec":[["Frank Capra",131],["John McTiernan",132],["Brian He
    TMDB_DETAILS rows are [director, runtime].
    JW_LINKS slugs are nested by month in day order.
    TMDB_DETAILS rows are nested by month in day order.
-   Film rows omit day; position restores it. */
+   Film rows omit day; position restores it.
+   POSTERS rows are [key, value] pairs. */
 (function(){
   var P = "https://upload.wikimedia.org/wikipedia/en/",
       W = "https://thumb.wikimedia.org/wikipedia/commons/thumb/",
@@ -1880,7 +1746,7 @@ var TMDB_DETAILS = {"dec":[["Frank Capra",131],["John McTiernan",132],["Brian He
       slug = function(v) {
         return !!v && v.indexOf("http://") !== 0 && v.indexOf("https://") !== 0;
       };
-  for (k in POSTERS) POSTERS[k] = POSTERS[k].charAt(0) === "~" ? W + POSTERS[k].slice(1) : (slug(POSTERS[k]) ? P + POSTERS[k] : POSTERS[k]);
+  (function(){var o={};POSTERS.forEach(function(p){var v=p[1];o[p[0]]=v.charAt(0)==="~"?W+v.slice(1):(slug(v)?P+v:v);});POSTERS=o;})();
   (function(){var o={},ms=["dec","jan","feb"],e=[];for(var i=0;i<3;i++)JW_LINKS[ms[i]].forEach(function(v,j){if(v)e.push([ms[i]+"-"+(j+1),J+v]);});e.sort(function(a,b){return a[0]<b[0]?-1:1;});e.forEach(function(p){o[p[0]]=p[1];});JW_LINKS=o;})();
   for (k in RATINGS) RATINGS[k] = RATINGS[k].map(function(e,j){ return {day:j+1,imdb:e[0],lb:e[1],meta:e[2],rt:e[3],rta:e[4]}; });
   (function(){var o={},ms=["dec","jan","feb"],e=[];for(var i=0;i<3;i++)TMDB_DETAILS[ms[i]].forEach(function(v,j){e.push([ms[i]+"-"+(j+1),{director:v[0],runtime:v[1]}]);});e.sort(function(a,b){return a[0]<b[0]?-1:1;});e.forEach(function(p){o[p[0]]=p[1];});TMDB_DETAILS=o;})();
@@ -10102,7 +9968,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 214 };
+    player: p ? p.name : "nobody yet", phase: 215 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10182,7 +10048,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + eu188("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 214)) + "&body=" + eu188(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + eu188("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 215)) + "&body=" + eu188(exact);
 }
 function finchCopy(){ finchTap174(false); }
 function finchShare(){ finchTap174(true); }
