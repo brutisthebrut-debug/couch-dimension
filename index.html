@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Couch Dimension build: Phase 215, built Dec 30, 2026 -->
+<!-- Couch Dimension build: Phase 216, built Dec 30, 2026 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1304,9 +1304,9 @@ body,.hint,.menu-card b{color:var(--ink)}
 <h3>What is new</h3>
   <p class="ms">The last three changes, in plain words.</p>
   <ul id="whatsNewList">
+    <li>Prefix couch. Tap routes drop their repeated data prefix, so the couch is lighter with every tap and pixel exactly the same.</li>
     <li>Poster couch. Poster links pair up in one table, so the couch is lighter with every tap and pixel exactly the same.</li>
     <li>Undated couch. Film rows drop their day number, so the couch is lighter with every tap and pixel exactly the same.</li>
-    <li>Dayless couch. Ratings rows drop their day number, so the couch is lighter with every tap and pixel exactly the same.</li>
   </ul>
   <h3>Site health</h3>
   <p id="healthLine">Rules pasted: No. Budget alert set: No. Sender deployed: No. All three are still No until Daniel does the console steps, so nothing here claims they are done.</p>
@@ -9968,7 +9968,7 @@ function finchContext(){
   var v = vNight(), p = currentPlayer();
   return { screen: screenDisplayName(currentScreen),
     night: mHidden(v.set, v.day) ? "Mystery Movie Night (" + mShort(v.set) + v.day + ")" : mShort(v.set) + v.day,
-    player: p ? p.name : "nobody yet", phase: 215 };
+    player: p ? p.name : "nobody yet", phase: 216 };
 }
 function finchExactText(ctx, text){
   return "Tell Finch, Couch Dimension Phase " + ctx.phase + "\nScreen: " + ctx.screen + "\nNight: " + ctx.night + "\nPlayer: " + ctx.player + "\nFeedback: " + text + "\nStatus: queued on this device";
@@ -10048,7 +10048,7 @@ function finchSave(){
 function finchEmail(){
   var exact = finchSave(); if(!exact) return;
   finchStatus(finchSavedOk ? "Opening your mail app addressed to Finch with the exact text. Tap Send there; nothing has sent itself yet." : "Opening your mail app addressed to Finch with the exact text. This browser would not save it for later, so tap Send there or copy or share it before you close; nothing has sent itself yet.");
-  window.location.href = "mailto:finch35@muse.ai?subject=" + eu188("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 215)) + "&body=" + eu188(exact);
+  window.location.href = "mailto:finch35@muse.ai?subject=" + eu188("Tell Finch, Couch Dimension Phase " + (finchCtx ? finchCtx.phase : 216)) + "&body=" + eu188(exact);
 }
 function finchCopy(){ finchTap174(false); }
 function finchShare(){ finchTap174(true); }
@@ -12254,36 +12254,36 @@ function bindGlobalClicks(e){
   couchieNoteActivity();
   var t = e.target.closest("checkin swap step flip flip-card back-tonight screen month hub-month comment-post react share-media save-local remove-player media-photo media-video wall-photo wall-slot dismiss-hint hint kernel cushion seat sound do-over repair-streak film-mystery-tonight snack-rain mystery share-night wheel wrap-share jump-night goto-about filter overlay mystery-reveal share-card duel-pick snack-vote snack-duel globe film film-back film-burst film-swap film-toy film-toy2 film-watch-alt film-selfie stump bingo cry-toggle note-save month-toy channel-surf mood rewind-go trailer-play tonight-trailer-play trailer-btn reel-start reel-tonight-only reel-skip reel-end guess-start guess-pick guess-again guess-still-reveal year-toggle year-cell year-zoom year-zoom-out year-rest ambience landing-nights landing-back wheel-two wheel-bonus booth sneak remote-charge charades charades-guess commentary daily-game entry-link diary-edit diary-month watch-again verdict-vote verdict-month verdict-share streak-month rewind-play rewind-next rewind-prev rewind-stop yearbook-open yearbook-close yearbook-print year-filter cal-toggle copy-summary conflict reminder-tonight reminder-dismiss marquee-edit marquee-save marquee-clear marquee-cancel swap-confirm swap-cancel swap-trailer badge badge-close second-checkin trivia-pick snack-surprise applause applause-close olympics-guess olympics-wheel start-film screening-pause lights-down remote reel-change-skip couch-pet refill ticket-save usher-dismiss confetti-cannon bonus-open bonus-search bonus-pick bonus-cancel bonus-undo bonus-remove note-reply note-star bonus-star bonus-photo bonus-log bonus-form-cancel profile profile-badge profile-back diary-profile profile-to-diary bonus-view bonus-back bonus-retry sw-refresh np-house welcome-close welcome-how room sync-retry food food-eta food-link omw invite-copy invite-share split-save split-copy split-share season-copy season-download act-lock act-runner act-food act-dismiss recipe-tap hundred holiday-toy holiday-fire holiday-dismiss".split(" ").map(function(k){return "[data-"+k+"]"}).join(","));
   if(!t || t === db189()) return;
-  var has = function(n){ return t.hasAttribute(n); }, attr = function(n){ return ga188(t,n); }, aS = function(n){ return attr(n) || "dec"; }, aD = function(n){ return nu188(attr(n) || 1); }, aP = function(n){ return sp192((attr(n) || "dec-1")); };
+  var has = function(n){ return t.hasAttribute("data-"+n); }, attr = function(n){ return ga188(t, n === "download" ? n : "data-"+n); }, aS = function(n){ return attr(n) || "dec"; }, aD = function(n){ return nu188(attr(n) || 1); }, aP = function(n){ return sp192((attr(n) || "dec-1")); };
   toyTallyTap(t);
-  var set = attr("data-set") || "dec", day = nu188(attr("data-day") || 1);
-  if(has("data-room")){ var roomEl = $(attr("data-room")); if(roomEl) openFold(roomEl); return; }
-  if(has("data-sync-retry")){ syncRetry(); return; }
-  if(has("data-food-eta")){ foodEtaTap(set, day, nu188(attr("data-food-eta") || 0)); return; }
-  if(has("data-food-link")){ foodLinkSave(set, day); return; }
-  if(has("data-omw")){ omwTap(set, day, nu188(attr("data-omw") || 0)); return; }
-  if(has("data-invite-share")){ inviteTap(set, day, "share"); return; }
-  if(has("data-invite-copy")){ inviteTap(set, day, "copy"); return; }
-  if(has("data-split-save")){ splitSave(set, day); return; }
-  if(has("data-split-share")){ splitTap(set, day, "share"); return; }
-  if(has("data-split-copy")){ splitTap(set, day, "copy"); return; }
-  if(has("data-act-lock")){ if(attr("data-act-lock") === "1") actLockNight(set, day); else actUnlockNight(set, day); return; }
-  if(has("data-act-runner")){ actRunnerTap(set, day, attr("data-act-runner") || ""); return; }
-  if(has("data-act-food")){ actFoodTap(set, day, attr("data-act-food") || ""); return; }
-  if(has("data-act-dismiss")){ actDismissNext(set, day); return; }
-  if(has("data-hundred")){ confetti(); toast("One hundred phases. The couch is still goofy."); return; }
-  if(has("data-holiday-toy")){ holidayToy(); return; }
-  if(has("data-holiday-fire")){ toggleHolidayFire(); return; }
-  if(has("data-holiday-dismiss")){ holidayDismiss(); return; }
-  if(has("data-recipe-tap")){ proofBump("recipeTap"); return; }
-  if(has("data-season-copy")){ copySeasonSummary(); return; }
-  if(has("data-season-download")){ downloadSeasonSummary(); return; }
-  if(has("data-share-media")){
-    shareMedia(attr("data-share-media") || "", attr("data-share-kind") || "photo", attr("data-share-name") || "couch-dimension-reaction", attr("data-share-pid") || "", aS("data-share-set"), aD("data-share-day"));
+  var set = attr("set") || "dec", day = nu188(attr("day") || 1);
+  if(has("room")){ var roomEl = $(attr("room")); if(roomEl) openFold(roomEl); return; }
+  if(has("sync-retry")){ syncRetry(); return; }
+  if(has("food-eta")){ foodEtaTap(set, day, nu188(attr("food-eta") || 0)); return; }
+  if(has("food-link")){ foodLinkSave(set, day); return; }
+  if(has("omw")){ omwTap(set, day, nu188(attr("omw") || 0)); return; }
+  if(has("invite-share")){ inviteTap(set, day, "share"); return; }
+  if(has("invite-copy")){ inviteTap(set, day, "copy"); return; }
+  if(has("split-save")){ splitSave(set, day); return; }
+  if(has("split-share")){ splitTap(set, day, "share"); return; }
+  if(has("split-copy")){ splitTap(set, day, "copy"); return; }
+  if(has("act-lock")){ if(attr("act-lock") === "1") actLockNight(set, day); else actUnlockNight(set, day); return; }
+  if(has("act-runner")){ actRunnerTap(set, day, attr("act-runner") || ""); return; }
+  if(has("act-food")){ actFoodTap(set, day, attr("act-food") || ""); return; }
+  if(has("act-dismiss")){ actDismissNext(set, day); return; }
+  if(has("hundred")){ confetti(); toast("One hundred phases. The couch is still goofy."); return; }
+  if(has("holiday-toy")){ holidayToy(); return; }
+  if(has("holiday-fire")){ toggleHolidayFire(); return; }
+  if(has("holiday-dismiss")){ holidayDismiss(); return; }
+  if(has("recipe-tap")){ proofBump("recipeTap"); return; }
+  if(has("season-copy")){ copySeasonSummary(); return; }
+  if(has("season-download")){ downloadSeasonSummary(); return; }
+  if(has("share-media")){
+    shareMedia(attr("share-media") || "", attr("share-kind") || "photo", attr("share-name") || "couch-dimension-reaction", attr("share-pid") || "", aS("share-set"), aD("share-day"));
     return;
   }
-  if(has("data-save-local")){
-    var parts = (attr("data-save-local") || "").split(":");
+  if(has("save-local")){
+    var parts = (attr("save-local") || "").split(":");
     if(parts.length >= 3){
       var sd = sp192(parts[1]);
       iGet(parts[0], sd[0], nu188(sd[1]), parts[2]).then(function(blob){
@@ -12300,185 +12300,185 @@ function bindGlobalClicks(e){
     }
     return;
   }
-  if(has("data-remove-player")){ removePlayer(attr("data-remove-player")); return; }
-  if(has("data-wall-photo")){ openLightbox(attr("data-wall-photo") || "", attr("data-wall-cap") || ""); return; }
-  if(has("data-wall-slot")){
+  if(has("remove-player")){ removePlayer(attr("remove-player")); return; }
+  if(has("wall-photo")){ openLightbox(attr("wall-photo") || "", attr("wall-cap") || ""); return; }
+  if(has("wall-slot")){
     var wimg = qs193(t) ? eq189(t,"img") : null;
-    if(wimg && wimg.src) openLightbox(wimg.src, attr("data-wall-cap") || "");
+    if(wimg && wimg.src) openLightbox(wimg.src, attr("wall-cap") || "");
     else toast("That photo is still loading. Try again in a moment.");
     return;
   }
-  if(has("data-media-photo")){ attachLatePhoto(set, nAttr(t, "data-media-photo")); return; }
-  if(has("data-media-video")){ mediaCta(set, nAttr(t, "data-media-video"), "video"); return; }
-  if(has("data-dismiss-hint")){ dismissHint(); return; }
-  if(has("data-hint")){ hintDismiss(attr("data-hint"), t); return; }
-  if(has("data-usher-dismiss")){ rTon(); return; }
-  if(has("data-kernel")){ kernelTap(); return; }
-  if(has("data-cushion")){ cushionSqueak(t); return; }
-  if(has("data-seat")){ claimCushion(set, day, nAttr(t, "data-seat")); return; }
-  if(has("data-food")){ foodTap(set, day, attr("data-food")); return; }
-  if(has("data-sound")){ playSoundboard(attr("data-sound") || "airhorn"); return; }
-  if(has("data-do-over")){ doOverNight(); return; }
-  if(has("data-repair-streak")){ var gap = repairStreak(meId()); if(gap){ rAll(); toast("Emergency Reserve used. Life happened, flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
-  if(has("data-film-mystery-tonight")){ viewSet = filmSet; viewDay = filmDay; sHash(); st195(); rTon(); return; }
-  if(has("data-snack-rain")){ snackRainRare(attr("data-snack-rain") || "popcorn", 12); return; }
-  if(has("data-mystery")){ mysteryTap(); return; }
-  if(has("data-mystery-reveal")){ revealMysteryAnimated(aS("data-mystery-set"), aD("data-mystery-day"), t); return; }
-  if(has("data-share-card")){ shareCheckinCard(aS("data-share-card"), day, attr("data-share-pid") || meId()); return; }
-  if(has("data-entry-link")){ copyEntryLink(aS("data-entry-link"), day, attr("data-entry-pid") || meId()); return; }
-  if(has("data-diary-edit")){ var de39 = aP("data-diary-edit"); editDiaryCheckin(de39[0], nu188(de39[1])); return; }
-  if(has("data-diary-month")){ diaryJumpToMonth(aS("data-diary-month")); return; }
-  if(has("data-watch-again")){ var wa39 = aP("data-watch-again"); watchItAgain(wa39[0], nu188(wa39[1])); return; }
-  if(has("data-copy-summary")){ copyTonightSummary(aS("data-copy-summary"), day); return; }
-  if(has("data-conflict")){ toggleConflict(attr("data-conflict") || ""); return; }
-  if(has("data-badge")){ showBadgeDetail(attr("data-badge-pid") || meId(), attr("data-badge") || ""); return; }
-  if(has("data-badge-close")){ if(profileBadge && currentScreen === "profile"){ profileBadge = null; renderProfile(); return; } badgeDetail = null; renderBoardExtras(); return; }
-  if(has("data-profile")){ showProfile(attr("data-profile") || meId(), currentScreen); return; }
-  if(has("data-profile-badge")){ profileBadge = attr("data-profile-badge") || ""; renderProfile(); return; }
-  if(has("data-profile-back")){ closeProfile(); return; }
-  if(has("data-diary-profile")){ var dv = dv195(); showProfile((dv && dv.value) || meId(), "diary"); return; }
-  if(has("data-profile-to-diary")){ var tp = attr("data-profile-to-diary") || meId(); var dv2 = dv195(); if(dv2) dv2.value = tp; profilePid = null; profileBadge = null; rDiary(); showScr("diary"); return; }
-  if(has("data-bonus-view")){ showBonusView(currentScreen); return; }
-  if(has("data-bonus-back")){ closeBonusView(); return; }
-  if(has("data-reminder-tonight")){ hideReminder(); st195(); rTon(); return; }
-  if(has("data-reminder-dismiss")){ dismissReminder(); return; }
-  if(has("data-marquee-edit")){ marqueeEditing = (aS("data-marquee-set")) + "-" + (attr("data-marquee-day") || "1"); rTon(); return; }
-  if(has("data-marquee-save")){ var mi = $("marqueeInput"); marqueeSet(aS("data-marquee-set"), aD("data-marquee-day"), mi ? mi.value : ""); marqueeEditing = null; rTon(); return; }
-  if(has("data-marquee-clear")){ marqueeSet(aS("data-marquee-set"), aD("data-marquee-day"), ""); marqueeEditing = null; rTon(); return; }
-  if(has("data-marquee-cancel")){ marqueeEditing = null; rTon(); return; }
-  if(has("data-verdict-vote")){ voteVerdict(aS("data-verdict-month"), attr("data-verdict-vote") || ""); return; }
-  if(has("data-verdict-share")){ shareCheckinCard(aS("data-verdict-share"), day, attr("data-share-pid") || meId(), attr("data-verdict-month") || ""); return; }
-  if(has("data-verdict-month")){ verdictMonth = aS("data-verdict-month"); renderDiaryExtras(); return; }
-  if(has("data-streak-month")){ streakMonth = aS("data-streak-month"); renderDiaryExtras(); return; }
-  if(has("data-rewind-play")){ startRewindSlideshow(); return; }
-  if(has("data-rewind-next")){ rewindStep(1); return; }
-  if(has("data-rewind-prev")){ rewindStep(-1); return; }
-  if(has("data-rewind-stop")){ stopRewindSlideshow(); return; }
-  if(has("data-yearbook-open")){ openYearbook(); return; }
-  if(has("data-yearbook-close")){ closeYearbook(); return; }
-  if(has("data-yearbook-print")){ printYearbook(); return; }
-  if(has("data-year-filter")){ setYearFilter(attr("data-year-filter") || "all"); return; }
-  if(has("data-cal-toggle")){ toggleCalGrid(); return; }
-  if(has("data-duel-pick")){ predictDuel(aS("data-duel-set"), aD("data-duel-day"), nAttr(t, "data-duel-pick")); return; }
-  if(has("data-snack-vote")){ castSnackPick(aS("data-snack-set"), aD("data-snack-day"), "snack", attr("data-snack-vote")); return; }
-  if(has("data-snack-duel")){ castSnackPick(aS("data-snack-set"), aD("data-snack-day"), "duelSnack", attr("data-snack-duel")); return; }
-  if(has("data-globe")){ toggleGlobe(); return; }
-  if(has("data-second-checkin")){ openSecondCheckin(set, nAttr(t, "data-second-checkin")); return; }
-  if(has("data-trivia-pick")){ answerTrivia(aS("data-trivia-set"), aD("data-trivia-day"), nAttr(t, "data-trivia-pick")); return; }
-  if(has("data-snack-surprise")){ surpriseSnack(); return; }
-  if(has("data-applause")){ applauseNow(aS("data-applause-set"), aD("data-applause-day")); return; }
-  if(has("data-applause-close")){ hideCredits(); return; }
-  if(has("data-olympics-guess")){ playOlympicsGuess(set, nAttr(t, "data-olympics-guess")); return; }
-  if(has("data-olympics-wheel")){ playOlympicsWheel(set, nAttr(t, "data-olympics-wheel")); return; }
-  if(has("data-start-film")){ var sf44 = vNight(); startScreeningCountdown(sf44.set, sf44.day); return; }
-  if(has("data-screening-pause")){ setScreeningPaused(!screeningPaused); return; }
-  if(has("data-lights-down")){ toggleLightsDown(); return; }
-  if(has("data-sneak")){ var sk67 = sp192((attr("data-sneak") || "")); sneakTap(sk67[0], nu188(sk67[1])); return; }
-  if(has("data-remote-charge")){ try { if(typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission(); } catch(e67){} remoteRecharge(20, vNight().set); return; }
-  if(has("data-remote")){ remotePress(attr("data-remote") || "play"); return; }
-  if(has("data-reel-change-skip")){ hideReelChange(); return; }
-  if(has("data-couch-pet")){ pillowFight(); return; }
-  if(has("data-refill")){ snackRain(12); toast("Refill rained. The first bucket never stood a chance."); return; }
-  if(has("data-confetti-cannon")){ fireConfettiCannon(); return; }
-  if(has("data-bonus-open")){ var md156 = t.closest ? t.closest(".cta-more") : null; if(md156) ra192(md156,"open"); bonusOpen(set, parseInt(attr("data-day") || "1", 10)); return; }
-  if(has("data-bonus-search")){ bonusRunSearch(); return; }
-  if(has("data-bonus-retry")){ bonusRunSearch(); return; }
-  if(has("data-bonus-cancel")){ bonusClose(); return; }
-  if(has("data-bonus-pick")){ bonusLogPicked(attr("data-bonus-pick")); return; }
-  if(has("data-bonus-remove")){ bonusRemove(attr("data-bonus-remove")); return; }
-  if(has("data-bonus-undo")){ bonusUndo(attr("data-bonus-undo")); return; }
-  if(has("data-bonus-star")){ bonusSetStars(attr("data-bonus-star")); return; }
-  if(has("data-bonus-photo")){ bonusPickPhoto(); return; }
-  if(has("data-bonus-log")){ bonusSubmitForm(); return; }
-  if(has("data-bonus-form-cancel")){ if(bonusCtx && bonusCtx.picked){ bonusCtx.picked = null; bonusCtx.formStars = 0; bonusCtx.photoBlob = null; bonusRevokePreview(); bonusCtx.state = "results"; rBonusWatch(); } return; }
-  if(has("data-ticket-save")){ shareTicketCard(aS("data-ticket-save"), day); return; }
-  if(has("data-film")){ var fp = aP("data-film"); openFilm(fp[0], nu188(fp[1])); return; }
-  if(has("data-film-back")){ backFromFilm(); return; }
-  if(has("data-film-burst")){ eBurst(fEmoji(filmSet, filmDay, false)); buzz(12); return; }
-  if(has("data-swap-confirm")){ confirmSwapPreview(); return; }
-  if(has("data-swap-cancel")){ closeSwapPreview(); return; }
-  if(has("data-swap-trailer")){ var st38 = aP("data-swap-trailer"); playSwapPreviewTrailer(st38[0], nu188(st38[1])); return; }
-  if(has("data-film-swap")){
+  if(has("media-photo")){ attachLatePhoto(set, nAttr(t, "data-media-photo")); return; }
+  if(has("media-video")){ mediaCta(set, nAttr(t, "data-media-video"), "video"); return; }
+  if(has("dismiss-hint")){ dismissHint(); return; }
+  if(has("hint")){ hintDismiss(attr("hint"), t); return; }
+  if(has("usher-dismiss")){ rTon(); return; }
+  if(has("kernel")){ kernelTap(); return; }
+  if(has("cushion")){ cushionSqueak(t); return; }
+  if(has("seat")){ claimCushion(set, day, nAttr(t, "data-seat")); return; }
+  if(has("food")){ foodTap(set, day, attr("food")); return; }
+  if(has("sound")){ playSoundboard(attr("sound") || "airhorn"); return; }
+  if(has("do-over")){ doOverNight(); return; }
+  if(has("repair-streak")){ var gap = repairStreak(meId()); if(gap){ rAll(); toast("Emergency Reserve used. Life happened, flame stays lit."); } else { toast("Nothing to repair right now."); } return; }
+  if(has("film-mystery-tonight")){ viewSet = filmSet; viewDay = filmDay; sHash(); st195(); rTon(); return; }
+  if(has("snack-rain")){ snackRainRare(attr("snack-rain") || "popcorn", 12); return; }
+  if(has("mystery")){ mysteryTap(); return; }
+  if(has("mystery-reveal")){ revealMysteryAnimated(aS("mystery-set"), aD("mystery-day"), t); return; }
+  if(has("share-card")){ shareCheckinCard(aS("share-card"), day, attr("share-pid") || meId()); return; }
+  if(has("entry-link")){ copyEntryLink(aS("entry-link"), day, attr("entry-pid") || meId()); return; }
+  if(has("diary-edit")){ var de39 = aP("diary-edit"); editDiaryCheckin(de39[0], nu188(de39[1])); return; }
+  if(has("diary-month")){ diaryJumpToMonth(aS("diary-month")); return; }
+  if(has("watch-again")){ var wa39 = aP("watch-again"); watchItAgain(wa39[0], nu188(wa39[1])); return; }
+  if(has("copy-summary")){ copyTonightSummary(aS("copy-summary"), day); return; }
+  if(has("conflict")){ toggleConflict(attr("conflict") || ""); return; }
+  if(has("badge")){ showBadgeDetail(attr("badge-pid") || meId(), attr("badge") || ""); return; }
+  if(has("badge-close")){ if(profileBadge && currentScreen === "profile"){ profileBadge = null; renderProfile(); return; } badgeDetail = null; renderBoardExtras(); return; }
+  if(has("profile")){ showProfile(attr("profile") || meId(), currentScreen); return; }
+  if(has("profile-badge")){ profileBadge = attr("profile-badge") || ""; renderProfile(); return; }
+  if(has("profile-back")){ closeProfile(); return; }
+  if(has("diary-profile")){ var dv = dv195(); showProfile((dv && dv.value) || meId(), "diary"); return; }
+  if(has("profile-to-diary")){ var tp = attr("profile-to-diary") || meId(); var dv2 = dv195(); if(dv2) dv2.value = tp; profilePid = null; profileBadge = null; rDiary(); showScr("diary"); return; }
+  if(has("bonus-view")){ showBonusView(currentScreen); return; }
+  if(has("bonus-back")){ closeBonusView(); return; }
+  if(has("reminder-tonight")){ hideReminder(); st195(); rTon(); return; }
+  if(has("reminder-dismiss")){ dismissReminder(); return; }
+  if(has("marquee-edit")){ marqueeEditing = (aS("marquee-set")) + "-" + (attr("marquee-day") || "1"); rTon(); return; }
+  if(has("marquee-save")){ var mi = $("marqueeInput"); marqueeSet(aS("marquee-set"), aD("marquee-day"), mi ? mi.value : ""); marqueeEditing = null; rTon(); return; }
+  if(has("marquee-clear")){ marqueeSet(aS("marquee-set"), aD("marquee-day"), ""); marqueeEditing = null; rTon(); return; }
+  if(has("marquee-cancel")){ marqueeEditing = null; rTon(); return; }
+  if(has("verdict-vote")){ voteVerdict(aS("verdict-month"), attr("verdict-vote") || ""); return; }
+  if(has("verdict-share")){ shareCheckinCard(aS("verdict-share"), day, attr("share-pid") || meId(), attr("verdict-month") || ""); return; }
+  if(has("verdict-month")){ verdictMonth = aS("verdict-month"); renderDiaryExtras(); return; }
+  if(has("streak-month")){ streakMonth = aS("streak-month"); renderDiaryExtras(); return; }
+  if(has("rewind-play")){ startRewindSlideshow(); return; }
+  if(has("rewind-next")){ rewindStep(1); return; }
+  if(has("rewind-prev")){ rewindStep(-1); return; }
+  if(has("rewind-stop")){ stopRewindSlideshow(); return; }
+  if(has("yearbook-open")){ openYearbook(); return; }
+  if(has("yearbook-close")){ closeYearbook(); return; }
+  if(has("yearbook-print")){ printYearbook(); return; }
+  if(has("year-filter")){ setYearFilter(attr("year-filter") || "all"); return; }
+  if(has("cal-toggle")){ toggleCalGrid(); return; }
+  if(has("duel-pick")){ predictDuel(aS("duel-set"), aD("duel-day"), nAttr(t, "data-duel-pick")); return; }
+  if(has("snack-vote")){ castSnackPick(aS("snack-set"), aD("snack-day"), "snack", attr("snack-vote")); return; }
+  if(has("snack-duel")){ castSnackPick(aS("snack-set"), aD("snack-day"), "duelSnack", attr("snack-duel")); return; }
+  if(has("globe")){ toggleGlobe(); return; }
+  if(has("second-checkin")){ openSecondCheckin(set, nAttr(t, "data-second-checkin")); return; }
+  if(has("trivia-pick")){ answerTrivia(aS("trivia-set"), aD("trivia-day"), nAttr(t, "data-trivia-pick")); return; }
+  if(has("snack-surprise")){ surpriseSnack(); return; }
+  if(has("applause")){ applauseNow(aS("applause-set"), aD("applause-day")); return; }
+  if(has("applause-close")){ hideCredits(); return; }
+  if(has("olympics-guess")){ playOlympicsGuess(set, nAttr(t, "data-olympics-guess")); return; }
+  if(has("olympics-wheel")){ playOlympicsWheel(set, nAttr(t, "data-olympics-wheel")); return; }
+  if(has("start-film")){ var sf44 = vNight(); startScreeningCountdown(sf44.set, sf44.day); return; }
+  if(has("screening-pause")){ setScreeningPaused(!screeningPaused); return; }
+  if(has("lights-down")){ toggleLightsDown(); return; }
+  if(has("sneak")){ var sk67 = sp192((attr("sneak") || "")); sneakTap(sk67[0], nu188(sk67[1])); return; }
+  if(has("remote-charge")){ try { if(typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission) DeviceMotionEvent.requestPermission(); } catch(e67){} remoteRecharge(20, vNight().set); return; }
+  if(has("remote")){ remotePress(attr("remote") || "play"); return; }
+  if(has("reel-change-skip")){ hideReelChange(); return; }
+  if(has("couch-pet")){ pillowFight(); return; }
+  if(has("refill")){ snackRain(12); toast("Refill rained. The first bucket never stood a chance."); return; }
+  if(has("confetti-cannon")){ fireConfettiCannon(); return; }
+  if(has("bonus-open")){ var md156 = t.closest ? t.closest(".cta-more") : null; if(md156) ra192(md156,"open"); bonusOpen(set, parseInt(attr("day") || "1", 10)); return; }
+  if(has("bonus-search")){ bonusRunSearch(); return; }
+  if(has("bonus-retry")){ bonusRunSearch(); return; }
+  if(has("bonus-cancel")){ bonusClose(); return; }
+  if(has("bonus-pick")){ bonusLogPicked(attr("bonus-pick")); return; }
+  if(has("bonus-remove")){ bonusRemove(attr("bonus-remove")); return; }
+  if(has("bonus-undo")){ bonusUndo(attr("bonus-undo")); return; }
+  if(has("bonus-star")){ bonusSetStars(attr("bonus-star")); return; }
+  if(has("bonus-photo")){ bonusPickPhoto(); return; }
+  if(has("bonus-log")){ bonusSubmitForm(); return; }
+  if(has("bonus-form-cancel")){ if(bonusCtx && bonusCtx.picked){ bonusCtx.picked = null; bonusCtx.formStars = 0; bonusCtx.photoBlob = null; bonusRevokePreview(); bonusCtx.state = "results"; rBonusWatch(); } return; }
+  if(has("ticket-save")){ shareTicketCard(aS("ticket-save"), day); return; }
+  if(has("film")){ var fp = aP("film"); openFilm(fp[0], nu188(fp[1])); return; }
+  if(has("film-back")){ backFromFilm(); return; }
+  if(has("film-burst")){ eBurst(fEmoji(filmSet, filmDay, false)); buzz(12); return; }
+  if(has("swap-confirm")){ confirmSwapPreview(); return; }
+  if(has("swap-cancel")){ closeSwapPreview(); return; }
+  if(has("swap-trailer")){ var st38 = aP("swap-trailer"); playSwapPreviewTrailer(st38[0], nu188(st38[1])); return; }
+  if(has("film-swap")){
     var fsv38 = { set: filmSet || "dec", day: filmDay || 1 };
     if(swapPreviewIsOpen(fsv38.set, fsv38.day, "film")){ confirmSwapPreview(); }
     else { openSwapPreview(fsv38.set, fsv38.day, "film"); }
     return;
   }
-  if(has("data-film-toy")){ filmToyEffect(attr("data-film-toy") || "burst", filmSet, filmDay); return; }
-  if(has("data-film-toy2")){ filmToy2Effect(attr("data-film-toy2") || "burst2", filmSet, filmDay); return; }
-  if(has("data-film-watch-alt")){
+  if(has("film-toy")){ filmToyEffect(attr("film-toy") || "burst", filmSet, filmDay); return; }
+  if(has("film-toy2")){ filmToy2Effect(attr("film-toy2") || "burst2", filmSet, filmDay); return; }
+  if(has("film-watch-alt")){
     var wav38 = { set: filmSet || "dec", day: filmDay || 1 };
     if(swapFor(wav38.set, meId(), wav38.day)){ filmWatchAlt(); }
     else if(swapPreviewIsOpen(wav38.set, wav38.day, "watch-alt")){ confirmSwapPreview(); }
     else { openSwapPreview(wav38.set, wav38.day, "watch-alt"); }
     return;
   }
-  if(has("data-film-selfie")){ startSelfie(); return; }
-  if(has("data-stump")){ stumpOther(filmSet, filmDay); return; }
-  if(has("data-bingo")){ toggleBingo(meId(), filmSet, filmDay, nu188(attr("data-bingo") || 0)); renderFilm(filmSet, filmDay); return; }
-  if(has("data-cry-toggle")){ toggleCry(meId(), filmSet, filmDay); renderFilm(filmSet, filmDay); return; }
-  if(has("data-note-save")){ postNightNote(); return; }
-  if(has("data-note-reply")){ postNoteReply(); return; }
-  if(has("data-note-star")){ toggleNoteStar(attr("data-note-star")); return; }
-  if(has("data-month-toy")){ monthToy(); return; }
-  if(has("data-wheel")){ spinWheel(); return; }
-  if(has("data-wheel-two")){ spinWheelForTwo(); return; }
-  if(has("data-wheel-bonus")){ spinWheelBonus(); return; }
-  if(has("data-charades")){ var ca66 = attr("data-charades"); if(ca66 === "reveal") charadesReveal(); else if(ca66 === "go") charadesGo(); else charadesStart(); return; }
-  if(has("data-charades-guess")){ charadesGuess(attr("data-charades-guess") || ""); return; }
-  if(has("data-commentary")){ toggleCommentary(); return; }
-  if(has("data-booth")){ startBooth(); return; }
-  if(has("data-daily-game")){ playDailyGame(attr("data-daily-game") || "guess"); return; }
-  if(has("data-wrap-share")){ shareWrapUp(); return; }
-  if(has("data-filter")){ setMediaFilter(attr("data-filter") || ""); return; }
-  if(has("data-overlay")){ setMediaOverlay(attr("data-overlay") || ""); return; }
-  if(has("data-share-night")){ shareNight(aS("data-share-night"), day); return; }
-  if(has("data-trailer-play")){ playTrailer(filmSet, filmDay); return; }
-  if(has("data-tonight-trailer-play")){ var v = vNight(); playTonightTrailer(v.set, v.day); return; }
-  if(has("data-trailer-btn")){ var tb = sp192(attr("data-trailer-btn")); showTonightTrailer(tb[0], nu188(tb[1])); return; }
-  if(has("data-reel-start")){ reelStart(); return; }
-  if(has("data-reel-tonight-only")){ reelTonightOnly(); return; }
-  if(has("data-reel-skip")){ reelSkip(); return; }
-  if(has("data-reel-end")){ reelEnd(); return; }
-  if(has("data-guess-start")){ guessNewRound(); renderGuess(); return; }
-  if(has("data-guess-again")){ guessNewRound(); renderGuess(); return; }
-  if(has("data-guess-pick")){ guessPick(attr("data-guess-pick") || ""); return; }
-  if(has("data-guess-still-reveal")){ revealGuessStill(); return; }
-  if(has("data-channel-surf")){ channelSurf(); return; }
-  if(has("data-mood")){ setMonthsMood(attr("data-mood") || ""); return; }
-  if(has("data-rewind-go")){ rewindGo(attr("data-rewind-go") || "Hub"); return; }
-  if(has("data-jump-night")){ var j = aP("data-jump-night"); goNight(j[0], nu188(j[1])); return; }
-  if(has("data-welcome-close")){ welcomeClose(); return; }
-  if(has("data-welcome-how")){ welcomeClose(); showScr("game"); openFold($("how-it-works")); return; }
-  if(has("data-goto-about")){ showScr("game"); openFold($("about")); return; }
-  if(has("data-screen")){ showScr(attr("data-screen"), true); return; }
-  if(has("data-month")){ showMonth(attr("data-month")); return; }
-  if(has("data-hub-month")){ showMonthLanding(attr("data-hub-month")); return; }
-  if(has("data-landing-nights")){ landingNights(attr("data-landing-nights")); return; }
-  if(has("data-landing-back")){ hideMonthLanding(); return; }
-  if(has("data-year-zoom")){ zoomMonth(attr("data-year-zoom")); return; }
-  if(has("data-year-zoom-out")){ zoomOut(); return; }
-  if(has("data-year-rest")){ yearRenderRest(); return; }
-  if(has("data-sw-refresh")){ swApplyUpdate(); return; }
-  if(has("data-np-house")){ if(npSetHouse(attr("data-np-house"))){ rTon(); var npf = qs193(document) ? qs184(".now-playing-fold") : null; if(npf) npf.open = true; } return; }
-  if(has("data-ambience")){ toggleAmbience(); return; }
-  if(has("data-year-toggle")){ toggleYearView(); return; }
-  if(has("data-year-cell")){ var yc = sp192(attr("data-year-cell")); var act = yearCellAction(yc[0], nu188(yc[1])); if(act.type === "film") openFilm(yc[0], nu188(yc[1])); else toast(act.msg); return; }
-  if(has("data-step")){ stepNight(nAttr(t, "data-step")); return; }
-  if(has("data-flip") || has("data-flip-card")){
+  if(has("film-selfie")){ startSelfie(); return; }
+  if(has("stump")){ stumpOther(filmSet, filmDay); return; }
+  if(has("bingo")){ toggleBingo(meId(), filmSet, filmDay, nu188(attr("bingo") || 0)); renderFilm(filmSet, filmDay); return; }
+  if(has("cry-toggle")){ toggleCry(meId(), filmSet, filmDay); renderFilm(filmSet, filmDay); return; }
+  if(has("note-save")){ postNightNote(); return; }
+  if(has("note-reply")){ postNoteReply(); return; }
+  if(has("note-star")){ toggleNoteStar(attr("note-star")); return; }
+  if(has("month-toy")){ monthToy(); return; }
+  if(has("wheel")){ spinWheel(); return; }
+  if(has("wheel-two")){ spinWheelForTwo(); return; }
+  if(has("wheel-bonus")){ spinWheelBonus(); return; }
+  if(has("charades")){ var ca66 = attr("charades"); if(ca66 === "reveal") charadesReveal(); else if(ca66 === "go") charadesGo(); else charadesStart(); return; }
+  if(has("charades-guess")){ charadesGuess(attr("charades-guess") || ""); return; }
+  if(has("commentary")){ toggleCommentary(); return; }
+  if(has("booth")){ startBooth(); return; }
+  if(has("daily-game")){ playDailyGame(attr("daily-game") || "guess"); return; }
+  if(has("wrap-share")){ shareWrapUp(); return; }
+  if(has("filter")){ setMediaFilter(attr("filter") || ""); return; }
+  if(has("overlay")){ setMediaOverlay(attr("overlay") || ""); return; }
+  if(has("share-night")){ shareNight(aS("share-night"), day); return; }
+  if(has("trailer-play")){ playTrailer(filmSet, filmDay); return; }
+  if(has("tonight-trailer-play")){ var v = vNight(); playTonightTrailer(v.set, v.day); return; }
+  if(has("trailer-btn")){ var tb = sp192(attr("trailer-btn")); showTonightTrailer(tb[0], nu188(tb[1])); return; }
+  if(has("reel-start")){ reelStart(); return; }
+  if(has("reel-tonight-only")){ reelTonightOnly(); return; }
+  if(has("reel-skip")){ reelSkip(); return; }
+  if(has("reel-end")){ reelEnd(); return; }
+  if(has("guess-start")){ guessNewRound(); renderGuess(); return; }
+  if(has("guess-again")){ guessNewRound(); renderGuess(); return; }
+  if(has("guess-pick")){ guessPick(attr("guess-pick") || ""); return; }
+  if(has("guess-still-reveal")){ revealGuessStill(); return; }
+  if(has("channel-surf")){ channelSurf(); return; }
+  if(has("mood")){ setMonthsMood(attr("mood") || ""); return; }
+  if(has("rewind-go")){ rewindGo(attr("rewind-go") || "Hub"); return; }
+  if(has("jump-night")){ var j = aP("jump-night"); goNight(j[0], nu188(j[1])); return; }
+  if(has("welcome-close")){ welcomeClose(); return; }
+  if(has("welcome-how")){ welcomeClose(); showScr("game"); openFold($("how-it-works")); return; }
+  if(has("goto-about")){ showScr("game"); openFold($("about")); return; }
+  if(has("screen")){ showScr(attr("screen"), true); return; }
+  if(has("month")){ showMonth(attr("month")); return; }
+  if(has("hub-month")){ showMonthLanding(attr("hub-month")); return; }
+  if(has("landing-nights")){ landingNights(attr("landing-nights")); return; }
+  if(has("landing-back")){ hideMonthLanding(); return; }
+  if(has("year-zoom")){ zoomMonth(attr("year-zoom")); return; }
+  if(has("year-zoom-out")){ zoomOut(); return; }
+  if(has("year-rest")){ yearRenderRest(); return; }
+  if(has("sw-refresh")){ swApplyUpdate(); return; }
+  if(has("np-house")){ if(npSetHouse(attr("np-house"))){ rTon(); var npf = qs193(document) ? qs184(".now-playing-fold") : null; if(npf) npf.open = true; } return; }
+  if(has("ambience")){ toggleAmbience(); return; }
+  if(has("year-toggle")){ toggleYearView(); return; }
+  if(has("year-cell")){ var yc = sp192(attr("year-cell")); var act = yearCellAction(yc[0], nu188(yc[1])); if(act.type === "film") openFilm(yc[0], nu188(yc[1])); else toast(act.msg); return; }
+  if(has("step")){ stepNight(nAttr(t, "data-step")); return; }
+  if(has("flip") || has("flip-card")){
     var fv38 = vNight();
     if(swapPreviewIsOpen(fv38.set, fv38.day, "tonight")){ confirmSwapPreview(); }
     else { openSwapPreview(fv38.set, fv38.day, "tonight"); }
     return;
   }
-  if(has("data-back-tonight")){ var tn = tSet(); viewSet = tn.set; viewDay = tn.day; sHash(); rTon(); return; }
-  if(has("data-comment-post")){ postComment(); return; }
-  if(has("data-react")){
-    toggleReaction(attr("data-react-owner"), attr("data-react-set"), nAttr(t, "data-react-day"), attr("data-react"));
+  if(has("back-tonight")){ var tn = tSet(); viewSet = tn.set; viewDay = tn.day; sHash(); rTon(); return; }
+  if(has("comment-post")){ postComment(); return; }
+  if(has("react")){
+    toggleReaction(attr("react-owner"), attr("react-set"), nAttr(t, "data-react-day"), attr("react"));
     return;
   }
-  day = nu188(attr("data-checkin") || attr("data-swap"));
-  if(has("data-checkin")){
+  day = nu188(attr("checkin") || attr("swap"));
+  if(has("checkin")){
     if(isMysteryNight(set, day) && !mysteryRevealed(set, day)) revealMystery(set, day);
     openCheckin(set, day);
   }
